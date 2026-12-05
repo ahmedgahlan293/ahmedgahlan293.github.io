@@ -1,0 +1,1083 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>subscription_screen.dart كامل | كود WallHub | تطبيقاتي</title>
+<meta name="description" content="كود Dart جاهز للنسخ بضغطة واحدة: subscription_screen.dart كامل | كود WallHub">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/subscription_screen/">
+<meta property="og:title" content="subscription_screen.dart كامل | كود WallHub"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/subscription_screen/"><meta name="theme-color" content="#0a1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16233d}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;font-size:19px}.brand b{color:#22d3ee}
+.nav a{margin-inline-start:14px;font-size:14px;color:#9fb2d0}.nav a:hover{color:#22d3ee}
+.crumbs{font-size:13px;color:#7b8dab;padding:14px 0 0}.crumbs a:hover{color:#22d3ee}
+.hero{padding:10px 0 6px}
+h1{font-size:clamp(20px,3.4vw,28px);margin:6px 0 8px;line-height:1.35}
+h1 code{font-size:.85em}
+h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
+.place{color:#c8d6ef;background:#101a2e;border:1px solid #1d2c4a;border-radius:12px;padding:11px 14px;font-size:14.5px;margin:0 0 14px}
+.place span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee;direction:ltr;unicode-bidi:isolate}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.copy{flex:1 1 240px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5);cursor:pointer;padding:14px 20px}
+.copy:active{transform:scale(.99)}
+.copy.done{background:#12b981;color:#04140d}
+.copy.small{min-height:48px;font-size:15px;flex:0 1 240px}
+.hint{font-size:13px;color:#7b8dab;margin:0}
+.codebox{border:1px solid #16233d;border-radius:14px;background:#070d19;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;margin:0 0 12px}
+.codeinner{display:flex;min-width:max-content;direction:ltr}
+.gutter,.code{margin:0;padding:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;white-space:pre;tab-size:2}
+.gutter{position:sticky;left:0;background:#070d19;border-inline-end:1px solid #16233d;color:#4b5f80;text-align:right;padding-inline:12px;user-select:none;-webkit-user-select:none}
+.code{padding-inline:14px 20px;color:#d7e3f7;direction:ltr;unicode-bidi:isolate}
+.t-kw{color:#22d3ee}.t-str{color:#a7f3d0}.t-com{color:#64748b;font-style:italic}.t-num{color:#f0abfc}.t-typ{color:#93c5fd}
+footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}</style></head><body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">ت<b>طبيقاتي</b></div>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <section class="hero">
+    <h1><span dir="ltr">subscription_screen.dart</span></h1>
+    <p class="place">ده الملف كامل: <span dir="ltr">lib/screens/subscription_screen.dart</span> — انسخ الكود كله والصقه بدل محتوى الملف القديم. فيه زرار الاستعادة بالعربي والإنجليزي ولينك إدارة الاشتراك في Google Play.</p>
+<div class="copybar"><button class="copy" id="copy" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
+  </section>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506</pre><pre class="code" id="code1"><span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:url_launcher/url_launcher.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../core/localization/app_localizations.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../services/subscription_service.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../widgets/top_notification.dart'</span>;
+
+<span class="t-kw">class</span> SubscriptionScreen <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> SubscriptionScreen({<span class="t-kw">super</span>.key});
+
+  @override
+  State&lt;SubscriptionScreen&gt; createState() =&gt; _SubscriptionScreenState();
+}
+
+<span class="t-kw">class</span> _SubscriptionScreenState <span class="t-kw">extends</span> State&lt;SubscriptionScreen&gt; {
+  SubscriptionPlan? _selectedPlan;
+  <span class="t-kw">bool</span> _isProcessing = <span class="t-kw">false</span>;
+  SubscriptionPlan _currentPlan = SubscriptionPlan.none;
+  <span class="t-kw">int</span> _daysLeft = <span class="t-num">0</span>;
+  <span class="t-kw">String</span> _expiryStr = <span class="t-str">'—'</span>;
+
+  <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;_PlanInfo&gt; _plans = <span class="t-kw">const</span> [
+    _PlanInfo(
+      plan: SubscriptionPlan.monthly,
+      titleKey: <span class="t-str">'plan_monthly'</span>,
+      periodKey: <span class="t-str">'period_monthly'</span>,
+      featureKeys: [<span class="t-str">'feature_all_premium'</span>, <span class="t-str">'feature_weekly_updates'</span>, <span class="t-str">'feature_no_ads'</span>],
+      badgeKey: <span class="t-kw">null</span>,
+    ),
+    _PlanInfo(
+      plan: SubscriptionPlan.quarterly,
+      titleKey: <span class="t-str">'plan_quarterly'</span>,
+      periodKey: <span class="t-str">'period_quarterly'</span>,
+      featureKeys: [<span class="t-str">'feature_all_premium'</span>, <span class="t-str">'feature_weekly_updates'</span>, <span class="t-str">'feature_no_ads'</span>, <span class="t-str">'feature_save_17'</span>],
+      badgeKey: <span class="t-str">'badge_popular'</span>,
+    ),
+    _PlanInfo(
+      plan: SubscriptionPlan.semiAnnual,
+      titleKey: <span class="t-str">'plan_semiannual'</span>,
+      periodKey: <span class="t-str">'period_semiannual'</span>,
+      featureKeys: [<span class="t-str">'feature_all_premium'</span>, <span class="t-str">'feature_weekly_updates'</span>, <span class="t-str">'feature_no_ads'</span>, <span class="t-str">'feature_save_33'</span>],
+      badgeKey: <span class="t-kw">null</span>,
+    ),
+    _PlanInfo(
+      plan: SubscriptionPlan.annual,
+      titleKey: <span class="t-str">'plan_annual'</span>,
+      periodKey: <span class="t-str">'period_annual'</span>,
+      featureKeys: [<span class="t-str">'feature_all_premium'</span>, <span class="t-str">'feature_weekly_updates'</span>, <span class="t-str">'feature_no_ads'</span>, <span class="t-str">'feature_save_37'</span>],
+      badgeKey: <span class="t-str">'badge_best_value'</span>,
+    ),
+  ];
+
+  <span class="t-kw">bool</span> <span class="t-kw">get</span> _isArabic =&gt;
+      Localizations.localeOf(context).languageCode == <span class="t-str">'ar'</span>;
+
+  @override
+  <span class="t-kw">void</span> initState() {
+    <span class="t-kw">super</span>.initState();
+    _initBillingListeners();
+    _loadCurrentPlan();
+  }
+
+  <span class="t-kw">void</span> _initBillingListeners() {
+    SubscriptionService.onPurchaseSuccess = (plan) {
+      <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+      setState(() =&gt; _isProcessing = <span class="t-kw">false</span>);
+      TopNotification.<span class="t-kw">show</span>(
+        context,
+        AppLocalizations.t(context, <span class="t-str">'subscribe_success'</span>, {<span class="t-str">'plan'</span>: plan.displayName}),
+        type: NotificationType.success,
+      );
+      Navigator.pop(context, <span class="t-kw">true</span>);
+    };
+
+    SubscriptionService.onPurchaseError = (errorMsg) {
+      <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+      setState(() =&gt; _isProcessing = <span class="t-kw">false</span>);
+      TopNotification.<span class="t-kw">show</span>(
+        context,
+        errorMsg,
+        type: NotificationType.error,
+      );
+    };
+
+    <span class="t-kw">if</span> (SubscriptionService.availableProducts.isEmpty) {
+      SubscriptionService.loadProducts().then((_) {
+        <span class="t-kw">if</span> (mounted) setState(() {});
+      });
+    }
+  }
+
+  @override
+  <span class="t-kw">void</span> dispose() {
+    SubscriptionService.onPurchaseSuccess = <span class="t-kw">null</span>;
+    SubscriptionService.onPurchaseError = <span class="t-kw">null</span>;
+    <span class="t-kw">super</span>.dispose();
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _loadCurrentPlan() <span class="t-kw">async</span> {
+    <span class="t-kw">final</span> plan = <span class="t-kw">await</span> SubscriptionService.getCurrentPlan();
+    <span class="t-kw">final</span> days = <span class="t-kw">await</span> SubscriptionService.daysRemaining();
+    <span class="t-kw">final</span> expiry = <span class="t-kw">await</span> SubscriptionService.expiryDateString();
+    <span class="t-kw">if</span> (mounted) {
+      setState(() {
+        _currentPlan = plan;
+        _daysLeft = days;
+        _expiryStr = expiry;
+      });
+    }
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _subscribe() <span class="t-kw">async</span> {
+    <span class="t-kw">if</span> (_selectedPlan == <span class="t-kw">null</span>) {
+      TopNotification.<span class="t-kw">show</span>(
+        context,
+        AppLocalizations.t(context, <span class="t-str">'select_plan_first'</span>),
+        type: NotificationType.warning,
+      );
+      <span class="t-kw">return</span>;
+    }
+
+    setState(() =&gt; _isProcessing = <span class="t-kw">true</span>);
+    <span class="t-kw">await</span> SubscriptionService.buySubscription(_selectedPlan!);
+  }
+
+  <span class="t-com">/// ✅ استعادة الشراء: لو مفيش اشتراك سابق نشط بنقول له بوضوح</span>
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _restorePurchases() <span class="t-kw">async</span> {
+    setState(() =&gt; _isProcessing = <span class="t-kw">true</span>);
+    <span class="t-kw">await</span> SubscriptionService.restorePurchases();
+    <span class="t-kw">await</span> <span class="t-kw">Future</span>.delayed(<span class="t-kw">const</span> <span class="t-kw">Duration</span>(seconds: <span class="t-num">2</span>));
+    <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+    <span class="t-kw">final</span> isPrem = <span class="t-kw">await</span> SubscriptionService.isPremium();
+    <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+    setState(() =&gt; _isProcessing = <span class="t-kw">false</span>);
+    <span class="t-kw">await</span> _loadCurrentPlan();
+    <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+    <span class="t-kw">if</span> (!isPrem) {
+      TopNotification.<span class="t-kw">show</span>(
+        context,
+        _isArabic
+            ? <span class="t-str">'لا يوجد اشتراك نشط سابق على هذا الحساب'</span>
+            : <span class="t-str">'No active subscription found to restore'</span>,
+        type: NotificationType.info,
+      );
+    } <span class="t-kw">else</span> {
+      TopNotification.<span class="t-kw">show</span>(
+        context,
+        _isArabic ? <span class="t-str">'تم استعادة الاشتراك ✅'</span> : <span class="t-str">'Subscription restored ✅'</span>,
+        type: NotificationType.success,
+      );
+    }
+  }
+
+  <span class="t-com">/// ✅ فتح إدارة الاشتراكات في Google Play</span>
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _openGooglePlaySubscriptions() <span class="t-kw">async</span> {
+    <span class="t-kw">final</span> uri = Uri.parse(
+      <span class="t-str">'https://play.google.com/store/account/subscriptions?package=com.ahmed.wallhub'</span>,
+    );
+    <span class="t-kw">try</span> {
+      <span class="t-kw">await</span> launchUrl(uri, mode: LaunchMode.externalApplication);
+    } <span class="t-kw">catch</span> (e) {
+      debugPrint(<span class="t-str">'خطأ فتح إدارة الاشتراكات: $e'</span>);
+    }
+  }
+
+  @override
+  <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
+    <span class="t-kw">return</span> Scaffold(
+      backgroundColor: <span class="t-kw">const</span> Color(<span class="t-num">0xFF0F0F1E</span>),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: <span class="t-num">0</span>,
+        title: Text(
+          AppLocalizations.t(context, <span class="t-str">'subscription_title'</span>),
+          style: <span class="t-kw">const</span> TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+        iconTheme: <span class="t-kw">const</span> IconThemeData(color: Colors.white),
+        actions: [
+          TextButton(
+            onPressed: _isProcessing ? <span class="t-kw">null</span> : _restorePurchases,
+            child: Text(
+              _isArabic ? <span class="t-str">'استعادة'</span> : <span class="t-str">'Restore'</span>,
+              style: <span class="t-kw">const</span> TextStyle(
+                color: Color(<span class="t-num">0xFF8B5CF6</span>),
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Container(
+            width: <span class="t-kw">double</span>.infinity,
+            padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">20</span>, vertical: <span class="t-num">16</span>),
+            child: Column(
+              children: [
+                Text(
+                  AppLocalizations.t(context, <span class="t-str">'subscription_header'</span>),
+                  style: <span class="t-kw">const</span> TextStyle(
+                    color: Colors.white,
+                    fontSize: <span class="t-num">22</span>,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+                Text(
+                  AppLocalizations.t(context, <span class="t-str">'subscription_subheader'</span>),
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: <span class="t-num">0.6</span>),
+                    fontSize: <span class="t-num">14</span>,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+          <span class="t-kw">if</span> (_currentPlan != SubscriptionPlan.none) _buildCurrentStatusCard(),
+          Expanded(
+            child: ListView.builder(
+              padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">16</span>),
+              itemCount: _plans.length,
+              itemBuilder: (context, index) {
+                <span class="t-kw">final</span> planInfo = _plans[index];
+                <span class="t-kw">final</span> isSelected = _selectedPlan == planInfo.plan;
+                <span class="t-kw">return</span> _buildPlanCard(planInfo, isSelected);
+              },
+            ),
+          ),
+          Container(
+            padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">20</span>),
+            decoration: BoxDecoration(
+              color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF1A1A2E</span>),
+              border: Border(
+                top: BorderSide(color: Colors.white.withValues(alpha: <span class="t-num">0.1</span>)),
+              ),
+            ),
+            child: SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: <span class="t-kw">double</span>.infinity,
+                    height: <span class="t-num">56</span>,
+                    child: ElevatedButton(
+                      onPressed: _isProcessing ? <span class="t-kw">null</span> : _subscribe,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+                        ),
+                      ),
+                      child: _isProcessing
+                          ? <span class="t-kw">const</span> SizedBox(
+                              width: <span class="t-num">24</span>,
+                              height: <span class="t-num">24</span>,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: <span class="t-num">2</span>,
+                              ),
+                            )
+                          : Text(
+                              _selectedPlan == <span class="t-kw">null</span>
+                                  ? (_currentPlan != SubscriptionPlan.none
+                                      ? AppLocalizations.t(context, <span class="t-str">'already_subscribed_btn'</span>)
+                                      : AppLocalizations.t(context, <span class="t-str">'choose_plan_btn'</span>))
+                                  : AppLocalizations.t(context, <span class="t-str">'subscribe_btn'</span>,
+                                      {<span class="t-str">'price'</span>: SubscriptionService.getFormattedPrice(_selectedPlan!)}),
+                              style: <span class="t-kw">const</span> TextStyle(
+                                color: Colors.white,
+                                fontSize: <span class="t-num">16</span>,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                    ),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+                  Text(
+                    AppLocalizations.t(context, <span class="t-str">'cancel_anytime'</span>),
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: <span class="t-num">0.4</span>),
+                      fontSize: <span class="t-num">12</span>,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildCurrentStatusCard() {
+    <span class="t-kw">return</span> Container(
+      margin: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">0</span>, <span class="t-num">16</span>, <span class="t-num">8</span>),
+      padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>).withValues(alpha: <span class="t-num">0.2</span>),
+            <span class="t-kw">const</span> Color(<span class="t-num">0xFFEC4899</span>).withValues(alpha: <span class="t-num">0.2</span>),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+        border: Border.all(
+          color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>),
+          width: <span class="t-num">1</span>,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              <span class="t-kw">const</span> Icon(Icons.verified, color: Color(<span class="t-num">0xFF10B981</span>), size: <span class="t-num">20</span>),
+              <span class="t-kw">const</span> SizedBox(width: <span class="t-num">8</span>),
+              Text(
+                AppLocalizations.t(context, <span class="t-str">'subscription_active'</span>),
+                style: <span class="t-kw">const</span> TextStyle(
+                  color: Colors.white,
+                  fontSize: <span class="t-num">15</span>,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+          Text(
+            AppLocalizations.t(context, <span class="t-str">'subscription_days_info'</span>,
+                {<span class="t-str">'plan'</span>: _currentPlan.displayName, <span class="t-str">'days'</span>: _daysLeft, <span class="t-str">'date'</span>: _expiryStr}),
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: <span class="t-num">0.8</span>),
+              fontSize: <span class="t-num">13</span>,
+            ),
+          ),
+          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+          SizedBox(
+            width: <span class="t-kw">double</span>.infinity,
+            child: OutlinedButton.icon(
+              onPressed: _openGooglePlaySubscriptions,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.redAccent,
+                side: <span class="t-kw">const</span> BorderSide(color: Colors.redAccent),
+                padding: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">10</span>),
+              ),
+              icon: <span class="t-kw">const</span> Icon(Icons.settings_outlined, size: <span class="t-num">18</span>),
+              label: Text(
+                _isArabic
+                    ? <span class="t-str">'إدارة الاشتراك في Google Play'</span>
+                    : <span class="t-str">'Manage subscription in Google Play'</span>,
+                style: <span class="t-kw">const</span> TextStyle(
+                  fontSize: <span class="t-num">13</span>,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildPlanCard(_PlanInfo planInfo, <span class="t-kw">bool</span> isSelected) {
+    <span class="t-kw">final</span> displayPrice = SubscriptionService.getFormattedPrice(planInfo.plan);
+    <span class="t-kw">return</span> GestureDetector(
+      onTap: () {
+        setState(() =&gt; _selectedPlan = planInfo.plan);
+      },
+      child: Container(
+        margin: <span class="t-kw">const</span> EdgeInsets.only(bottom: <span class="t-num">12</span>),
+        padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>).withValues(alpha: <span class="t-num">0.15</span>)
+              : <span class="t-kw">const</span> Color(<span class="t-num">0xFF1A1A2E</span>),
+          borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+          border: Border.all(
+            color: isSelected
+                ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>)
+                : Colors.white.withValues(alpha: <span class="t-num">0.1</span>),
+            width: isSelected ? <span class="t-num">2</span> : <span class="t-num">1</span>,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: <span class="t-num">22</span>,
+                  height: <span class="t-num">22</span>,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: isSelected
+                          ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>)
+                          : Colors.white.withValues(alpha: <span class="t-num">0.3</span>),
+                      width: <span class="t-num">2</span>,
+                    ),
+                  ),
+                  child: isSelected
+                      ? <span class="t-kw">const</span> Center(
+                          child: Icon(Icons.check,
+                              size: <span class="t-num">14</span>, color: Color(<span class="t-num">0xFF8B5CF6</span>)),
+                        )
+                      : <span class="t-kw">null</span>,
+                ),
+                <span class="t-kw">const</span> SizedBox(width: <span class="t-num">12</span>),
+                Expanded(
+                  child: Text(
+                    AppLocalizations.t(context, planInfo.titleKey),
+                    style: <span class="t-kw">const</span> TextStyle(
+                      color: Colors.white,
+                      fontSize: <span class="t-num">16</span>,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                <span class="t-kw">if</span> (planInfo.badgeKey != <span class="t-kw">null</span>)
+                  Container(
+                    padding: <span class="t-kw">const</span> EdgeInsets.symmetric(
+                        horizontal: <span class="t-num">8</span>, vertical: <span class="t-num">4</span>),
+                    decoration: BoxDecoration(
+                      color: <span class="t-kw">const</span> Color(<span class="t-num">0xFFEC4899</span>),
+                      borderRadius: BorderRadius.circular(<span class="t-num">8</span>),
+                    ),
+                    child: Text(
+                      AppLocalizations.t(context, planInfo.badgeKey!),
+                      style: <span class="t-kw">const</span> TextStyle(
+                        color: Colors.white,
+                        fontSize: <span class="t-num">10</span>,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  displayPrice,
+                  style: <span class="t-kw">const</span> TextStyle(
+                    color: Colors.white,
+                    fontSize: <span class="t-num">28</span>,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                <span class="t-kw">const</span> SizedBox(width: <span class="t-num">4</span>),
+                Padding(
+                  padding: <span class="t-kw">const</span> EdgeInsets.only(bottom: <span class="t-num">4</span>),
+                  child: Text(
+                    AppLocalizations.t(context, planInfo.periodKey),
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: <span class="t-num">0.6</span>),
+                      fontSize: <span class="t-num">14</span>,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+            ...planInfo.featureKeys.map(
+              (featureKey) =&gt; Padding(
+                padding: <span class="t-kw">const</span> EdgeInsets.only(bottom: <span class="t-num">4</span>),
+                child: Row(
+                  children: [
+                    <span class="t-kw">const</span> Icon(Icons.check_circle,
+                        size: <span class="t-num">16</span>, color: Color(<span class="t-num">0xFF10B981</span>)),
+                    <span class="t-kw">const</span> SizedBox(width: <span class="t-num">8</span>),
+                    Text(
+                      AppLocalizations.t(context, featureKey),
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: <span class="t-num">0.8</span>),
+                        fontSize: <span class="t-num">13</span>,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+<span class="t-kw">class</span> _PlanInfo {
+  <span class="t-kw">final</span> SubscriptionPlan plan;
+  <span class="t-kw">final</span> <span class="t-kw">String</span> titleKey;
+  <span class="t-kw">final</span> <span class="t-kw">String</span> periodKey;
+  <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;<span class="t-kw">String</span>&gt; featureKeys;
+  <span class="t-kw">final</span> <span class="t-kw">String</span>? badgeKey;
+
+  <span class="t-kw">const</span> _PlanInfo({
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.plan,
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.titleKey,
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.periodKey,
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.featureKeys,
+    <span class="t-kw">this</span>.badgeKey,
+  });
+}
+</pre></div></div>
+</main>
+<div class="toast" id="toast">تم نسخ الكود ✓</div>
+<footer><div class="wrap"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>© تطبيقاتي — كود WallHub</div></footer>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function legacyCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(ta.setSelectionRange){ta.setSelectionRange(0,text.length);}var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);return ok;}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
+function wire(btnId,data){
+  var btn=document.getElementById(btnId); if(!btn) return;
+  var label=btn.getAttribute('data-label');
+  function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
+  btn.addEventListener('click',function(){
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
+  });
+}
+wire("copy","import 'package:flutter/material.dart';\nimport 'package:url_launcher/url_launcher.dart';\nimport '../../core/localization/app_localizations.dart';\nimport '../../services/subscription_service.dart';\nimport '../widgets/top_notification.dart';\n\nclass SubscriptionScreen extends StatefulWidget {\n  const SubscriptionScreen({super.key});\n\n  @override\n  State<SubscriptionScreen> createState() => _SubscriptionScreenState();\n}\n\nclass _SubscriptionScreenState extends State<SubscriptionScreen> {\n  SubscriptionPlan? _selectedPlan;\n  bool _isProcessing = false;\n  SubscriptionPlan _currentPlan = SubscriptionPlan.none;\n  int _daysLeft = 0;\n  String _expiryStr = '—';\n\n  final List<_PlanInfo> _plans = const [\n    _PlanInfo(\n      plan: SubscriptionPlan.monthly,\n      titleKey: 'plan_monthly',\n      periodKey: 'period_monthly',\n      featureKeys: ['feature_all_premium', 'feature_weekly_updates', 'feature_no_ads'],\n      badgeKey: null,\n    ),\n    _PlanInfo(\n      plan: SubscriptionPlan.quarterly,\n      titleKey: 'plan_quarterly',\n      periodKey: 'period_quarterly',\n      featureKeys: ['feature_all_premium', 'feature_weekly_updates', 'feature_no_ads', 'feature_save_17'],\n      badgeKey: 'badge_popular',\n    ),\n    _PlanInfo(\n      plan: SubscriptionPlan.semiAnnual,\n      titleKey: 'plan_semiannual',\n      periodKey: 'period_semiannual',\n      featureKeys: ['feature_all_premium', 'feature_weekly_updates', 'feature_no_ads', 'feature_save_33'],\n      badgeKey: null,\n    ),\n    _PlanInfo(\n      plan: SubscriptionPlan.annual,\n      titleKey: 'plan_annual',\n      periodKey: 'period_annual',\n      featureKeys: ['feature_all_premium', 'feature_weekly_updates', 'feature_no_ads', 'feature_save_37'],\n      badgeKey: 'badge_best_value',\n    ),\n  ];\n\n  bool get _isArabic =>\n      Localizations.localeOf(context).languageCode == 'ar';\n\n  @override\n  void initState() {\n    super.initState();\n    _initBillingListeners();\n    _loadCurrentPlan();\n  }\n\n  void _initBillingListeners() {\n    SubscriptionService.onPurchaseSuccess = (plan) {\n      if (!mounted) return;\n      setState(() => _isProcessing = false);\n      TopNotification.show(\n        context,\n        AppLocalizations.t(context, 'subscribe_success', {'plan': plan.displayName}),\n        type: NotificationType.success,\n      );\n      Navigator.pop(context, true);\n    };\n\n    SubscriptionService.onPurchaseError = (errorMsg) {\n      if (!mounted) return;\n      setState(() => _isProcessing = false);\n      TopNotification.show(\n        context,\n        errorMsg,\n        type: NotificationType.error,\n      );\n    };\n\n    if (SubscriptionService.availableProducts.isEmpty) {\n      SubscriptionService.loadProducts().then((_) {\n        if (mounted) setState(() {});\n      });\n    }\n  }\n\n  @override\n  void dispose() {\n    SubscriptionService.onPurchaseSuccess = null;\n    SubscriptionService.onPurchaseError = null;\n    super.dispose();\n  }\n\n  Future<void> _loadCurrentPlan() async {\n    final plan = await SubscriptionService.getCurrentPlan();\n    final days = await SubscriptionService.daysRemaining();\n    final expiry = await SubscriptionService.expiryDateString();\n    if (mounted) {\n      setState(() {\n        _currentPlan = plan;\n        _daysLeft = days;\n        _expiryStr = expiry;\n      });\n    }\n  }\n\n  Future<void> _subscribe() async {\n    if (_selectedPlan == null) {\n      TopNotification.show(\n        context,\n        AppLocalizations.t(context, 'select_plan_first'),\n        type: NotificationType.warning,\n      );\n      return;\n    }\n\n    setState(() => _isProcessing = true);\n    await SubscriptionService.buySubscription(_selectedPlan!);\n  }\n\n  /// ✅ استعادة الشراء: لو مفيش اشتراك سابق نشط بنقول له بوضوح\n  Future<void> _restorePurchases() async {\n    setState(() => _isProcessing = true);\n    await SubscriptionService.restorePurchases();\n    await Future.delayed(const Duration(seconds: 2));\n    if (!mounted) return;\n    final isPrem = await SubscriptionService.isPremium();\n    if (!mounted) return;\n    setState(() => _isProcessing = false);\n    await _loadCurrentPlan();\n    if (!mounted) return;\n    if (!isPrem) {\n      TopNotification.show(\n        context,\n        _isArabic\n            ? 'لا يوجد اشتراك نشط سابق على هذا الحساب'\n            : 'No active subscription found to restore',\n        type: NotificationType.info,\n      );\n    } else {\n      TopNotification.show(\n        context,\n        _isArabic ? 'تم استعادة الاشتراك ✅' : 'Subscription restored ✅',\n        type: NotificationType.success,\n      );\n    }\n  }\n\n  /// ✅ فتح إدارة الاشتراكات في Google Play\n  Future<void> _openGooglePlaySubscriptions() async {\n    final uri = Uri.parse(\n      'https://play.google.com/store/account/subscriptions?package=com.ahmed.wallhub',\n    );\n    try {\n      await launchUrl(uri, mode: LaunchMode.externalApplication);\n    } catch (e) {\n      debugPrint('خطأ فتح إدارة الاشتراكات: $e');\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      backgroundColor: const Color(0xFF0F0F1E),\n      appBar: AppBar(\n        backgroundColor: Colors.transparent,\n        elevation: 0,\n        title: Text(\n          AppLocalizations.t(context, 'subscription_title'),\n          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),\n        ),\n        iconTheme: const IconThemeData(color: Colors.white),\n        actions: [\n          TextButton(\n            onPressed: _isProcessing ? null : _restorePurchases,\n            child: Text(\n              _isArabic ? 'استعادة' : 'Restore',\n              style: const TextStyle(\n                color: Color(0xFF8B5CF6),\n                fontWeight: FontWeight.bold,\n              ),\n            ),\n          ),\n        ],\n      ),\n      body: Column(\n        children: [\n          Container(\n            width: double.infinity,\n            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),\n            child: Column(\n              children: [\n                Text(\n                  AppLocalizations.t(context, 'subscription_header'),\n                  style: const TextStyle(\n                    color: Colors.white,\n                    fontSize: 22,\n                    fontWeight: FontWeight.bold,\n                  ),\n                  textAlign: TextAlign.center,\n                ),\n                const SizedBox(height: 8),\n                Text(\n                  AppLocalizations.t(context, 'subscription_subheader'),\n                  style: TextStyle(\n                    color: Colors.white.withValues(alpha: 0.6),\n                    fontSize: 14,\n                  ),\n                  textAlign: TextAlign.center,\n                ),\n              ],\n            ),\n          ),\n          if (_currentPlan != SubscriptionPlan.none) _buildCurrentStatusCard(),\n          Expanded(\n            child: ListView.builder(\n              padding: const EdgeInsets.symmetric(horizontal: 16),\n              itemCount: _plans.length,\n              itemBuilder: (context, index) {\n                final planInfo = _plans[index];\n                final isSelected = _selectedPlan == planInfo.plan;\n                return _buildPlanCard(planInfo, isSelected);\n              },\n            ),\n          ),\n          Container(\n            padding: const EdgeInsets.all(20),\n            decoration: BoxDecoration(\n              color: const Color(0xFF1A1A2E),\n              border: Border(\n                top: BorderSide(color: Colors.white.withValues(alpha: 0.1)),\n              ),\n            ),\n            child: SafeArea(\n              child: Column(\n                mainAxisSize: MainAxisSize.min,\n                children: [\n                  SizedBox(\n                    width: double.infinity,\n                    height: 56,\n                    child: ElevatedButton(\n                      onPressed: _isProcessing ? null : _subscribe,\n                      style: ElevatedButton.styleFrom(\n                        backgroundColor: const Color(0xFF8B5CF6),\n                        shape: RoundedRectangleBorder(\n                          borderRadius: BorderRadius.circular(16),\n                        ),\n                      ),\n                      child: _isProcessing\n                          ? const SizedBox(\n                              width: 24,\n                              height: 24,\n                              child: CircularProgressIndicator(\n                                color: Colors.white,\n                                strokeWidth: 2,\n                              ),\n                            )\n                          : Text(\n                              _selectedPlan == null\n                                  ? (_currentPlan != SubscriptionPlan.none\n                                      ? AppLocalizations.t(context, 'already_subscribed_btn')\n                                      : AppLocalizations.t(context, 'choose_plan_btn'))\n                                  : AppLocalizations.t(context, 'subscribe_btn',\n                                      {'price': SubscriptionService.getFormattedPrice(_selectedPlan!)}),\n                              style: const TextStyle(\n                                color: Colors.white,\n                                fontSize: 16,\n                                fontWeight: FontWeight.bold,\n                              ),\n                            ),\n                    ),\n                  ),\n                  const SizedBox(height: 8),\n                  Text(\n                    AppLocalizations.t(context, 'cancel_anytime'),\n                    style: TextStyle(\n                      color: Colors.white.withValues(alpha: 0.4),\n                      fontSize: 12,\n                    ),\n                  ),\n                ],\n              ),\n            ),\n          ),\n        ],\n      ),\n    );\n  }\n\n  Widget _buildCurrentStatusCard() {\n    return Container(\n      margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),\n      padding: const EdgeInsets.all(16),\n      decoration: BoxDecoration(\n        gradient: LinearGradient(\n          colors: [\n            const Color(0xFF8B5CF6).withValues(alpha: 0.2),\n            const Color(0xFFEC4899).withValues(alpha: 0.2),\n          ],\n        ),\n        borderRadius: BorderRadius.circular(16),\n        border: Border.all(\n          color: const Color(0xFF8B5CF6),\n          width: 1,\n        ),\n      ),\n      child: Column(\n        crossAxisAlignment: CrossAxisAlignment.start,\n        children: [\n          Row(\n            children: [\n              const Icon(Icons.verified, color: Color(0xFF10B981), size: 20),\n              const SizedBox(width: 8),\n              Text(\n                AppLocalizations.t(context, 'subscription_active'),\n                style: const TextStyle(\n                  color: Colors.white,\n                  fontSize: 15,\n                  fontWeight: FontWeight.bold,\n                ),\n              ),\n            ],\n          ),\n          const SizedBox(height: 8),\n          Text(\n            AppLocalizations.t(context, 'subscription_days_info',\n                {'plan': _currentPlan.displayName, 'days': _daysLeft, 'date': _expiryStr}),\n            style: TextStyle(\n              color: Colors.white.withValues(alpha: 0.8),\n              fontSize: 13,\n            ),\n          ),\n          const SizedBox(height: 12),\n          SizedBox(\n            width: double.infinity,\n            child: OutlinedButton.icon(\n              onPressed: _openGooglePlaySubscriptions,\n              style: OutlinedButton.styleFrom(\n                foregroundColor: Colors.redAccent,\n                side: const BorderSide(color: Colors.redAccent),\n                padding: const EdgeInsets.symmetric(vertical: 10),\n              ),\n              icon: const Icon(Icons.settings_outlined, size: 18),\n              label: Text(\n                _isArabic\n                    ? 'إدارة الاشتراك في Google Play'\n                    : 'Manage subscription in Google Play',\n                style: const TextStyle(\n                  fontSize: 13,\n                  fontWeight: FontWeight.bold,\n                ),\n              ),\n            ),\n          ),\n        ],\n      ),\n    );\n  }\n\n  Widget _buildPlanCard(_PlanInfo planInfo, bool isSelected) {\n    final displayPrice = SubscriptionService.getFormattedPrice(planInfo.plan);\n    return GestureDetector(\n      onTap: () {\n        setState(() => _selectedPlan = planInfo.plan);\n      },\n      child: Container(\n        margin: const EdgeInsets.only(bottom: 12),\n        padding: const EdgeInsets.all(16),\n        decoration: BoxDecoration(\n          color: isSelected\n              ? const Color(0xFF8B5CF6).withValues(alpha: 0.15)\n              : const Color(0xFF1A1A2E),\n          borderRadius: BorderRadius.circular(16),\n          border: Border.all(\n            color: isSelected\n                ? const Color(0xFF8B5CF6)\n                : Colors.white.withValues(alpha: 0.1),\n            width: isSelected ? 2 : 1,\n          ),\n        ),\n        child: Column(\n          crossAxisAlignment: CrossAxisAlignment.start,\n          children: [\n            Row(\n              children: [\n                Container(\n                  width: 22,\n                  height: 22,\n                  decoration: BoxDecoration(\n                    shape: BoxShape.circle,\n                    border: Border.all(\n                      color: isSelected\n                          ? const Color(0xFF8B5CF6)\n                          : Colors.white.withValues(alpha: 0.3),\n                      width: 2,\n                    ),\n                  ),\n                  child: isSelected\n                      ? const Center(\n                          child: Icon(Icons.check,\n                              size: 14, color: Color(0xFF8B5CF6)),\n                        )\n                      : null,\n                ),\n                const SizedBox(width: 12),\n                Expanded(\n                  child: Text(\n                    AppLocalizations.t(context, planInfo.titleKey),\n                    style: const TextStyle(\n                      color: Colors.white,\n                      fontSize: 16,\n                      fontWeight: FontWeight.bold,\n                    ),\n                  ),\n                ),\n                if (planInfo.badgeKey != null)\n                  Container(\n                    padding: const EdgeInsets.symmetric(\n                        horizontal: 8, vertical: 4),\n                    decoration: BoxDecoration(\n                      color: const Color(0xFFEC4899),\n                      borderRadius: BorderRadius.circular(8),\n                    ),\n                    child: Text(\n                      AppLocalizations.t(context, planInfo.badgeKey!),\n                      style: const TextStyle(\n                        color: Colors.white,\n                        fontSize: 10,\n                        fontWeight: FontWeight.bold,\n                      ),\n                    ),\n                  ),\n              ],\n            ),\n            const SizedBox(height: 12),\n            Row(\n              crossAxisAlignment: CrossAxisAlignment.end,\n              children: [\n                Text(\n                  displayPrice,\n                  style: const TextStyle(\n                    color: Colors.white,\n                    fontSize: 28,\n                    fontWeight: FontWeight.bold,\n                  ),\n                ),\n                const SizedBox(width: 4),\n                Padding(\n                  padding: const EdgeInsets.only(bottom: 4),\n                  child: Text(\n                    AppLocalizations.t(context, planInfo.periodKey),\n                    style: TextStyle(\n                      color: Colors.white.withValues(alpha: 0.6),\n                      fontSize: 14,\n                    ),\n                  ),\n                ),\n              ],\n            ),\n            const SizedBox(height: 12),\n            ...planInfo.featureKeys.map(\n              (featureKey) => Padding(\n                padding: const EdgeInsets.only(bottom: 4),\n                child: Row(\n                  children: [\n                    const Icon(Icons.check_circle,\n                        size: 16, color: Color(0xFF10B981)),\n                    const SizedBox(width: 8),\n                    Text(\n                      AppLocalizations.t(context, featureKey),\n                      style: TextStyle(\n                        color: Colors.white.withValues(alpha: 0.8),\n                        fontSize: 13,\n                      ),\n                    ),\n                  ],\n                ),\n              ),\n            ),\n          ],\n        ),\n      ),\n    );\n  }\n}\n\nclass _PlanInfo {\n  final SubscriptionPlan plan;\n  final String titleKey;\n  final String periodKey;\n  final List<String> featureKeys;\n  final String? badgeKey;\n\n  const _PlanInfo({\n    required this.plan,\n    required this.titleKey,\n    required this.periodKey,\n    required this.featureKeys,\n    this.badgeKey,\n  });\n}\n");
+</script>
+</body></html>
