@@ -79,9 +79,13 @@ function wire(btnId,data){
   var label=btn.getAttribute('data-label');
   function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
   btn.addEventListener('click',function(){
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data).then(done).catch(function(){if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}});}
-    else if(legacyCopy(data)){done();}
-    else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
   });
 }
 wire("copy","  Future<void> _openGooglePlaySubscriptions() async {\n    final uri = Uri.parse(\n      'https://play.google.com/store/account/subscriptions?package=com.ahmed.wallhub',\n    );\n    try {\n      await launchUrl(uri, mode: LaunchMode.externalApplication);\n    } catch (e) {\n      debugPrint('خطأ فتح إدارة الاشتراكات: $e');\n    }\n  }\n");
