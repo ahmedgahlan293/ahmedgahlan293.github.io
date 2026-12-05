@@ -1,0 +1,1329 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>app_localizations.dart كامل | تطبيقاتي</title>
+<meta name="description" content="ملف app_localizations.dart الكامل لتطبيق WallHub مع التصنيفات الثلاثة الجديدة، وزر نسخ الكود كله بضغطة واحدة.">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/app_localizations/">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16233d}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.2px}
+.brand b{color:#22d3ee}
+.nav a{margin-inline-start:14px;font-size:14px;color:#9fb2d0}
+.nav a:hover{color:#22d3ee}
+.hero{padding:26px 0 10px}
+h1{font-size:clamp(21px,4vw,30px);margin:0 0 8px}
+.lead{color:#9fb2d0;margin:0 0 14px;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.facts li{background:#101a2e;border:1px solid #1d2c4a;border-radius:999px;padding:6px 13px;font-size:13px;color:#c8d6ef}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.copy{flex:1 1 260px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5);cursor:pointer;padding:14px 20px}
+.copy:active{transform:scale(.99)}
+.copy.done{background:#12b981;color:#04140d}
+.hint{font-size:13px;color:#7b8dab;margin:0}
+.codebox{border:1px solid #16233d;border-radius:14px;background:#070d19;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;margin:0 0 34px}
+.codeinner{display:flex;min-width:max-content;direction:ltr}
+.gutter,.code{margin:0;padding:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;white-space:pre;tab-size:2}
+.gutter{position:sticky;left:0;background:#070d19;border-inline-end:1px solid #16233d;color:#4b5f80;text-align:right;padding-inline:12px;user-select:none;-webkit-user-select:none}
+.code{padding-inline:14px 20px;color:#d7e3f7;direction:ltr;unicode-bidi:isolate}
+.code .k{color:#22d3ee} .code .s{color:#a7f3d0} .code .c{color:#64748b}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center}
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}
+</style></head><body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">ت<b>طبيقاتي</b></div>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>ملف <span dir="ltr">app_localizations.dart</span> كامل</h1>
+    <p class="lead">الملف كله جاهز للنسخ، وفيه التصنيفات الثلاثة الجديدة (قفل الشاشة، خط عربي، حيوانات) بالعربي والإنجليزي، في قائمة التصنيفات وفي اقتراحات البحث.</p>
+    <ul class="facts"><li>621 سطر</li><li>11 تصنيفاً في اللغتين</li><li>283 مفتاحاً لكل لغة</li></ul>
+    <div class="copybar">
+      <button class="copy" id="copy" type="button">نسخ الكود كامل</button>
+      <p class="hint">اضغط الزر، وبعدها الصقه مكان الملف القديم في مشروعك.</p>
+    </div>
+  </section>
+  <div class="codebox" id="box">
+    <div class="codeinner">
+      <pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+522
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+584
+585
+586
+587
+588
+589
+590
+591
+592
+593
+594
+595
+596
+597
+598
+599
+600
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618
+619
+620
+621</pre>
+      <pre class="code" id="code">import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class AppLocalizations {
+  static const Map&lt;String, Map&lt;String, String&gt;&gt; _translations = {
+    'ar': {
+      'app_name': 'خلفياتي',
+      'app_tagline': 'WallHub',
+      'cancel': 'إلغاء',
+      'save': 'حفظ',
+      'confirm': 'تأكيد',
+      'ok': 'حسناً',
+      'send': 'إرسال',
+      'edit': 'تعديل',
+      'remove': 'إزالة',
+      'hide': 'إخفاء',
+      'logout': 'تسجيل الخروج',
+      'exit': 'خروج',
+      'user': 'مستخدم',
+      'unknown_error': 'حدث خطأ غير متوقع',
+      'settings_title': 'الإعدادات ⚙️',
+      'account_section': 'الحساب',
+      'preferences_section': 'التفضيلات',
+      'about_app_section': 'حول التطبيق',
+      'account_info_title': 'معلومات الحساب 👤',
+      'subscription_manage': 'إدارة الاشتراك',
+      'subscription_premium': 'إدارة الاشتراك Premium',
+      'upgrade_premium': 'ترقية إلى Premium',
+      'active_subscriber_permanent': 'مشترك نشط • {plan} • دائم',
+      'active_subscriber_days': 'مشترك نشط • {plan} • متبقي {days} يوم • ينتهي: {date}',
+      'notifications': 'الإشعارات',
+      'notifications_on_subtitle': 'تشمل: التذكير اليومي + ضبط الخلفية + التغيير التلقائي',
+      'notifications_off_subtitle': 'كل الإشعارات متوقفة',
+      'language': 'اللغة',
+      'language_arabic': 'العربية',
+      'language_english': 'English',
+      'rate_app': 'تقييم التطبيق',
+      'share_app': 'مشاركة التطبيق',
+      'privacy_policy': 'سياسة الخصوصية',
+      'version': 'الإصدار',
+      'enabled': 'مفعّل',
+      'enable': 'تفعيل',
+      'guest_user': 'مستخدم زائر',
+      'not_logged_in': 'لم تسجّل الدخول',
+      'logout_confirm': 'هل أنت متأكد من تسجيل الخروج؟',
+      'notifications_enabled_msg': 'تم تفعيل الإشعارات ✅',
+      'notifications_disabled_msg': 'تم إيقاف كل الإشعارات',
+      'failed_update_notifications': 'فشل تحديث حالة الإشعارات',
+      'choose_language': 'اختر اللغة',
+      'change_photo': 'تغيير الصورة',
+      'name': 'الاسم',
+      'email': 'البريد الإلكتروني',
+      'sign_in_method': 'طريقة الدخول',
+      'change_password': 'تغيير كلمة المرور',
+      'password_reset_subtitle': 'سنرسل رابط إعادة التعيين إلى بريدك',
+      'password_reset_confirm': 'سنرسل رابط إعادة تعيين كلمة المرور إلى:',
+      'reset_link_sent': 'تم إرسال الرابط إلى بريدك ✅ تحقق من صندوق الوارد',
+      'failed_send_reset': 'فشل إرسال الرابط',
+      'edit_name': 'تعديل الاسم',
+      'new_name_hint': 'أدخل الاسم الجديد',
+      'name_updated': 'تم تحديث الاسم بنجاح ✅',
+      'failed_update_name': 'فشل تحديث الاسم',
+      'photo_updated': 'تم تحديث الصورة بنجاح ✅',
+      'failed_upload_photo': 'فشل رفع الصورة',
+      'not_logged_in_msg': 'لم تسجّل الدخول',
+      'google_provider': 'Google',
+      'email_provider': 'البريد الإلكتروني',
+      'unknown_provider': 'غير معروف',
+      'login_tab': 'تسجيل الدخول',
+      'register_tab': 'حساب جديد',
+      'enter_name': 'أدخل الاسم',
+      'enter_email': 'أدخل البريد الإلكتروني',
+      'enter_password': 'أدخل كلمة المرور',
+      'invalid_email': 'بريد غير صالح',
+      'short_password': 'كلمة المرور قصيرة جداً',
+      'password': 'كلمة المرور',
+      'sign_in_btn': 'دخول',
+      'register_btn': 'إنشاء حساب',
+      'continue_with_google': 'المتابعة عبر Google',
+      'or': 'أو',
+      'continue_as_guest': 'المتابعة كزائر',
+      'your_accounts': 'حساباتك السابقة',
+      'daily_wallpaper': 'خلفية اليوم',
+      'daily_picks': 'مختارات اليوم',
+      'trending': 'الأكثر رواجاً',
+      'view_all_wallpapers': 'عرض كل الخلفيات',
+      'no_wallpapers': 'لا توجد خلفيات بعد',
+      'pull_to_refresh': 'اسحب للأسفل للتحديث',
+      'wallpaper_scheduler': 'جدولة الخلفية',
+      'free': 'مجاني',
+      'scheduler_enabled_subtitle': 'مفعّلة - تغيير تلقائي للخلفية',
+      'scheduler_disabled_subtitle': 'فعّل التغيير التلقائي للخلفية',
+      'back_to_exit': 'اضغط رجوع مرة أخرى للخروج',
+      'wallpapers_tab': 'خلفيات',
+      'editor_tab': 'محرر',
+      'ai_tab': 'AI',
+      'video_tab': 'فيديو',
+      'home_tab': 'الرئيسية',
+      'search_tab': 'بحث',
+      'favorites_tab': 'مفضلة',
+      'all_wallpapers': 'كل الخلفيات',
+      'wallpapers_count': '{count} خلفية',
+      'latest_tab': 'الأحدث',
+      'top_rated_tab': 'الأعلى تقييماً',
+      'most_downloaded_tab': 'الأكثر تحميلاً',
+      'premium_tab': 'بريميوم',
+      'no_wallpapers_short': 'لا توجد خلفيات',
+      'favorites': 'المفضّلة',
+      'no_favorites': 'لا توجد خلفيات مفضّلة',
+      'add_favorites_hint': 'اضغط على ❤️ في أي خلفية لإضافتها هنا',
+      'browse_wallpapers': 'تصفح الخلفيات',
+      'guest_banner': 'تتجوّل كزائر — المفضّلة محفوظة على هذا الهاتف فقط. سجّل الدخول لحفظها ومزامنتها بين الأجهزة.',
+      'remove_favorite_confirm': 'إزالة من المفضّلة؟',
+      'removed_from_favorites': 'أُزيلت من المفضّلة',
+      'premium_badge': 'بريميوم',
+      'wallpaper_set_success': 'تم ضبط الخلفية بنجاح',
+      'wallpaper_set_failed': 'فشل ضبط الخلفية',
+      'home_screen_btn': 'الرئيسية',
+      'lock_screen_btn': 'القفل',
+      'both_btn': 'الكل',
+      'premium_wallpaper_title': 'هذه خلفية بريميوم 🔒',
+      'watch_ad': 'شاهد إعلان قصير',
+      'watch_ad_subtitle': 'شاهد إعلان 30 ثانية لفتح هذه الخلفية',
+      'unlock_with_ad': 'فتح بالإعلان',
+      'subscribe_now': 'اشترك الآن 👑',
+      'subscribe_subtitle': 'افتح كل الخلفيات البريميوم + بدون إعلانات',
+      'view_plans': 'عرض الباقات',
+      'later': 'لاحقاً',
+      'ad_loading': 'جاري تحميل الإعلان...',
+      'ad_coming_soon': 'سيتم تفعيل الإعلانات الحقيقية عبر AdMob قريباً\n(المهمة 6)',
+      'ad_unlocked': 'تم فتح الخلفية بنجاح ✅ (وضع تجريبي)',
+      'image_editor_title': 'محرر الصور',
+      'filters_count': '25 فلتر احترافي',
+      'choose_image': 'اختر صورة',
+      'choose_image_subtitle': 'اختر صورة من استوديو الصور وطبّق عليها فلاتر احترافية',
+      'choose_image_to_start': 'اختر صورة للبدء',
+      'filters_label': 'الفلاتر:',
+      'setting_wallpaper_loading': 'جاري ضبط الخلفية...',
+      'save_to_gallery_success': '✅ تم حفظ الصورة في الاستوديو (مجلد WallHub)',
+      'failed_capture': 'فشل التقاط الصورة',
+      'failed_save_image': 'فشل حفظ الصورة',
+      'failed_set_wallpaper': 'فشل ضبط الخلفية',
+      'set_wallpaper_home': '✅ تم ضبط الخلفية على الشاشة الرئيسية',
+      'set_wallpaper_lock': '✅ تم ضبط الخلفية على شاشة القفل',
+      'set_wallpaper_both': '✅ تم ضبط الخلفية على الشاشتين',
+      'video_wallpapers_title': 'خلفيات فيديو',
+      'video_wallpapers_subtitle': 'خلفيات حية متحركة',
+      'video_label': 'فيديو',
+      'ai_generator_title': 'اصنع خلفيتك',
+      'ai_generator_subtitle': 'بالذكاء الاصطناعي',
+      'ai_gallery_tab': 'معرض جاهز',
+      'ai_generate_tab': 'توليد جديد',
+      'ai_remaining': '{count}/100',
+      'ai_prompt_hint': 'اكتب وصف الخلفية التي تريدها...\nمثال: جبال شاهقة عند الغروب',
+      'ai_styles': 'الأنماط:',
+      'ai_suggestions': 'اقتراحات سريعة:',
+      'ai_generate_button': 'توليد الخلفية',
+      'ai_generating': 'جاري التوليد... (30-60 ثانية)',
+      'ai_result': 'النتيجة:',
+      'ai_generated_success': 'تم التوليد بنجاح',
+      'ai_error_no_prompt': 'الرجاء كتابة وصف للخلفية أولاً',
+      'ai_error_limit': 'لقد استخدمت كل توليدات اليوم (100/100). عُد غداً.',
+      'ai_error_daily_limit': 'تم تجاوز الحد اليومي. عُد غداً.',
+      'ai_error_failed': 'فشل التوليد. كود الخطأ: {code}',
+      'ai_error_connection': 'حدث خطأ في الاتصال: {error}',
+      'ai_error_loading_gallery': 'خطأ في تحميل المعرض',
+      'ai_error_no_internet': 'تأكد من اتصال الإنترنت',
+      'ai_no_wallpapers': 'لا توجد خلفيات بعد',
+      'ai_use_generate_tab': 'استخدم تبويب "توليد جديد" لإنشاء أول خلفية',
+      'ai_default_title': 'خلفية AI',
+      'style_realistic': 'واقعي',
+      'style_anime': 'أنمي',
+      'style_artistic': 'فني',
+      'style_abstract': 'تجريدي',
+      'style_space': 'فضائي',
+      'style_nature': 'طبيعة',
+      'style_neon': 'نيون',
+      'style_minimal': 'مينيمال',
+      'premium_banner_title': 'افتح كل الخلفيات البريميوم 👑',
+      'premium_banner_subtitle': 'خلفيات حصرية • بدون إعلانات • تحديثات أسبوعية',
+      'premium_banner_cta': 'عرض الباقات',
+      'premium_banner_ad_hint': 'أو شاهد إعلاناً قصيراً لفتح خلفية واحدة',
+      'price_monthly': 'شهري',
+      'price_quarterly': '3 شهور',
+      'price_semiannual': '6 شهور',
+      'price_annual': 'سنوي',
+      'price_lifetime': 'دائم',
+      'subscription_title': 'العضوية الذهبية 👑',
+      'subscription_header': 'افتح كل الخلفيات البريميوم',
+      'subscription_subheader': 'اختر الباقة المناسبة لك واستمتع بخلفيات حصرية',
+      'plan_monthly': 'شهري',
+      'plan_quarterly': 'ربع سنوي',
+      'plan_semiannual': 'نصف سنوي',
+      'plan_annual': 'سنوي',
+      'plan_lifetime': 'مدى الحياة',
+      'period_monthly': '/ شهر',
+      'period_quarterly': '/ 3 أشهر',
+      'period_semiannual': '/ 6 أشهر',
+      'period_annual': '/ سنة',
+      'period_lifetime': '/ مرة واحدة',
+      'feature_all_premium': 'كل الخلفيات البريميوم',
+      'feature_weekly_updates': 'تحديثات أسبوعية',
+      'feature_no_ads': 'إزالة الإعلانات',
+      'feature_save_17': 'وفّر 17%',
+      'feature_save_33': 'وفّر 33%',
+      'feature_save_37': 'وفّر 37%',
+      'feature_lifetime_updates': 'تحديثات مدى الحياة',
+      'feature_one_time_payment': 'دفع لمرة واحدة فقط',
+      'badge_popular': 'الأكثر شعبية',
+      'badge_best_value': 'أفضل قيمة',
+      'badge_long_term': 'الأفضل على المدى الطويل',
+      'select_plan_first': 'اختر باقة أولاً',
+      'subscribe_success': 'تم تفعيل اشتراك {plan} بنجاح ✅',
+      'subscribe_btn': 'اشترك الآن - {price}\$',
+      'choose_plan_btn': 'اختر باقة',
+      'already_subscribed_btn': 'أنت مشترك بالفعل — اختر باقة للتبديل',
+      'cancel_anytime': 'إلغاء في أي وقت • استعادة الشراء متاحة',
+      'cancel_subscription_title': 'إلغاء الاشتراك؟',
+      'cancel_subscription_body': 'سيتم إغلاق الوصول إلى خلفيات البريميوم فوراً.\n(الإلغاء حالياً وضع تجريبي للفحص)',
+      'cancel_subscription_btn': 'إلغاء الاشتراك',
+      'cancel_subscription_demo': 'إلغاء الاشتراك (وضع تجريبي)',
+      'cancel_success': 'تم إلغاء الاشتراك — عاد الحساب للوضع المجاني',
+      'subscription_active': 'اشتراكك فعال ✅',
+      'subscription_lifetime_info': 'الباقة: {plan} • دائمة ولا تنتهي أبداً',
+      'subscription_days_info': 'الباقة: {plan} • متبقي {days} يوم • ينتهي: {date}',
+      'back': 'رجوع',
+      'search_hint': 'ابحث عن خلفية...',
+      'no_results': 'لا توجد نتائج',
+      'search_suggestion_1': 'جبال',
+      'search_suggestion_2': 'أنمي',
+      'search_suggestion_3': 'فضاء',
+      'search_suggestion_4': 'طبيعة',
+      'search_suggestion_5': 'سيارات',
+      'search_suggestion_6': 'ورود',
+      'search_suggestion_7': 'صحراء',
+      'search_suggestion_8': 'مدينة',
+      'search_suggestion_9': 'قفل الشاشة',
+      'search_suggestion_10': 'خط عربي',
+      'search_suggestion_11': 'حيوانات',
+      'cat_nature': 'طبيعة',
+      'cat_islamic': 'إسلامية',
+      'cat_sports': 'رياضة',
+      'cat_cars': 'سيارات',
+      'cat_anime': 'أنمي',
+      'cat_digital_art': 'فن رقمي',
+      'cat_colors': 'ألوان',
+      'cat_space': 'فضاء',
+      'cat_screen_lock': 'قفل الشاشة',
+      'cat_arabic_type': 'خط عربي',
+      'cat_animals': 'حيوانات',
+      'skip': 'تخطي',
+      'next': 'التالي',
+      'get_started': 'ابدأ الآن',
+      'onboarding_1_title': 'آلاف الخلفيات الحصرية',
+      'onboarding_1_subtitle': 'استكشف مكتبة ضخمة من الخلفيات بدقة 4K، مقسمة بذكاء لتناسب كل ذوق.',
+      'onboarding_2_title': 'اصنع خلفيتك بالذكاء الاصطناعي',
+      'onboarding_2_subtitle': 'اكتب وصفاً بسيطاً ودع الذكاء الاصطناعي يبدع لك خلفية فريدة خاصة بك.',
+      'onboarding_3_title': 'محرر صور وجدولة تلقائية',
+      'onboarding_3_subtitle': 'طبّق فلاتر احترافية على صورك، واجعل التطبيق يغير خلفيتك تلقائياً كل يوم.',
+      'favorites_premium_only': 'المفضلة ميزة للمشتركين فقط',
+      'favorites_premium_locked': 'المفضلة متاحة للمشتركين في Premium فقط. قم بالترقية لحفظ خلفياتك المفضلة ومزامنتها.',
+      'greeting_morning': 'صباح الخير 🌅',
+      'greeting_afternoon': 'مساء الخير ☀️',
+      'greeting_evening': 'طاب مساؤك 🌙',
+      'guest_name': 'زائر',
+      // ✅ شاشة الجدولة (جديد)
+      'scheduler_title': 'جدولة الخلفية',
+      'scheduler_subtitle': 'تغيير تلقائي للخلفية',
+      'scheduler_info': 'سيقوم التطبيق بتغيير خلفيتك تلقائياً من خلفياتك المفضلة على الفترة المحددة',
+      'scheduler_enabled_label': 'الجدولة مفعّلة',
+      'scheduler_disabled_label': 'الجدولة متوقفة',
+      'scheduler_changes': 'تتغير {interval}',
+      'scheduler_enable_hint': 'فعّل الجدولة لتغيير تلقائي',
+      'scheduler_choose_period': 'اختر الفترة:',
+      'scheduler_interval_hourly': 'كل ساعة',
+      'scheduler_interval_6h': 'كل 6 ساعات',
+      'scheduler_interval_12h': 'كل 12 ساعة',
+      'scheduler_interval_daily': 'كل يوم',
+      'scheduler_interval_weekly': 'كل أسبوع',
+      'scheduler_interval_n_hours': '{n} ساعة',
+      'scheduler_change_now': 'غيّر الخلفية الآن',
+      'scheduler_changing': 'جاري تغيير الخلفية الآن...',
+      'scheduler_change_success': 'تم تغيير الخلفية بنجاح!',
+      'scheduler_no_favorites': 'لا توجد خلفيات في المفضلة',
+      'scheduler_period_updated': 'تم تحديث الفترة إلى {interval}',
+      'scheduler_add_favorites_first': 'أضف خلفيات للمفضلة أولاً لتستخدم الجدولة',
+      'scheduler_activated': 'تم تفعيل الجدولة - {interval}',
+      'scheduler_stopped': 'تم إيقاف الجدولة',
+      'scheduler_paused_label': 'متوقف',
+    },
+
+    'en': {
+      'app_name': 'WallHub',
+      'app_tagline': 'WallHub',
+      'cancel': 'Cancel',
+      'save': 'Save',
+      'confirm': 'Confirm',
+      'ok': 'OK',
+      'send': 'Send',
+      'edit': 'Edit',
+      'remove': 'Remove',
+      'hide': 'Hide',
+      'logout': 'Logout',
+      'exit': 'Exit',
+      'user': 'User',
+      'unknown_error': 'An unexpected error occurred',
+      'settings_title': 'Settings ⚙️',
+      'account_section': 'Account',
+      'preferences_section': 'Preferences',
+      'about_app_section': 'About App',
+      'account_info_title': 'Account Info 👤',
+      'subscription_manage': 'Subscription',
+      'subscription_premium': 'Premium Subscription',
+      'upgrade_premium': 'Upgrade to Premium',
+      'active_subscriber_permanent': 'Active • {plan} • Permanent',
+      'active_subscriber_days': 'Active • {plan} • {days} days left • Expires: {date}',
+      'notifications': 'Notifications',
+      'notifications_on_subtitle': 'Includes: Daily reminder + Wallpaper set + Auto change',
+      'notifications_off_subtitle': 'All notifications are off',
+      'language': 'Language',
+      'language_arabic': 'العربية',
+      'language_english': 'English',
+      'rate_app': 'Rate App',
+      'share_app': 'Share App',
+      'privacy_policy': 'Privacy Policy',
+      'version': 'Version',
+      'enabled': 'Enabled',
+      'enable': 'Enable',
+      'guest_user': 'Guest User',
+      'not_logged_in': 'Not logged in',
+      'logout_confirm': 'Are you sure you want to logout?',
+      'notifications_enabled_msg': 'Notifications enabled ✅',
+      'notifications_disabled_msg': 'All notifications disabled',
+      'failed_update_notifications': 'Failed to update notifications state',
+      'choose_language': 'Choose Language',
+      'change_photo': 'Change Photo',
+      'name': 'Name',
+      'email': 'Email',
+      'sign_in_method': 'Sign-in Method',
+      'change_password': 'Change Password',
+      'password_reset_subtitle': 'We\'ll send a reset link to your email',
+      'password_reset_confirm': 'We\'ll send a password reset link to:',
+      'reset_link_sent': 'Reset link sent ✅ Check your inbox',
+      'failed_send_reset': 'Failed to send link',
+      'edit_name': 'Edit Name',
+      'new_name_hint': 'Enter new name',
+      'name_updated': 'Name updated ✅',
+      'failed_update_name': 'Failed to update name',
+      'photo_updated': 'Photo updated ✅',
+      'failed_upload_photo': 'Failed to upload photo',
+      'not_logged_in_msg': 'Not logged in',
+      'google_provider': 'Google',
+      'email_provider': 'Email',
+      'unknown_provider': 'Unknown',
+      'login_tab': 'Login',
+      'register_tab': 'Register',
+      'enter_name': 'Enter name',
+      'enter_email': 'Enter email',
+      'enter_password': 'Enter password',
+      'invalid_email': 'Invalid email',
+      'short_password': 'Password too short',
+      'password': 'Password',
+      'sign_in_btn': 'Sign In',
+      'register_btn': 'Create Account',
+      'continue_with_google': 'Continue with Google',
+      'or': 'or',
+      'continue_as_guest': 'Continue as Guest',
+      'your_accounts': 'Your previous accounts',
+      'daily_wallpaper': 'Daily Wallpaper',
+      'daily_picks': 'Daily Picks',
+      'trending': 'Trending',
+      'view_all_wallpapers': 'View All Wallpapers',
+      'no_wallpapers': 'No wallpapers yet',
+      'pull_to_refresh': 'Pull down to refresh',
+      'wallpaper_scheduler': 'Wallpaper Scheduler',
+      'free': 'Free',
+      'scheduler_enabled_subtitle': 'Enabled - Auto wallpaper change',
+      'scheduler_disabled_subtitle': 'Enable auto wallpaper change',
+      'back_to_exit': 'Press back again to exit',
+      'wallpapers_tab': 'Wallpapers',
+      'editor_tab': 'Editor',
+      'ai_tab': 'AI',
+      'video_tab': 'Video',
+      'home_tab': 'Home',
+      'search_tab': 'Search',
+      'favorites_tab': 'Favorites',
+      'all_wallpapers': 'All Wallpapers',
+      'wallpapers_count': '{count} wallpapers',
+      'latest_tab': 'Latest',
+      'top_rated_tab': 'Top Rated',
+      'most_downloaded_tab': 'Most Downloaded',
+      'premium_tab': 'Premium',
+      'no_wallpapers_short': 'No wallpapers',
+      'favorites': 'Favorites',
+      'no_favorites': 'No favorite wallpapers',
+      'add_favorites_hint': 'Tap ❤️ on any wallpaper to add it here',
+      'browse_wallpapers': 'Browse Wallpapers',
+      'guest_banner': 'You\'re browsing as guest — Favorites are saved on this device only. Sign in to sync across devices.',
+      'remove_favorite_confirm': 'Remove from favorites?',
+      'removed_from_favorites': 'Removed from favorites',
+      'premium_badge': 'Premium',
+      'wallpaper_set_success': 'Wallpaper set successfully',
+      'wallpaper_set_failed': 'Failed to set wallpaper',
+      'home_screen_btn': 'Home',
+      'lock_screen_btn': 'Lock',
+      'both_btn': 'Both',
+      'premium_wallpaper_title': 'This is a premium wallpaper 🔒',
+      'watch_ad': 'Watch a short ad',
+      'watch_ad_subtitle': 'Watch a 30-second ad to unlock this wallpaper',
+      'unlock_with_ad': 'Unlock with ad',
+      'subscribe_now': 'Subscribe now 👑',
+      'subscribe_subtitle': 'Unlock all premium wallpapers + no ads',
+      'view_plans': 'View plans',
+      'later': 'Later',
+      'ad_loading': 'Loading ad...',
+      'ad_coming_soon': 'Real ads via AdMob coming soon\n(Task 6)',
+      'ad_unlocked': 'Wallpaper unlocked ✅ (Demo mode)',
+      'image_editor_title': 'Image Editor',
+      'filters_count': '25 pro filters',
+      'choose_image': 'Choose Image',
+      'choose_image_subtitle': 'Pick an image from gallery and apply pro filters',
+      'choose_image_to_start': 'Choose an image to start',
+      'filters_label': 'Filters:',
+      'setting_wallpaper_loading': 'Setting wallpaper...',
+      'save_to_gallery_success': '✅ Image saved to gallery (WallHub folder)',
+      'failed_capture': 'Failed to capture image',
+      'failed_save_image': 'Failed to save image',
+      'failed_set_wallpaper': 'Failed to set wallpaper',
+      'set_wallpaper_home': '✅ Wallpaper set on Home screen',
+      'set_wallpaper_lock': '✅ Wallpaper set on Lock screen',
+      'set_wallpaper_both': '✅ Wallpaper set on both screens',
+      'video_wallpapers_title': 'Video Wallpapers',
+      'video_wallpapers_subtitle': 'Animated live wallpapers',
+      'video_label': 'Video',
+      'ai_generator_title': 'Create Your Wallpaper',
+      'ai_generator_subtitle': 'with AI',
+      'ai_gallery_tab': 'Gallery',
+      'ai_generate_tab': 'Generate',
+      'ai_remaining': '{count}/100',
+      'ai_prompt_hint': 'Describe the wallpaper you want...\nExample: tall mountains at sunset',
+      'ai_styles': 'Styles:',
+      'ai_suggestions': 'Quick suggestions:',
+      'ai_generate_button': 'Generate Wallpaper',
+      'ai_generating': 'Generating... (30-60 seconds)',
+      'ai_result': 'Result:',
+      'ai_generated_success': 'Generated successfully',
+      'ai_error_no_prompt': 'Please write a description first',
+      'ai_error_limit': 'You\'ve used all daily generations (100/100). Come back tomorrow.',
+      'ai_error_daily_limit': 'Daily limit exceeded. Come back tomorrow.',
+      'ai_error_failed': 'Generation failed. Error code: {code}',
+      'ai_error_connection': 'Connection error: {error}',
+      'ai_error_loading_gallery': 'Error loading gallery',
+      'ai_error_no_internet': 'Check your internet connection',
+      'ai_no_wallpapers': 'No wallpapers yet',
+      'ai_use_generate_tab': 'Use "Generate" tab to create your first wallpaper',
+      'ai_default_title': 'AI Wallpaper',
+      'style_realistic': 'Realistic',
+      'style_anime': 'Anime',
+      'style_artistic': 'Artistic',
+      'style_abstract': 'Abstract',
+      'style_space': 'Space',
+      'style_nature': 'Nature',
+      'style_neon': 'Neon',
+      'style_minimal': 'Minimal',
+      'premium_banner_title': 'Unlock All Premium Wallpapers 👑',
+      'premium_banner_subtitle': 'Exclusive wallpapers • No ads • Weekly updates',
+      'premium_banner_cta': 'View Plans',
+      'premium_banner_ad_hint': 'Or watch a short ad to unlock one wallpaper',
+      'price_monthly': 'Monthly',
+      'price_quarterly': '3 months',
+      'price_semiannual': '6 months',
+      'price_annual': 'Annual',
+      'price_lifetime': 'Lifetime',
+      'subscription_title': 'Premium Membership 👑',
+      'subscription_header': 'Unlock All Premium Wallpapers',
+      'subscription_subheader': 'Choose the plan that suits you and enjoy exclusive wallpapers',
+      'plan_monthly': 'Monthly',
+      'plan_quarterly': 'Quarterly',
+      'plan_semiannual': 'Semi-Annual',
+      'plan_annual': 'Annual',
+      'plan_lifetime': 'Lifetime',
+      'period_monthly': '/ month',
+      'period_quarterly': '/ 3 months',
+      'period_semiannual': '/ 6 months',
+      'period_annual': '/ year',
+      'period_lifetime': '/ one time',
+      'feature_all_premium': 'All premium wallpapers',
+      'feature_weekly_updates': 'Weekly updates',
+      'feature_no_ads': 'Ad-free',
+      'feature_save_17': 'Save 17%',
+      'feature_save_33': 'Save 33%',
+      'feature_save_37': 'Save 37%',
+      'feature_lifetime_updates': 'Lifetime updates',
+      'feature_one_time_payment': 'One-time payment only',
+      'badge_popular': 'Most Popular',
+      'badge_best_value': 'Best Value',
+      'badge_long_term': 'Best Long-term',
+      'select_plan_first': 'Please select a plan first',
+      'subscribe_success': '{plan} subscription activated ✅',
+      'subscribe_btn': 'Subscribe Now - {price}\$',
+      'choose_plan_btn': 'Choose a plan',
+      'already_subscribed_btn': 'Already subscribed — choose a plan to switch',
+      'cancel_anytime': 'Cancel anytime • Restore purchase available',
+      'cancel_subscription_title': 'Cancel Subscription?',
+      'cancel_subscription_body': 'Access to premium wallpapers will be closed immediately.\n(Cancellation is currently in demo mode)',
+      'cancel_subscription_btn': 'Cancel Subscription',
+      'cancel_subscription_demo': 'Cancel subscription (demo)',
+      'cancel_success': 'Subscription cancelled — account reverted to free',
+      'subscription_active': 'Your subscription is active ✅',
+      'subscription_lifetime_info': 'Plan: {plan} • Permanent, never expires',
+      'subscription_days_info': 'Plan: {plan} • {days} days left • Expires: {date}',
+      'back': 'Back',
+      'search_hint': 'Search for a wallpaper...',
+      'no_results': 'No results found',
+      'search_suggestion_1': 'Mountains',
+      'search_suggestion_2': 'Anime',
+      'search_suggestion_3': 'Space',
+      'search_suggestion_4': 'Nature',
+      'search_suggestion_5': 'Cars',
+      'search_suggestion_6': 'Flowers',
+      'search_suggestion_7': 'Desert',
+      'search_suggestion_8': 'City',
+      'search_suggestion_9': 'Lock Screen',
+      'search_suggestion_10': 'Arabic Type',
+      'search_suggestion_11': 'Animals',
+      'cat_nature': 'Nature',
+      'cat_islamic': 'Islamic',
+      'cat_sports': 'Sports',
+      'cat_cars': 'Cars',
+      'cat_anime': 'Anime',
+      'cat_digital_art': 'Digital Art',
+      'cat_colors': 'Colors',
+      'cat_space': 'Space',
+      'cat_screen_lock': 'Lock Screen',
+      'cat_arabic_type': 'Arabic Type',
+      'cat_animals': 'Animals',
+      'skip': 'Skip',
+      'next': 'Next',
+      'get_started': 'Get Started',
+      'onboarding_1_title': 'Thousands of Exclusive Wallpapers',
+      'onboarding_1_subtitle': 'Explore a massive library of 4K wallpapers, intelligently categorized to suit every taste.',
+      'onboarding_2_title': 'Create with AI',
+      'onboarding_2_subtitle': 'Write a simple prompt and let AI craft a unique wallpaper just for you.',
+      'onboarding_3_title': 'Editor &amp; Auto-Scheduler',
+      'onboarding_3_subtitle': 'Apply pro filters to your photos, and let the app change your wallpaper automatically every day.',
+      'favorites_premium_only': 'Favorites is for Premium members only',
+      'favorites_premium_locked': 'Favorites are available for Premium members only. Upgrade to save and sync your favorite wallpapers.',
+      'greeting_morning': 'Good morning 🌅',
+      'greeting_afternoon': 'Good afternoon ☀️',
+      'greeting_evening': 'Good evening 🌙',
+      'guest_name': 'Guest',
+      // ✅ Scheduler screen
+      'scheduler_title': 'Wallpaper Scheduler',
+      'scheduler_subtitle': 'Auto wallpaper change',
+      'scheduler_info': 'The app will change your wallpaper automatically from your favorites at the selected interval',
+      'scheduler_enabled_label': 'Scheduler enabled',
+      'scheduler_disabled_label': 'Scheduler disabled',
+      'scheduler_changes': 'Changes {interval}',
+      'scheduler_enable_hint': 'Enable scheduler for auto change',
+      'scheduler_choose_period': 'Choose interval:',
+      'scheduler_interval_hourly': 'Hourly',
+      'scheduler_interval_6h': 'Every 6 hours',
+      'scheduler_interval_12h': 'Every 12 hours',
+      'scheduler_interval_daily': 'Daily',
+      'scheduler_interval_weekly': 'Weekly',
+      'scheduler_interval_n_hours': '{n} hours',
+      'scheduler_change_now': 'Change wallpaper now',
+      'scheduler_changing': 'Changing wallpaper...',
+      'scheduler_change_success': 'Wallpaper changed successfully!',
+      'scheduler_no_favorites': 'No wallpapers in favorites',
+      'scheduler_period_updated': 'Interval updated to {interval}',
+      'scheduler_add_favorites_first': 'Add wallpapers to favorites first to use scheduler',
+      'scheduler_activated': 'Scheduler enabled - {interval}',
+      'scheduler_stopped': 'Scheduler stopped',
+      'scheduler_paused_label': 'Paused',
+    },
+  };
+
+  static String t(BuildContext context, String key,
+      [Map&lt;String, dynamic&gt;? args]) {
+    final locale = Localizations.localeOf(context).languageCode;
+    String text =
+        _translations[locale]?[key] ?? _translations['ar']?[key] ?? key;
+
+    if (args != null) {
+      args.forEach((k, v) {
+        text = text.replaceAll('{$k}', v.toString());
+      });
+    }
+    return text;
+  }
+}
+
+class LocaleProvider extends ChangeNotifier {
+  Locale _locale = const Locale('ar');
+  static const String _prefsKey = 'app_locale';
+
+  Locale get locale =&gt; _locale;
+
+  Future&lt;void&gt; loadLocale() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final code = prefs.getString(_prefsKey) ?? 'ar';
+      _locale = Locale(code);
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Error loading locale: $e');
+    }
+  }
+
+  Future&lt;void&gt; setLocale(Locale locale) async {
+    _locale = locale;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_prefsKey, locale.languageCode);
+    } catch (e) {
+      debugPrint('Error saving locale: $e');
+    }
+    notifyListeners();
+  }
+}</pre>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast">تم نسخ الكود كامل ✓</div>
+<footer><div class="wrap">تطبيقاتي — <a href="/">ahmedgahlan293.github.io</a></div></footer>
+<script>
+var SRC="import 'package:flutter/material.dart';\nimport 'package:shared_preferences/shared_preferences.dart';\n\nclass AppLocalizations {\n  static const Map<String, Map<String, String>> _translations = {\n    'ar': {\n      'app_name': 'خلفياتي',\n      'app_tagline': 'WallHub',\n      'cancel': 'إلغاء',\n      'save': 'حفظ',\n      'confirm': 'تأكيد',\n      'ok': 'حسناً',\n      'send': 'إرسال',\n      'edit': 'تعديل',\n      'remove': 'إزالة',\n      'hide': 'إخفاء',\n      'logout': 'تسجيل الخروج',\n      'exit': 'خروج',\n      'user': 'مستخدم',\n      'unknown_error': 'حدث خطأ غير متوقع',\n      'settings_title': 'الإعدادات ⚙️',\n      'account_section': 'الحساب',\n      'preferences_section': 'التفضيلات',\n      'about_app_section': 'حول التطبيق',\n      'account_info_title': 'معلومات الحساب 👤',\n      'subscription_manage': 'إدارة الاشتراك',\n      'subscription_premium': 'إدارة الاشتراك Premium',\n      'upgrade_premium': 'ترقية إلى Premium',\n      'active_subscriber_permanent': 'مشترك نشط • {plan} • دائم',\n      'active_subscriber_days': 'مشترك نشط • {plan} • متبقي {days} يوم • ينتهي: {date}',\n      'notifications': 'الإشعارات',\n      'notifications_on_subtitle': 'تشمل: التذكير اليومي + ضبط الخلفية + التغيير التلقائي',\n      'notifications_off_subtitle': 'كل الإشعارات متوقفة',\n      'language': 'اللغة',\n      'language_arabic': 'العربية',\n      'language_english': 'English',\n      'rate_app': 'تقييم التطبيق',\n      'share_app': 'مشاركة التطبيق',\n      'privacy_policy': 'سياسة الخصوصية',\n      'version': 'الإصدار',\n      'enabled': 'مفعّل',\n      'enable': 'تفعيل',\n      'guest_user': 'مستخدم زائر',\n      'not_logged_in': 'لم تسجّل الدخول',\n      'logout_confirm': 'هل أنت متأكد من تسجيل الخروج؟',\n      'notifications_enabled_msg': 'تم تفعيل الإشعارات ✅',\n      'notifications_disabled_msg': 'تم إيقاف كل الإشعارات',\n      'failed_update_notifications': 'فشل تحديث حالة الإشعارات',\n      'choose_language': 'اختر اللغة',\n      'change_photo': 'تغيير الصورة',\n      'name': 'الاسم',\n      'email': 'البريد الإلكتروني',\n      'sign_in_method': 'طريقة الدخول',\n      'change_password': 'تغيير كلمة المرور',\n      'password_reset_subtitle': 'سنرسل رابط إعادة التعيين إلى بريدك',\n      'password_reset_confirm': 'سنرسل رابط إعادة تعيين كلمة المرور إلى:',\n      'reset_link_sent': 'تم إرسال الرابط إلى بريدك ✅ تحقق من صندوق الوارد',\n      'failed_send_reset': 'فشل إرسال الرابط',\n      'edit_name': 'تعديل الاسم',\n      'new_name_hint': 'أدخل الاسم الجديد',\n      'name_updated': 'تم تحديث الاسم بنجاح ✅',\n      'failed_update_name': 'فشل تحديث الاسم',\n      'photo_updated': 'تم تحديث الصورة بنجاح ✅',\n      'failed_upload_photo': 'فشل رفع الصورة',\n      'not_logged_in_msg': 'لم تسجّل الدخول',\n      'google_provider': 'Google',\n      'email_provider': 'البريد الإلكتروني',\n      'unknown_provider': 'غير معروف',\n      'login_tab': 'تسجيل الدخول',\n      'register_tab': 'حساب جديد',\n      'enter_name': 'أدخل الاسم',\n      'enter_email': 'أدخل البريد الإلكتروني',\n      'enter_password': 'أدخل كلمة المرور',\n      'invalid_email': 'بريد غير صالح',\n      'short_password': 'كلمة المرور قصيرة جداً',\n      'password': 'كلمة المرور',\n      'sign_in_btn': 'دخول',\n      'register_btn': 'إنشاء حساب',\n      'continue_with_google': 'المتابعة عبر Google',\n      'or': 'أو',\n      'continue_as_guest': 'المتابعة كزائر',\n      'your_accounts': 'حساباتك السابقة',\n      'daily_wallpaper': 'خلفية اليوم',\n      'daily_picks': 'مختارات اليوم',\n      'trending': 'الأكثر رواجاً',\n      'view_all_wallpapers': 'عرض كل الخلفيات',\n      'no_wallpapers': 'لا توجد خلفيات بعد',\n      'pull_to_refresh': 'اسحب للأسفل للتحديث',\n      'wallpaper_scheduler': 'جدولة الخلفية',\n      'free': 'مجاني',\n      'scheduler_enabled_subtitle': 'مفعّلة - تغيير تلقائي للخلفية',\n      'scheduler_disabled_subtitle': 'فعّل التغيير التلقائي للخلفية',\n      'back_to_exit': 'اضغط رجوع مرة أخرى للخروج',\n      'wallpapers_tab': 'خلفيات',\n      'editor_tab': 'محرر',\n      'ai_tab': 'AI',\n      'video_tab': 'فيديو',\n      'home_tab': 'الرئيسية',\n      'search_tab': 'بحث',\n      'favorites_tab': 'مفضلة',\n      'all_wallpapers': 'كل الخلفيات',\n      'wallpapers_count': '{count} خلفية',\n      'latest_tab': 'الأحدث',\n      'top_rated_tab': 'الأعلى تقييماً',\n      'most_downloaded_tab': 'الأكثر تحميلاً',\n      'premium_tab': 'بريميوم',\n      'no_wallpapers_short': 'لا توجد خلفيات',\n      'favorites': 'المفضّلة',\n      'no_favorites': 'لا توجد خلفيات مفضّلة',\n      'add_favorites_hint': 'اضغط على ❤️ في أي خلفية لإضافتها هنا',\n      'browse_wallpapers': 'تصفح الخلفيات',\n      'guest_banner': 'تتجوّل كزائر — المفضّلة محفوظة على هذا الهاتف فقط. سجّل الدخول لحفظها ومزامنتها بين الأجهزة.',\n      'remove_favorite_confirm': 'إزالة من المفضّلة؟',\n      'removed_from_favorites': 'أُزيلت من المفضّلة',\n      'premium_badge': 'بريميوم',\n      'wallpaper_set_success': 'تم ضبط الخلفية بنجاح',\n      'wallpaper_set_failed': 'فشل ضبط الخلفية',\n      'home_screen_btn': 'الرئيسية',\n      'lock_screen_btn': 'القفل',\n      'both_btn': 'الكل',\n      'premium_wallpaper_title': 'هذه خلفية بريميوم 🔒',\n      'watch_ad': 'شاهد إعلان قصير',\n      'watch_ad_subtitle': 'شاهد إعلان 30 ثانية لفتح هذه الخلفية',\n      'unlock_with_ad': 'فتح بالإعلان',\n      'subscribe_now': 'اشترك الآن 👑',\n      'subscribe_subtitle': 'افتح كل الخلفيات البريميوم + بدون إعلانات',\n      'view_plans': 'عرض الباقات',\n      'later': 'لاحقاً',\n      'ad_loading': 'جاري تحميل الإعلان...',\n      'ad_coming_soon': 'سيتم تفعيل الإعلانات الحقيقية عبر AdMob قريباً\\n(المهمة 6)',\n      'ad_unlocked': 'تم فتح الخلفية بنجاح ✅ (وضع تجريبي)',\n      'image_editor_title': 'محرر الصور',\n      'filters_count': '25 فلتر احترافي',\n      'choose_image': 'اختر صورة',\n      'choose_image_subtitle': 'اختر صورة من استوديو الصور وطبّق عليها فلاتر احترافية',\n      'choose_image_to_start': 'اختر صورة للبدء',\n      'filters_label': 'الفلاتر:',\n      'setting_wallpaper_loading': 'جاري ضبط الخلفية...',\n      'save_to_gallery_success': '✅ تم حفظ الصورة في الاستوديو (مجلد WallHub)',\n      'failed_capture': 'فشل التقاط الصورة',\n      'failed_save_image': 'فشل حفظ الصورة',\n      'failed_set_wallpaper': 'فشل ضبط الخلفية',\n      'set_wallpaper_home': '✅ تم ضبط الخلفية على الشاشة الرئيسية',\n      'set_wallpaper_lock': '✅ تم ضبط الخلفية على شاشة القفل',\n      'set_wallpaper_both': '✅ تم ضبط الخلفية على الشاشتين',\n      'video_wallpapers_title': 'خلفيات فيديو',\n      'video_wallpapers_subtitle': 'خلفيات حية متحركة',\n      'video_label': 'فيديو',\n      'ai_generator_title': 'اصنع خلفيتك',\n      'ai_generator_subtitle': 'بالذكاء الاصطناعي',\n      'ai_gallery_tab': 'معرض جاهز',\n      'ai_generate_tab': 'توليد جديد',\n      'ai_remaining': '{count}/100',\n      'ai_prompt_hint': 'اكتب وصف الخلفية التي تريدها...\\nمثال: جبال شاهقة عند الغروب',\n      'ai_styles': 'الأنماط:',\n      'ai_suggestions': 'اقتراحات سريعة:',\n      'ai_generate_button': 'توليد الخلفية',\n      'ai_generating': 'جاري التوليد... (30-60 ثانية)',\n      'ai_result': 'النتيجة:',\n      'ai_generated_success': 'تم التوليد بنجاح',\n      'ai_error_no_prompt': 'الرجاء كتابة وصف للخلفية أولاً',\n      'ai_error_limit': 'لقد استخدمت كل توليدات اليوم (100/100). عُد غداً.',\n      'ai_error_daily_limit': 'تم تجاوز الحد اليومي. عُد غداً.',\n      'ai_error_failed': 'فشل التوليد. كود الخطأ: {code}',\n      'ai_error_connection': 'حدث خطأ في الاتصال: {error}',\n      'ai_error_loading_gallery': 'خطأ في تحميل المعرض',\n      'ai_error_no_internet': 'تأكد من اتصال الإنترنت',\n      'ai_no_wallpapers': 'لا توجد خلفيات بعد',\n      'ai_use_generate_tab': 'استخدم تبويب \"توليد جديد\" لإنشاء أول خلفية',\n      'ai_default_title': 'خلفية AI',\n      'style_realistic': 'واقعي',\n      'style_anime': 'أنمي',\n      'style_artistic': 'فني',\n      'style_abstract': 'تجريدي',\n      'style_space': 'فضائي',\n      'style_nature': 'طبيعة',\n      'style_neon': 'نيون',\n      'style_minimal': 'مينيمال',\n      'premium_banner_title': 'افتح كل الخلفيات البريميوم 👑',\n      'premium_banner_subtitle': 'خلفيات حصرية • بدون إعلانات • تحديثات أسبوعية',\n      'premium_banner_cta': 'عرض الباقات',\n      'premium_banner_ad_hint': 'أو شاهد إعلاناً قصيراً لفتح خلفية واحدة',\n      'price_monthly': 'شهري',\n      'price_quarterly': '3 شهور',\n      'price_semiannual': '6 شهور',\n      'price_annual': 'سنوي',\n      'price_lifetime': 'دائم',\n      'subscription_title': 'العضوية الذهبية 👑',\n      'subscription_header': 'افتح كل الخلفيات البريميوم',\n      'subscription_subheader': 'اختر الباقة المناسبة لك واستمتع بخلفيات حصرية',\n      'plan_monthly': 'شهري',\n      'plan_quarterly': 'ربع سنوي',\n      'plan_semiannual': 'نصف سنوي',\n      'plan_annual': 'سنوي',\n      'plan_lifetime': 'مدى الحياة',\n      'period_monthly': '/ شهر',\n      'period_quarterly': '/ 3 أشهر',\n      'period_semiannual': '/ 6 أشهر',\n      'period_annual': '/ سنة',\n      'period_lifetime': '/ مرة واحدة',\n      'feature_all_premium': 'كل الخلفيات البريميوم',\n      'feature_weekly_updates': 'تحديثات أسبوعية',\n      'feature_no_ads': 'إزالة الإعلانات',\n      'feature_save_17': 'وفّر 17%',\n      'feature_save_33': 'وفّر 33%',\n      'feature_save_37': 'وفّر 37%',\n      'feature_lifetime_updates': 'تحديثات مدى الحياة',\n      'feature_one_time_payment': 'دفع لمرة واحدة فقط',\n      'badge_popular': 'الأكثر شعبية',\n      'badge_best_value': 'أفضل قيمة',\n      'badge_long_term': 'الأفضل على المدى الطويل',\n      'select_plan_first': 'اختر باقة أولاً',\n      'subscribe_success': 'تم تفعيل اشتراك {plan} بنجاح ✅',\n      'subscribe_btn': 'اشترك الآن - {price}\\$',\n      'choose_plan_btn': 'اختر باقة',\n      'already_subscribed_btn': 'أنت مشترك بالفعل — اختر باقة للتبديل',\n      'cancel_anytime': 'إلغاء في أي وقت • استعادة الشراء متاحة',\n      'cancel_subscription_title': 'إلغاء الاشتراك؟',\n      'cancel_subscription_body': 'سيتم إغلاق الوصول إلى خلفيات البريميوم فوراً.\\n(الإلغاء حالياً وضع تجريبي للفحص)',\n      'cancel_subscription_btn': 'إلغاء الاشتراك',\n      'cancel_subscription_demo': 'إلغاء الاشتراك (وضع تجريبي)',\n      'cancel_success': 'تم إلغاء الاشتراك — عاد الحساب للوضع المجاني',\n      'subscription_active': 'اشتراكك فعال ✅',\n      'subscription_lifetime_info': 'الباقة: {plan} • دائمة ولا تنتهي أبداً',\n      'subscription_days_info': 'الباقة: {plan} • متبقي {days} يوم • ينتهي: {date}',\n      'back': 'رجوع',\n      'search_hint': 'ابحث عن خلفية...',\n      'no_results': 'لا توجد نتائج',\n      'search_suggestion_1': 'جبال',\n      'search_suggestion_2': 'أنمي',\n      'search_suggestion_3': 'فضاء',\n      'search_suggestion_4': 'طبيعة',\n      'search_suggestion_5': 'سيارات',\n      'search_suggestion_6': 'ورود',\n      'search_suggestion_7': 'صحراء',\n      'search_suggestion_8': 'مدينة',\n      'search_suggestion_9': 'قفل الشاشة',\n      'search_suggestion_10': 'خط عربي',\n      'search_suggestion_11': 'حيوانات',\n      'cat_nature': 'طبيعة',\n      'cat_islamic': 'إسلامية',\n      'cat_sports': 'رياضة',\n      'cat_cars': 'سيارات',\n      'cat_anime': 'أنمي',\n      'cat_digital_art': 'فن رقمي',\n      'cat_colors': 'ألوان',\n      'cat_space': 'فضاء',\n      'cat_screen_lock': 'قفل الشاشة',\n      'cat_arabic_type': 'خط عربي',\n      'cat_animals': 'حيوانات',\n      'skip': 'تخطي',\n      'next': 'التالي',\n      'get_started': 'ابدأ الآن',\n      'onboarding_1_title': 'آلاف الخلفيات الحصرية',\n      'onboarding_1_subtitle': 'استكشف مكتبة ضخمة من الخلفيات بدقة 4K، مقسمة بذكاء لتناسب كل ذوق.',\n      'onboarding_2_title': 'اصنع خلفيتك بالذكاء الاصطناعي',\n      'onboarding_2_subtitle': 'اكتب وصفاً بسيطاً ودع الذكاء الاصطناعي يبدع لك خلفية فريدة خاصة بك.',\n      'onboarding_3_title': 'محرر صور وجدولة تلقائية',\n      'onboarding_3_subtitle': 'طبّق فلاتر احترافية على صورك، واجعل التطبيق يغير خلفيتك تلقائياً كل يوم.',\n      'favorites_premium_only': 'المفضلة ميزة للمشتركين فقط',\n      'favorites_premium_locked': 'المفضلة متاحة للمشتركين في Premium فقط. قم بالترقية لحفظ خلفياتك المفضلة ومزامنتها.',\n      'greeting_morning': 'صباح الخير 🌅',\n      'greeting_afternoon': 'مساء الخير ☀️',\n      'greeting_evening': 'طاب مساؤك 🌙',\n      'guest_name': 'زائر',\n      // ✅ شاشة الجدولة (جديد)\n      'scheduler_title': 'جدولة الخلفية',\n      'scheduler_subtitle': 'تغيير تلقائي للخلفية',\n      'scheduler_info': 'سيقوم التطبيق بتغيير خلفيتك تلقائياً من خلفياتك المفضلة على الفترة المحددة',\n      'scheduler_enabled_label': 'الجدولة مفعّلة',\n      'scheduler_disabled_label': 'الجدولة متوقفة',\n      'scheduler_changes': 'تتغير {interval}',\n      'scheduler_enable_hint': 'فعّل الجدولة لتغيير تلقائي',\n      'scheduler_choose_period': 'اختر الفترة:',\n      'scheduler_interval_hourly': 'كل ساعة',\n      'scheduler_interval_6h': 'كل 6 ساعات',\n      'scheduler_interval_12h': 'كل 12 ساعة',\n      'scheduler_interval_daily': 'كل يوم',\n      'scheduler_interval_weekly': 'كل أسبوع',\n      'scheduler_interval_n_hours': '{n} ساعة',\n      'scheduler_change_now': 'غيّر الخلفية الآن',\n      'scheduler_changing': 'جاري تغيير الخلفية الآن...',\n      'scheduler_change_success': 'تم تغيير الخلفية بنجاح!',\n      'scheduler_no_favorites': 'لا توجد خلفيات في المفضلة',\n      'scheduler_period_updated': 'تم تحديث الفترة إلى {interval}',\n      'scheduler_add_favorites_first': 'أضف خلفيات للمفضلة أولاً لتستخدم الجدولة',\n      'scheduler_activated': 'تم تفعيل الجدولة - {interval}',\n      'scheduler_stopped': 'تم إيقاف الجدولة',\n      'scheduler_paused_label': 'متوقف',\n    },\n\n    'en': {\n      'app_name': 'WallHub',\n      'app_tagline': 'WallHub',\n      'cancel': 'Cancel',\n      'save': 'Save',\n      'confirm': 'Confirm',\n      'ok': 'OK',\n      'send': 'Send',\n      'edit': 'Edit',\n      'remove': 'Remove',\n      'hide': 'Hide',\n      'logout': 'Logout',\n      'exit': 'Exit',\n      'user': 'User',\n      'unknown_error': 'An unexpected error occurred',\n      'settings_title': 'Settings ⚙️',\n      'account_section': 'Account',\n      'preferences_section': 'Preferences',\n      'about_app_section': 'About App',\n      'account_info_title': 'Account Info 👤',\n      'subscription_manage': 'Subscription',\n      'subscription_premium': 'Premium Subscription',\n      'upgrade_premium': 'Upgrade to Premium',\n      'active_subscriber_permanent': 'Active • {plan} • Permanent',\n      'active_subscriber_days': 'Active • {plan} • {days} days left • Expires: {date}',\n      'notifications': 'Notifications',\n      'notifications_on_subtitle': 'Includes: Daily reminder + Wallpaper set + Auto change',\n      'notifications_off_subtitle': 'All notifications are off',\n      'language': 'Language',\n      'language_arabic': 'العربية',\n      'language_english': 'English',\n      'rate_app': 'Rate App',\n      'share_app': 'Share App',\n      'privacy_policy': 'Privacy Policy',\n      'version': 'Version',\n      'enabled': 'Enabled',\n      'enable': 'Enable',\n      'guest_user': 'Guest User',\n      'not_logged_in': 'Not logged in',\n      'logout_confirm': 'Are you sure you want to logout?',\n      'notifications_enabled_msg': 'Notifications enabled ✅',\n      'notifications_disabled_msg': 'All notifications disabled',\n      'failed_update_notifications': 'Failed to update notifications state',\n      'choose_language': 'Choose Language',\n      'change_photo': 'Change Photo',\n      'name': 'Name',\n      'email': 'Email',\n      'sign_in_method': 'Sign-in Method',\n      'change_password': 'Change Password',\n      'password_reset_subtitle': 'We\\'ll send a reset link to your email',\n      'password_reset_confirm': 'We\\'ll send a password reset link to:',\n      'reset_link_sent': 'Reset link sent ✅ Check your inbox',\n      'failed_send_reset': 'Failed to send link',\n      'edit_name': 'Edit Name',\n      'new_name_hint': 'Enter new name',\n      'name_updated': 'Name updated ✅',\n      'failed_update_name': 'Failed to update name',\n      'photo_updated': 'Photo updated ✅',\n      'failed_upload_photo': 'Failed to upload photo',\n      'not_logged_in_msg': 'Not logged in',\n      'google_provider': 'Google',\n      'email_provider': 'Email',\n      'unknown_provider': 'Unknown',\n      'login_tab': 'Login',\n      'register_tab': 'Register',\n      'enter_name': 'Enter name',\n      'enter_email': 'Enter email',\n      'enter_password': 'Enter password',\n      'invalid_email': 'Invalid email',\n      'short_password': 'Password too short',\n      'password': 'Password',\n      'sign_in_btn': 'Sign In',\n      'register_btn': 'Create Account',\n      'continue_with_google': 'Continue with Google',\n      'or': 'or',\n      'continue_as_guest': 'Continue as Guest',\n      'your_accounts': 'Your previous accounts',\n      'daily_wallpaper': 'Daily Wallpaper',\n      'daily_picks': 'Daily Picks',\n      'trending': 'Trending',\n      'view_all_wallpapers': 'View All Wallpapers',\n      'no_wallpapers': 'No wallpapers yet',\n      'pull_to_refresh': 'Pull down to refresh',\n      'wallpaper_scheduler': 'Wallpaper Scheduler',\n      'free': 'Free',\n      'scheduler_enabled_subtitle': 'Enabled - Auto wallpaper change',\n      'scheduler_disabled_subtitle': 'Enable auto wallpaper change',\n      'back_to_exit': 'Press back again to exit',\n      'wallpapers_tab': 'Wallpapers',\n      'editor_tab': 'Editor',\n      'ai_tab': 'AI',\n      'video_tab': 'Video',\n      'home_tab': 'Home',\n      'search_tab': 'Search',\n      'favorites_tab': 'Favorites',\n      'all_wallpapers': 'All Wallpapers',\n      'wallpapers_count': '{count} wallpapers',\n      'latest_tab': 'Latest',\n      'top_rated_tab': 'Top Rated',\n      'most_downloaded_tab': 'Most Downloaded',\n      'premium_tab': 'Premium',\n      'no_wallpapers_short': 'No wallpapers',\n      'favorites': 'Favorites',\n      'no_favorites': 'No favorite wallpapers',\n      'add_favorites_hint': 'Tap ❤️ on any wallpaper to add it here',\n      'browse_wallpapers': 'Browse Wallpapers',\n      'guest_banner': 'You\\'re browsing as guest — Favorites are saved on this device only. Sign in to sync across devices.',\n      'remove_favorite_confirm': 'Remove from favorites?',\n      'removed_from_favorites': 'Removed from favorites',\n      'premium_badge': 'Premium',\n      'wallpaper_set_success': 'Wallpaper set successfully',\n      'wallpaper_set_failed': 'Failed to set wallpaper',\n      'home_screen_btn': 'Home',\n      'lock_screen_btn': 'Lock',\n      'both_btn': 'Both',\n      'premium_wallpaper_title': 'This is a premium wallpaper 🔒',\n      'watch_ad': 'Watch a short ad',\n      'watch_ad_subtitle': 'Watch a 30-second ad to unlock this wallpaper',\n      'unlock_with_ad': 'Unlock with ad',\n      'subscribe_now': 'Subscribe now 👑',\n      'subscribe_subtitle': 'Unlock all premium wallpapers + no ads',\n      'view_plans': 'View plans',\n      'later': 'Later',\n      'ad_loading': 'Loading ad...',\n      'ad_coming_soon': 'Real ads via AdMob coming soon\\n(Task 6)',\n      'ad_unlocked': 'Wallpaper unlocked ✅ (Demo mode)',\n      'image_editor_title': 'Image Editor',\n      'filters_count': '25 pro filters',\n      'choose_image': 'Choose Image',\n      'choose_image_subtitle': 'Pick an image from gallery and apply pro filters',\n      'choose_image_to_start': 'Choose an image to start',\n      'filters_label': 'Filters:',\n      'setting_wallpaper_loading': 'Setting wallpaper...',\n      'save_to_gallery_success': '✅ Image saved to gallery (WallHub folder)',\n      'failed_capture': 'Failed to capture image',\n      'failed_save_image': 'Failed to save image',\n      'failed_set_wallpaper': 'Failed to set wallpaper',\n      'set_wallpaper_home': '✅ Wallpaper set on Home screen',\n      'set_wallpaper_lock': '✅ Wallpaper set on Lock screen',\n      'set_wallpaper_both': '✅ Wallpaper set on both screens',\n      'video_wallpapers_title': 'Video Wallpapers',\n      'video_wallpapers_subtitle': 'Animated live wallpapers',\n      'video_label': 'Video',\n      'ai_generator_title': 'Create Your Wallpaper',\n      'ai_generator_subtitle': 'with AI',\n      'ai_gallery_tab': 'Gallery',\n      'ai_generate_tab': 'Generate',\n      'ai_remaining': '{count}/100',\n      'ai_prompt_hint': 'Describe the wallpaper you want...\\nExample: tall mountains at sunset',\n      'ai_styles': 'Styles:',\n      'ai_suggestions': 'Quick suggestions:',\n      'ai_generate_button': 'Generate Wallpaper',\n      'ai_generating': 'Generating... (30-60 seconds)',\n      'ai_result': 'Result:',\n      'ai_generated_success': 'Generated successfully',\n      'ai_error_no_prompt': 'Please write a description first',\n      'ai_error_limit': 'You\\'ve used all daily generations (100/100). Come back tomorrow.',\n      'ai_error_daily_limit': 'Daily limit exceeded. Come back tomorrow.',\n      'ai_error_failed': 'Generation failed. Error code: {code}',\n      'ai_error_connection': 'Connection error: {error}',\n      'ai_error_loading_gallery': 'Error loading gallery',\n      'ai_error_no_internet': 'Check your internet connection',\n      'ai_no_wallpapers': 'No wallpapers yet',\n      'ai_use_generate_tab': 'Use \"Generate\" tab to create your first wallpaper',\n      'ai_default_title': 'AI Wallpaper',\n      'style_realistic': 'Realistic',\n      'style_anime': 'Anime',\n      'style_artistic': 'Artistic',\n      'style_abstract': 'Abstract',\n      'style_space': 'Space',\n      'style_nature': 'Nature',\n      'style_neon': 'Neon',\n      'style_minimal': 'Minimal',\n      'premium_banner_title': 'Unlock All Premium Wallpapers 👑',\n      'premium_banner_subtitle': 'Exclusive wallpapers • No ads • Weekly updates',\n      'premium_banner_cta': 'View Plans',\n      'premium_banner_ad_hint': 'Or watch a short ad to unlock one wallpaper',\n      'price_monthly': 'Monthly',\n      'price_quarterly': '3 months',\n      'price_semiannual': '6 months',\n      'price_annual': 'Annual',\n      'price_lifetime': 'Lifetime',\n      'subscription_title': 'Premium Membership 👑',\n      'subscription_header': 'Unlock All Premium Wallpapers',\n      'subscription_subheader': 'Choose the plan that suits you and enjoy exclusive wallpapers',\n      'plan_monthly': 'Monthly',\n      'plan_quarterly': 'Quarterly',\n      'plan_semiannual': 'Semi-Annual',\n      'plan_annual': 'Annual',\n      'plan_lifetime': 'Lifetime',\n      'period_monthly': '/ month',\n      'period_quarterly': '/ 3 months',\n      'period_semiannual': '/ 6 months',\n      'period_annual': '/ year',\n      'period_lifetime': '/ one time',\n      'feature_all_premium': 'All premium wallpapers',\n      'feature_weekly_updates': 'Weekly updates',\n      'feature_no_ads': 'Ad-free',\n      'feature_save_17': 'Save 17%',\n      'feature_save_33': 'Save 33%',\n      'feature_save_37': 'Save 37%',\n      'feature_lifetime_updates': 'Lifetime updates',\n      'feature_one_time_payment': 'One-time payment only',\n      'badge_popular': 'Most Popular',\n      'badge_best_value': 'Best Value',\n      'badge_long_term': 'Best Long-term',\n      'select_plan_first': 'Please select a plan first',\n      'subscribe_success': '{plan} subscription activated ✅',\n      'subscribe_btn': 'Subscribe Now - {price}\\$',\n      'choose_plan_btn': 'Choose a plan',\n      'already_subscribed_btn': 'Already subscribed — choose a plan to switch',\n      'cancel_anytime': 'Cancel anytime • Restore purchase available',\n      'cancel_subscription_title': 'Cancel Subscription?',\n      'cancel_subscription_body': 'Access to premium wallpapers will be closed immediately.\\n(Cancellation is currently in demo mode)',\n      'cancel_subscription_btn': 'Cancel Subscription',\n      'cancel_subscription_demo': 'Cancel subscription (demo)',\n      'cancel_success': 'Subscription cancelled — account reverted to free',\n      'subscription_active': 'Your subscription is active ✅',\n      'subscription_lifetime_info': 'Plan: {plan} • Permanent, never expires',\n      'subscription_days_info': 'Plan: {plan} • {days} days left • Expires: {date}',\n      'back': 'Back',\n      'search_hint': 'Search for a wallpaper...',\n      'no_results': 'No results found',\n      'search_suggestion_1': 'Mountains',\n      'search_suggestion_2': 'Anime',\n      'search_suggestion_3': 'Space',\n      'search_suggestion_4': 'Nature',\n      'search_suggestion_5': 'Cars',\n      'search_suggestion_6': 'Flowers',\n      'search_suggestion_7': 'Desert',\n      'search_suggestion_8': 'City',\n      'search_suggestion_9': 'Lock Screen',\n      'search_suggestion_10': 'Arabic Type',\n      'search_suggestion_11': 'Animals',\n      'cat_nature': 'Nature',\n      'cat_islamic': 'Islamic',\n      'cat_sports': 'Sports',\n      'cat_cars': 'Cars',\n      'cat_anime': 'Anime',\n      'cat_digital_art': 'Digital Art',\n      'cat_colors': 'Colors',\n      'cat_space': 'Space',\n      'cat_screen_lock': 'Lock Screen',\n      'cat_arabic_type': 'Arabic Type',\n      'cat_animals': 'Animals',\n      'skip': 'Skip',\n      'next': 'Next',\n      'get_started': 'Get Started',\n      'onboarding_1_title': 'Thousands of Exclusive Wallpapers',\n      'onboarding_1_subtitle': 'Explore a massive library of 4K wallpapers, intelligently categorized to suit every taste.',\n      'onboarding_2_title': 'Create with AI',\n      'onboarding_2_subtitle': 'Write a simple prompt and let AI craft a unique wallpaper just for you.',\n      'onboarding_3_title': 'Editor & Auto-Scheduler',\n      'onboarding_3_subtitle': 'Apply pro filters to your photos, and let the app change your wallpaper automatically every day.',\n      'favorites_premium_only': 'Favorites is for Premium members only',\n      'favorites_premium_locked': 'Favorites are available for Premium members only. Upgrade to save and sync your favorite wallpapers.',\n      'greeting_morning': 'Good morning 🌅',\n      'greeting_afternoon': 'Good afternoon ☀️',\n      'greeting_evening': 'Good evening 🌙',\n      'guest_name': 'Guest',\n      // ✅ Scheduler screen\n      'scheduler_title': 'Wallpaper Scheduler',\n      'scheduler_subtitle': 'Auto wallpaper change',\n      'scheduler_info': 'The app will change your wallpaper automatically from your favorites at the selected interval',\n      'scheduler_enabled_label': 'Scheduler enabled',\n      'scheduler_disabled_label': 'Scheduler disabled',\n      'scheduler_changes': 'Changes {interval}',\n      'scheduler_enable_hint': 'Enable scheduler for auto change',\n      'scheduler_choose_period': 'Choose interval:',\n      'scheduler_interval_hourly': 'Hourly',\n      'scheduler_interval_6h': 'Every 6 hours',\n      'scheduler_interval_12h': 'Every 12 hours',\n      'scheduler_interval_daily': 'Daily',\n      'scheduler_interval_weekly': 'Weekly',\n      'scheduler_interval_n_hours': '{n} hours',\n      'scheduler_change_now': 'Change wallpaper now',\n      'scheduler_changing': 'Changing wallpaper...',\n      'scheduler_change_success': 'Wallpaper changed successfully!',\n      'scheduler_no_favorites': 'No wallpapers in favorites',\n      'scheduler_period_updated': 'Interval updated to {interval}',\n      'scheduler_add_favorites_first': 'Add wallpapers to favorites first to use scheduler',\n      'scheduler_activated': 'Scheduler enabled - {interval}',\n      'scheduler_stopped': 'Scheduler stopped',\n      'scheduler_paused_label': 'Paused',\n    },\n  };\n\n  static String t(BuildContext context, String key,\n      [Map<String, dynamic>? args]) {\n    final locale = Localizations.localeOf(context).languageCode;\n    String text =\n        _translations[locale]?[key] ?? _translations['ar']?[key] ?? key;\n\n    if (args != null) {\n      args.forEach((k, v) {\n        text = text.replaceAll('{$k}', v.toString());\n      });\n    }\n    return text;\n  }\n}\n\nclass LocaleProvider extends ChangeNotifier {\n  Locale _locale = const Locale('ar');\n  static const String _prefsKey = 'app_locale';\n\n  Locale get locale => _locale;\n\n  Future<void> loadLocale() async {\n    try {\n      final prefs = await SharedPreferences.getInstance();\n      final code = prefs.getString(_prefsKey) ?? 'ar';\n      _locale = Locale(code);\n      notifyListeners();\n    } catch (e) {\n      debugPrint('Error loading locale: $e');\n    }\n  }\n\n  Future<void> setLocale(Locale locale) async {\n    _locale = locale;\n    try {\n      final prefs = await SharedPreferences.getInstance();\n      await prefs.setString(_prefsKey, locale.languageCode);\n    } catch (e) {\n      debugPrint('Error saving locale: $e');\n    }\n    notifyListeners();\n  }\n}\n";
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
+function legacyCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.focus();ta.select();
+  if(ta.setSelectionRange){ta.setSelectionRange(0,text.length);}
+  var ok=false;
+  try{ok=document.execCommand('copy');}catch(e){ok=false;}
+  document.body.removeChild(ta);
+  return ok;
+}
+document.getElementById('copy').addEventListener('click',function(){
+  var btn=this;
+  function done(){
+    btn.classList.add('done');btn.textContent='تم النسخ ✓';
+    toast('تم نسخ الكود كامل ✓');
+    setTimeout(function(){btn.classList.remove('done');btn.textContent='نسخ الكود كامل';},2600);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(SRC).then(done).catch(function(){ if(legacyCopy(SRC)){done();} else {toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');} });
+  } else if(legacyCopy(SRC)){done();} else {toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}
+});
+</script>
+</body></html>
