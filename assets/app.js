@@ -1,0 +1,1 @@
+document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chips button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');var c=b.dataset.c;document.querySelectorAll('[data-cat]').forEach(function(e){e.style.display=(c==='all'||e.dataset.cat===c)?'':'none'})})});
