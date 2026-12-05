@@ -50,8 +50,8 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 <main class="wrap">
   <section class="hero">
     <h1>خلفيات WallHub</h1>
-    <p class="lead">300 خلفية من التطبيق، بالحجم الكامل. اختر تصنيفاً، اضغط الخلفية لتفتحها، ثم حمّلها.</p>
-    <div class="chips"><button class="chip on" data-c="الكل">الكل <span class="n">300</span></button><button class="chip" data-c="ألوان">ألوان <span class="n">2</span></button><button class="chip" data-c="طبيعة">طبيعة <span class="n">48</span></button><button class="chip" data-c="ورود">ورود <span class="n">36</span></button><button class="chip" data-c="فضاء">فضاء <span class="n">26</span></button><button class="chip" data-c="جبال">جبال <span class="n">22</span></button><button class="chip" data-c="أنمي">أنمي <span class="n">16</span></button><button class="chip" data-c="مدينة">مدينة <span class="n">15</span></button><button class="chip" data-c="صحراء">صحراء <span class="n">14</span></button><button class="chip" data-c="سيارات">سيارات <span class="n">12</span></button><button class="chip" data-c="قفل الشاشة">قفل الشاشة <span class="n">0</span></button><button class="chip" data-c="إسلامي">إسلامي <span class="n">0</span></button><button class="chip" data-c="عام">عام <span class="n">109</span></button></div>
+    <p class="lead">360 خلفية من التطبيق، بالحجم الكامل. اختر تصنيفاً، اضغط الخلفية لتفتحها، ثم حمّلها.</p>
+    <div class="chips"><button class="chip on" data-c="الكل">الكل <span class="n">360</span></button><button class="chip" data-c="ألوان">ألوان <span class="n">11</span></button><button class="chip" data-c="طبيعة">طبيعة <span class="n">50</span></button><button class="chip" data-c="ورود">ورود <span class="n">36</span></button><button class="chip" data-c="فضاء">فضاء <span class="n">31</span></button><button class="chip" data-c="جبال">جبال <span class="n">22</span></button><button class="chip" data-c="أنمي">أنمي <span class="n">22</span></button><button class="chip" data-c="مدينة">مدينة <span class="n">21</span></button><button class="chip" data-c="صحراء">صحراء <span class="n">19</span></button><button class="chip" data-c="سيارات">سيارات <span class="n">18</span></button><button class="chip" data-c="خط عربي">خط عربي <span class="n">13</span></button><button class="chip" data-c="حيوانات">حيوانات <span class="n">8</span></button><button class="chip" data-c="عام">عام <span class="n">109</span></button></div>
   </section>
   <div class="grid" id="grid"></div>
   <div class="more"><button id="more">عرض المزيد</button></div>
@@ -95,5 +95,5 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
   document.querySelectorAll('.chip').forEach(o=>o.classList.remove('on'));
   c.classList.add('on'); cat = c.dataset.c; render(true);
 });
-fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;render(true);}).catch(()=>{grid.innerHTML='<p style="color:#9fb2d0">تعذر تحميل الخلفيات.</p>';});
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;document.querySelectorAll('.chip').forEach(c=>{const n=+c.querySelector('.n').textContent;if(c.dataset.c!=='الكل'&&!n)c.style.display='none';});render(true);}).catch(()=>{grid.innerHTML='<p style="color:#9fb2d0">تعذر تحميل الخلفيات.</p>';});
 </script></body></html>
