@@ -123,9 +123,13 @@ function wire(btnId,data){
   var label=btn.getAttribute('data-label');
   function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
   btn.addEventListener('click',function(){
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data).then(done).catch(function(){if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}});}
-    else if(legacyCopy(data)){done();}
-    else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
   });
 }
 wire("copy","  static Future<SubscriptionPlan> getCurrentPlan() async {\n    final prefs = await SharedPreferences.getInstance();\n    final planString = prefs.getString(_planKey);\n    if (planString == null) return SubscriptionPlan.none;\n\n    // ✅ حذف أي أثر للباقة الدائمة القديمة محفوظ في ذاكرة الهاتف\n    if (planString == 'lifetime') {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    final plan = SubscriptionPlan.values.firstWhere(\n      (p) => p.name == planString,\n      orElse: () => SubscriptionPlan.none,\n    );\n    if (plan == SubscriptionPlan.none) {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    final expiryMillis = prefs.getInt(_expiryKey) ?? 0;\n    if (expiryMillis > 0 &&\n        DateTime.now().millisecondsSinceEpoch > expiryMillis) {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    return plan;\n  }\n");
