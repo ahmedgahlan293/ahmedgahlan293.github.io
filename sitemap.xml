@@ -1,1 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ahmedgahlan293.github.io/</loc></url><url><loc>https://ahmedgahlan293.github.io/apps/</loc></url><url><loc>https://ahmedgahlan293.github.io/gallery/</loc></url><url><loc>https://ahmedgahlan293.github.io/blog/</loc></url><url><loc>https://ahmedgahlan293.github.io/about/</loc></url><url><loc>https://ahmedgahlan293.github.io/publish/</loc></url><url><loc>https://ahmedgahlan293.github.io/advertise/</loc></url><url><loc>https://ahmedgahlan293.github.io/contact/</loc></url><url><loc>https://ahmedgahlan293.github.io/privacy/</loc></url><url><loc>https://ahmedgahlan293.github.io/privacy/wallhub.html</loc></url><url><loc>https://ahmedgahlan293.github.io/privacy/halat-wa-risala.html</loc></url><url><loc>https://ahmedgahlan293.github.io/privacy/qiyas.html</loc></url><url><loc>https://ahmedgahlan293.github.io/apps/wallhub.html</loc></url><url><loc>https://ahmedgahlan293.github.io/apps/halat-wa-risala.html</loc></url><url><loc>https://ahmedgahlan293.github.io/apps/qiyas.html</loc></url><url><loc>https://ahmedgahlan293.github.io/apps/hiwar.html</loc></url><url><loc>https://ahmedgahlan293.github.io/apps/ghars.html</loc></url><url><loc>https://ahmedgahlan293.github.io/blog/what-is-app-ads-txt.html</loc></url><url><loc>https://ahmedgahlan293.github.io/blog/wallhub-from-zero.html</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ahmedgahlan293.github.io/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/wallhub.html</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/halat-wa-risala.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/qiyas.html</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/hiwar.html</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/ghars.html</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/blog/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/blog/what-is-app-ads-txt.html</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/blog/wallhub-from-zero.html</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/about/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/publish/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/advertise/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/contact/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/privacy/</loc><lastmod>2026-12-05</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/privacy/wallhub.html</loc><lastmod>2026-12-05</lastmod><priority>0.4</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/privacy/halat-wa-risala.html</loc><lastmod>2026-12-05</lastmod><priority>0.4</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/privacy/qiyas.html</loc><lastmod>2026-12-05</lastmod><priority>0.4</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/app_localizations/</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/hiwar/</loc><lastmod>2026-12-05</lastmod><priority>0.4</priority></url>
+</urlset>
