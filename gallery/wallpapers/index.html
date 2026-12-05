@@ -96,4 +96,5 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
   c.classList.add('on'); cat = c.dataset.c; render(true);
 });
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;document.querySelectorAll('.chip').forEach(c=>{const n=+c.querySelector('.n').textContent;if(c.dataset.c!=='الكل'&&!n)c.style.display='none';});render(true);}).catch(()=>{grid.innerHTML='<p style="color:#9fb2d0">تعذر تحميل الخلفيات.</p>';});
-</script></body></html>
+</script><script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
