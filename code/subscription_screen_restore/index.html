@@ -133,9 +133,13 @@ function wire(btnId,data){
   var label=btn.getAttribute('data-label');
   function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
   btn.addEventListener('click',function(){
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(data).then(done).catch(function(){if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}});}
-    else if(legacyCopy(data)){done();}
-    else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
   });
 }
 wire("copy","        actions: <Widget>[\n          TextButton(\n            onPressed: _isProcessing\n                ? null\n                : () async {\n                    setState(() => _isProcessing = true);\n                    await SubscriptionService.restorePurchases();\n                    if (!mounted) return;\n                    final isPrem = await SubscriptionService.isPremium();\n                    if (!mounted) return;\n                    setState(() => _isProcessing = false);\n                    if (!isPrem) {\n                      final isAr =\n                          Localizations.localeOf(context).languageCode == 'ar';\n                      ScaffoldMessenger.of(context).showSnackBar(\n                        SnackBar(\n                          content: Text(\n                            isAr\n                                ? 'لا يوجد اشتراك نشط سابق على هذا الحساب'\n                                : 'No active subscription found to restore',\n                          ),\n                          behavior: SnackBarBehavior.floating,\n                        ),\n                      );\n                    }\n                  },\n            child: Text(\n              Localizations.localeOf(context).languageCode == 'ar'\n                  ? 'استعادة'\n                  : 'Restore',\n              style: const TextStyle(\n                color: Color(0xFF8B5CF6),\n                fontWeight: FontWeight.bold,\n              ),\n            ),\n          ),\n        ],\n");
