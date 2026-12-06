@@ -34,7 +34,7 @@ h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
 footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.on{opacity:1}
-@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}</style></head><body>
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}</style><style>.stepsbox{margin:22px 0 0;padding:16px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#101a2e}.stepsbox h2{margin:0 0 10px;font-size:17px;color:#22d3ee}.steps{margin:0;padding-inline-start:22px;color:#c8d6ef;font-size:14.5px;line-height:2}.steps li{margin:0 0 6px}.l,.snip{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#a7f3d0}.snip{display:block;margin:6px 0 0;padding:8px 12px;border:1px solid #1d2c4a;border-radius:10px;background:#070d19;color:#d7e3f7;font-size:13.5px}</style></head><body>
 <header class="top"><div class="wrap bar">
   <div class="brand">ت<b>طبيقاتي</b></div>
   <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
@@ -43,9 +43,9 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
   <section class="hero">
     <h1><span dir="ltr">subscription_service.dart</span></h1>
-    <p class="place">ده الملف كامل: <span dir="ltr">lib/services/subscription_service.dart</span> — انسخ الكود كله والصقه بدل محتوى الملف القديم. فيه تنظيف الباقة الدائمة جوه <span dir="ltr">getCurrentPlan()</span>.</p>
-<div class="copybar"><button class="copy" id="copy" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
-  </section>
+    <p class="place">خدمة الاشتراك كاملة — انسخ الملف كله والصقه بدل الملف عندك.</p>
+<p class="place"><span dir="ltr">lib/services/subscription_service.dart</span> — 363 سطر</p>
+<div class="copybar"><button class="copy" id="copy" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
@@ -334,7 +334,81 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 286
 287
 288
-289</pre><pre class="code" id="code1"><span class="t-kw">import</span> <span class="t-str">'dart:async'</span>;
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363</pre><pre class="code" id="code1"><span class="t-kw">import</span> <span class="t-str">'dart:async'</span>;
 <span class="t-kw">import</span> <span class="t-str">'package:flutter/foundation.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'package:shared_preferences/shared_preferences.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'package:firebase_auth/firebase_auth.dart'</span>;
@@ -422,6 +496,10 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   <span class="t-kw">static</span> <span class="t-kw">Function</span>(SubscriptionPlan)? onPurchaseSuccess;
   <span class="t-kw">static</span> <span class="t-kw">Function</span>(<span class="t-kw">String</span>)? onPurchaseError;
 
+  <span class="t-com">// ⬇️ حالة التحقق من جوجل: بنسأل المتجر عن الاشتراك الشغال بدل ما نثق في الجهاز</span>
+  <span class="t-kw">static</span> <span class="t-kw">bool</span> _isVerifying = <span class="t-kw">false</span>;
+  <span class="t-kw">static</span> <span class="t-kw">final</span> <span class="t-kw">Set</span>&lt;SubscriptionPlan&gt; _storeConfirmedPlans = &lt;SubscriptionPlan&gt;{};
+
   <span class="t-kw">static</span> <span class="t-kw">String</span> <span class="t-kw">get</span> _uid {
     <span class="t-kw">final</span> user = FirebaseAuth.instance.currentUser;
     <span class="t-kw">return</span> user?.uid ?? <span class="t-str">'guest'</span>;
@@ -503,8 +581,13 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
           purchase.status == PurchaseStatus.restored) {
         <span class="t-kw">final</span> plan = _planFromProductId(purchase.productID);
         <span class="t-kw">if</span> (plan != SubscriptionPlan.none) {
-          <span class="t-kw">await</span> activateSubscription(plan);
-          onPurchaseSuccess?.call(plan);
+          <span class="t-kw">if</span> (_isVerifying) {
+            <span class="t-com">// ده رد جوجل على سؤال "إيه الاشتراك الشغال؟" مش عملية شراء جديدة</span>
+            _storeConfirmedPlans.add(plan);
+          } <span class="t-kw">else</span> {
+            <span class="t-kw">await</span> activateSubscription(plan);
+            onPurchaseSuccess?.call(plan);
+          }
         }
       }
 
@@ -616,13 +699,81 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
     }
   }
 
+  <span class="t-com">/// بيسأل جوجل عن الاشتراك الشغال فعلاً ويظبط حالة الجهاز عليه.</span>
+  <span class="t-com">/// بيرجع true لو الكلام مع جوجل نجح (فيه اشتراك أو مفيش)،</span>
+  <span class="t-com">/// و false لو مفيش نت أو المتجر مش متاح، وساعتها بنسيب الحالة زي ما هي.</span>
+  <span class="t-kw">static</span> <span class="t-kw">Future</span>&lt;<span class="t-kw">bool</span>&gt; syncWithStore() <span class="t-kw">async</span> {
+    <span class="t-kw">bool</span> available = <span class="t-kw">false</span>;
+    <span class="t-kw">try</span> {
+      available = <span class="t-kw">await</span> _iap.isAvailable();
+    } <span class="t-kw">catch</span> (_) {
+      available = <span class="t-kw">false</span>;
+    }
+    <span class="t-kw">if</span> (!available) <span class="t-kw">return</span> <span class="t-kw">false</span>;
+
+    _storeConfirmedPlans.clear();
+    _isVerifying = <span class="t-kw">true</span>;
+    <span class="t-kw">try</span> {
+      <span class="t-kw">await</span> _iap.restorePurchases();
+
+      <span class="t-com">// بنستنى رد جوجل شوية. لو فيه اشتراك شغال بيرد بسرعة.</span>
+      <span class="t-kw">final</span> deadline = <span class="t-kw">DateTime</span>.now().add(<span class="t-kw">const</span> <span class="t-kw">Duration</span>(seconds: <span class="t-num">8</span>));
+      <span class="t-kw">while</span> (_storeConfirmedPlans.isEmpty &amp;&amp;
+          <span class="t-kw">DateTime</span>.now().isBefore(deadline)) {
+        <span class="t-kw">await</span> <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt;.delayed(<span class="t-kw">const</span> <span class="t-kw">Duration</span>(milliseconds: <span class="t-num">300</span>));
+      }
+    } <span class="t-kw">catch</span> (e) {
+      debugPrint(<span class="t-str">'[Billing] فشل التحقق من المتجر: $e'</span>);
+      _isVerifying = <span class="t-kw">false</span>;
+      <span class="t-kw">return</span> <span class="t-kw">false</span>;
+    }
+    _isVerifying = <span class="t-kw">false</span>;
+
+    <span class="t-kw">final</span> prefs = <span class="t-kw">await</span> SharedPreferences.getInstance();
+
+    <span class="t-kw">if</span> (_storeConfirmedPlans.isNotEmpty) {
+      <span class="t-com">// جوجل أكد إن فيه اشتراك شغال</span>
+      <span class="t-kw">final</span> plan = _storeConfirmedPlans.first;
+      <span class="t-kw">final</span> storedPlan = prefs.getString(_planKey);
+      <span class="t-kw">final</span> expiryMillis = prefs.getInt(_expiryKey) ?? <span class="t-num">0</span>;
+      <span class="t-kw">final</span> stillValid = expiryMillis &gt; <span class="t-kw">DateTime</span>.now().millisecondsSinceEpoch;
+
+      <span class="t-kw">if</span> (storedPlan != plan.name || !stillValid) {
+        <span class="t-com">// التواريخ المحلية قديمة أو مش متسجلة: نجدده من جديد</span>
+        <span class="t-kw">await</span> activateSubscription(plan);
+      }
+      <span class="t-kw">return</span> <span class="t-kw">true</span>;
+    }
+
+    <span class="t-com">// جوجل رد ومفيش أي اشتراك شغال</span>
+    <span class="t-kw">await</span> cancelSubscription();
+    <span class="t-kw">return</span> <span class="t-kw">true</span>;
+  }
+
   <span class="t-kw">static</span> <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; cancelSubscription() <span class="t-kw">async</span> {
     <span class="t-kw">final</span> prefs = <span class="t-kw">await</span> SharedPreferences.getInstance();
     <span class="t-kw">await</span> prefs.remove(_planKey);
     <span class="t-kw">await</span> prefs.remove(_expiryKey);
+
+    <span class="t-com">// بنطفي isPremium في قاعدة البيانات كمان عشان الرئيسية ترجع تعرض المجاني</span>
+    <span class="t-kw">final</span> user = FirebaseAuth.instance.currentUser;
+    <span class="t-kw">if</span> (user != <span class="t-kw">null</span>) {
+      <span class="t-kw">try</span> {
+        <span class="t-kw">await</span> FirebaseFirestore.instance.collection(<span class="t-str">'users'</span>).doc(user.uid).<span class="t-kw">set</span>({
+          <span class="t-str">'isPremium'</span>: <span class="t-kw">false</span>,
+          <span class="t-str">'subscriptionPlan'</span>: SubscriptionPlan.none.name,
+          <span class="t-str">'subscriptionExpiry'</span>: <span class="t-num">0</span>,
+          <span class="t-str">'updatedAt'</span>: FieldValue.serverTimestamp(),
+        }, SetOptions(merge: <span class="t-kw">true</span>));
+      } <span class="t-kw">catch</span> (e) {
+        debugPrint(<span class="t-str">'[Billing] خطأ مسح الاشتراك: $e'</span>);
+      }
+    }
   }
-}
-</pre></div></div>
+}</pre></div></div>
+<div class="stepsbox"><h2>خطوات التركيب</h2><ol class="steps"><li>احفظ الملف مكانه: <span class="l">lib/services/subscription_service.dart</span></li><li>في <span class="l">main.dart</span> بعد <span class="l">SubscriptionService.initializeBilling()</span> ضيف السطر ده من غير <span class="l">await</span>:<br><span class="snip">SubscriptionService.syncWithStore();</span></li><li>اعمل rebuild وارفع.</li></ol></div>
+  </section>
+
 </main>
 <div class="toast" id="toast">تم نسخ الكود ✓</div>
 <footer><div class="wrap"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>© تطبيقاتي — كود WallHub</div></footer>
@@ -644,6 +795,6 @@ function wire(btnId,data){
     } else { no(); }
   });
 }
-wire("copy","import 'dart:async';\nimport 'package:flutter/foundation.dart';\nimport 'package:shared_preferences/shared_preferences.dart';\nimport 'package:firebase_auth/firebase_auth.dart';\nimport 'package:cloud_firestore/cloud_firestore.dart';\nimport 'package:in_app_purchase/in_app_purchase.dart';\n\nenum SubscriptionPlan {\n  none,\n  monthly,\n  quarterly,\n  semiAnnual,\n  annual,\n}\n\nextension SubscriptionPlanExtension on SubscriptionPlan {\n  String get productId {\n    switch (this) {\n      case SubscriptionPlan.monthly:\n        return 'wallhub_premium_monthly';\n      case SubscriptionPlan.quarterly:\n        return 'wallhub_premium_3months';\n      case SubscriptionPlan.semiAnnual:\n        return 'wallhub_premium_6months';\n      case SubscriptionPlan.annual:\n        return 'wallhub_premium_yearly';\n      case SubscriptionPlan.none:\n        return '';\n    }\n  }\n\n  String get displayName {\n    switch (this) {\n      case SubscriptionPlan.monthly:\n        return 'شهري';\n      case SubscriptionPlan.quarterly:\n        return '3 شهور';\n      case SubscriptionPlan.semiAnnual:\n        return '6 شهور';\n      case SubscriptionPlan.annual:\n        return 'سنوي';\n      case SubscriptionPlan.none:\n        return 'بدون اشتراك';\n    }\n  }\n\n  int get durationDays {\n    switch (this) {\n      case SubscriptionPlan.monthly:\n        return 30;\n      case SubscriptionPlan.quarterly:\n        return 90;\n      case SubscriptionPlan.semiAnnual:\n        return 180;\n      case SubscriptionPlan.annual:\n        return 365;\n      case SubscriptionPlan.none:\n        return 0;\n    }\n  }\n\n  double get price {\n    switch (this) {\n      case SubscriptionPlan.monthly:\n        return 2;\n      case SubscriptionPlan.quarterly:\n        return 5;\n      case SubscriptionPlan.semiAnnual:\n        return 8;\n      case SubscriptionPlan.annual:\n        return 15;\n      case SubscriptionPlan.none:\n        return 0;\n    }\n  }\n}\n\nclass SubscriptionService {\n  static const String _planKeyPrefix = 'subscription_plan';\n  static const String _expiryKeyPrefix = 'subscription_expiry';\n\n  static final InAppPurchase _iap = InAppPurchase.instance;\n  static StreamSubscription<List<PurchaseDetails>>? _purchaseSubscription;\n  static List<ProductDetails> availableProducts = [];\n\n  static Function(SubscriptionPlan)? onPurchaseSuccess;\n  static Function(String)? onPurchaseError;\n\n  static String get _uid {\n    final user = FirebaseAuth.instance.currentUser;\n    return user?.uid ?? 'guest';\n  }\n\n  static String get _planKey => '${_planKeyPrefix}_$_uid';\n  static String get _expiryKey => '${_expiryKeyPrefix}_$_uid';\n\n  static Future<void> initializeBilling() async {\n    final bool available = await _iap.isAvailable();\n    if (!available) return;\n\n    _purchaseSubscription?.cancel();\n    _purchaseSubscription = _iap.purchaseStream.listen(\n      _onPurchaseUpdated,\n      onDone: () => _purchaseSubscription?.cancel(),\n      onError: (error) {\n        onPurchaseError?.call(error.toString());\n      },\n    );\n\n    await loadProducts();\n  }\n\n  static Future<void> loadProducts() async {\n    const Set<String> ids = {\n      'wallhub_premium_monthly',\n      'wallhub_premium_3months',\n      'wallhub_premium_6months',\n      'wallhub_premium_yearly',\n    };\n\n    final ProductDetailsResponse response = await _iap.queryProductDetails(ids);\n    if (response.error == null) {\n      availableProducts = response.productDetails;\n    }\n  }\n\n  static String getFormattedPrice(SubscriptionPlan plan) {\n    try {\n      final product = availableProducts.firstWhere(\n        (p) => p.id == plan.productId,\n      );\n      return product.price;\n    } catch (_) {\n      return '\\$${plan.price.toStringAsFixed(0)}';\n    }\n  }\n\n  static Future<void> buySubscription(SubscriptionPlan plan) async {\n    if (plan == SubscriptionPlan.none) return;\n\n    if (availableProducts.isEmpty) {\n      await loadProducts();\n    }\n\n    ProductDetails? product;\n    try {\n      product = availableProducts.firstWhere((p) => p.id == plan.productId);\n    } catch (_) {\n      onPurchaseError?.call('الباقة غير متاحة حالياً في المتجر');\n      return;\n    }\n\n    final PurchaseParam purchaseParam = PurchaseParam(productDetails: product);\n    await _iap.buyNonConsumable(purchaseParam: purchaseParam);\n  }\n\n  static Future<void> restorePurchases() async {\n    await _iap.restorePurchases();\n  }\n\n  static Future<void> _onPurchaseUpdated(\n      List<PurchaseDetails> purchaseDetailsList) async {\n    for (final PurchaseDetails purchase in purchaseDetailsList) {\n      if (purchase.status == PurchaseStatus.error) {\n        onPurchaseError?.call(purchase.error?.message ?? 'فشلت عملية الدفع');\n      } else if (purchase.status == PurchaseStatus.purchased ||\n          purchase.status == PurchaseStatus.restored) {\n        final plan = _planFromProductId(purchase.productID);\n        if (plan != SubscriptionPlan.none) {\n          await activateSubscription(plan);\n          onPurchaseSuccess?.call(plan);\n        }\n      }\n\n      if (purchase.pendingCompletePurchase) {\n        await _iap.completePurchase(purchase);\n      }\n    }\n  }\n\n  static SubscriptionPlan _planFromProductId(String productId) {\n    switch (productId) {\n      case 'wallhub_premium_monthly':\n        return SubscriptionPlan.monthly;\n      case 'wallhub_premium_3months':\n        return SubscriptionPlan.quarterly;\n      case 'wallhub_premium_6months':\n        return SubscriptionPlan.semiAnnual;\n      case 'wallhub_premium_yearly':\n        return SubscriptionPlan.annual;\n      default:\n        return SubscriptionPlan.none;\n    }\n  }\n\n  static Future<bool> isPremium() async {\n    final plan = await getCurrentPlan();\n    return plan != SubscriptionPlan.none;\n  }\n\n  static Future<SubscriptionPlan> getCurrentPlan() async {\n    final prefs = await SharedPreferences.getInstance();\n    final planString = prefs.getString(_planKey);\n    if (planString == null) return SubscriptionPlan.none;\n\n    // ✅ تنظيف أي أثر للباقة الدائمة القديمة المحفوظة على الجهاز\n    if (planString == 'lifetime') {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    final plan = SubscriptionPlan.values.firstWhere(\n      (p) => p.name == planString,\n      orElse: () => SubscriptionPlan.none,\n    );\n    if (plan == SubscriptionPlan.none) {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    final expiryMillis = prefs.getInt(_expiryKey) ?? 0;\n    if (expiryMillis > 0 &&\n        DateTime.now().millisecondsSinceEpoch > expiryMillis) {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    return plan;\n  }\n\n  static Future<int> daysRemaining() async {\n    final plan = await getCurrentPlan();\n    if (plan == SubscriptionPlan.none) return 0;\n\n    final prefs = await SharedPreferences.getInstance();\n    final expiryMillis = prefs.getInt(_expiryKey) ?? 0;\n    if (expiryMillis == 0) return 0;\n\n    final remaining = expiryMillis - DateTime.now().millisecondsSinceEpoch;\n    if (remaining <= 0) return 0;\n    return (remaining / (1000 * 60 * 60 * 24)).ceil();\n  }\n\n  static Future<String> expiryDateString() async {\n    final plan = await getCurrentPlan();\n    if (plan == SubscriptionPlan.none) return '—';\n\n    final prefs = await SharedPreferences.getInstance();\n    final expiryMillis = prefs.getInt(_expiryKey) ?? 0;\n    if (expiryMillis == 0) return '—';\n\n    final date = DateTime.fromMillisecondsSinceEpoch(expiryMillis);\n    return '${date.year}/${date.month.toString().padLeft(2, '0')}/${date.day.toString().padLeft(2, '0')}';\n  }\n\n  static Future<void> activateSubscription(SubscriptionPlan plan) async {\n    if (plan == SubscriptionPlan.none) return;\n\n    final prefs = await SharedPreferences.getInstance();\n    final expiry = DateTime.now().add(Duration(days: plan.durationDays));\n\n    await prefs.setString(_planKey, plan.name);\n    await prefs.setInt(_expiryKey, expiry.millisecondsSinceEpoch);\n\n    final user = FirebaseAuth.instance.currentUser;\n    if (user != null) {\n      try {\n        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({\n          'isPremium': true,\n          'subscriptionPlan': plan.name,\n          'subscriptionExpiry': expiry.millisecondsSinceEpoch,\n          'updatedAt': FieldValue.serverTimestamp(),\n        }, SetOptions(merge: true));\n      } catch (e) {\n        debugPrint('[Billing] خطأ حفظ الاشتراك: $e');\n      }\n    }\n  }\n\n  static Future<void> cancelSubscription() async {\n    final prefs = await SharedPreferences.getInstance();\n    await prefs.remove(_planKey);\n    await prefs.remove(_expiryKey);\n  }\n}\n");
+wire("copy","import 'dart:async';\nimport 'package:flutter/foundation.dart';\nimport 'package:shared_preferences/shared_preferences.dart';\nimport 'package:firebase_auth/firebase_auth.dart';\nimport 'package:cloud_firestore/cloud_firestore.dart';\nimport 'package:in_app_purchase/in_app_purchase.dart';\n\nenum SubscriptionPlan {\n  none,\n  monthly,\n  quarterly,\n  semiAnnual,\n  annual,\n}\n\nextension SubscriptionPlanExtension on SubscriptionPlan {\n  String get productId {\n    switch (this) {\n      case SubscriptionPlan.monthly:\n        return 'wallhub_premium_monthly';\n      case SubscriptionPlan.quarterly:\n        return 'wallhub_premium_3months';\n      case SubscriptionPlan.semiAnnual:\n        return 'wallhub_premium_6months';\n      case SubscriptionPlan.annual:\n        return 'wallhub_premium_yearly';\n      case SubscriptionPlan.none:\n        return '';\n    }\n  }\n\n  String get displayName {\n    switch (this) {\n      case SubscriptionPlan.monthly:\n        return 'شهري';\n      case SubscriptionPlan.quarterly:\n        return '3 شهور';\n      case SubscriptionPlan.semiAnnual:\n        return '6 شهور';\n      case SubscriptionPlan.annual:\n        return 'سنوي';\n      case SubscriptionPlan.none:\n        return 'بدون اشتراك';\n    }\n  }\n\n  int get durationDays {\n    switch (this) {\n      case SubscriptionPlan.monthly:\n        return 30;\n      case SubscriptionPlan.quarterly:\n        return 90;\n      case SubscriptionPlan.semiAnnual:\n        return 180;\n      case SubscriptionPlan.annual:\n        return 365;\n      case SubscriptionPlan.none:\n        return 0;\n    }\n  }\n\n  double get price {\n    switch (this) {\n      case SubscriptionPlan.monthly:\n        return 2;\n      case SubscriptionPlan.quarterly:\n        return 5;\n      case SubscriptionPlan.semiAnnual:\n        return 8;\n      case SubscriptionPlan.annual:\n        return 15;\n      case SubscriptionPlan.none:\n        return 0;\n    }\n  }\n}\n\nclass SubscriptionService {\n  static const String _planKeyPrefix = 'subscription_plan';\n  static const String _expiryKeyPrefix = 'subscription_expiry';\n\n  static final InAppPurchase _iap = InAppPurchase.instance;\n  static StreamSubscription<List<PurchaseDetails>>? _purchaseSubscription;\n  static List<ProductDetails> availableProducts = [];\n\n  static Function(SubscriptionPlan)? onPurchaseSuccess;\n  static Function(String)? onPurchaseError;\n\n  // ⬇️ حالة التحقق من جوجل: بنسأل المتجر عن الاشتراك الشغال بدل ما نثق في الجهاز\n  static bool _isVerifying = false;\n  static final Set<SubscriptionPlan> _storeConfirmedPlans = <SubscriptionPlan>{};\n\n  static String get _uid {\n    final user = FirebaseAuth.instance.currentUser;\n    return user?.uid ?? 'guest';\n  }\n\n  static String get _planKey => '${_planKeyPrefix}_$_uid';\n  static String get _expiryKey => '${_expiryKeyPrefix}_$_uid';\n\n  static Future<void> initializeBilling() async {\n    final bool available = await _iap.isAvailable();\n    if (!available) return;\n\n    _purchaseSubscription?.cancel();\n    _purchaseSubscription = _iap.purchaseStream.listen(\n      _onPurchaseUpdated,\n      onDone: () => _purchaseSubscription?.cancel(),\n      onError: (error) {\n        onPurchaseError?.call(error.toString());\n      },\n    );\n\n    await loadProducts();\n  }\n\n  static Future<void> loadProducts() async {\n    const Set<String> ids = {\n      'wallhub_premium_monthly',\n      'wallhub_premium_3months',\n      'wallhub_premium_6months',\n      'wallhub_premium_yearly',\n    };\n\n    final ProductDetailsResponse response = await _iap.queryProductDetails(ids);\n    if (response.error == null) {\n      availableProducts = response.productDetails;\n    }\n  }\n\n  static String getFormattedPrice(SubscriptionPlan plan) {\n    try {\n      final product = availableProducts.firstWhere(\n        (p) => p.id == plan.productId,\n      );\n      return product.price;\n    } catch (_) {\n      return '\\$${plan.price.toStringAsFixed(0)}';\n    }\n  }\n\n  static Future<void> buySubscription(SubscriptionPlan plan) async {\n    if (plan == SubscriptionPlan.none) return;\n\n    if (availableProducts.isEmpty) {\n      await loadProducts();\n    }\n\n    ProductDetails? product;\n    try {\n      product = availableProducts.firstWhere((p) => p.id == plan.productId);\n    } catch (_) {\n      onPurchaseError?.call('الباقة غير متاحة حالياً في المتجر');\n      return;\n    }\n\n    final PurchaseParam purchaseParam = PurchaseParam(productDetails: product);\n    await _iap.buyNonConsumable(purchaseParam: purchaseParam);\n  }\n\n  static Future<void> restorePurchases() async {\n    await _iap.restorePurchases();\n  }\n\n  static Future<void> _onPurchaseUpdated(\n      List<PurchaseDetails> purchaseDetailsList) async {\n    for (final PurchaseDetails purchase in purchaseDetailsList) {\n      if (purchase.status == PurchaseStatus.error) {\n        onPurchaseError?.call(purchase.error?.message ?? 'فشلت عملية الدفع');\n      } else if (purchase.status == PurchaseStatus.purchased ||\n          purchase.status == PurchaseStatus.restored) {\n        final plan = _planFromProductId(purchase.productID);\n        if (plan != SubscriptionPlan.none) {\n          if (_isVerifying) {\n            // ده رد جوجل على سؤال \"إيه الاشتراك الشغال؟\" مش عملية شراء جديدة\n            _storeConfirmedPlans.add(plan);\n          } else {\n            await activateSubscription(plan);\n            onPurchaseSuccess?.call(plan);\n          }\n        }\n      }\n\n      if (purchase.pendingCompletePurchase) {\n        await _iap.completePurchase(purchase);\n      }\n    }\n  }\n\n  static SubscriptionPlan _planFromProductId(String productId) {\n    switch (productId) {\n      case 'wallhub_premium_monthly':\n        return SubscriptionPlan.monthly;\n      case 'wallhub_premium_3months':\n        return SubscriptionPlan.quarterly;\n      case 'wallhub_premium_6months':\n        return SubscriptionPlan.semiAnnual;\n      case 'wallhub_premium_yearly':\n        return SubscriptionPlan.annual;\n      default:\n        return SubscriptionPlan.none;\n    }\n  }\n\n  static Future<bool> isPremium() async {\n    final plan = await getCurrentPlan();\n    return plan != SubscriptionPlan.none;\n  }\n\n  static Future<SubscriptionPlan> getCurrentPlan() async {\n    final prefs = await SharedPreferences.getInstance();\n    final planString = prefs.getString(_planKey);\n    if (planString == null) return SubscriptionPlan.none;\n\n    // ✅ تنظيف أي أثر للباقة الدائمة القديمة المحفوظة على الجهاز\n    if (planString == 'lifetime') {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    final plan = SubscriptionPlan.values.firstWhere(\n      (p) => p.name == planString,\n      orElse: () => SubscriptionPlan.none,\n    );\n    if (plan == SubscriptionPlan.none) {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    final expiryMillis = prefs.getInt(_expiryKey) ?? 0;\n    if (expiryMillis > 0 &&\n        DateTime.now().millisecondsSinceEpoch > expiryMillis) {\n      await prefs.remove(_planKey);\n      await prefs.remove(_expiryKey);\n      return SubscriptionPlan.none;\n    }\n\n    return plan;\n  }\n\n  static Future<int> daysRemaining() async {\n    final plan = await getCurrentPlan();\n    if (plan == SubscriptionPlan.none) return 0;\n\n    final prefs = await SharedPreferences.getInstance();\n    final expiryMillis = prefs.getInt(_expiryKey) ?? 0;\n    if (expiryMillis == 0) return 0;\n\n    final remaining = expiryMillis - DateTime.now().millisecondsSinceEpoch;\n    if (remaining <= 0) return 0;\n    return (remaining / (1000 * 60 * 60 * 24)).ceil();\n  }\n\n  static Future<String> expiryDateString() async {\n    final plan = await getCurrentPlan();\n    if (plan == SubscriptionPlan.none) return '—';\n\n    final prefs = await SharedPreferences.getInstance();\n    final expiryMillis = prefs.getInt(_expiryKey) ?? 0;\n    if (expiryMillis == 0) return '—';\n\n    final date = DateTime.fromMillisecondsSinceEpoch(expiryMillis);\n    return '${date.year}/${date.month.toString().padLeft(2, '0')}/${date.day.toString().padLeft(2, '0')}';\n  }\n\n  static Future<void> activateSubscription(SubscriptionPlan plan) async {\n    if (plan == SubscriptionPlan.none) return;\n\n    final prefs = await SharedPreferences.getInstance();\n    final expiry = DateTime.now().add(Duration(days: plan.durationDays));\n\n    await prefs.setString(_planKey, plan.name);\n    await prefs.setInt(_expiryKey, expiry.millisecondsSinceEpoch);\n\n    final user = FirebaseAuth.instance.currentUser;\n    if (user != null) {\n      try {\n        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({\n          'isPremium': true,\n          'subscriptionPlan': plan.name,\n          'subscriptionExpiry': expiry.millisecondsSinceEpoch,\n          'updatedAt': FieldValue.serverTimestamp(),\n        }, SetOptions(merge: true));\n      } catch (e) {\n        debugPrint('[Billing] خطأ حفظ الاشتراك: $e');\n      }\n    }\n  }\n\n  /// بيسأل جوجل عن الاشتراك الشغال فعلاً ويظبط حالة الجهاز عليه.\n  /// بيرجع true لو الكلام مع جوجل نجح (فيه اشتراك أو مفيش)،\n  /// و false لو مفيش نت أو المتجر مش متاح، وساعتها بنسيب الحالة زي ما هي.\n  static Future<bool> syncWithStore() async {\n    bool available = false;\n    try {\n      available = await _iap.isAvailable();\n    } catch (_) {\n      available = false;\n    }\n    if (!available) return false;\n\n    _storeConfirmedPlans.clear();\n    _isVerifying = true;\n    try {\n      await _iap.restorePurchases();\n\n      // بنستنى رد جوجل شوية. لو فيه اشتراك شغال بيرد بسرعة.\n      final deadline = DateTime.now().add(const Duration(seconds: 8));\n      while (_storeConfirmedPlans.isEmpty &&\n          DateTime.now().isBefore(deadline)) {\n        await Future<void>.delayed(const Duration(milliseconds: 300));\n      }\n    } catch (e) {\n      debugPrint('[Billing] فشل التحقق من المتجر: $e');\n      _isVerifying = false;\n      return false;\n    }\n    _isVerifying = false;\n\n    final prefs = await SharedPreferences.getInstance();\n\n    if (_storeConfirmedPlans.isNotEmpty) {\n      // جوجل أكد إن فيه اشتراك شغال\n      final plan = _storeConfirmedPlans.first;\n      final storedPlan = prefs.getString(_planKey);\n      final expiryMillis = prefs.getInt(_expiryKey) ?? 0;\n      final stillValid = expiryMillis > DateTime.now().millisecondsSinceEpoch;\n\n      if (storedPlan != plan.name || !stillValid) {\n        // التواريخ المحلية قديمة أو مش متسجلة: نجدده من جديد\n        await activateSubscription(plan);\n      }\n      return true;\n    }\n\n    // جوجل رد ومفيش أي اشتراك شغال\n    await cancelSubscription();\n    return true;\n  }\n\n  static Future<void> cancelSubscription() async {\n    final prefs = await SharedPreferences.getInstance();\n    await prefs.remove(_planKey);\n    await prefs.remove(_expiryKey);\n\n    // بنطفي isPremium في قاعدة البيانات كمان عشان الرئيسية ترجع تعرض المجاني\n    final user = FirebaseAuth.instance.currentUser;\n    if (user != null) {\n      try {\n        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({\n          'isPremium': false,\n          'subscriptionPlan': SubscriptionPlan.none.name,\n          'subscriptionExpiry': 0,\n          'updatedAt': FieldValue.serverTimestamp(),\n        }, SetOptions(merge: true));\n      } catch (e) {\n        debugPrint('[Billing] خطأ مسح الاشتراك: $e');\n      }\n    }\n  }\n}");
 </script>
 </body></html>
