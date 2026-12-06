@@ -43,7 +43,7 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
   <section class="hero">
     <h1>تحديث قياس — 12 كارت + الحاسبات</h1>
-    <p class="place">تحديث كامل لتطبيق قياس: الشاشة الرئيسية بـ12 كارت، وثلاث حاسبات شغالة (العمر، النسبة والخصم، BMI) + ملفات الموارد.</p>
+    <p class="place">تحديث كامل لتطبيق قياس: الشاشة الرئيسية بـ12 كارت، والحاسبات السبعة شغالة (العمر، النسبة، BMI، فرق التواريخ، العملات، الذهب، المقاسات) + ملفات الموارد.</p>
 <div class="hint">22 ملف: ملفين معدّلين (HomeScreen.kt و QiyasNavHost.kt) و20 ملف جديد. الترتيب: المعدّلين الأول وبعدهم الجديدة (كوتلن ثم ملفات الموارد). كل ملف مكتوب فوقه مساره من جذر المشروع، وليه زرار نسخ لوحده.</div>
 <div class="stepsbox"><h2>خطوات التركيب</h2><div class="md"><h2 class="mdh">تحديث قياس: الحاسبات السبعة + الشاشة الرئيسية</h2>
 <p class="mdp">مفيش مكتبة جديدة، ومفيش تعديل في الـmanifest. الحاسبات كلها أوفلاين ما عدا أسعار العملات (بنت واختيارية).</p>
@@ -78,7 +78,7 @@ composable(CalculatorKind.SIZES.route) { SizesCalculatorScreen(onBack = { navCon
 <ul class="mdlist">
 <li>كل الحاسبات السبعة بقت isReady = true، فمفيش &quot;قريبًا&quot; في الشاشة الرئيسية. HomeScreen مش محتاج أي تعديل تاني.
 </li>
-<li>إعلان البانر: composable اسمه CalculatorAdBanner() في CalculatorUi.kt، جسمه فاضي، ومتنادى آخر كل شاشة من السبعة. البانر الحقيقي بيتحط جواه بس.
+<li>إعلان البانر: AdBanner() في CalculatorUi.kt جوه CalculatorScaffold كـbottomBar، فبيظهر في كل شاشات الحاسبات من مكان واحد. الـplaceholder القديم اتشال من الشاشات.
 </li>
 <li>أسعار العملات: بتتجاب من open.er-api.com (مجاني، من غير API key) وبتتحفظ على الجهاز. محتاجة صلاحية INTERNET، وهي أصلاً موجودة في المشروع بسبب الإعلانات. لو النت قطع، الشاشة بتشتغل بآخر سعر محفوظ، وفيه خانة سعر يدوي.
 </li>
