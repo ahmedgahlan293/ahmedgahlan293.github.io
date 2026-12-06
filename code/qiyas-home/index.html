@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeScreen.kt — قياس | كود قياس | تطبيقاتي</title>
+<meta name="description" content="كود Dart جاهز للنسخ بضغطة واحدة: HomeScreen.kt — قياس | كود قياس">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/qiyas-home/">
+<meta property="og:title" content="HomeScreen.kt — قياس | كود قياس"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/qiyas-home/"><meta name="theme-color" content="#0a1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16233d}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;font-size:19px}.brand b{color:#22d3ee}
+.nav a{margin-inline-start:14px;font-size:14px;color:#9fb2d0}.nav a:hover{color:#22d3ee}
+.crumbs{font-size:13px;color:#7b8dab;padding:14px 0 0}.crumbs a:hover{color:#22d3ee}
+.hero{padding:10px 0 6px}
+h1{font-size:clamp(20px,3.4vw,28px);margin:6px 0 8px;line-height:1.35}
+h1 code{font-size:.85em}
+h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
+.place{color:#c8d6ef;background:#101a2e;border:1px solid #1d2c4a;border-radius:12px;padding:11px 14px;font-size:14.5px;margin:0 0 14px}
+.place span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee;direction:ltr;unicode-bidi:isolate}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.copy{flex:1 1 240px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5);cursor:pointer;padding:14px 20px}
+.copy:active{transform:scale(.99)}
+.copy.done{background:#12b981;color:#04140d}
+.copy.small{min-height:48px;font-size:15px;flex:0 1 240px}
+.hint{font-size:13px;color:#7b8dab;margin:0}
+.codebox{direction:ltr;border:1px solid #16233d;border-radius:14px;background:#070d19;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;margin:0 0 12px}
+.codeinner{display:flex;min-width:max-content;direction:ltr}
+.gutter,.code{margin:0;padding:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;white-space:pre;tab-size:2}
+.gutter{position:sticky;left:0;background:#070d19;border-inline-end:1px solid #16233d;color:#4b5f80;text-align:right;padding-inline:12px;user-select:none;-webkit-user-select:none}
+.code{padding-inline:14px 20px;color:#d7e3f7;direction:ltr;unicode-bidi:isolate}
+.t-kw{color:#22d3ee}.t-str{color:#a7f3d0}.t-com{color:#64748b;font-style:italic}.t-num{color:#f0abfc}.t-typ{color:#93c5fd}
+footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}</style><style>.warnbox{margin:0 0 14px;padding:12px 16px;border:1px solid #b45309;border-radius:12px;background:#2a1a06;color:#fde68a;font-size:14.5px;line-height:1.9}.warnbox b{color:#fbbf24}.stepsbox{margin:22px 0 0;padding:16px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#101a2e}.stepsbox h2{margin:0 0 10px;font-size:17px;color:#22d3ee}.steps{margin:0;padding-inline-start:22px;color:#c8d6ef;font-size:14.5px;line-height:2}.steps li{margin:0 0 6px}.notebox{margin:14px 0 0;padding:14px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#0d1626}.notebox h3{margin:0 0 6px;font-size:15px;color:#22d3ee}.notebox p{margin:0;color:#c8d6ef;font-size:14px;line-height:1.9}.l,.snip{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#a7f3d0}.steps b{color:#e8eefc}</style></head><body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">ت<b>طبيقاتي</b></div>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <section class="hero">
+    <h1><span dir="ltr">HomeScreen.kt</span> — قياس</h1>
+    <p class="place">الشاشة الرئيسية في تطبيق قياس (Jetpack Compose) — انسخ الملف كله والصقه بدل الملف عندك.</p>
+<p class="place"><span dir="ltr">app/src/main/java/com/ahmed/qiyas/ui/home/HomeScreen.kt</span> — 222 سطر</p>
+<div class="warnbox"><b>تنبيه:</b> الملف ده بيستبدل الشاشة الرئيسية في قياس. غيّر سطر <span class="l">strings.xml</span> كمان (تحت).</div>
+<div class="copybar"><button class="copy" id="copy" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222</pre><pre class="code" id="code1"><span class="t-kw">package</span> com.ahmed.qiyas.ui.home
+
+<span class="t-kw">import</span> androidx.compose.foundation.interaction.MutableInteractionSource
+<span class="t-kw">import</span> androidx.compose.foundation.interaction.collectIsPressedAsState
+<span class="t-kw">import</span> androidx.compose.foundation.layout.Arrangement
+<span class="t-kw">import</span> androidx.compose.foundation.layout.Column
+<span class="t-kw">import</span> androidx.compose.foundation.layout.PaddingValues
+<span class="t-kw">import</span> androidx.compose.foundation.layout.Row
+<span class="t-kw">import</span> androidx.compose.foundation.layout.consumeWindowInsets
+<span class="t-kw">import</span> androidx.compose.foundation.layout.fillMaxWidth
+<span class="t-kw">import</span> androidx.compose.foundation.layout.heightIn
+<span class="t-kw">import</span> androidx.compose.foundation.layout.imePadding
+<span class="t-kw">import</span> androidx.compose.foundation.layout.padding
+<span class="t-kw">import</span> androidx.compose.foundation.layout.size
+<span class="t-kw">import</span> androidx.compose.foundation.lazy.LazyColumn
+<span class="t-kw">import</span> androidx.compose.foundation.lazy.items
+<span class="t-kw">import</span> androidx.compose.material.icons.Icons
+<span class="t-kw">import</span> androidx.compose.material.icons.filled.Clear
+<span class="t-kw">import</span> androidx.compose.material.icons.filled.Favorite
+<span class="t-kw">import</span> androidx.compose.material.icons.filled.Search
+<span class="t-kw">import</span> androidx.compose.material.icons.filled.Settings
+<span class="t-kw">import</span> androidx.compose.material3.ExperimentalMaterial3Api
+<span class="t-kw">import</span> androidx.compose.material3.Icon
+<span class="t-kw">import</span> androidx.compose.material3.IconButton
+<span class="t-kw">import</span> androidx.compose.material3.MaterialTheme
+<span class="t-kw">import</span> androidx.compose.material3.OutlinedTextField
+<span class="t-kw">import</span> androidx.compose.material3.Scaffold
+<span class="t-kw">import</span> androidx.compose.material3.Text
+<span class="t-kw">import</span> androidx.compose.material3.TopAppBar
+<span class="t-kw">import</span> androidx.compose.runtime.Composable
+<span class="t-kw">import</span> androidx.compose.runtime.getValue
+<span class="t-kw">import</span> androidx.compose.runtime.remember
+<span class="t-kw">import</span> androidx.compose.ui.Alignment
+<span class="t-kw">import</span> androidx.compose.ui.Modifier
+<span class="t-kw">import</span> androidx.compose.ui.graphics.Color
+<span class="t-kw">import</span> androidx.compose.ui.platform.LocalConfiguration
+<span class="t-kw">import</span> androidx.compose.ui.platform.LocalContext
+<span class="t-kw">import</span> androidx.compose.ui.res.painterResource
+<span class="t-kw">import</span> androidx.compose.ui.res.stringResource
+<span class="t-kw">import</span> androidx.compose.ui.unit.dp
+<span class="t-kw">import</span> androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+<span class="t-kw">import</span> androidx.lifecycle.compose.collectAsStateWithLifecycle
+<span class="t-kw">import</span> com.ahmed.qiyas.R
+<span class="t-kw">import</span> com.ahmed.qiyas.domain.Dimension
+<span class="t-kw">import</span> com.ahmed.qiyas.domain.SearchNormalizer
+<span class="t-kw">import</span> com.ahmed.qiyas.domain.UnitDef
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.components.LtrContent
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.components.QiyasCard
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.iconRes
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.labelRes
+
+<span class="t-com">/** لون القلب الأحمر في شريط العنوان */</span>
+<span class="t-kw">private</span> <span class="t-kw">val</span> FavoriteRed = Color(<span class="t-num">0xFFE53935</span>)
+
+@OptIn(ExperimentalMaterial3Api::<span class="t-kw">class</span>)
+@Composable
+<span class="t-kw">fun</span> HomeScreen(
+    onOpenCategory: (Dimension) -&gt; Unit,
+    onOpenUnit: (UnitDef) -&gt; Unit,
+    onOpenLibrary: () -&gt; Unit,
+    onOpenSettings: () -&gt; Unit,
+    viewModel: HomeViewModel = hiltViewModel()
+) {
+    <span class="t-kw">val</span> query <span class="t-kw">by</span> viewModel.query.collectAsStateWithLifecycle()
+    <span class="t-kw">val</span> context = LocalContext.current
+    <span class="t-kw">val</span> configuration = LocalConfiguration.current
+    <span class="t-kw">val</span> index = remember(configuration) { SearchIndex.build(context) }
+    <span class="t-kw">val</span> isSearching = query.isNotBlank()
+
+    <span class="t-kw">val</span> categoryResults = remember(query, index) {
+        index.categories.filter { SearchNormalizer.matches(query, <span class="t-kw">it</span>.name) }
+    }
+    <span class="t-kw">val</span> unitResults = remember(query, index) {
+        index.units.filter { SearchNormalizer.matches(query, <span class="t-kw">it</span>.name, <span class="t-kw">it</span>.unit.symbol) }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    <span class="t-com">// في RTL أول عنصر بيقعد على اليمين، فترتيبهم هنا: القلب جوه والترس على أقصى الشمال</span>
+                    IconButton(onClick = onOpenLibrary) {
+                        Icon(
+                            imageVector = Icons.Filled.Favorite,
+                            contentDescription = stringResource(R.string.home_library),
+                            tint = FavoriteRed
+                        )
+                    }
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(
+                            imageVector = Icons.Filled.Settings,
+                            contentDescription = stringResource(R.string.home_settings)
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding -&gt;
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .consumeWindowInsets(padding)
+                .imePadding()
+        ) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = viewModel::onQueryChange,
+                singleLine = <span class="t-kw">true</span>,
+                label = { Text(stringResource(R.string.home_search_hint)) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = <span class="t-kw">null</span>) },
+                trailingIcon = {
+                    <span class="t-kw">if</span> (query.isNotEmpty()) {
+                        IconButton(onClick = { viewModel.onQueryChange(<span class="t-str">""</span>) }) {
+                            Icon(
+                                Icons.Default.Clear,
+                                contentDescription = stringResource(R.string.home_search_clear_cd)
+                            )
+                        }
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = <span class="t-num">16.d</span>p, vertical = <span class="t-num">8.d</span>p)
+            )
+
+            LazyColumn(
+                contentPadding = PaddingValues(<span class="t-num">16.d</span>p),
+                verticalArrangement = Arrangement.spacedBy(<span class="t-num">12.d</span>p)
+            ) {
+                <span class="t-kw">if</span> (!isSearching) {
+                    items(Dimension.entries, key = { <span class="t-kw">it</span>.id }) { dimension -&gt;
+                        CategoryCard(
+                            dimension = dimension,
+                            name = stringResource(dimension.labelRes()),
+                            onClick = { onOpenCategory(dimension) }
+                        )
+                    }
+                } <span class="t-kw">else</span> {
+                    <span class="t-kw">if</span> (categoryResults.isEmpty() &amp;&amp; unitResults.isEmpty()) {
+                        item(key = <span class="t-str">"no_results"</span>) {
+                            Text(
+                                text = stringResource(R.string.home_no_results),
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
+                    }
+                    items(categoryResults, key = { <span class="t-str">"c_"</span> + <span class="t-kw">it</span>.dimension.id }) { entry -&gt;
+                        CategoryCard(
+                            dimension = entry.dimension,
+                            name = entry.name,
+                            onClick = { onOpenCategory(entry.dimension) }
+                        )
+                    }
+                    items(unitResults, key = { <span class="t-str">"u_"</span> + <span class="t-kw">it</span>.unit.id }) { entry -&gt;
+                        UnitResultCard(entry = entry, onClick = { onOpenUnit(entry.unit) })
+                    }
+                }
+            }
+        }
+    }
+}
+
+<span class="t-com">/** أيقونة الفئة بلون primary، وتبقى في جهة البداية: يمين الاسم في RTL ويساره في LTR. */</span>
+@Composable
+<span class="t-kw">private</span> <span class="t-kw">fun</span> CategoryCard(dimension: Dimension, name: String, onClick: () -&gt; Unit) {
+    <span class="t-kw">val</span> interactionSource = remember { MutableInteractionSource() }
+    <span class="t-kw">val</span> pressed <span class="t-kw">by</span> interactionSource.collectIsPressedAsState()
+    <span class="t-kw">val</span> iconTint = <span class="t-kw">if</span> (pressed) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } <span class="t-kw">else</span> {
+        MaterialTheme.colorScheme.primary
+    }
+
+    QiyasCard(
+        onClick = onClick,
+        interactionSource = interactionSource,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = <span class="t-num">64.d</span>p)
+                .padding(horizontal = <span class="t-num">20.d</span>p, vertical = <span class="t-num">16.d</span>p),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(<span class="t-num">16.d</span>p)
+        ) {
+            Icon(
+                painter = painterResource(dimension.iconRes()),
+                contentDescription = <span class="t-kw">null</span>,
+                tint = iconTint,
+                modifier = Modifier.size(<span class="t-num">28.d</span>p)
+            )
+            Text(
+                text = name,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(<span class="t-num">1f</span>)
+            )
+        }
+    }
+}
+
+@Composable
+<span class="t-kw">private</span> <span class="t-kw">fun</span> UnitResultCard(entry: SearchIndex.UnitEntry, onClick: () -&gt; Unit) {
+    QiyasCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = <span class="t-num">64.d</span>p)
+                .padding(<span class="t-num">16.d</span>p),
+            verticalArrangement = Arrangement.spacedBy(<span class="t-num">4.d</span>p)
+        ) {
+            Text(text = entry.name, style = MaterialTheme.typography.titleMedium)
+            Text(text = entry.categoryName, style = MaterialTheme.typography.bodyMedium)
+            entry.unit.symbol?.let { symbol -&gt;
+                LtrContent {
+                    Text(text = symbol, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}</pre></div></div>
+<div class="stepsbox"><h2>خطوات التركيب</h2><ol class="steps"><li>حط الملف مكانه: <span class="l">app/src/main/java/com/ahmed/qiyas/ui/home/HomeScreen.kt</span></li><li>في <span class="l">app/src/main/res/values/strings.xml</span> غيّر قيمة <span class="l">home_search_hint</span> لـ: <b>ابحث عن فئة أو وحدة</b></li><li>اعمل rebuild وارفع.</li></ol></div>
+<div class="notebox"><h3>أيقونة المساحة</h3><p>أيقونة قسم المساحة لسه محتاجة تتغير — ابعت اسم الـ<span class="l">drawable</span> أو محتوى <span class="l">ic_area.xml</span> وأنا أعدلها.</p></div>
+  </section>
+
+</main>
+<div class="toast" id="toast">تم نسخ الكود ✓</div>
+<footer><div class="wrap"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://t.me/tatbiqati_app" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></div>© تطبيقاتي — كود WallHub</div></footer>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function legacyCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(ta.setSelectionRange){ta.setSelectionRange(0,text.length);}var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);return ok;}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
+function wire(btnId,data){
+  var btn=document.getElementById(btnId); if(!btn) return;
+  var label=btn.getAttribute('data-label');
+  function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
+  btn.addEventListener('click',function(){
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
+  });
+}
+wire("copy","package com.ahmed.qiyas.ui.home\n\nimport androidx.compose.foundation.interaction.MutableInteractionSource\nimport androidx.compose.foundation.interaction.collectIsPressedAsState\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.PaddingValues\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.consumeWindowInsets\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.heightIn\nimport androidx.compose.foundation.layout.imePadding\nimport androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.lazy.LazyColumn\nimport androidx.compose.foundation.lazy.items\nimport androidx.compose.material.icons.Icons\nimport androidx.compose.material.icons.filled.Clear\nimport androidx.compose.material.icons.filled.Favorite\nimport androidx.compose.material.icons.filled.Search\nimport androidx.compose.material.icons.filled.Settings\nimport androidx.compose.material3.ExperimentalMaterial3Api\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\nimport androidx.compose.material3.Scaffold\nimport androidx.compose.material3.Text\nimport androidx.compose.material3.TopAppBar\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.getValue\nimport androidx.compose.runtime.remember\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.platform.LocalConfiguration\nimport androidx.compose.ui.platform.LocalContext\nimport androidx.compose.ui.res.painterResource\nimport androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.unit.dp\nimport androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel\nimport androidx.lifecycle.compose.collectAsStateWithLifecycle\nimport com.ahmed.qiyas.R\nimport com.ahmed.qiyas.domain.Dimension\nimport com.ahmed.qiyas.domain.SearchNormalizer\nimport com.ahmed.qiyas.domain.UnitDef\nimport com.ahmed.qiyas.ui.components.LtrContent\nimport com.ahmed.qiyas.ui.components.QiyasCard\nimport com.ahmed.qiyas.ui.iconRes\nimport com.ahmed.qiyas.ui.labelRes\n\n/** لون القلب الأحمر في شريط العنوان */\nprivate val FavoriteRed = Color(0xFFE53935)\n\n@OptIn(ExperimentalMaterial3Api::class)\n@Composable\nfun HomeScreen(\n    onOpenCategory: (Dimension) -> Unit,\n    onOpenUnit: (UnitDef) -> Unit,\n    onOpenLibrary: () -> Unit,\n    onOpenSettings: () -> Unit,\n    viewModel: HomeViewModel = hiltViewModel()\n) {\n    val query by viewModel.query.collectAsStateWithLifecycle()\n    val context = LocalContext.current\n    val configuration = LocalConfiguration.current\n    val index = remember(configuration) { SearchIndex.build(context) }\n    val isSearching = query.isNotBlank()\n\n    val categoryResults = remember(query, index) {\n        index.categories.filter { SearchNormalizer.matches(query, it.name) }\n    }\n    val unitResults = remember(query, index) {\n        index.units.filter { SearchNormalizer.matches(query, it.name, it.unit.symbol) }\n    }\n\n    Scaffold(\n        topBar = {\n            TopAppBar(\n                title = { Text(stringResource(R.string.app_name)) },\n                actions = {\n                    // في RTL أول عنصر بيقعد على اليمين، فترتيبهم هنا: القلب جوه والترس على أقصى الشمال\n                    IconButton(onClick = onOpenLibrary) {\n                        Icon(\n                            imageVector = Icons.Filled.Favorite,\n                            contentDescription = stringResource(R.string.home_library),\n                            tint = FavoriteRed\n                        )\n                    }\n                    IconButton(onClick = onOpenSettings) {\n                        Icon(\n                            imageVector = Icons.Filled.Settings,\n                            contentDescription = stringResource(R.string.home_settings)\n                        )\n                    }\n                }\n            )\n        }\n    ) { padding ->\n        Column(\n            modifier = Modifier\n                .padding(padding)\n                .consumeWindowInsets(padding)\n                .imePadding()\n        ) {\n            OutlinedTextField(\n                value = query,\n                onValueChange = viewModel::onQueryChange,\n                singleLine = true,\n                label = { Text(stringResource(R.string.home_search_hint)) },\n                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },\n                trailingIcon = {\n                    if (query.isNotEmpty()) {\n                        IconButton(onClick = { viewModel.onQueryChange(\"\") }) {\n                            Icon(\n                                Icons.Default.Clear,\n                                contentDescription = stringResource(R.string.home_search_clear_cd)\n                            )\n                        }\n                    }\n                },\n                modifier = Modifier\n                    .fillMaxWidth()\n                    .padding(horizontal = 16.dp, vertical = 8.dp)\n            )\n\n            LazyColumn(\n                contentPadding = PaddingValues(16.dp),\n                verticalArrangement = Arrangement.spacedBy(12.dp)\n            ) {\n                if (!isSearching) {\n                    items(Dimension.entries, key = { it.id }) { dimension ->\n                        CategoryCard(\n                            dimension = dimension,\n                            name = stringResource(dimension.labelRes()),\n                            onClick = { onOpenCategory(dimension) }\n                        )\n                    }\n                } else {\n                    if (categoryResults.isEmpty() && unitResults.isEmpty()) {\n                        item(key = \"no_results\") {\n                            Text(\n                                text = stringResource(R.string.home_no_results),\n                                style = MaterialTheme.typography.bodyLarge\n                            )\n                        }\n                    }\n                    items(categoryResults, key = { \"c_\" + it.dimension.id }) { entry ->\n                        CategoryCard(\n                            dimension = entry.dimension,\n                            name = entry.name,\n                            onClick = { onOpenCategory(entry.dimension) }\n                        )\n                    }\n                    items(unitResults, key = { \"u_\" + it.unit.id }) { entry ->\n                        UnitResultCard(entry = entry, onClick = { onOpenUnit(entry.unit) })\n                    }\n                }\n            }\n        }\n    }\n}\n\n/** أيقونة الفئة بلون primary، وتبقى في جهة البداية: يمين الاسم في RTL ويساره في LTR. */\n@Composable\nprivate fun CategoryCard(dimension: Dimension, name: String, onClick: () -> Unit) {\n    val interactionSource = remember { MutableInteractionSource() }\n    val pressed by interactionSource.collectIsPressedAsState()\n    val iconTint = if (pressed) {\n        MaterialTheme.colorScheme.onPrimaryContainer\n    } else {\n        MaterialTheme.colorScheme.primary\n    }\n\n    QiyasCard(\n        onClick = onClick,\n        interactionSource = interactionSource,\n        modifier = Modifier.fillMaxWidth()\n    ) {\n        Row(\n            modifier = Modifier\n                .fillMaxWidth()\n                .heightIn(min = 64.dp)\n                .padding(horizontal = 20.dp, vertical = 16.dp),\n            verticalAlignment = Alignment.CenterVertically,\n            horizontalArrangement = Arrangement.spacedBy(16.dp)\n        ) {\n            Icon(\n                painter = painterResource(dimension.iconRes()),\n                contentDescription = null,\n                tint = iconTint,\n                modifier = Modifier.size(28.dp)\n            )\n            Text(\n                text = name,\n                style = MaterialTheme.typography.titleLarge,\n                modifier = Modifier.weight(1f)\n            )\n        }\n    }\n}\n\n@Composable\nprivate fun UnitResultCard(entry: SearchIndex.UnitEntry, onClick: () -> Unit) {\n    QiyasCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {\n        Column(\n            modifier = Modifier\n                .fillMaxWidth()\n                .heightIn(min = 64.dp)\n                .padding(16.dp),\n            verticalArrangement = Arrangement.spacedBy(4.dp)\n        ) {\n            Text(text = entry.name, style = MaterialTheme.typography.titleMedium)\n            Text(text = entry.categoryName, style = MaterialTheme.typography.bodyMedium)\n            entry.unit.symbol?.let { symbol ->\n                LtrContent {\n                    Text(text = symbol, style = MaterialTheme.typography.bodyMedium)\n                }\n            }\n        }\n    }\n}");
+</script>
+</body></html>
