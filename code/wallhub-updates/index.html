@@ -1,0 +1,2999 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل التحديثات الأخيرة — WallHub | تطبيقاتي</title>
+<meta name="description" content="كود Dart جاهز للنسخ بضغطة واحدة: كل التحديثات الأخيرة — WallHub">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/wallhub-updates/">
+<meta property="og:title" content="كل التحديثات الأخيرة — WallHub"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/wallhub-updates/"><meta name="theme-color" content="#0a1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16233d}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;font-size:19px}.brand b{color:#22d3ee}
+.nav a{margin-inline-start:14px;font-size:14px;color:#9fb2d0}.nav a:hover{color:#22d3ee}
+.crumbs{font-size:13px;color:#7b8dab;padding:14px 0 0}.crumbs a:hover{color:#22d3ee}
+.hero{padding:10px 0 6px}
+h1{font-size:clamp(20px,3.4vw,28px);margin:6px 0 8px;line-height:1.35}
+h1 code{font-size:.85em}
+h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
+.place{color:#c8d6ef;background:#101a2e;border:1px solid #1d2c4a;border-radius:12px;padding:11px 14px;font-size:14.5px;margin:0 0 14px}
+.place span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee;direction:ltr;unicode-bidi:isolate}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.copy{flex:1 1 240px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5);cursor:pointer;padding:14px 20px}
+.copy:active{transform:scale(.99)}
+.copy.done{background:#12b981;color:#04140d}
+.copy.small{min-height:48px;font-size:15px;flex:0 1 240px}
+.hint{font-size:13px;color:#7b8dab;margin:0}
+.codebox{direction:ltr;border:1px solid #16233d;border-radius:14px;background:#070d19;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;margin:0 0 12px}
+.codeinner{display:flex;min-width:max-content;direction:ltr}
+.gutter,.code{margin:0;padding:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;white-space:pre;tab-size:2}
+.gutter{position:sticky;left:0;background:#070d19;border-inline-end:1px solid #16233d;color:#4b5f80;text-align:right;padding-inline:12px;user-select:none;-webkit-user-select:none}
+.code{padding-inline:14px 20px;color:#d7e3f7;direction:ltr;unicode-bidi:isolate}
+.t-kw{color:#22d3ee}.t-str{color:#a7f3d0}.t-com{color:#64748b;font-style:italic}.t-num{color:#f0abfc}.t-typ{color:#93c5fd}
+footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}</style><style>.chgline{margin:-4px 0 22px;padding:10px 14px;border:1px solid #1d2c4a;border-radius:12px;background:#101a2e;color:#c8d6ef;font-size:14px;line-height:1.8}.stepsbox{margin:26px 0 0;padding:16px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#101a2e}.stepsbox h2{margin:0 0 10px;font-size:17px;color:#22d3ee}.steps{margin:0;padding-inline-start:22px;color:#c8d6ef;font-size:14.5px;line-height:2}.steps li{margin:0 0 4px}.steps span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee}</style></head><body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">ت<b>طبيقاتي</b></div>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <section class="hero">
+    <h1>كل التحديثات الأخيرة — WallHub</h1>
+    <p class="place">أربعة ملفات كاملة جاهزة للنسخ، كل واحد مكتوب فوقه مساره وعدد سطوره. انسخ كل ملف لوحده وحطه مكانه.</p>
+<div class="hint">كل التحديثات الأخيرة كاملة — انسخ كل ملف وحطه مكانه.</div>
+<h2><span dir="ltr">home_screen.dart</span></h2>
+<p class="place"><span dir="ltr">lib/presentation/screens/home_screen.dart</span> — 836 سطر</p>
+<div class="copybar"><button class="copy small" id="copy1" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+522
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+584
+585
+586
+587
+588
+589
+590
+591
+592
+593
+594
+595
+596
+597
+598
+599
+600
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618
+619
+620
+621
+622
+623
+624
+625
+626
+627
+628
+629
+630
+631
+632
+633
+634
+635
+636
+637
+638
+639
+640
+641
+642
+643
+644
+645
+646
+647
+648
+649
+650
+651
+652
+653
+654
+655
+656
+657
+658
+659
+660
+661
+662
+663
+664
+665
+666
+667
+668
+669
+670
+671
+672
+673
+674
+675
+676
+677
+678
+679
+680
+681
+682
+683
+684
+685
+686
+687
+688
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698
+699
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720
+721
+722
+723
+724
+725
+726
+727
+728
+729
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+742
+743
+744
+745
+746
+747
+748
+749
+750
+751
+752
+753
+754
+755
+756
+757
+758
+759
+760
+761
+762
+763
+764
+765
+766
+767
+768
+769
+770
+771
+772
+773
+774
+775
+776
+777
+778
+779
+780
+781
+782
+783
+784
+785
+786
+787
+788
+789
+790
+791
+792
+793
+794
+795
+796
+797
+798
+799
+800
+801
+802
+803
+804
+805
+806
+807
+808
+809
+810
+811
+812
+813
+814
+815
+816
+817
+818
+819
+820
+821
+822
+823
+824
+825
+826
+827
+828
+829
+830
+831
+832
+833
+834
+835
+836</pre><pre class="code" id="code1"><span class="t-kw">import</span> <span class="t-str">'dart:ui'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:cached_network_image/cached_network_image.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:flutter/services.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:cloud_firestore/cloud_firestore.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:provider/provider.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:shimmer/shimmer.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:google_mobile_ads/google_mobile_ads.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../core/localization/app_localizations.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../data/models/models.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../services/subscription_service.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../services/wallpaper_scheduler.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../services/ad_service.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../presentation/providers/app_providers.dart'</span> <span class="t-kw">as</span> app;
+<span class="t-kw">import</span> <span class="t-str">'../../presentation/widgets/daily_wallpapers_slider.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'wallpapers_list_screen.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'search_screen.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'favorites_screen.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'ai_generator_screen.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'settings_screen.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'scheduler_screen.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'preview_screen.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'image_editor_screen.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'video_wallpapers_screen.dart'</span>;
+
+<span class="t-kw">class</span> HomeScreen <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> HomeScreen({<span class="t-kw">super</span>.key});
+
+  @override
+  State&lt;HomeScreen&gt; createState() =&gt; _HomeScreenState();
+}
+
+<span class="t-kw">class</span> _HomeScreenState <span class="t-kw">extends</span> State&lt;HomeScreen&gt; {
+  <span class="t-kw">int</span> _topNavIndex = <span class="t-num">0</span>;
+  <span class="t-kw">bool</span> _schedulerEnabled = <span class="t-kw">false</span>;
+  <span class="t-kw">DateTime</span>? _lastBackPressed;
+
+  BannerAd? _bannerAd;
+  <span class="t-kw">bool</span> _isBannerLoaded = <span class="t-kw">false</span>;
+
+  @override
+  <span class="t-kw">void</span> initState() {
+    <span class="t-kw">super</span>.initState();
+    _checkSchedulerStatus();
+    _loadBannerAd();
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _loadBannerAd() <span class="t-kw">async</span> {
+    <span class="t-kw">if</span> (<span class="t-kw">await</span> SubscriptionService.isPremium()) {
+      <span class="t-kw">if</span> (mounted &amp;&amp; (_isBannerLoaded || _bannerAd != <span class="t-kw">null</span>)) {
+        _bannerAd?.dispose();
+        setState(() {
+          _bannerAd = <span class="t-kw">null</span>;
+          _isBannerLoaded = <span class="t-kw">false</span>;
+        });
+      }
+      <span class="t-kw">return</span>;
+    }
+
+    <span class="t-kw">await</span> AdService.initialize();
+    <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+    <span class="t-kw">if</span> (<span class="t-kw">await</span> SubscriptionService.isPremium()) <span class="t-kw">return</span>;
+
+    _bannerAd = AdService.createBannerAd(
+      onLoaded: () {
+        <span class="t-kw">if</span> (mounted) {
+          setState(() {
+            _isBannerLoaded = <span class="t-kw">true</span>;
+          });
+        }
+      },
+      onError: (error) {
+        <span class="t-kw">if</span> (mounted) {
+          setState(() {
+            _isBannerLoaded = <span class="t-kw">false</span>;
+            _bannerAd = <span class="t-kw">null</span>;
+          });
+          <span class="t-kw">Future</span>.delayed(<span class="t-kw">const</span> <span class="t-kw">Duration</span>(seconds: <span class="t-num">15</span>), () {
+            <span class="t-kw">if</span> (mounted) _loadBannerAd();
+          });
+        }
+      },
+    );
+    _bannerAd!.load();
+  }
+
+  @override
+  <span class="t-kw">void</span> dispose() {
+    _bannerAd?.dispose();
+    <span class="t-kw">super</span>.dispose();
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _checkSchedulerStatus() <span class="t-kw">async</span> {
+    <span class="t-kw">final</span> isScheduled = <span class="t-kw">await</span> WallpaperScheduler.isScheduled();
+    <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+    setState(() =&gt; _schedulerEnabled = isScheduled);
+  }
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">bool</span>&gt; _onWillPop() <span class="t-kw">async</span> {
+    <span class="t-kw">final</span> navProvider = context.read&lt;app.NavigationProvider&gt;();
+    <span class="t-kw">if</span> (navProvider.currentIndex != <span class="t-num">0</span>) {
+      navProvider.setIndex(<span class="t-num">0</span>);
+      <span class="t-kw">return</span> <span class="t-kw">false</span>;
+    }
+
+    <span class="t-kw">final</span> now = <span class="t-kw">DateTime</span>.now();
+    <span class="t-kw">if</span> (_lastBackPressed == <span class="t-kw">null</span> ||
+        now.difference(_lastBackPressed!) &gt; <span class="t-kw">const</span> <span class="t-kw">Duration</span>(seconds: <span class="t-num">2</span>)) {
+      _lastBackPressed = now;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.t(context, <span class="t-str">'back_to_exit'</span>)),
+          duration: <span class="t-kw">const</span> <span class="t-kw">Duration</span>(seconds: <span class="t-num">2</span>),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      <span class="t-kw">return</span> <span class="t-kw">false</span>;
+    }
+    <span class="t-kw">return</span> <span class="t-kw">true</span>;
+  }
+
+  <span class="t-kw">String</span> _getGreetingMessage() {
+    <span class="t-kw">final</span> hour = <span class="t-kw">DateTime</span>.now().hour;
+    <span class="t-kw">final</span> auth = context.read&lt;app.AuthProvider&gt;();
+    <span class="t-kw">String</span> name = auth.currentUser?.displayName ?? 
+                  AppLocalizations.t(context, <span class="t-str">'guest_name'</span>);
+
+    <span class="t-kw">if</span> (hour &gt;= <span class="t-num">0</span> &amp;&amp; hour &lt;= <span class="t-num">11</span>) {
+      <span class="t-kw">return</span> <span class="t-str">'${AppLocalizations.t(context, '</span>greeting_morning<span class="t-str">')} $name'</span>;
+    } <span class="t-kw">else</span> <span class="t-kw">if</span> (hour &gt;= <span class="t-num">12</span> &amp;&amp; hour &lt;= <span class="t-num">16</span>) {
+      <span class="t-kw">return</span> <span class="t-str">'${AppLocalizations.t(context, '</span>greeting_afternoon<span class="t-str">')} $name'</span>;
+    } <span class="t-kw">else</span> {
+      <span class="t-kw">return</span> <span class="t-str">'${AppLocalizations.t(context, '</span>greeting_evening<span class="t-str">')} $name'</span>;
+    }
+  }
+
+  @override
+  <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
+    <span class="t-kw">final</span> navProvider = context.watch&lt;app.NavigationProvider&gt;();
+    <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;<span class="t-kw">Widget</span>&gt; bottomScreens = &lt;<span class="t-kw">Widget</span>&gt;[
+      <span class="t-kw">const</span> _HomeContent(),
+      <span class="t-kw">const</span> SearchScreen(),
+      <span class="t-kw">const</span> FavoritesScreen(),
+    ];
+
+    <span class="t-kw">return</span> PopScope(
+      canPop: <span class="t-kw">false</span>,
+      onPopInvokedWithResult: (didPop, result) <span class="t-kw">async</span> {
+        <span class="t-kw">if</span> (didPop) <span class="t-kw">return</span>;
+        <span class="t-kw">final</span> shouldPop = <span class="t-kw">await</span> _onWillPop();
+        <span class="t-kw">if</span> (shouldPop) {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        body: Container(
+          decoration: <span class="t-kw">const</span> BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: &lt;Color&gt;[Color(<span class="t-num">0xFF1A1A2E</span>), Color(<span class="t-num">0xFF0F0F1E</span>)],
+            ),
+          ),
+          child: SafeArea(
+            child: Stack(
+              children: &lt;<span class="t-kw">Widget</span>&gt;[
+                IndexedStack(
+                  index: navProvider.currentIndex,
+                  children: bottomScreens,
+                ),
+                Positioned(
+                  top: <span class="t-num">0</span>,
+                  left: <span class="t-num">0</span>,
+                  right: <span class="t-num">0</span>,
+                  child: _buildHeader(),
+                ),
+                Positioned(
+                  top: <span class="t-num">80</span>,
+                  left: <span class="t-num">0</span>,
+                  right: <span class="t-num">0</span>,
+                  child: _buildTopNav(),
+                ),
+                Positioned(
+                  left: <span class="t-num">0</span>,
+                  right: <span class="t-num">0</span>,
+                  bottom: <span class="t-num">80</span>,
+                  child: _isBannerLoaded &amp;&amp; _bannerAd != <span class="t-kw">null</span>
+                      ? Container(
+                          height: _bannerAd!.size.height.toDouble(),
+                          width: _bannerAd!.size.width.toDouble(),
+                          alignment: Alignment.center,
+                          child: AdWidget(ad: _bannerAd!),
+                        )
+                      : <span class="t-kw">const</span> SizedBox.shrink(),
+                ),
+                Positioned(
+                  left: <span class="t-num">0</span>,
+                  right: <span class="t-num">0</span>,
+                  bottom: <span class="t-num">0</span>,
+                  child: _buildBottomNav(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+  <span class="t-kw">Widget</span> _buildHeader() {
+    <span class="t-kw">return</span> Container(
+      margin: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">8</span>),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: <span class="t-num">15</span>, sigmaY: <span class="t-num">15</span>),
+          child: Container(
+            padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">12</span>, vertical: <span class="t-num">8</span>),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: <span class="t-num">0.25</span>),
+              borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
+              border: Border.all(color: Colors.white.withValues(alpha: <span class="t-num">0.15</span>)),
+            ),
+            child: Row(
+              children: &lt;<span class="t-kw">Widget</span>&gt;[
+                Container(
+                  width: <span class="t-num">38</span>,
+                  height: <span class="t-num">38</span>,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(<span class="t-num">10</span>),
+                    boxShadow: &lt;BoxShadow&gt;[
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: <span class="t-num">0.3</span>),
+                        blurRadius: <span class="t-num">6</span>,
+                        offset: <span class="t-kw">const</span> Offset(<span class="t-num">0</span>, <span class="t-num">2</span>),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(<span class="t-num">10</span>),
+                    child: Image.asset(
+                      <span class="t-str">'assets/logo.png'</span>,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) =&gt; 
+                          <span class="t-kw">const</span> Icon(Icons.wallpaper, color: Colors.white, size: <span class="t-num">20</span>),
+                    ),
+                  ),
+                ),
+                <span class="t-kw">const</span> SizedBox(width: <span class="t-num">10</span>),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: &lt;<span class="t-kw">Widget</span>&gt;[
+                      Text(
+                        AppLocalizations.t(context, <span class="t-str">'app_name'</span>),
+                        style: <span class="t-kw">const</span> TextStyle(
+                          color: Colors.white,
+                          fontSize: <span class="t-num">18</span>,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        _getGreetingMessage(),
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: <span class="t-num">0.7</span>),
+                          fontSize: <span class="t-num">11</span>,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                _buildSchedulerButton(),
+                <span class="t-kw">const</span> SizedBox(width: <span class="t-num">6</span>),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () <span class="t-kw">async</span> {
+                    HapticFeedback.selectionClick();
+                    <span class="t-kw">await</span> Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> SettingsScreen()),
+                    );
+                    _loadBannerAd();
+                  },
+                  child: Container(
+                    padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">8</span>),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: <span class="t-num">0.1</span>),
+                      shape: BoxShape.circle,
+                    ),
+                    child: <span class="t-kw">const</span> Icon(Icons.settings, color: Colors.white, size: <span class="t-num">18</span>),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildSchedulerButton() {
+    <span class="t-kw">return</span> GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () <span class="t-kw">async</span> {
+        HapticFeedback.selectionClick();
+        <span class="t-kw">await</span> Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> SchedulerScreen()),
+        );
+        _checkSchedulerStatus();
+      },
+      child: Container(
+        padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">10</span>, vertical: <span class="t-num">6</span>),
+        decoration: BoxDecoration(
+          color: _schedulerEnabled
+              ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF10B981</span>).withValues(alpha: <span class="t-num">0.2</span>)
+              : Colors.white.withValues(alpha: <span class="t-num">0.1</span>),
+          borderRadius: BorderRadius.circular(<span class="t-num">10</span>),
+          border: Border.all(
+            color: _schedulerEnabled
+                ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF10B981</span>).withValues(alpha: <span class="t-num">0.6</span>)
+                : Colors.white.withValues(alpha: <span class="t-num">0.2</span>),
+            width: <span class="t-num">1.5</span>,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: &lt;<span class="t-kw">Widget</span>&gt;[
+            Icon(
+              _schedulerEnabled ? Icons.alarm_on : Icons.schedule,
+              color: _schedulerEnabled
+                  ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF10B981</span>)
+                  : Colors.white,
+              size: <span class="t-num">16</span>,
+            ),
+            <span class="t-kw">const</span> SizedBox(width: <span class="t-num">4</span>),
+            Text(
+              AppLocalizations.t(context, <span class="t-str">'wallpaper_scheduler'</span>),
+              style: TextStyle(
+                color: _schedulerEnabled
+                    ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF10B981</span>)
+                    : Colors.white,
+                fontSize: <span class="t-num">11</span>,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+  <span class="t-kw">Widget</span> _buildTopNav() {
+    <span class="t-kw">final</span> items = &lt;<span class="t-kw">Map</span>&lt;<span class="t-kw">String</span>, <span class="t-kw">Object</span>&gt;&gt;[
+      {<span class="t-str">'icon'</span>: Icons.image, <span class="t-str">'label'</span>: AppLocalizations.t(context, <span class="t-str">'wallpapers_tab'</span>), <span class="t-str">'color'</span>: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>)},
+      {<span class="t-str">'icon'</span>: Icons.edit, <span class="t-str">'label'</span>: AppLocalizations.t(context, <span class="t-str">'editor_tab'</span>), <span class="t-str">'color'</span>: <span class="t-kw">const</span> Color(<span class="t-num">0xFFEC4899</span>)},
+      {<span class="t-str">'icon'</span>: Icons.auto_awesome, <span class="t-str">'label'</span>: AppLocalizations.t(context, <span class="t-str">'ai_tab'</span>), <span class="t-str">'color'</span>: <span class="t-kw">const</span> Color(<span class="t-num">0xFF10B981</span>)},
+      {<span class="t-str">'icon'</span>: Icons.videocam, <span class="t-str">'label'</span>: AppLocalizations.t(context, <span class="t-str">'video_tab'</span>), <span class="t-str">'color'</span>: <span class="t-kw">const</span> Color(<span class="t-num">0xFFFBBF24</span>)},
+    ];
+
+    <span class="t-kw">return</span> Container(
+      margin: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">8</span>),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: <span class="t-num">15</span>, sigmaY: <span class="t-num">15</span>),
+          child: Container(
+            padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">6</span>),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: <span class="t-num">0.25</span>),
+              borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+              border: Border.all(color: Colors.white.withValues(alpha: <span class="t-num">0.15</span>)),
+            ),
+            child: Row(
+              children: items.asMap().entries.map((entry) {
+                <span class="t-kw">final</span> i = entry.key;
+                <span class="t-kw">final</span> item = entry.value;
+                <span class="t-kw">final</span> isSelected = _topNavIndex == i;
+                <span class="t-kw">return</span> Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      <span class="t-kw">if</span> (i == <span class="t-num">0</span>) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> WallpapersListScreen()));
+                      } <span class="t-kw">else</span> <span class="t-kw">if</span> (i == <span class="t-num">1</span>) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> ImageEditorScreen()));
+                      } <span class="t-kw">else</span> <span class="t-kw">if</span> (i == <span class="t-num">2</span>) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> AIGeneratorScreen()));
+                      } <span class="t-kw">else</span> <span class="t-kw">if</span> (i == <span class="t-num">3</span>) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> VideoWallpapersScreen()));
+                      }
+                      setState(() =&gt; _topNavIndex = i);
+                    },
+                    child: AnimatedContainer(
+                      duration: <span class="t-kw">const</span> <span class="t-kw">Duration</span>(milliseconds: <span class="t-num">200</span>),
+                      padding: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">8</span>),
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(<span class="t-num">12</span>)),
+                      child: Column(
+                        children: &lt;<span class="t-kw">Widget</span>&gt;[
+                          Icon(item[<span class="t-str">'icon'</span>] <span class="t-kw">as</span> IconData, color: item[<span class="t-str">'color'</span>] <span class="t-kw">as</span> Color, size: <span class="t-num">20</span>),
+                          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">3</span>),
+                          Text(
+                            item[<span class="t-str">'label'</span>] <span class="t-kw">as</span> <span class="t-kw">String</span>,
+                            style: TextStyle(
+                              color: item[<span class="t-str">'color'</span>] <span class="t-kw">as</span> Color,
+                              fontSize: <span class="t-num">10</span>,
+                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildBottomNav() {
+    <span class="t-kw">final</span> navProvider = context.watch&lt;app.NavigationProvider&gt;();
+    <span class="t-kw">final</span> items = &lt;<span class="t-kw">Map</span>&lt;<span class="t-kw">String</span>, <span class="t-kw">Object</span>&gt;&gt;[
+      {<span class="t-str">'icon'</span>: Icons.home, <span class="t-str">'label'</span>: AppLocalizations.t(context, <span class="t-str">'home_tab'</span>), <span class="t-str">'color'</span>: <span class="t-kw">const</span> Color(<span class="t-num">0xFF3B82F6</span>)},
+      {<span class="t-str">'icon'</span>: Icons.search, <span class="t-str">'label'</span>: AppLocalizations.t(context, <span class="t-str">'search_tab'</span>), <span class="t-str">'color'</span>: <span class="t-kw">const</span> Color(<span class="t-num">0xFF10B981</span>)},
+      {<span class="t-str">'icon'</span>: Icons.favorite, <span class="t-str">'label'</span>: AppLocalizations.t(context, <span class="t-str">'favorites_tab'</span>), <span class="t-str">'color'</span>: <span class="t-kw">const</span> Color(<span class="t-num">0xFFEF4444</span>)},
+    ];
+
+    <span class="t-kw">return</span> Container(
+      margin: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: <span class="t-num">15</span>, sigmaY: <span class="t-num">15</span>),
+          child: Container(
+            padding: <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">8</span>),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: <span class="t-num">0.25</span>),
+              borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
+              border: Border.all(color: Colors.white.withValues(alpha: <span class="t-num">0.15</span>)),
+            ),
+            child: Row(
+              children: items.asMap().entries.map((entry) {
+                <span class="t-kw">final</span> i = entry.key;
+                <span class="t-kw">final</span> item = entry.value;
+                <span class="t-kw">final</span> isSelected = navProvider.currentIndex == i;
+                <span class="t-kw">return</span> Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      navProvider.setIndex(i);
+                    },
+                    child: Column(
+                      children: &lt;<span class="t-kw">Widget</span>&gt;[
+                        Icon(item[<span class="t-str">'icon'</span>] <span class="t-kw">as</span> IconData, color: isSelected ? item[<span class="t-str">'color'</span>] <span class="t-kw">as</span> Color : Colors.white38, size: <span class="t-num">26</span>),
+                        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">4</span>),
+                        Text(item[<span class="t-str">'label'</span>] <span class="t-kw">as</span> <span class="t-kw">String</span>, style: TextStyle(color: isSelected ? item[<span class="t-str">'color'</span>] <span class="t-kw">as</span> Color : Colors.white38, fontSize: <span class="t-num">11</span>, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+<span class="t-kw">class</span> _HomeContent <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> _HomeContent();
+  @override
+  State&lt;_HomeContent&gt; createState() =&gt; _HomeContentState();
+}
+
+<span class="t-kw">class</span> _HomeContentState <span class="t-kw">extends</span> State&lt;_HomeContent&gt; {
+  <span class="t-kw">bool</span> _isUserPremium = <span class="t-kw">false</span>;
+  <span class="t-kw">bool</span> _isLoading = <span class="t-kw">true</span>;
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; _wallpapers = <span class="t-kw">List</span>&lt;Wallpaper&gt;.empty(growable: <span class="t-kw">true</span>);
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; _trendingWallpapers = <span class="t-kw">List</span>&lt;Wallpaper&gt;.empty(growable: <span class="t-kw">true</span>);
+
+  <span class="t-kw">final</span> ScrollController _scrollController = ScrollController();
+  <span class="t-kw">bool</span> _showScrollToTopButton = <span class="t-kw">false</span>;
+
+  @override
+  <span class="t-kw">void</span> initState() {
+    <span class="t-kw">super</span>.initState();
+    _loadPremiumStatus();
+    _loadWallpapers();
+
+    _scrollController.addListener(() {
+      <span class="t-kw">if</span> (_scrollController.offset &gt;= <span class="t-num">400</span>) {
+        <span class="t-kw">if</span> (!_showScrollToTopButton) {
+          setState(() =&gt; _showScrollToTopButton = <span class="t-kw">true</span>);
+        }
+      } <span class="t-kw">else</span> {
+        <span class="t-kw">if</span> (_showScrollToTopButton) {
+          setState(() =&gt; _showScrollToTopButton = <span class="t-kw">false</span>);
+        }
+      }
+    });
+  }
+
+  @override
+  <span class="t-kw">void</span> dispose() {
+    _scrollController.dispose();
+    <span class="t-kw">super</span>.dispose();
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _loadPremiumStatus() <span class="t-kw">async</span> {
+    <span class="t-kw">final</span> isPremium = <span class="t-kw">await</span> SubscriptionService.isPremium();
+    <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+    setState(() =&gt; _isUserPremium = isPremium);
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _loadWallpapers() <span class="t-kw">async</span> {
+    <span class="t-kw">if</span> (mounted) setState(() =&gt; _isLoading = _wallpapers.isEmpty);
+    <span class="t-kw">try</span> {
+      <span class="t-com">// ✅ فحص البريميوم وجلب الخلفيات في نفس الوقت بدل ما يستنوا ورا بعض</span>
+      <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;<span class="t-kw">dynamic</span>&gt; results = <span class="t-kw">await</span> <span class="t-kw">Future</span>.wait(&lt;<span class="t-kw">Future</span>&lt;<span class="t-kw">dynamic</span>&gt;&gt;[
+        SubscriptionService.isPremium().catchError((_) =&gt; <span class="t-kw">false</span>),
+        _fetchFreeWallpapers(<span class="t-str">'wallpapers'</span>, <span class="t-num">150</span>),
+        _fetchFreeWallpapers(<span class="t-str">'ai_wallpapers'</span>, <span class="t-num">60</span>),
+      ]);
+
+      <span class="t-kw">final</span> <span class="t-kw">bool</span> isPrem = results[<span class="t-num">0</span>] <span class="t-kw">as</span> <span class="t-kw">bool</span>;
+      <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;Wallpaper&gt; all = &lt;Wallpaper&gt;[
+        ...results[<span class="t-num">1</span>] <span class="t-kw">as</span> <span class="t-kw">List</span>&lt;Wallpaper&gt;,
+        ...results[<span class="t-num">2</span>] <span class="t-kw">as</span> <span class="t-kw">List</span>&lt;Wallpaper&gt;,
+      ];
+
+      <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+      setState(() {
+        _isUserPremium = isPrem;
+        _wallpapers = all;
+        _isLoading = <span class="t-kw">false</span>;
+      });
+      _trendingWallpapers = _getTrending();
+    } <span class="t-kw">catch</span> (e) {
+      debugPrint(<span class="t-str">'خطأ تحميل الخلفيات: $e'</span>);
+      <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+      setState(() =&gt; _isLoading = <span class="t-kw">false</span>);
+    }
+  }
+
+  <span class="t-com">// ✅ المجانية بس، وبحد أقصى — من غير orderBy عشان مفيش index محتاج يتعمل</span>
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">List</span>&lt;Wallpaper&gt;&gt; _fetchFreeWallpapers(<span class="t-kw">String</span> collection, <span class="t-kw">int</span> maxDocs) <span class="t-kw">async</span> {
+    <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;Wallpaper&gt; list = &lt;Wallpaper&gt;[];
+    <span class="t-kw">try</span> {
+      <span class="t-kw">final</span> snap = <span class="t-kw">await</span> FirebaseFirestore.instance
+          .collection(collection)
+          .where(<span class="t-str">'isPremium'</span>, isEqualTo: <span class="t-kw">false</span>)
+          .limit(maxDocs)
+          .<span class="t-kw">get</span>();
+      <span class="t-kw">for</span> (<span class="t-kw">final</span> doc <span class="t-kw">in</span> snap.docs) {
+        <span class="t-kw">try</span> { list.add(Wallpaper.fromFirestore(doc)); } <span class="t-kw">catch</span> (_) {}
+      }
+    } <span class="t-kw">catch</span> (e) {
+      debugPrint(<span class="t-str">'خطأ في $collection: $e'</span>);
+    }
+    <span class="t-kw">return</span> list;
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _refreshWallpapers() <span class="t-kw">async</span> {
+    <span class="t-kw">await</span> _loadWallpapers();
+    <span class="t-kw">await</span> _loadPremiumStatus();
+  }
+
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; _getTrending() {
+    <span class="t-kw">final</span> scored = <span class="t-kw">List</span>&lt;Wallpaper&gt;.from(_wallpapers)
+      ..sort((a, b) {
+        <span class="t-kw">final</span> scoreA = a.downloads + (a.rating * <span class="t-num">10</span>).toInt();
+        <span class="t-kw">final</span> scoreB = b.downloads + (b.rating * <span class="t-num">10</span>).toInt();
+        <span class="t-kw">return</span> scoreB.compareTo(scoreA);
+      });
+    
+    <span class="t-kw">final</span> topPicks = scored.take(<span class="t-num">150</span>).toList()..shuffle();
+    <span class="t-kw">return</span> topPicks.take(<span class="t-num">50</span>).toList();
+  }
+
+  <span class="t-kw">void</span> _openWallpaper(<span class="t-kw">BuildContext</span> context, <span class="t-kw">List</span>&lt;Wallpaper&gt; all, <span class="t-kw">int</span> index) <span class="t-kw">async</span> {
+    HapticFeedback.selectionClick();
+    <span class="t-kw">await</span> Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; PreviewScreen(wallpapers: all, initialIndex: index)));
+    <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+    _loadPremiumStatus();
+  }
+
+  <span class="t-kw">void</span> _scrollToTop() {
+    _scrollController.animateTo(
+      <span class="t-num">0</span>,
+      duration: <span class="t-kw">const</span> <span class="t-kw">Duration</span>(milliseconds: <span class="t-num">500</span>),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildPremiumBadge({<span class="t-kw">bool</span> isLarge = <span class="t-kw">false</span>}) {
+    <span class="t-kw">return</span> Positioned(
+      top: isLarge ? <span class="t-num">12</span> : <span class="t-num">8</span>,
+      right: isLarge ? <span class="t-num">12</span> : <span class="t-num">8</span>,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: isLarge ? <span class="t-num">10</span> : <span class="t-num">6</span>, vertical: isLarge ? <span class="t-num">6</span> : <span class="t-num">4</span>),
+        decoration: BoxDecoration(
+          gradient: <span class="t-kw">const</span> LinearGradient(colors: &lt;Color&gt;[Color(<span class="t-num">0xFF8B5CF6</span>), Color(<span class="t-num">0xFFEC4899</span>)]),
+          borderRadius: BorderRadius.circular(isLarge ? <span class="t-num">20</span> : <span class="t-num">12</span>),
+          boxShadow: &lt;BoxShadow&gt;[BoxShadow(color: Colors.black.withValues(alpha: <span class="t-num">0.4</span>), blurRadius: <span class="t-num">6</span>, offset: <span class="t-kw">const</span> Offset(<span class="t-num">0</span>, <span class="t-num">2</span>))],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: &lt;<span class="t-kw">Widget</span>&gt;[
+            Icon(Icons.lock, color: Colors.white, size: isLarge ? <span class="t-num">14</span> : <span class="t-num">10</span>),
+            SizedBox(width: isLarge ? <span class="t-num">4</span> : <span class="t-num">2</span>),
+            Text(AppLocalizations.t(context, <span class="t-str">'premium_badge'</span>), style: TextStyle(color: Colors.white, fontSize: isLarge ? <span class="t-num">11</span> : <span class="t-num">9</span>, fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+    );
+  }
+  @override
+  <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
+    <span class="t-kw">return</span> RefreshIndicator(
+      color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>),
+      backgroundColor: <span class="t-kw">const</span> Color(<span class="t-num">0xFF1A1A2E</span>),
+      edgeOffset: <span class="t-num">130</span>,
+      onRefresh: _refreshWallpapers,
+      child: Stack(
+        children: &lt;<span class="t-kw">Widget</span>&gt;[
+          _isLoading
+              ? _buildShimmerLoading()
+              : _wallpapers.isEmpty ? _buildEmptyState() : _buildContent(),
+          <span class="t-kw">if</span> (_showScrollToTopButton)
+            Positioned(
+              bottom: <span class="t-num">110</span>,
+              right: <span class="t-num">16</span>,
+              child: FloatingActionButton(
+                mini: <span class="t-kw">true</span>,
+                onPressed: _scrollToTop,
+                backgroundColor: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>),
+                child: <span class="t-kw">const</span> Icon(Icons.arrow_upward, color: Colors.white),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildShimmerLoading() {
+    <span class="t-kw">return</span> Shimmer.fromColors(
+      baseColor: Colors.white.withValues(alpha: <span class="t-num">0.05</span>),
+      highlightColor: Colors.white.withValues(alpha: <span class="t-num">0.15</span>),
+      child: SingleChildScrollView(
+        physics: <span class="t-kw">const</span> NeverScrollableScrollPhysics(),
+        padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">150</span>, <span class="t-num">16</span>, <span class="t-num">100</span>),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: &lt;<span class="t-kw">Widget</span>&gt;[
+            Container(
+              width: <span class="t-num">150</span>,
+              height: <span class="t-num">18</span>,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(<span class="t-num">4</span>),
+              ),
+            ),
+            <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+            Container(
+              height: <span class="t-num">240</span>,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
+              ),
+            ),
+            <span class="t-kw">const</span> SizedBox(height: <span class="t-num">4</span>),
+            Container(
+              width: <span class="t-num">100</span>,
+              height: <span class="t-num">18</span>,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(<span class="t-num">4</span>),
+              ),
+            ),
+            <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+            GridView.builder(
+              shrinkWrap: <span class="t-kw">true</span>,
+              physics: <span class="t-kw">const</span> NeverScrollableScrollPhysics(),
+              gridDelegate: <span class="t-kw">const</span> SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: <span class="t-num">2</span>,
+                crossAxisSpacing: <span class="t-num">12</span>,
+                mainAxisSpacing: <span class="t-num">12</span>,
+                childAspectRatio: <span class="t-num">0.7</span>,
+              ),
+              itemCount: <span class="t-num">6</span>,
+              itemBuilder: (context, index) =&gt; Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildEmptyState() {
+    <span class="t-kw">return</span> SingleChildScrollView(
+      physics: <span class="t-kw">const</span> AlwaysScrollableScrollPhysics(),
+      padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">150</span>, <span class="t-num">16</span>, <span class="t-num">100</span>),
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height * <span class="t-num">0.5</span>,
+        child: <span class="t-kw">const</span> Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: &lt;<span class="t-kw">Widget</span>&gt;[
+              Icon(Icons.image_not_supported, color: Colors.white30, size: <span class="t-num">64</span>),
+              SizedBox(height: <span class="t-num">16</span>),
+              Text(<span class="t-str">'لا توجد خلفيات بعد'</span>, style: TextStyle(color: Colors.white54, fontSize: <span class="t-num">16</span>)),
+              SizedBox(height: <span class="t-num">8</span>),
+              Text(<span class="t-str">'اسحب للأسفل للتحديث'</span>, style: TextStyle(color: Colors.white24, fontSize: <span class="t-num">12</span>)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildContent() {
+    <span class="t-kw">final</span> trending = _trendingWallpapers;
+    <span class="t-kw">if</span> (_wallpapers.isEmpty) <span class="t-kw">return</span> _buildEmptyState();
+
+    <span class="t-kw">return</span> CustomScrollView(
+      controller: _scrollController,
+      physics: <span class="t-kw">const</span> AlwaysScrollableScrollPhysics(),
+      slivers: &lt;<span class="t-kw">Widget</span>&gt;[
+        SliverPadding(
+          padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">150</span>, <span class="t-num">16</span>, <span class="t-num">0</span>),
+          sliver: SliverList(
+            delegate: SliverChildListDelegate(&lt;<span class="t-kw">Widget</span>&gt;[
+              DailyWallpapersSlider(
+                allWallpapers: _wallpapers,
+                isUserPremium: _isUserPremium,
+              ),
+              <span class="t-kw">const</span> SizedBox(height: <span class="t-num">4</span>),
+              Text(AppLocalizations.t(context, <span class="t-str">'trending'</span>), 
+                style: <span class="t-kw">const</span> TextStyle(color: Colors.white, fontSize: <span class="t-num">18</span>, fontWeight: FontWeight.bold)),
+              <span class="t-kw">const</span> SizedBox(height: <span class="t-num">12</span>),
+            ]),
+          ),
+        ),
+        SliverPadding(
+          padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">0</span>, <span class="t-num">16</span>, <span class="t-num">16</span>),
+          sliver: SliverGrid(
+            gridDelegate: <span class="t-kw">const</span> SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: <span class="t-num">2</span>,
+              crossAxisSpacing: <span class="t-num">12</span>,
+              mainAxisSpacing: <span class="t-num">12</span>,
+              childAspectRatio: <span class="t-num">0.7</span>,
+            ),
+            delegate: SliverChildBuilderDelegate(
+              (context, index) {
+                <span class="t-kw">final</span> wallpaper = trending[index];
+                <span class="t-kw">final</span> originalIndex = _wallpapers.indexOf(wallpaper);
+                <span class="t-kw">return</span> GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () =&gt; _openWallpaper(context, _wallpapers, originalIndex),
+                  child: Hero(
+                    tag: <span class="t-str">'wallpaper_${wallpaper.id}'</span>,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(<span class="t-num">16</span>), 
+                        color: Colors.white.withValues(alpha: <span class="t-num">0.05</span>),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: &lt;<span class="t-kw">Widget</span>&gt;[
+                            CachedNetworkImage(
+                              imageUrl: wallpaper.imageUrl.replaceFirst(<span class="t-str">'/upload/'</span>, <span class="t-str">'/upload/w_400,q_auto,f_auto/'</span>),
+                              fit: BoxFit.cover,
+                              memCacheWidth: <span class="t-num">400</span>,
+                              fadeInDuration: <span class="t-kw">Duration</span>.zero,
+                              errorWidget: (_, __, ___) =&gt; Container(color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>).withValues(alpha: <span class="t-num">0.3</span>),
+                                child: <span class="t-kw">const</span> Icon(Icons.image, color: Colors.white54))),
+                            <span class="t-kw">if</span> (wallpaper.isPremium &amp;&amp; !_isUserPremium) _buildPremiumBadge(isLarge: <span class="t-kw">false</span>),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+              childCount: trending.length,
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">0</span>, <span class="t-num">16</span>, <span class="t-num">100</span>),
+          sliver: SliverToBoxAdapter(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> WallpapersListScreen()));
+              },
+              child: Container(
+                width: <span class="t-kw">double</span>.infinity,
+                padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">24</span>, vertical: <span class="t-num">14</span>),
+                decoration: BoxDecoration(
+                  gradient: <span class="t-kw">const</span> LinearGradient(colors: &lt;Color&gt;[Color(<span class="t-num">0xFF8B5CF6</span>), Color(<span class="t-num">0xFFEC4899</span>)], begin: Alignment.centerLeft, end: Alignment.centerRight),
+                  borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+                  boxShadow: &lt;BoxShadow&gt;[BoxShadow(color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>).withValues(alpha: <span class="t-num">0.4</span>), blurRadius: <span class="t-num">12</span>, offset: <span class="t-kw">const</span> Offset(<span class="t-num">0</span>, <span class="t-num">4</span>))],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: &lt;<span class="t-kw">Widget</span>&gt;[
+                    <span class="t-kw">const</span> Icon(Icons.grid_view, color: Colors.white, size: <span class="t-num">18</span>),
+                    <span class="t-kw">const</span> SizedBox(width: <span class="t-num">8</span>),
+                    Text(AppLocalizations.t(context, <span class="t-str">'view_all_wallpapers'</span>), 
+                      style: <span class="t-kw">const</span> TextStyle(color: Colors.white, fontSize: <span class="t-num">14</span>, fontWeight: FontWeight.bold)),
+                    <span class="t-kw">const</span> SizedBox(width: <span class="t-num">8</span>),
+                    <span class="t-kw">const</span> Icon(Icons.arrow_forward_ios, color: Colors.white, size: <span class="t-num">12</span>),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}</pre></div></div>
+<p class="chgline">إيه اللي اتغير: الرئيسية بقت تجيب الخلفيات المجانية بس، صورة الشبكة بعرض 400، والصور بقت بكاش على الجهاز (CachedNetworkImage).</p>
+<h2><span dir="ltr">wallpapers_list_screen.dart</span></h2>
+<p class="place"><span dir="ltr">lib/presentation/screens/wallpapers_list_screen.dart</span> — 418 سطر</p>
+<div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418</pre><pre class="code" id="code2"><span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:cached_network_image/cached_network_image.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:flutter/services.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:cloud_firestore/cloud_firestore.dart'</span>;
+
+<span class="t-kw">import</span> <span class="t-str">'../../core/localization/app_localizations.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../data/models/models.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../services/subscription_service.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'preview_screen.dart'</span>;
+
+<span class="t-kw">class</span> WallpapersListScreen <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> WallpapersListScreen({<span class="t-kw">super</span>.key});
+
+  @override
+  State&lt;WallpapersListScreen&gt; createState() =&gt; _WallpapersListScreenState();
+}
+
+<span class="t-kw">class</span> _WallpapersListScreenState <span class="t-kw">extends</span> State&lt;WallpapersListScreen&gt;
+    <span class="t-kw">with</span> SingleTickerProviderStateMixin {
+  <span class="t-kw">late</span> TabController _tabController;
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; _allWallpapers = [];
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; _premiumWallpapers = [];
+  <span class="t-kw">bool</span> _isLoading = <span class="t-kw">true</span>;
+  <span class="t-kw">bool</span> _isUserPremium = <span class="t-kw">false</span>;
+
+  <span class="t-com">// ✅ متغيرات التحكم بالتمرير وإظهار الزر</span>
+  <span class="t-kw">final</span> ScrollController _scrollController = ScrollController();
+  <span class="t-kw">bool</span> _showScrollToTopButton = <span class="t-kw">false</span>;
+
+  @override
+  <span class="t-kw">void</span> initState() {
+    <span class="t-kw">super</span>.initState();
+    _tabController = TabController(length: <span class="t-num">4</span>, vsync: <span class="t-kw">this</span>);
+    _loadAllWallpapers();
+    
+    <span class="t-com">// ✅ مراقبة حركة التمرير لإظهار/إخفاء الزر</span>
+    _scrollController.addListener(() {
+      <span class="t-kw">if</span> (_scrollController.offset &gt;= <span class="t-num">400</span>) {
+        <span class="t-kw">if</span> (!_showScrollToTopButton) {
+          setState(() =&gt; _showScrollToTopButton = <span class="t-kw">true</span>);
+        }
+      } <span class="t-kw">else</span> {
+        <span class="t-kw">if</span> (_showScrollToTopButton) {
+          setState(() =&gt; _showScrollToTopButton = <span class="t-kw">false</span>);
+        }
+      }
+    });
+  }
+
+  @override
+  <span class="t-kw">void</span> dispose() {
+    _tabController.dispose();
+    _scrollController.dispose();
+    <span class="t-kw">super</span>.dispose();
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _loadAllWallpapers() <span class="t-kw">async</span> {
+    <span class="t-kw">try</span> {
+      <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;<span class="t-kw">dynamic</span>&gt; results = <span class="t-kw">await</span> <span class="t-kw">Future</span>.wait(&lt;<span class="t-kw">Future</span>&lt;<span class="t-kw">dynamic</span>&gt;&gt;[
+        SubscriptionService.isPremium().catchError((_) =&gt; <span class="t-kw">false</span>),
+        _fetchWallpapers(<span class="t-str">'wallpapers'</span>, <span class="t-kw">false</span>, <span class="t-num">700</span>),
+        _fetchWallpapers(<span class="t-str">'ai_wallpapers'</span>, <span class="t-kw">false</span>, <span class="t-num">100</span>),
+        _fetchWallpapers(<span class="t-str">'wallpapers'</span>, <span class="t-kw">true</span>, <span class="t-num">60</span>),
+        _fetchWallpapers(<span class="t-str">'ai_wallpapers'</span>, <span class="t-kw">true</span>, <span class="t-num">30</span>),
+      ]);
+
+      <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+      setState(() {
+        _isUserPremium = results[<span class="t-num">0</span>] <span class="t-kw">as</span> <span class="t-kw">bool</span>;
+        _allWallpapers = &lt;Wallpaper&gt;[
+          ...results[<span class="t-num">1</span>] <span class="t-kw">as</span> <span class="t-kw">List</span>&lt;Wallpaper&gt;,
+          ...results[<span class="t-num">2</span>] <span class="t-kw">as</span> <span class="t-kw">List</span>&lt;Wallpaper&gt;,
+        ];
+        _premiumWallpapers = &lt;Wallpaper&gt;[
+          ...results[<span class="t-num">3</span>] <span class="t-kw">as</span> <span class="t-kw">List</span>&lt;Wallpaper&gt;,
+          ...results[<span class="t-num">4</span>] <span class="t-kw">as</span> <span class="t-kw">List</span>&lt;Wallpaper&gt;,
+        ];
+        _isLoading = <span class="t-kw">false</span>;
+      });
+    } <span class="t-kw">catch</span> (e) {
+      debugPrint(<span class="t-str">'خطأ تحميل الخلفيات: $e'</span>);
+      <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+      setState(() =&gt; _isLoading = <span class="t-kw">false</span>);
+    }
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">List</span>&lt;Wallpaper&gt;&gt; _fetchWallpapers(
+      <span class="t-kw">String</span> collection, <span class="t-kw">bool</span> premiumOnly, <span class="t-kw">int</span> maxDocs) <span class="t-kw">async</span> {
+    <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;Wallpaper&gt; list = &lt;Wallpaper&gt;[];
+    <span class="t-kw">try</span> {
+      <span class="t-kw">final</span> snap = <span class="t-kw">await</span> FirebaseFirestore.instance
+          .collection(collection)
+          .where(<span class="t-str">'isPremium'</span>, isEqualTo: premiumOnly)
+          .limit(maxDocs)
+          .<span class="t-kw">get</span>();
+      <span class="t-kw">for</span> (<span class="t-kw">final</span> doc <span class="t-kw">in</span> snap.docs) {
+        <span class="t-kw">try</span> { list.add(Wallpaper.fromFirestore(doc)); } <span class="t-kw">catch</span> (_) {}
+      }
+    } <span class="t-kw">catch</span> (e) {
+      debugPrint(<span class="t-str">'خطأ في $collection: $e'</span>);
+    }
+    <span class="t-kw">return</span> list;
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _refreshWallpapers() <span class="t-kw">async</span> {
+    <span class="t-kw">await</span> _loadAllWallpapers();
+  }
+
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; <span class="t-kw">get</span> _latest =&gt;
+      <span class="t-kw">List</span>.from(_allWallpapers)..sort((a, b) =&gt; b.createdAt.compareTo(a.createdAt));
+
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; <span class="t-kw">get</span> _topRated =&gt;
+      <span class="t-kw">List</span>.from(_allWallpapers)..sort((a, b) =&gt; b.rating.compareTo(a.rating));
+
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; <span class="t-kw">get</span> _mostDownloaded =&gt;
+      <span class="t-kw">List</span>.from(_allWallpapers)..sort((a, b) =&gt; b.downloads.compareTo(a.downloads));
+
+  <span class="t-kw">List</span>&lt;Wallpaper&gt; <span class="t-kw">get</span> _premium =&gt; _premiumWallpapers;
+
+  <span class="t-com">// ✅ دالة الصعود للأعلى</span>
+  <span class="t-kw">void</span> _scrollToTop() {
+    _scrollController.animateTo(
+      <span class="t-num">0</span>,
+      duration: <span class="t-kw">const</span> <span class="t-kw">Duration</span>(milliseconds: <span class="t-num">500</span>),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  @override
+  <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
+    <span class="t-kw">return</span> AnnotatedRegion&lt;SystemUiOverlayStyle&gt;(
+      value: <span class="t-kw">const</span> SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
+        extendBodyBehindAppBar: <span class="t-kw">true</span>,
+        body: Container(
+          decoration: <span class="t-kw">const</span> BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(<span class="t-num">0xFF1A1A2E</span>), Color(<span class="t-num">0xFF0F0F1E</span>)],
+            ),
+          ),
+          child: SafeArea(
+            child: Column(
+              children: [
+                _buildHeader(),
+                _buildTabBar(),
+                Expanded(
+                  child: _isLoading
+                      ? <span class="t-kw">const</span> Center(child: CircularProgressIndicator(color: Color(<span class="t-num">0xFF8B5CF6</span>)))
+                      : TabBarView(
+                          controller: _tabController,
+                          children: [
+                            _buildGrid(_latest),
+                            _buildGrid(_topRated),
+                            _buildGrid(_mostDownloaded),
+                            _buildGrid(_premium),
+                          ],
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        <span class="t-com">// ✅ زر الصعود للأعلى</span>
+        floatingActionButton: _showScrollToTopButton
+            ? FloatingActionButton(
+                mini: <span class="t-kw">true</span>,
+                onPressed: _scrollToTop,
+                backgroundColor: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>),
+                child: <span class="t-kw">const</span> Icon(Icons.arrow_upward, color: Colors.white),
+              )
+            : <span class="t-kw">null</span>,
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildHeader() {
+    <span class="t-kw">return</span> Padding(
+      padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+      child: Row(
+        children: [
+          IconButton(
+            onPressed: () =&gt; Navigator.pop(context),
+            icon: <span class="t-kw">const</span> Icon(Icons.arrow_back, color: Colors.white),
+          ),
+          Container(
+            padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">10</span>),
+            decoration: BoxDecoration(
+              gradient: <span class="t-kw">const</span> LinearGradient(
+                colors: [Color(<span class="t-num">0xFF8B5CF6</span>), Color(<span class="t-num">0xFFEC4899</span>)],
+              ),
+              borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+            ),
+            child: <span class="t-kw">const</span> Icon(Icons.image, color: Colors.white, size: <span class="t-num">22</span>),
+          ),
+          <span class="t-kw">const</span> SizedBox(width: <span class="t-num">12</span>),
+          Flexible(
+            child: Text(
+              AppLocalizations.t(context, <span class="t-str">'all_wallpapers'</span>),
+              style: <span class="t-kw">const</span> TextStyle(
+                color: Colors.white,
+                fontSize: <span class="t-num">22</span>,
+                fontWeight: FontWeight.bold,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildTabBar() {
+    <span class="t-kw">return</span> Container(
+      margin: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">16</span>),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: <span class="t-num">0.05</span>),
+        borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+      ),
+      child: TabBar(
+        controller: _tabController,
+        indicator: BoxDecoration(
+          gradient: <span class="t-kw">const</span> LinearGradient(
+            colors: [Color(<span class="t-num">0xFF8B5CF6</span>), Color(<span class="t-num">0xFFEC4899</span>)],
+          ),
+          borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+        ),
+        indicatorSize: TabBarIndicatorSize.tab,
+        dividerColor: Colors.transparent,
+        labelColor: Colors.white,
+        unselectedLabelColor: Colors.white54,
+        labelStyle: <span class="t-kw">const</span> TextStyle(fontSize: <span class="t-num">12</span>, fontWeight: FontWeight.bold),
+        tabs: [
+          Tab(text: AppLocalizations.t(context, <span class="t-str">'latest_tab'</span>)),
+          Tab(text: AppLocalizations.t(context, <span class="t-str">'top_rated_tab'</span>)),
+          Tab(text: AppLocalizations.t(context, <span class="t-str">'most_downloaded_tab'</span>)),
+          Tab(text: AppLocalizations.t(context, <span class="t-str">'premium_tab'</span>)),
+        ],
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildGrid(<span class="t-kw">List</span>&lt;Wallpaper&gt; wallpapers) {
+    <span class="t-kw">if</span> (wallpapers.isEmpty) {
+      <span class="t-kw">return</span> RefreshIndicator(
+        color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>),
+        backgroundColor: <span class="t-kw">const</span> Color(<span class="t-num">0xFF1A1A2E</span>),
+        onRefresh: _refreshWallpapers,
+        child: ListView(
+          physics: <span class="t-kw">const</span> AlwaysScrollableScrollPhysics(),
+          children: [
+            <span class="t-kw">const</span> SizedBox(height: <span class="t-num">120</span>),
+            Center(
+              child: Column(
+                children: [
+                  <span class="t-kw">const</span> Icon(Icons.image_not_supported_outlined,
+                      color: Colors.white30, size: <span class="t-num">64</span>),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+                  Text(
+                    AppLocalizations.t(context, <span class="t-str">'no_wallpapers_short'</span>),
+                    style: <span class="t-kw">const</span> TextStyle(color: Colors.white54, fontSize: <span class="t-num">16</span>),
+                  ),
+                  <span class="t-kw">const</span> SizedBox(height: <span class="t-num">8</span>),
+                  Text(
+                    AppLocalizations.t(context, <span class="t-str">'pull_to_refresh'</span>),
+                    style: <span class="t-kw">const</span> TextStyle(color: Colors.white30, fontSize: <span class="t-num">12</span>),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    <span class="t-kw">return</span> RefreshIndicator(
+      color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>),
+      backgroundColor: <span class="t-kw">const</span> Color(<span class="t-num">0xFF1A1A2E</span>),
+      onRefresh: _refreshWallpapers,
+      child: GridView.builder(
+        controller: _scrollController, <span class="t-com">// ✅ ربط المتحكم بالشبكة</span>
+        physics: <span class="t-kw">const</span> AlwaysScrollableScrollPhysics(),
+        padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+        gridDelegate: <span class="t-kw">const</span> SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: <span class="t-num">2</span>,
+          crossAxisSpacing: <span class="t-num">12</span>,
+          mainAxisSpacing: <span class="t-num">12</span>,
+          childAspectRatio: <span class="t-num">0.65</span>,
+        ),
+        itemCount: wallpapers.length,
+        itemBuilder: (context, index) {
+          <span class="t-kw">final</span> wallpaper = wallpapers[index];
+          <span class="t-kw">return</span> _buildWallpaperCard(wallpaper, index, wallpapers);
+        },
+      ),
+    );
+  }
+
+  <span class="t-kw">Widget</span> _buildWallpaperCard(Wallpaper wallpaper, <span class="t-kw">int</span> index, <span class="t-kw">List</span>&lt;Wallpaper&gt; all) {
+    <span class="t-kw">return</span> GestureDetector(
+      onTap: () <span class="t-kw">async</span> {
+        <span class="t-kw">await</span> Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) =&gt; PreviewScreen(
+              wallpapers: all,
+              initialIndex: index,
+            ),
+          ),
+        );
+        <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
+        <span class="t-kw">try</span> {
+          <span class="t-kw">final</span> premium = <span class="t-kw">await</span> SubscriptionService.isPremium();
+          <span class="t-kw">if</span> (mounted) setState(() =&gt; _isUserPremium = premium);
+        } <span class="t-kw">catch</span> (_) {}
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+          color: Colors.white.withValues(alpha: <span class="t-num">0.05</span>),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              CachedNetworkImage(
+                imageUrl: wallpaper.imageUrl.replaceFirst(<span class="t-str">'/upload/'</span>, <span class="t-str">'/upload/w_400,q_auto,f_auto/'</span>),
+                fit: BoxFit.cover,
+                memCacheWidth: <span class="t-num">400</span>,
+                fadeInDuration: <span class="t-kw">Duration</span>.zero,
+                placeholder: (_, __) =&gt; Container(
+                  color: Colors.white.withValues(alpha: <span class="t-num">0.05</span>),
+                  child: <span class="t-kw">const</span> Center(
+                    child: CircularProgressIndicator(
+                      color: Color(<span class="t-num">0xFF8B5CF6</span>),
+                      strokeWidth: <span class="t-num">2</span>,
+                    ),
+                  ),
+                ),
+                errorWidget: (_, __, ___) =&gt; Container(
+                  color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>).withValues(alpha: <span class="t-num">0.3</span>),
+                  child: <span class="t-kw">const</span> Icon(Icons.image, color: Colors.white54),
+                ),
+              ),
+              <span class="t-kw">if</span> (wallpaper.isPremium &amp;&amp; !_isUserPremium)
+                Positioned(
+                  top: <span class="t-num">8</span>,
+                  left: <span class="t-num">8</span>,
+                  child: Container(
+                    padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">8</span>, vertical: <span class="t-num">3</span>),
+                    decoration: BoxDecoration(
+                      gradient: <span class="t-kw">const</span> LinearGradient(
+                        colors: [Color(<span class="t-num">0xFF8B5CF6</span>), Color(<span class="t-num">0xFFEC4899</span>)],
+                      ),
+                      borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        <span class="t-kw">const</span> Icon(Icons.lock, color: Colors.white, size: <span class="t-num">10</span>),
+                        <span class="t-kw">const</span> SizedBox(width: <span class="t-num">3</span>),
+                        Text(
+                          AppLocalizations.t(context, <span class="t-str">'premium_badge'</span>),
+                          style: <span class="t-kw">const</span> TextStyle(
+                            color: Colors.white,
+                            fontSize: <span class="t-num">9</span>,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              Positioned(
+                bottom: <span class="t-num">0</span>,
+                left: <span class="t-num">0</span>,
+                right: <span class="t-num">0</span>,
+                child: Container(
+                  padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">10</span>),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.transparent, Colors.black.withValues(alpha: <span class="t-num">0.8</span>)],
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      <span class="t-kw">const</span> Icon(Icons.download, color: Colors.white54, size: <span class="t-num">11</span>),
+                      <span class="t-kw">const</span> SizedBox(width: <span class="t-num">3</span>),
+                      Text(
+                        wallpaper.downloadsFormatted,
+                        style: <span class="t-kw">const</span> TextStyle(color: Colors.white54, fontSize: <span class="t-num">10</span>),
+                      ),
+                      <span class="t-kw">const</span> SizedBox(width: <span class="t-num">8</span>),
+                      <span class="t-kw">const</span> Icon(Icons.star, color: Colors.amber, size: <span class="t-num">11</span>),
+                      <span class="t-kw">const</span> SizedBox(width: <span class="t-num">3</span>),
+                      Text(
+                        wallpaper.rating.toStringAsFixed(<span class="t-num">1</span>),
+                        style: <span class="t-kw">const</span> TextStyle(color: Colors.white54, fontSize: <span class="t-num">10</span>),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div></div>
+<p class="chgline">إيه اللي اتغير: الحد الأقصى بقى 700 للمجانية و100 للـAI، البريميوم بيتبني لوحده، كاش على الجهاز، ورقم عدد الخلفيات اتشال من الهيدر.</p>
+<h2><span dir="ltr">wallpaper_card.dart</span></h2>
+<p class="place"><span dir="ltr">lib/presentation/widgets/wallpaper_card.dart</span> — 167 سطر</p>
+<div class="copybar"><button class="copy small" id="copy3" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167</pre><pre class="code" id="code3"><span class="t-kw">import</span> <span class="t-str">'package:cached_network_image/cached_network_image.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../core/theme/app_colors.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../data/models/models.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../data/mock_data.dart'</span>;
+
+<span class="t-kw">class</span> WallpaperCard <span class="t-kw">extends</span> StatelessWidget {
+  <span class="t-kw">final</span> Wallpaper wallpaper;
+  <span class="t-kw">final</span> <span class="t-kw">bool</span> isFavorite;
+  <span class="t-kw">final</span> <span class="t-kw">bool</span> isUserPremium;
+  <span class="t-kw">final</span> VoidCallback? onTap;
+  <span class="t-kw">final</span> VoidCallback? onFavoriteTap;
+
+  <span class="t-kw">const</span> WallpaperCard({
+    <span class="t-kw">super</span>.key,
+    <span class="t-kw">required</span> <span class="t-kw">this</span>.wallpaper,
+    <span class="t-kw">this</span>.isFavorite = <span class="t-kw">false</span>,
+    <span class="t-kw">this</span>.isUserPremium = <span class="t-kw">false</span>,
+    <span class="t-kw">this</span>.onTap,
+    <span class="t-kw">this</span>.onFavoriteTap,
+  });
+
+  @override
+  <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
+    <span class="t-com">// ✅ صورة مصغّرة للسرعة — Cloudinary بيفهم التحويل جوه المسار مش في الـ query</span>
+    <span class="t-kw">final</span> <span class="t-kw">String</span> rawUrl = wallpaper.imageUrl;
+    <span class="t-kw">final</span> <span class="t-kw">String</span> optimizedUrl = rawUrl.contains(<span class="t-str">'picsum'</span>)
+        ? rawUrl.replaceAll(<span class="t-str">'1080/1920'</span>, <span class="t-str">'400/700'</span>)
+        : (rawUrl.contains(<span class="t-str">'/upload/'</span>)
+            ? rawUrl.replaceFirst(<span class="t-str">'/upload/'</span>, <span class="t-str">'/upload/w_400,q_auto,f_auto/'</span>)
+            : rawUrl);
+
+    <span class="t-kw">return</span> GestureDetector(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            CachedNetworkImage(
+              imageUrl: optimizedUrl,
+              fit: BoxFit.cover,
+              memCacheWidth: <span class="t-num">400</span>,
+              placeholder: (context, url) =&gt; Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: MockData.getWallpaperColors(wallpaper.id),
+                  ),
+                ),
+                child: <span class="t-kw">const</span> Center(
+                  child: CircularProgressIndicator(color: Colors.white54, strokeWidth: <span class="t-num">2</span>),
+                ),
+              ),
+              errorWidget: (context, url, error) =&gt; Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: MockData.getWallpaperColors(wallpaper.id),
+                  ),
+                ),
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: <span class="t-num">0.7</span>),
+                  ],
+                  stops: <span class="t-kw">const</span> [<span class="t-num">0</span>, <span class="t-num">0.6</span>, <span class="t-num">1</span>],
+                ),
+              ),
+            ),
+            Positioned(
+              top: <span class="t-num">8</span>,
+              left: <span class="t-num">8</span>,
+              child: GestureDetector(
+                onTap: onFavoriteTap,
+                child: Container(
+                  padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">6</span>),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: <span class="t-num">0.4</span>),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    isFavorite ? Icons.favorite : Icons.favorite_border,
+                    color: isFavorite ? AppColors.accent : Colors.white,
+                    size: <span class="t-num">16</span>,
+                  ),
+                ),
+              ),
+            ),
+            <span class="t-com">// شارة بريميوم (نفس شارة الرئيسية — النظام الموحد)</span>
+            <span class="t-kw">if</span> (wallpaper.isPremium &amp;&amp; !isUserPremium)
+              Positioned(
+                top: <span class="t-num">8</span>,
+                right: <span class="t-num">8</span>,
+                child: Container(
+                  padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">8</span>, vertical: <span class="t-num">3</span>),
+                  decoration: BoxDecoration(
+                    gradient: <span class="t-kw">const</span> LinearGradient(
+                      colors: [Color(<span class="t-num">0xFF8B5CF6</span>), Color(<span class="t-num">0xFFEC4899</span>)],
+                    ),
+                    borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
+                  ),
+                  child: <span class="t-kw">const</span> Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.lock, color: Colors.white, size: <span class="t-num">10</span>),
+                      SizedBox(width: <span class="t-num">3</span>),
+                      Text(
+                        <span class="t-str">'بريميوم'</span>,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: <span class="t-num">9</span>,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            Positioned(
+              bottom: <span class="t-num">8</span>,
+              left: <span class="t-num">8</span>,
+              right: <span class="t-num">8</span>,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">6</span>, vertical: <span class="t-num">2</span>),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: <span class="t-num">0.5</span>),
+                      borderRadius: BorderRadius.circular(<span class="t-num">6</span>),
+                    ),
+                    child: Text(wallpaper.resolution, style: <span class="t-kw">const</span> TextStyle(color: Colors.white, fontSize: <span class="t-num">9</span>, fontWeight: FontWeight.bold)),
+                  ),
+                  Container(
+                    padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">6</span>, vertical: <span class="t-num">2</span>),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: <span class="t-num">0.5</span>),
+                      borderRadius: BorderRadius.circular(<span class="t-num">6</span>),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        <span class="t-kw">const</span> Icon(Icons.download, color: Colors.white, size: <span class="t-num">10</span>),
+                        <span class="t-kw">const</span> SizedBox(width: <span class="t-num">2</span>),
+                        Text(wallpaper.downloadsFormatted, style: <span class="t-kw">const</span> TextStyle(color: Colors.white, fontSize: <span class="t-num">9</span>, fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</pre></div></div>
+<p class="chgline">إيه اللي اتغير: رابط الصورة المصغّرة بقى في مسار Cloudinary (w_400,q_auto,f_auto) بدل ما كان بيتحط في الـ query ويتجاهله.</p>
+<h2><span dir="ltr">proguard-rules.pro</span></h2>
+<p class="place"><span dir="ltr">android/app/proguard-rules.pro</span> — 34 سطر</p>
+<div class="copybar"><button class="copy small" id="copy4" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34</pre><pre class="code" id="code4"># ============================================================
+# WallHub — قواعد ProGuard / R8 (نسخة مختصرة)
+#
+# القاعدة الذهبية: مفيش -keep على باكدج كامل.
+# Firebase و Google Play Services و AdMob و AndroidX و OkHttp
+# و Glide و media3 كلهم بيشحنوا قواعد الحماية بتاعتهم جوه المكتبة
+# نفسها، فمش محتاجين نكتبها هنا. أي -keep واسع بيقفل الشغل بتاع R8
+# وبينزّل نسب تحسين DEX في Play تحت الحد المطلوب.
+# ============================================================
+
+# ✅ Crashlytics: لازم أسماء الملفات وأرقام السطور في تقارير الأعطال
+-keepattributes SourceFile,LineNumberTable
+-keep public <span class="t-kw">class</span> * <span class="t-kw">extends</span> java.lang.Exception
+
+# ✅ خصائص الكود اللي بعض المكتبات بتقراها بالـ reflection
+-keepattributes Signature,*Annotation*,EnclosingMethod,InnerClasses
+
+# ✅ WorkManager: الشغل المجدول بيتبني بالاسم، فلازم يفضل
+-keep <span class="t-kw">class</span> * <span class="t-kw">extends</span> androidx.work.ListenableWorker {
+    public &lt;init&gt;(android.content.Context, androidx.work.WorkerParameters);
+}
+-keep <span class="t-kw">class</span> * <span class="t-kw">extends</span> androidx.work.CoroutineWorker {
+    public &lt;init&gt;(android.content.Context, androidx.work.WorkerParameters);
+}
+
+# ✅ دوال native لو موجودة
+-keepclasseswithmembernames <span class="t-kw">class</span> * {
+    native &lt;methods&gt;;
+}
+
+# ✅ تسكين تحذيرات مكتبات مش مؤثرة على التشغيل
+-dontwarn io.flutter.embedding.**
+-dontwarn okhttp3.**
+-dontwarn okio.**</pre></div></div>
+<p class="chgline">إيه اللي اتغير: اتشالت القواعد العامة، وفضل بس Crashlytics attributes وWorkManager workers وnative methods وdontwarn لـ flutter/okhttp/okio.</p>
+<div class="stepsbox"><h2>خطوات النشر</h2><ol class="steps"><li>زوّد رقم النسخة في <span dir="ltr">pubspec.yaml</span>.</li><li><span dir="ltr">flutter build appbundle --release</span></li><li>ارفع الـ AAB على Play Console كنسخة جديدة.</li><li>بعد ما ينزل: جرّب الإعلانات، تسجيل الدخول، الخلفيات، والإشعارات.</li></ol></div>
+  </section>
+
+</main>
+<div class="toast" id="toast">تم نسخ الكود ✓</div>
+<footer><div class="wrap"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>© تطبيقاتي — كود WallHub</div></footer>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function legacyCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(ta.setSelectionRange){ta.setSelectionRange(0,text.length);}var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);return ok;}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
+function wire(btnId,data){
+  var btn=document.getElementById(btnId); if(!btn) return;
+  var label=btn.getAttribute('data-label');
+  function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
+  btn.addEventListener('click',function(){
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
+  });
+}
+wire("copy1","import 'dart:ui';\nimport 'package:flutter/material.dart';\nimport 'package:cached_network_image/cached_network_image.dart';\nimport 'package:flutter/services.dart';\nimport 'package:cloud_firestore/cloud_firestore.dart';\nimport 'package:provider/provider.dart';\nimport 'package:shimmer/shimmer.dart';\nimport 'package:google_mobile_ads/google_mobile_ads.dart';\nimport '../../core/localization/app_localizations.dart';\nimport '../../data/models/models.dart';\nimport '../../services/subscription_service.dart';\nimport '../../services/wallpaper_scheduler.dart';\nimport '../../services/ad_service.dart';\nimport '../../presentation/providers/app_providers.dart' as app;\nimport '../../presentation/widgets/daily_wallpapers_slider.dart';\nimport 'wallpapers_list_screen.dart';\nimport 'search_screen.dart';\nimport 'favorites_screen.dart';\nimport 'ai_generator_screen.dart';\nimport 'settings_screen.dart';\nimport 'scheduler_screen.dart';\nimport 'preview_screen.dart';\nimport 'image_editor_screen.dart';\nimport 'video_wallpapers_screen.dart';\n\nclass HomeScreen extends StatefulWidget {\n  const HomeScreen({super.key});\n\n  @override\n  State<HomeScreen> createState() => _HomeScreenState();\n}\n\nclass _HomeScreenState extends State<HomeScreen> {\n  int _topNavIndex = 0;\n  bool _schedulerEnabled = false;\n  DateTime? _lastBackPressed;\n\n  BannerAd? _bannerAd;\n  bool _isBannerLoaded = false;\n\n  @override\n  void initState() {\n    super.initState();\n    _checkSchedulerStatus();\n    _loadBannerAd();\n  }\n\n  Future<void> _loadBannerAd() async {\n    if (await SubscriptionService.isPremium()) {\n      if (mounted && (_isBannerLoaded || _bannerAd != null)) {\n        _bannerAd?.dispose();\n        setState(() {\n          _bannerAd = null;\n          _isBannerLoaded = false;\n        });\n      }\n      return;\n    }\n\n    await AdService.initialize();\n    if (!mounted) return;\n    if (await SubscriptionService.isPremium()) return;\n\n    _bannerAd = AdService.createBannerAd(\n      onLoaded: () {\n        if (mounted) {\n          setState(() {\n            _isBannerLoaded = true;\n          });\n        }\n      },\n      onError: (error) {\n        if (mounted) {\n          setState(() {\n            _isBannerLoaded = false;\n            _bannerAd = null;\n          });\n          Future.delayed(const Duration(seconds: 15), () {\n            if (mounted) _loadBannerAd();\n          });\n        }\n      },\n    );\n    _bannerAd!.load();\n  }\n\n  @override\n  void dispose() {\n    _bannerAd?.dispose();\n    super.dispose();\n  }\n\n  Future<void> _checkSchedulerStatus() async {\n    final isScheduled = await WallpaperScheduler.isScheduled();\n    if (!mounted) return;\n    setState(() => _schedulerEnabled = isScheduled);\n  }\n  Future<bool> _onWillPop() async {\n    final navProvider = context.read<app.NavigationProvider>();\n    if (navProvider.currentIndex != 0) {\n      navProvider.setIndex(0);\n      return false;\n    }\n\n    final now = DateTime.now();\n    if (_lastBackPressed == null ||\n        now.difference(_lastBackPressed!) > const Duration(seconds: 2)) {\n      _lastBackPressed = now;\n      ScaffoldMessenger.of(context).showSnackBar(\n        SnackBar(\n          content: Text(AppLocalizations.t(context, 'back_to_exit')),\n          duration: const Duration(seconds: 2),\n          behavior: SnackBarBehavior.floating,\n        ),\n      );\n      return false;\n    }\n    return true;\n  }\n\n  String _getGreetingMessage() {\n    final hour = DateTime.now().hour;\n    final auth = context.read<app.AuthProvider>();\n    String name = auth.currentUser?.displayName ?? \n                  AppLocalizations.t(context, 'guest_name');\n\n    if (hour >= 0 && hour <= 11) {\n      return '${AppLocalizations.t(context, 'greeting_morning')} $name';\n    } else if (hour >= 12 && hour <= 16) {\n      return '${AppLocalizations.t(context, 'greeting_afternoon')} $name';\n    } else {\n      return '${AppLocalizations.t(context, 'greeting_evening')} $name';\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    final navProvider = context.watch<app.NavigationProvider>();\n    final List<Widget> bottomScreens = <Widget>[\n      const _HomeContent(),\n      const SearchScreen(),\n      const FavoritesScreen(),\n    ];\n\n    return PopScope(\n      canPop: false,\n      onPopInvokedWithResult: (didPop, result) async {\n        if (didPop) return;\n        final shouldPop = await _onWillPop();\n        if (shouldPop) {\n          SystemNavigator.pop();\n        }\n      },\n      child: Scaffold(\n        body: Container(\n          decoration: const BoxDecoration(\n            gradient: LinearGradient(\n              begin: Alignment.topCenter,\n              end: Alignment.bottomCenter,\n              colors: <Color>[Color(0xFF1A1A2E), Color(0xFF0F0F1E)],\n            ),\n          ),\n          child: SafeArea(\n            child: Stack(\n              children: <Widget>[\n                IndexedStack(\n                  index: navProvider.currentIndex,\n                  children: bottomScreens,\n                ),\n                Positioned(\n                  top: 0,\n                  left: 0,\n                  right: 0,\n                  child: _buildHeader(),\n                ),\n                Positioned(\n                  top: 80,\n                  left: 0,\n                  right: 0,\n                  child: _buildTopNav(),\n                ),\n                Positioned(\n                  left: 0,\n                  right: 0,\n                  bottom: 80,\n                  child: _isBannerLoaded && _bannerAd != null\n                      ? Container(\n                          height: _bannerAd!.size.height.toDouble(),\n                          width: _bannerAd!.size.width.toDouble(),\n                          alignment: Alignment.center,\n                          child: AdWidget(ad: _bannerAd!),\n                        )\n                      : const SizedBox.shrink(),\n                ),\n                Positioned(\n                  left: 0,\n                  right: 0,\n                  bottom: 0,\n                  child: _buildBottomNav(),\n                ),\n              ],\n            ),\n          ),\n        ),\n      ),\n    );\n  }\n  Widget _buildHeader() {\n    return Container(\n      margin: const EdgeInsets.all(8),\n      child: ClipRRect(\n        borderRadius: BorderRadius.circular(20),\n        child: BackdropFilter(\n          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),\n          child: Container(\n            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),\n            decoration: BoxDecoration(\n              color: Colors.black.withValues(alpha: 0.25),\n              borderRadius: BorderRadius.circular(20),\n              border: Border.all(color: Colors.white.withValues(alpha: 0.15)),\n            ),\n            child: Row(\n              children: <Widget>[\n                Container(\n                  width: 38,\n                  height: 38,\n                  decoration: BoxDecoration(\n                    borderRadius: BorderRadius.circular(10),\n                    boxShadow: <BoxShadow>[\n                      BoxShadow(\n                        color: Colors.black.withValues(alpha: 0.3),\n                        blurRadius: 6,\n                        offset: const Offset(0, 2),\n                      ),\n                    ],\n                  ),\n                  child: ClipRRect(\n                    borderRadius: BorderRadius.circular(10),\n                    child: Image.asset(\n                      'assets/logo.png',\n                      fit: BoxFit.cover,\n                      errorBuilder: (context, error, stackTrace) => \n                          const Icon(Icons.wallpaper, color: Colors.white, size: 20),\n                    ),\n                  ),\n                ),\n                const SizedBox(width: 10),\n                Expanded(\n                  child: Column(\n                    crossAxisAlignment: CrossAxisAlignment.start,\n                    mainAxisSize: MainAxisSize.min,\n                    children: <Widget>[\n                      Text(\n                        AppLocalizations.t(context, 'app_name'),\n                        style: const TextStyle(\n                          color: Colors.white,\n                          fontSize: 18,\n                          fontWeight: FontWeight.bold,\n                        ),\n                      ),\n                      Text(\n                        _getGreetingMessage(),\n                        style: TextStyle(\n                          color: Colors.white.withValues(alpha: 0.7),\n                          fontSize: 11,\n                        ),\n                        overflow: TextOverflow.ellipsis,\n                      ),\n                    ],\n                  ),\n                ),\n                _buildSchedulerButton(),\n                const SizedBox(width: 6),\n                GestureDetector(\n                  behavior: HitTestBehavior.opaque,\n                  onTap: () async {\n                    HapticFeedback.selectionClick();\n                    await Navigator.push(\n                      context,\n                      MaterialPageRoute(builder: (_) => const SettingsScreen()),\n                    );\n                    _loadBannerAd();\n                  },\n                  child: Container(\n                    padding: const EdgeInsets.all(8),\n                    decoration: BoxDecoration(\n                      color: Colors.white.withValues(alpha: 0.1),\n                      shape: BoxShape.circle,\n                    ),\n                    child: const Icon(Icons.settings, color: Colors.white, size: 18),\n                  ),\n                ),\n              ],\n            ),\n          ),\n        ),\n      ),\n    );\n  }\n\n  Widget _buildSchedulerButton() {\n    return GestureDetector(\n      behavior: HitTestBehavior.opaque,\n      onTap: () async {\n        HapticFeedback.selectionClick();\n        await Navigator.push(\n          context,\n          MaterialPageRoute(builder: (_) => const SchedulerScreen()),\n        );\n        _checkSchedulerStatus();\n      },\n      child: Container(\n        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),\n        decoration: BoxDecoration(\n          color: _schedulerEnabled\n              ? const Color(0xFF10B981).withValues(alpha: 0.2)\n              : Colors.white.withValues(alpha: 0.1),\n          borderRadius: BorderRadius.circular(10),\n          border: Border.all(\n            color: _schedulerEnabled\n                ? const Color(0xFF10B981).withValues(alpha: 0.6)\n                : Colors.white.withValues(alpha: 0.2),\n            width: 1.5,\n          ),\n        ),\n        child: Row(\n          mainAxisSize: MainAxisSize.min,\n          children: <Widget>[\n            Icon(\n              _schedulerEnabled ? Icons.alarm_on : Icons.schedule,\n              color: _schedulerEnabled\n                  ? const Color(0xFF10B981)\n                  : Colors.white,\n              size: 16,\n            ),\n            const SizedBox(width: 4),\n            Text(\n              AppLocalizations.t(context, 'wallpaper_scheduler'),\n              style: TextStyle(\n                color: _schedulerEnabled\n                    ? const Color(0xFF10B981)\n                    : Colors.white,\n                fontSize: 11,\n                fontWeight: FontWeight.bold,\n              ),\n            ),\n          ],\n        ),\n      ),\n    );\n  }\n  Widget _buildTopNav() {\n    final items = <Map<String, Object>>[\n      {'icon': Icons.image, 'label': AppLocalizations.t(context, 'wallpapers_tab'), 'color': const Color(0xFF8B5CF6)},\n      {'icon': Icons.edit, 'label': AppLocalizations.t(context, 'editor_tab'), 'color': const Color(0xFFEC4899)},\n      {'icon': Icons.auto_awesome, 'label': AppLocalizations.t(context, 'ai_tab'), 'color': const Color(0xFF10B981)},\n      {'icon': Icons.videocam, 'label': AppLocalizations.t(context, 'video_tab'), 'color': const Color(0xFFFBBF24)},\n    ];\n\n    return Container(\n      margin: const EdgeInsets.symmetric(horizontal: 8),\n      child: ClipRRect(\n        borderRadius: BorderRadius.circular(16),\n        child: BackdropFilter(\n          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),\n          child: Container(\n            padding: const EdgeInsets.all(6),\n            decoration: BoxDecoration(\n              color: Colors.black.withValues(alpha: 0.25),\n              borderRadius: BorderRadius.circular(16),\n              border: Border.all(color: Colors.white.withValues(alpha: 0.15)),\n            ),\n            child: Row(\n              children: items.asMap().entries.map((entry) {\n                final i = entry.key;\n                final item = entry.value;\n                final isSelected = _topNavIndex == i;\n                return Expanded(\n                  child: GestureDetector(\n                    behavior: HitTestBehavior.opaque,\n                    onTap: () {\n                      HapticFeedback.selectionClick();\n                      if (i == 0) {\n                        Navigator.push(context, MaterialPageRoute(builder: (_) => const WallpapersListScreen()));\n                      } else if (i == 1) {\n                        Navigator.push(context, MaterialPageRoute(builder: (_) => const ImageEditorScreen()));\n                      } else if (i == 2) {\n                        Navigator.push(context, MaterialPageRoute(builder: (_) => const AIGeneratorScreen()));\n                      } else if (i == 3) {\n                        Navigator.push(context, MaterialPageRoute(builder: (_) => const VideoWallpapersScreen()));\n                      }\n                      setState(() => _topNavIndex = i);\n                    },\n                    child: AnimatedContainer(\n                      duration: const Duration(milliseconds: 200),\n                      padding: const EdgeInsets.symmetric(vertical: 8),\n                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),\n                      child: Column(\n                        children: <Widget>[\n                          Icon(item['icon'] as IconData, color: item['color'] as Color, size: 20),\n                          const SizedBox(height: 3),\n                          Text(\n                            item['label'] as String,\n                            style: TextStyle(\n                              color: item['color'] as Color,\n                              fontSize: 10,\n                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,\n                            ),\n                          ),\n                        ],\n                      ),\n                    ),\n                  ),\n                );\n              }).toList(),\n            ),\n          ),\n        ),\n      ),\n    );\n  }\n\n  Widget _buildBottomNav() {\n    final navProvider = context.watch<app.NavigationProvider>();\n    final items = <Map<String, Object>>[\n      {'icon': Icons.home, 'label': AppLocalizations.t(context, 'home_tab'), 'color': const Color(0xFF3B82F6)},\n      {'icon': Icons.search, 'label': AppLocalizations.t(context, 'search_tab'), 'color': const Color(0xFF10B981)},\n      {'icon': Icons.favorite, 'label': AppLocalizations.t(context, 'favorites_tab'), 'color': const Color(0xFFEF4444)},\n    ];\n\n    return Container(\n      margin: const EdgeInsets.all(16),\n      child: ClipRRect(\n        borderRadius: BorderRadius.circular(20),\n        child: BackdropFilter(\n          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),\n          child: Container(\n            padding: const EdgeInsets.symmetric(vertical: 8),\n            decoration: BoxDecoration(\n              color: Colors.black.withValues(alpha: 0.25),\n              borderRadius: BorderRadius.circular(20),\n              border: Border.all(color: Colors.white.withValues(alpha: 0.15)),\n            ),\n            child: Row(\n              children: items.asMap().entries.map((entry) {\n                final i = entry.key;\n                final item = entry.value;\n                final isSelected = navProvider.currentIndex == i;\n                return Expanded(\n                  child: GestureDetector(\n                    behavior: HitTestBehavior.opaque,\n                    onTap: () {\n                      HapticFeedback.selectionClick();\n                      navProvider.setIndex(i);\n                    },\n                    child: Column(\n                      children: <Widget>[\n                        Icon(item['icon'] as IconData, color: isSelected ? item['color'] as Color : Colors.white38, size: 26),\n                        const SizedBox(height: 4),\n                        Text(item['label'] as String, style: TextStyle(color: isSelected ? item['color'] as Color : Colors.white38, fontSize: 11, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),\n                      ],\n                    ),\n                  ),\n                );\n              }).toList(),\n            ),\n          ),\n        ),\n      ),\n    );\n  }\n}\nclass _HomeContent extends StatefulWidget {\n  const _HomeContent();\n  @override\n  State<_HomeContent> createState() => _HomeContentState();\n}\n\nclass _HomeContentState extends State<_HomeContent> {\n  bool _isUserPremium = false;\n  bool _isLoading = true;\n  List<Wallpaper> _wallpapers = List<Wallpaper>.empty(growable: true);\n  List<Wallpaper> _trendingWallpapers = List<Wallpaper>.empty(growable: true);\n\n  final ScrollController _scrollController = ScrollController();\n  bool _showScrollToTopButton = false;\n\n  @override\n  void initState() {\n    super.initState();\n    _loadPremiumStatus();\n    _loadWallpapers();\n\n    _scrollController.addListener(() {\n      if (_scrollController.offset >= 400) {\n        if (!_showScrollToTopButton) {\n          setState(() => _showScrollToTopButton = true);\n        }\n      } else {\n        if (_showScrollToTopButton) {\n          setState(() => _showScrollToTopButton = false);\n        }\n      }\n    });\n  }\n\n  @override\n  void dispose() {\n    _scrollController.dispose();\n    super.dispose();\n  }\n\n  Future<void> _loadPremiumStatus() async {\n    final isPremium = await SubscriptionService.isPremium();\n    if (!mounted) return;\n    setState(() => _isUserPremium = isPremium);\n  }\n\n  Future<void> _loadWallpapers() async {\n    if (mounted) setState(() => _isLoading = _wallpapers.isEmpty);\n    try {\n      // ✅ فحص البريميوم وجلب الخلفيات في نفس الوقت بدل ما يستنوا ورا بعض\n      final List<dynamic> results = await Future.wait(<Future<dynamic>>[\n        SubscriptionService.isPremium().catchError((_) => false),\n        _fetchFreeWallpapers('wallpapers', 150),\n        _fetchFreeWallpapers('ai_wallpapers', 60),\n      ]);\n\n      final bool isPrem = results[0] as bool;\n      final List<Wallpaper> all = <Wallpaper>[\n        ...results[1] as List<Wallpaper>,\n        ...results[2] as List<Wallpaper>,\n      ];\n\n      if (!mounted) return;\n      setState(() {\n        _isUserPremium = isPrem;\n        _wallpapers = all;\n        _isLoading = false;\n      });\n      _trendingWallpapers = _getTrending();\n    } catch (e) {\n      debugPrint('خطأ تحميل الخلفيات: $e');\n      if (!mounted) return;\n      setState(() => _isLoading = false);\n    }\n  }\n\n  // ✅ المجانية بس، وبحد أقصى — من غير orderBy عشان مفيش index محتاج يتعمل\n  Future<List<Wallpaper>> _fetchFreeWallpapers(String collection, int maxDocs) async {\n    final List<Wallpaper> list = <Wallpaper>[];\n    try {\n      final snap = await FirebaseFirestore.instance\n          .collection(collection)\n          .where('isPremium', isEqualTo: false)\n          .limit(maxDocs)\n          .get();\n      for (final doc in snap.docs) {\n        try { list.add(Wallpaper.fromFirestore(doc)); } catch (_) {}\n      }\n    } catch (e) {\n      debugPrint('خطأ في $collection: $e');\n    }\n    return list;\n  }\n\n  Future<void> _refreshWallpapers() async {\n    await _loadWallpapers();\n    await _loadPremiumStatus();\n  }\n\n  List<Wallpaper> _getTrending() {\n    final scored = List<Wallpaper>.from(_wallpapers)\n      ..sort((a, b) {\n        final scoreA = a.downloads + (a.rating * 10).toInt();\n        final scoreB = b.downloads + (b.rating * 10).toInt();\n        return scoreB.compareTo(scoreA);\n      });\n    \n    final topPicks = scored.take(150).toList()..shuffle();\n    return topPicks.take(50).toList();\n  }\n\n  void _openWallpaper(BuildContext context, List<Wallpaper> all, int index) async {\n    HapticFeedback.selectionClick();\n    await Navigator.push(context, MaterialPageRoute(builder: (_) => PreviewScreen(wallpapers: all, initialIndex: index)));\n    if (!mounted) return;\n    _loadPremiumStatus();\n  }\n\n  void _scrollToTop() {\n    _scrollController.animateTo(\n      0,\n      duration: const Duration(milliseconds: 500),\n      curve: Curves.easeInOut,\n    );\n  }\n\n  Widget _buildPremiumBadge({bool isLarge = false}) {\n    return Positioned(\n      top: isLarge ? 12 : 8,\n      right: isLarge ? 12 : 8,\n      child: Container(\n        padding: EdgeInsets.symmetric(horizontal: isLarge ? 10 : 6, vertical: isLarge ? 6 : 4),\n        decoration: BoxDecoration(\n          gradient: const LinearGradient(colors: <Color>[Color(0xFF8B5CF6), Color(0xFFEC4899)]),\n          borderRadius: BorderRadius.circular(isLarge ? 20 : 12),\n          boxShadow: <BoxShadow>[BoxShadow(color: Colors.black.withValues(alpha: 0.4), blurRadius: 6, offset: const Offset(0, 2))],\n        ),\n        child: Row(\n          mainAxisSize: MainAxisSize.min,\n          children: <Widget>[\n            Icon(Icons.lock, color: Colors.white, size: isLarge ? 14 : 10),\n            SizedBox(width: isLarge ? 4 : 2),\n            Text(AppLocalizations.t(context, 'premium_badge'), style: TextStyle(color: Colors.white, fontSize: isLarge ? 11 : 9, fontWeight: FontWeight.bold)),\n          ],\n        ),\n      ),\n    );\n  }\n  @override\n  Widget build(BuildContext context) {\n    return RefreshIndicator(\n      color: const Color(0xFF8B5CF6),\n      backgroundColor: const Color(0xFF1A1A2E),\n      edgeOffset: 130,\n      onRefresh: _refreshWallpapers,\n      child: Stack(\n        children: <Widget>[\n          _isLoading\n              ? _buildShimmerLoading()\n              : _wallpapers.isEmpty ? _buildEmptyState() : _buildContent(),\n          if (_showScrollToTopButton)\n            Positioned(\n              bottom: 110,\n              right: 16,\n              child: FloatingActionButton(\n                mini: true,\n                onPressed: _scrollToTop,\n                backgroundColor: const Color(0xFF8B5CF6),\n                child: const Icon(Icons.arrow_upward, color: Colors.white),\n              ),\n            ),\n        ],\n      ),\n    );\n  }\n\n  Widget _buildShimmerLoading() {\n    return Shimmer.fromColors(\n      baseColor: Colors.white.withValues(alpha: 0.05),\n      highlightColor: Colors.white.withValues(alpha: 0.15),\n      child: SingleChildScrollView(\n        physics: const NeverScrollableScrollPhysics(),\n        padding: const EdgeInsets.fromLTRB(16, 150, 16, 100),\n        child: Column(\n          crossAxisAlignment: CrossAxisAlignment.start,\n          children: <Widget>[\n            Container(\n              width: 150,\n              height: 18,\n              decoration: BoxDecoration(\n                color: Colors.white,\n                borderRadius: BorderRadius.circular(4),\n              ),\n            ),\n            const SizedBox(height: 12),\n            Container(\n              height: 240,\n              decoration: BoxDecoration(\n                color: Colors.white,\n                borderRadius: BorderRadius.circular(20),\n              ),\n            ),\n            const SizedBox(height: 4),\n            Container(\n              width: 100,\n              height: 18,\n              decoration: BoxDecoration(\n                color: Colors.white,\n                borderRadius: BorderRadius.circular(4),\n              ),\n            ),\n            const SizedBox(height: 12),\n            GridView.builder(\n              shrinkWrap: true,\n              physics: const NeverScrollableScrollPhysics(),\n              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(\n                crossAxisCount: 2,\n                crossAxisSpacing: 12,\n                mainAxisSpacing: 12,\n                childAspectRatio: 0.7,\n              ),\n              itemCount: 6,\n              itemBuilder: (context, index) => Container(\n                decoration: BoxDecoration(\n                  color: Colors.white,\n                  borderRadius: BorderRadius.circular(16),\n                ),\n              ),\n            ),\n          ],\n        ),\n      ),\n    );\n  }\n\n  Widget _buildEmptyState() {\n    return SingleChildScrollView(\n      physics: const AlwaysScrollableScrollPhysics(),\n      padding: const EdgeInsets.fromLTRB(16, 150, 16, 100),\n      child: SizedBox(\n        height: MediaQuery.of(context).size.height * 0.5,\n        child: const Center(\n          child: Column(\n            mainAxisAlignment: MainAxisAlignment.center,\n            children: <Widget>[\n              Icon(Icons.image_not_supported, color: Colors.white30, size: 64),\n              SizedBox(height: 16),\n              Text('لا توجد خلفيات بعد', style: TextStyle(color: Colors.white54, fontSize: 16)),\n              SizedBox(height: 8),\n              Text('اسحب للأسفل للتحديث', style: TextStyle(color: Colors.white24, fontSize: 12)),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n\n  Widget _buildContent() {\n    final trending = _trendingWallpapers;\n    if (_wallpapers.isEmpty) return _buildEmptyState();\n\n    return CustomScrollView(\n      controller: _scrollController,\n      physics: const AlwaysScrollableScrollPhysics(),\n      slivers: <Widget>[\n        SliverPadding(\n          padding: const EdgeInsets.fromLTRB(16, 150, 16, 0),\n          sliver: SliverList(\n            delegate: SliverChildListDelegate(<Widget>[\n              DailyWallpapersSlider(\n                allWallpapers: _wallpapers,\n                isUserPremium: _isUserPremium,\n              ),\n              const SizedBox(height: 4),\n              Text(AppLocalizations.t(context, 'trending'), \n                style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),\n              const SizedBox(height: 12),\n            ]),\n          ),\n        ),\n        SliverPadding(\n          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),\n          sliver: SliverGrid(\n            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(\n              crossAxisCount: 2,\n              crossAxisSpacing: 12,\n              mainAxisSpacing: 12,\n              childAspectRatio: 0.7,\n            ),\n            delegate: SliverChildBuilderDelegate(\n              (context, index) {\n                final wallpaper = trending[index];\n                final originalIndex = _wallpapers.indexOf(wallpaper);\n                return GestureDetector(\n                  behavior: HitTestBehavior.opaque,\n                  onTap: () => _openWallpaper(context, _wallpapers, originalIndex),\n                  child: Hero(\n                    tag: 'wallpaper_${wallpaper.id}',\n                    child: Container(\n                      decoration: BoxDecoration(\n                        borderRadius: BorderRadius.circular(16), \n                        color: Colors.white.withValues(alpha: 0.05),\n                      ),\n                      child: ClipRRect(\n                        borderRadius: BorderRadius.circular(16),\n                        child: Stack(\n                          fit: StackFit.expand,\n                          children: <Widget>[\n                            CachedNetworkImage(\n                              imageUrl: wallpaper.imageUrl.replaceFirst('/upload/', '/upload/w_400,q_auto,f_auto/'),\n                              fit: BoxFit.cover,\n                              memCacheWidth: 400,\n                              fadeInDuration: Duration.zero,\n                              errorWidget: (_, __, ___) => Container(color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),\n                                child: const Icon(Icons.image, color: Colors.white54))),\n                            if (wallpaper.isPremium && !_isUserPremium) _buildPremiumBadge(isLarge: false),\n                          ],\n                        ),\n                      ),\n                    ),\n                  ),\n                );\n              },\n              childCount: trending.length,\n            ),\n          ),\n        ),\n        SliverPadding(\n          padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),\n          sliver: SliverToBoxAdapter(\n            child: GestureDetector(\n              behavior: HitTestBehavior.opaque,\n              onTap: () {\n                HapticFeedback.selectionClick();\n                Navigator.push(context, MaterialPageRoute(builder: (_) => const WallpapersListScreen()));\n              },\n              child: Container(\n                width: double.infinity,\n                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),\n                decoration: BoxDecoration(\n                  gradient: const LinearGradient(colors: <Color>[Color(0xFF8B5CF6), Color(0xFFEC4899)], begin: Alignment.centerLeft, end: Alignment.centerRight),\n                  borderRadius: BorderRadius.circular(16),\n                  boxShadow: <BoxShadow>[BoxShadow(color: const Color(0xFF8B5CF6).withValues(alpha: 0.4), blurRadius: 12, offset: const Offset(0, 4))],\n                ),\n                child: Row(\n                  mainAxisAlignment: MainAxisAlignment.center,\n                  mainAxisSize: MainAxisSize.min,\n                  children: <Widget>[\n                    const Icon(Icons.grid_view, color: Colors.white, size: 18),\n                    const SizedBox(width: 8),\n                    Text(AppLocalizations.t(context, 'view_all_wallpapers'), \n                      style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold)),\n                    const SizedBox(width: 8),\n                    const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 12),\n                  ],\n                ),\n              ),\n            ),\n          ),\n        ),\n      ],\n    );\n  }\n}");
+wire("copy2","import 'package:flutter/material.dart';\nimport 'package:cached_network_image/cached_network_image.dart';\nimport 'package:flutter/services.dart';\nimport 'package:cloud_firestore/cloud_firestore.dart';\n\nimport '../../core/localization/app_localizations.dart';\nimport '../../data/models/models.dart';\nimport '../../services/subscription_service.dart';\nimport 'preview_screen.dart';\n\nclass WallpapersListScreen extends StatefulWidget {\n  const WallpapersListScreen({super.key});\n\n  @override\n  State<WallpapersListScreen> createState() => _WallpapersListScreenState();\n}\n\nclass _WallpapersListScreenState extends State<WallpapersListScreen>\n    with SingleTickerProviderStateMixin {\n  late TabController _tabController;\n  List<Wallpaper> _allWallpapers = [];\n  List<Wallpaper> _premiumWallpapers = [];\n  bool _isLoading = true;\n  bool _isUserPremium = false;\n\n  // ✅ متغيرات التحكم بالتمرير وإظهار الزر\n  final ScrollController _scrollController = ScrollController();\n  bool _showScrollToTopButton = false;\n\n  @override\n  void initState() {\n    super.initState();\n    _tabController = TabController(length: 4, vsync: this);\n    _loadAllWallpapers();\n    \n    // ✅ مراقبة حركة التمرير لإظهار/إخفاء الزر\n    _scrollController.addListener(() {\n      if (_scrollController.offset >= 400) {\n        if (!_showScrollToTopButton) {\n          setState(() => _showScrollToTopButton = true);\n        }\n      } else {\n        if (_showScrollToTopButton) {\n          setState(() => _showScrollToTopButton = false);\n        }\n      }\n    });\n  }\n\n  @override\n  void dispose() {\n    _tabController.dispose();\n    _scrollController.dispose();\n    super.dispose();\n  }\n\n  Future<void> _loadAllWallpapers() async {\n    try {\n      final List<dynamic> results = await Future.wait(<Future<dynamic>>[\n        SubscriptionService.isPremium().catchError((_) => false),\n        _fetchWallpapers('wallpapers', false, 700),\n        _fetchWallpapers('ai_wallpapers', false, 100),\n        _fetchWallpapers('wallpapers', true, 60),\n        _fetchWallpapers('ai_wallpapers', true, 30),\n      ]);\n\n      if (!mounted) return;\n      setState(() {\n        _isUserPremium = results[0] as bool;\n        _allWallpapers = <Wallpaper>[\n          ...results[1] as List<Wallpaper>,\n          ...results[2] as List<Wallpaper>,\n        ];\n        _premiumWallpapers = <Wallpaper>[\n          ...results[3] as List<Wallpaper>,\n          ...results[4] as List<Wallpaper>,\n        ];\n        _isLoading = false;\n      });\n    } catch (e) {\n      debugPrint('خطأ تحميل الخلفيات: $e');\n      if (!mounted) return;\n      setState(() => _isLoading = false);\n    }\n  }\n\n  Future<List<Wallpaper>> _fetchWallpapers(\n      String collection, bool premiumOnly, int maxDocs) async {\n    final List<Wallpaper> list = <Wallpaper>[];\n    try {\n      final snap = await FirebaseFirestore.instance\n          .collection(collection)\n          .where('isPremium', isEqualTo: premiumOnly)\n          .limit(maxDocs)\n          .get();\n      for (final doc in snap.docs) {\n        try { list.add(Wallpaper.fromFirestore(doc)); } catch (_) {}\n      }\n    } catch (e) {\n      debugPrint('خطأ في $collection: $e');\n    }\n    return list;\n  }\n\n  Future<void> _refreshWallpapers() async {\n    await _loadAllWallpapers();\n  }\n\n  List<Wallpaper> get _latest =>\n      List.from(_allWallpapers)..sort((a, b) => b.createdAt.compareTo(a.createdAt));\n\n  List<Wallpaper> get _topRated =>\n      List.from(_allWallpapers)..sort((a, b) => b.rating.compareTo(a.rating));\n\n  List<Wallpaper> get _mostDownloaded =>\n      List.from(_allWallpapers)..sort((a, b) => b.downloads.compareTo(a.downloads));\n\n  List<Wallpaper> get _premium => _premiumWallpapers;\n\n  // ✅ دالة الصعود للأعلى\n  void _scrollToTop() {\n    _scrollController.animateTo(\n      0,\n      duration: const Duration(milliseconds: 500),\n      curve: Curves.easeInOut,\n    );\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return AnnotatedRegion<SystemUiOverlayStyle>(\n      value: const SystemUiOverlayStyle(\n        statusBarColor: Colors.transparent,\n        statusBarIconBrightness: Brightness.light,\n        statusBarBrightness: Brightness.dark,\n      ),\n      child: Scaffold(\n        extendBodyBehindAppBar: true,\n        body: Container(\n          decoration: const BoxDecoration(\n            gradient: LinearGradient(\n              begin: Alignment.topCenter,\n              end: Alignment.bottomCenter,\n              colors: [Color(0xFF1A1A2E), Color(0xFF0F0F1E)],\n            ),\n          ),\n          child: SafeArea(\n            child: Column(\n              children: [\n                _buildHeader(),\n                _buildTabBar(),\n                Expanded(\n                  child: _isLoading\n                      ? const Center(child: CircularProgressIndicator(color: Color(0xFF8B5CF6)))\n                      : TabBarView(\n                          controller: _tabController,\n                          children: [\n                            _buildGrid(_latest),\n                            _buildGrid(_topRated),\n                            _buildGrid(_mostDownloaded),\n                            _buildGrid(_premium),\n                          ],\n                        ),\n                ),\n              ],\n            ),\n          ),\n        ),\n        // ✅ زر الصعود للأعلى\n        floatingActionButton: _showScrollToTopButton\n            ? FloatingActionButton(\n                mini: true,\n                onPressed: _scrollToTop,\n                backgroundColor: const Color(0xFF8B5CF6),\n                child: const Icon(Icons.arrow_upward, color: Colors.white),\n              )\n            : null,\n      ),\n    );\n  }\n\n  Widget _buildHeader() {\n    return Padding(\n      padding: const EdgeInsets.all(16),\n      child: Row(\n        children: [\n          IconButton(\n            onPressed: () => Navigator.pop(context),\n            icon: const Icon(Icons.arrow_back, color: Colors.white),\n          ),\n          Container(\n            padding: const EdgeInsets.all(10),\n            decoration: BoxDecoration(\n              gradient: const LinearGradient(\n                colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],\n              ),\n              borderRadius: BorderRadius.circular(12),\n            ),\n            child: const Icon(Icons.image, color: Colors.white, size: 22),\n          ),\n          const SizedBox(width: 12),\n          Flexible(\n            child: Text(\n              AppLocalizations.t(context, 'all_wallpapers'),\n              style: const TextStyle(\n                color: Colors.white,\n                fontSize: 22,\n                fontWeight: FontWeight.bold,\n              ),\n              overflow: TextOverflow.ellipsis,\n            ),\n          ),\n        ],\n      ),\n    );\n  }\n\n  Widget _buildTabBar() {\n    return Container(\n      margin: const EdgeInsets.symmetric(horizontal: 16),\n      decoration: BoxDecoration(\n        color: Colors.white.withValues(alpha: 0.05),\n        borderRadius: BorderRadius.circular(12),\n      ),\n      child: TabBar(\n        controller: _tabController,\n        indicator: BoxDecoration(\n          gradient: const LinearGradient(\n            colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],\n          ),\n          borderRadius: BorderRadius.circular(12),\n        ),\n        indicatorSize: TabBarIndicatorSize.tab,\n        dividerColor: Colors.transparent,\n        labelColor: Colors.white,\n        unselectedLabelColor: Colors.white54,\n        labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),\n        tabs: [\n          Tab(text: AppLocalizations.t(context, 'latest_tab')),\n          Tab(text: AppLocalizations.t(context, 'top_rated_tab')),\n          Tab(text: AppLocalizations.t(context, 'most_downloaded_tab')),\n          Tab(text: AppLocalizations.t(context, 'premium_tab')),\n        ],\n      ),\n    );\n  }\n\n  Widget _buildGrid(List<Wallpaper> wallpapers) {\n    if (wallpapers.isEmpty) {\n      return RefreshIndicator(\n        color: const Color(0xFF8B5CF6),\n        backgroundColor: const Color(0xFF1A1A2E),\n        onRefresh: _refreshWallpapers,\n        child: ListView(\n          physics: const AlwaysScrollableScrollPhysics(),\n          children: [\n            const SizedBox(height: 120),\n            Center(\n              child: Column(\n                children: [\n                  const Icon(Icons.image_not_supported_outlined,\n                      color: Colors.white30, size: 64),\n                  const SizedBox(height: 16),\n                  Text(\n                    AppLocalizations.t(context, 'no_wallpapers_short'),\n                    style: const TextStyle(color: Colors.white54, fontSize: 16),\n                  ),\n                  const SizedBox(height: 8),\n                  Text(\n                    AppLocalizations.t(context, 'pull_to_refresh'),\n                    style: const TextStyle(color: Colors.white30, fontSize: 12),\n                  ),\n                ],\n              ),\n            ),\n          ],\n        ),\n      );\n    }\n\n    return RefreshIndicator(\n      color: const Color(0xFF8B5CF6),\n      backgroundColor: const Color(0xFF1A1A2E),\n      onRefresh: _refreshWallpapers,\n      child: GridView.builder(\n        controller: _scrollController, // ✅ ربط المتحكم بالشبكة\n        physics: const AlwaysScrollableScrollPhysics(),\n        padding: const EdgeInsets.all(16),\n        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(\n          crossAxisCount: 2,\n          crossAxisSpacing: 12,\n          mainAxisSpacing: 12,\n          childAspectRatio: 0.65,\n        ),\n        itemCount: wallpapers.length,\n        itemBuilder: (context, index) {\n          final wallpaper = wallpapers[index];\n          return _buildWallpaperCard(wallpaper, index, wallpapers);\n        },\n      ),\n    );\n  }\n\n  Widget _buildWallpaperCard(Wallpaper wallpaper, int index, List<Wallpaper> all) {\n    return GestureDetector(\n      onTap: () async {\n        await Navigator.push(\n          context,\n          MaterialPageRoute(\n            builder: (_) => PreviewScreen(\n              wallpapers: all,\n              initialIndex: index,\n            ),\n          ),\n        );\n        if (!mounted) return;\n        try {\n          final premium = await SubscriptionService.isPremium();\n          if (mounted) setState(() => _isUserPremium = premium);\n        } catch (_) {}\n      },\n      child: Container(\n        decoration: BoxDecoration(\n          borderRadius: BorderRadius.circular(16),\n          color: Colors.white.withValues(alpha: 0.05),\n        ),\n        child: ClipRRect(\n          borderRadius: BorderRadius.circular(16),\n          child: Stack(\n            fit: StackFit.expand,\n            children: [\n              CachedNetworkImage(\n                imageUrl: wallpaper.imageUrl.replaceFirst('/upload/', '/upload/w_400,q_auto,f_auto/'),\n                fit: BoxFit.cover,\n                memCacheWidth: 400,\n                fadeInDuration: Duration.zero,\n                placeholder: (_, __) => Container(\n                  color: Colors.white.withValues(alpha: 0.05),\n                  child: const Center(\n                    child: CircularProgressIndicator(\n                      color: Color(0xFF8B5CF6),\n                      strokeWidth: 2,\n                    ),\n                  ),\n                ),\n                errorWidget: (_, __, ___) => Container(\n                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),\n                  child: const Icon(Icons.image, color: Colors.white54),\n                ),\n              ),\n              if (wallpaper.isPremium && !_isUserPremium)\n                Positioned(\n                  top: 8,\n                  left: 8,\n                  child: Container(\n                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),\n                    decoration: BoxDecoration(\n                      gradient: const LinearGradient(\n                        colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],\n                      ),\n                      borderRadius: BorderRadius.circular(20),\n                    ),\n                    child: Row(\n                      mainAxisSize: MainAxisSize.min,\n                      children: [\n                        const Icon(Icons.lock, color: Colors.white, size: 10),\n                        const SizedBox(width: 3),\n                        Text(\n                          AppLocalizations.t(context, 'premium_badge'),\n                          style: const TextStyle(\n                            color: Colors.white,\n                            fontSize: 9,\n                            fontWeight: FontWeight.bold,\n                          ),\n                        ),\n                      ],\n                    ),\n                  ),\n                ),\n              Positioned(\n                bottom: 0,\n                left: 0,\n                right: 0,\n                child: Container(\n                  padding: const EdgeInsets.all(10),\n                  decoration: BoxDecoration(\n                    gradient: LinearGradient(\n                      begin: Alignment.topCenter,\n                      end: Alignment.bottomCenter,\n                      colors: [Colors.transparent, Colors.black.withValues(alpha: 0.8)],\n                    ),\n                  ),\n                  child: Row(\n                    children: [\n                      const Icon(Icons.download, color: Colors.white54, size: 11),\n                      const SizedBox(width: 3),\n                      Text(\n                        wallpaper.downloadsFormatted,\n                        style: const TextStyle(color: Colors.white54, fontSize: 10),\n                      ),\n                      const SizedBox(width: 8),\n                      const Icon(Icons.star, color: Colors.amber, size: 11),\n                      const SizedBox(width: 3),\n                      Text(\n                        wallpaper.rating.toStringAsFixed(1),\n                        style: const TextStyle(color: Colors.white54, fontSize: 10),\n                      ),\n                    ],\n                  ),\n                ),\n              ),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}");
+wire("copy3","import 'package:cached_network_image/cached_network_image.dart';\nimport 'package:flutter/material.dart';\nimport '../../core/theme/app_colors.dart';\nimport '../../data/models/models.dart';\nimport '../../data/mock_data.dart';\n\nclass WallpaperCard extends StatelessWidget {\n  final Wallpaper wallpaper;\n  final bool isFavorite;\n  final bool isUserPremium;\n  final VoidCallback? onTap;\n  final VoidCallback? onFavoriteTap;\n\n  const WallpaperCard({\n    super.key,\n    required this.wallpaper,\n    this.isFavorite = false,\n    this.isUserPremium = false,\n    this.onTap,\n    this.onFavoriteTap,\n  });\n\n  @override\n  Widget build(BuildContext context) {\n    // ✅ صورة مصغّرة للسرعة — Cloudinary بيفهم التحويل جوه المسار مش في الـ query\n    final String rawUrl = wallpaper.imageUrl;\n    final String optimizedUrl = rawUrl.contains('picsum')\n        ? rawUrl.replaceAll('1080/1920', '400/700')\n        : (rawUrl.contains('/upload/')\n            ? rawUrl.replaceFirst('/upload/', '/upload/w_400,q_auto,f_auto/')\n            : rawUrl);\n\n    return GestureDetector(\n      onTap: onTap,\n      child: ClipRRect(\n        borderRadius: BorderRadius.circular(16),\n        child: Stack(\n          fit: StackFit.expand,\n          children: [\n            CachedNetworkImage(\n              imageUrl: optimizedUrl,\n              fit: BoxFit.cover,\n              memCacheWidth: 400,\n              placeholder: (context, url) => Container(\n                decoration: BoxDecoration(\n                  gradient: LinearGradient(\n                    begin: Alignment.topCenter,\n                    end: Alignment.bottomCenter,\n                    colors: MockData.getWallpaperColors(wallpaper.id),\n                  ),\n                ),\n                child: const Center(\n                  child: CircularProgressIndicator(color: Colors.white54, strokeWidth: 2),\n                ),\n              ),\n              errorWidget: (context, url, error) => Container(\n                decoration: BoxDecoration(\n                  gradient: LinearGradient(\n                    begin: Alignment.topCenter,\n                    end: Alignment.bottomCenter,\n                    colors: MockData.getWallpaperColors(wallpaper.id),\n                  ),\n                ),\n              ),\n            ),\n            Container(\n              decoration: BoxDecoration(\n                gradient: LinearGradient(\n                  begin: Alignment.topCenter,\n                  end: Alignment.bottomCenter,\n                  colors: [\n                    Colors.transparent,\n                    Colors.transparent,\n                    Colors.black.withValues(alpha: 0.7),\n                  ],\n                  stops: const [0, 0.6, 1],\n                ),\n              ),\n            ),\n            Positioned(\n              top: 8,\n              left: 8,\n              child: GestureDetector(\n                onTap: onFavoriteTap,\n                child: Container(\n                  padding: const EdgeInsets.all(6),\n                  decoration: BoxDecoration(\n                    color: Colors.black.withValues(alpha: 0.4),\n                    shape: BoxShape.circle,\n                  ),\n                  child: Icon(\n                    isFavorite ? Icons.favorite : Icons.favorite_border,\n                    color: isFavorite ? AppColors.accent : Colors.white,\n                    size: 16,\n                  ),\n                ),\n              ),\n            ),\n            // شارة بريميوم (نفس شارة الرئيسية — النظام الموحد)\n            if (wallpaper.isPremium && !isUserPremium)\n              Positioned(\n                top: 8,\n                right: 8,\n                child: Container(\n                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),\n                  decoration: BoxDecoration(\n                    gradient: const LinearGradient(\n                      colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],\n                    ),\n                    borderRadius: BorderRadius.circular(20),\n                  ),\n                  child: const Row(\n                    mainAxisSize: MainAxisSize.min,\n                    children: [\n                      Icon(Icons.lock, color: Colors.white, size: 10),\n                      SizedBox(width: 3),\n                      Text(\n                        'بريميوم',\n                        style: TextStyle(\n                          color: Colors.white,\n                          fontSize: 9,\n                          fontWeight: FontWeight.bold,\n                        ),\n                      ),\n                    ],\n                  ),\n                ),\n              ),\n            Positioned(\n              bottom: 8,\n              left: 8,\n              right: 8,\n              child: Row(\n                mainAxisAlignment: MainAxisAlignment.spaceBetween,\n                children: [\n                  Container(\n                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),\n                    decoration: BoxDecoration(\n                      color: Colors.black.withValues(alpha: 0.5),\n                      borderRadius: BorderRadius.circular(6),\n                    ),\n                    child: Text(wallpaper.resolution, style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold)),\n                  ),\n                  Container(\n                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),\n                    decoration: BoxDecoration(\n                      color: Colors.black.withValues(alpha: 0.5),\n                      borderRadius: BorderRadius.circular(6),\n                    ),\n                    child: Row(\n                      mainAxisSize: MainAxisSize.min,\n                      children: [\n                        const Icon(Icons.download, color: Colors.white, size: 10),\n                        const SizedBox(width: 2),\n                        Text(wallpaper.downloadsFormatted, style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold)),\n                      ],\n                    ),\n                  ),\n                ],\n              ),\n            ),\n          ],\n        ),\n      ),\n    );\n  }\n}");
+wire("copy4","# ============================================================\n# WallHub — قواعد ProGuard / R8 (نسخة مختصرة)\n#\n# القاعدة الذهبية: مفيش -keep على باكدج كامل.\n# Firebase و Google Play Services و AdMob و AndroidX و OkHttp\n# و Glide و media3 كلهم بيشحنوا قواعد الحماية بتاعتهم جوه المكتبة\n# نفسها، فمش محتاجين نكتبها هنا. أي -keep واسع بيقفل الشغل بتاع R8\n# وبينزّل نسب تحسين DEX في Play تحت الحد المطلوب.\n# ============================================================\n\n# ✅ Crashlytics: لازم أسماء الملفات وأرقام السطور في تقارير الأعطال\n-keepattributes SourceFile,LineNumberTable\n-keep public class * extends java.lang.Exception\n\n# ✅ خصائص الكود اللي بعض المكتبات بتقراها بالـ reflection\n-keepattributes Signature,*Annotation*,EnclosingMethod,InnerClasses\n\n# ✅ WorkManager: الشغل المجدول بيتبني بالاسم، فلازم يفضل\n-keep class * extends androidx.work.ListenableWorker {\n    public <init>(android.content.Context, androidx.work.WorkerParameters);\n}\n-keep class * extends androidx.work.CoroutineWorker {\n    public <init>(android.content.Context, androidx.work.WorkerParameters);\n}\n\n# ✅ دوال native لو موجودة\n-keepclasseswithmembernames class * {\n    native <methods>;\n}\n\n# ✅ تسكين تحذيرات مكتبات مش مؤثرة على التشغيل\n-dontwarn io.flutter.embedding.**\n-dontwarn okhttp3.**\n-dontwarn okio.**");
+</script>
+</body></html>
