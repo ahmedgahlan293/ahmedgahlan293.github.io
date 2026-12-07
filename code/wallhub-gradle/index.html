@@ -43,8 +43,8 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
   <section class="hero">
     <h1>ملفات إعدادات البيلد — WallHub</h1>
-    <p class="place">ملفين كاملين لإعدادات البيلد بعد إضافة بلجن Crashlytics. كل واحد مكتوب فوقه مكانه بالظبط — انسخه بالزرار واستبدل الملف عندك.</p>
-<div style="background:#0e1728;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;margin:0 0 18px"><div style="font-size:15px;font-weight:700;color:#e8eefc;margin:0 0 10px">قبل ما تجرّب</div><ul style="margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14px;line-height:1.9"><li>البلجن محتاج كمان سطر في <span dir="ltr">android/gradle.properties</span>: <span dir="ltr">android.r8.strictFullModeForKeepRules=false</span></li><li>وسطور <span dir="ltr">keep</span> في <span dir="ltr">android/app/proguard-rules.pro</span>.</li></ul><div style="margin:12px 0 0;padding:10px 12px;background:#2a2312;border:1px solid #5a4a12;border-radius:10px;color:#f0d98a;font-size:14px">دول بيتضافوا مش بيتستبدلوا، عشان كده مش منزّلين هنا. الملفين اللي تحت بس هما اللي بيتستبدلوا.</div></div>
+    <p class="place">تلات ملفات كاملة لإعدادات البيلد بعد إضافة بلجن Crashlytics. كل واحد مكتوب فوقه مكانه بالظبط — انسخه بالزرار واستبدل الملف عندك.</p>
+<div style="background:#0e1728;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;margin:0 0 18px"><div style="font-size:15px;font-weight:700;color:#e8eefc;margin:0 0 10px">قبل ما تجرّب</div><ul style="margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14px;line-height:1.9"><li>فاضل سطور <span dir="ltr">keep</span> في <span dir="ltr">android/app/proguard-rules.pro</span>.</li></ul><div style="margin:12px 0 0;padding:10px 12px;background:#2a2312;border:1px solid #5a4a12;border-radius:10px;color:#f0d98a;font-size:14px">سطور proguard بتتضاف مش بتتستبدل، عشان كده مش منزّلة هنا. التلات ملفات اللي تحت هما اللي بيتستبدلوا.</div></div>
   </section>
 <h3 style="font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4"><span dir="ltr">settings.gradle.kts</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 29 سطر</span></h3>
 <p class="place">ملف كامل: إعدادات مشروع أندرويد. حطه مكان <span dir="ltr">android/settings.gradle.kts</span>. الجديد فيه سطر <span dir="ltr">com.google.firebase.crashlytics</span> في بلوك <span dir="ltr">plugins</span>.</p>
@@ -106,9 +106,37 @@ plugins {
 }
 
 include(<span class="t-str">":app"</span>)</pre></div></div>
+<h3 style="font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4"><span dir="ltr">gradle.properties</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 13 سطر</span></h3>
+<p class="place">ملف كامل: إعدادات جرادل. حطه مكان <span dir="ltr">android/gradle.properties</span>. الجديد فيه سطر <span dir="ltr">android.r8.strictFullModeForKeepRules=false</span> في الآخر.</p>
+<div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre class="code" id="code2">org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=<span class="t-num">2</span>G -XX:+HeapDumpOnOutOfMemoryError
+org.gradle.parallel=<span class="t-kw">true</span>
+org.gradle.caching=<span class="t-kw">true</span>
+
+android.useAndroidX=<span class="t-kw">true</span>
+android.enableJetifier=<span class="t-kw">true</span>
+
+kotlin.incremental=<span class="t-kw">false</span>
+# This builtInKotlin flag was added automatically by Flutter migrator
+android.builtInKotlin=<span class="t-kw">false</span>
+# This newDsl flag was added automatically by Flutter migrator
+android.newDsl=<span class="t-kw">false</span>
+android.r8.strictFullModeForKeepRules=<span class="t-kw">false</span></pre></div></div>
 <h3 style="font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4"><span dir="ltr">app-build.gradle.kts</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 82 سطر</span></h3>
 <p class="place">ملف كامل: إعدادات موديول التطبيق. حطه مكان <span dir="ltr">android/app/build.gradle.kts</span> (اسم الملف عندك <span dir="ltr">build.gradle.kts</span>). الجديد فيه نفس البلجن في بلوك <span dir="ltr">plugins</span>.</p>
-<div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
+<div class="copybar"><button class="copy small" id="copy3" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
@@ -190,7 +218,7 @@ include(<span class="t-str">":app"</span>)</pre></div></div>
 79
 80
 81
-82</pre><pre class="code" id="code2"><span class="t-kw">import</span> org.jetbrains.kotlin.gradle.dsl.JvmTarget
+82</pre><pre class="code" id="code3"><span class="t-kw">import</span> org.jetbrains.kotlin.gradle.dsl.JvmTarget
 <span class="t-kw">import</span> java.util.Properties
 <span class="t-kw">import</span> java.io.FileInputStream
 
@@ -294,6 +322,7 @@ function wire(btnId,data){
   });
 }
 wire("copy1","pluginManagement {\n    val flutterSdkPath =\n        run {\n            val properties = java.util.Properties()\n            file(\"local.properties\").inputStream().use { properties.load(it) }\n            val flutterSdkPath = properties.getProperty(\"flutter.sdk\")\n            require(flutterSdkPath != null) { \"flutter.sdk not set in local.properties\" }\n            flutterSdkPath\n        }\n\n    includeBuild(\"$flutterSdkPath/packages/flutter_tools/gradle\")\n\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n}\n\nplugins {\n    id(\"dev.flutter.flutter-plugin-loader\") version \"1.0.0\"\n    id(\"com.android.application\") version \"9.1.1\" apply false\n    id(\"org.jetbrains.kotlin.android\") version \"2.3.20\" apply false\n    // ✅ إضافة Google Services plugin (ضروري لـ Firebase و Google Sign-In)\n    id(\"com.google.gms.google-services\") version \"4.4.2\" apply false\n    id(\"com.google.firebase.crashlytics\") version \"3.0.8\" apply false\n}\n\ninclude(\":app\")");
-wire("copy2","import org.jetbrains.kotlin.gradle.dsl.JvmTarget\nimport java.util.Properties\nimport java.io.FileInputStream\n\nplugins {\n    id(\"com.android.application\")\n    id(\"dev.flutter.flutter-gradle-plugin\")\n    id(\"com.google.gms.google-services\")\n    id(\"com.google.firebase.crashlytics\")\n}\n\n// ✅ قراءة إعدادات التوقيع من ملف key.properties\nval keystoreProperties = Properties()\nval keystorePropertiesFile = rootProject.file(\"key.properties\")\nif (keystorePropertiesFile.exists()) {\n    keystoreProperties.load(FileInputStream(keystorePropertiesFile))\n}\n\nandroid {\n    namespace = \"com.ahmed.wallhub\"\n    compileSdk = 36\n    ndkVersion = flutter.ndkVersion\n\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_11\n        targetCompatibility = JavaVersion.VERSION_11\n        isCoreLibraryDesugaringEnabled = true\n    }\n\n    defaultConfig {\n        applicationId = \"com.ahmed.wallhub\"\n        minSdk = flutter.minSdkVersion\n        targetSdk = 36\n        versionCode = flutter.versionCode.toInt()\n        versionName = flutter.versionName\n        multiDexEnabled = true\n    }\n\n    // ✅ إعداد مفتاح التوقيع الرسمي\n    signingConfigs {\n        create(\"release\") {\n            keyAlias = keystoreProperties[\"keyAlias\"] as String\n            keyPassword = keystoreProperties[\"keyPassword\"] as String\n            storeFile = file(keystoreProperties[\"storeFile\"] as String)\n            storePassword = keystoreProperties[\"storePassword\"] as String\n        }\n    }\n\n    buildTypes {\n        release {\n            // ✅ استخدام مفتاح الإصدار\n            signingConfig = signingConfigs.getByName(\"release\")\n            \n            // ✅ تفعيل R8 (لحل تحذير DEX من Google Play)\n            isMinifyEnabled = true\n            isShrinkResources = true\n            \n            // ✅ ملفات قواعد ProGuard\n            proguardFiles(\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\n                \"proguard-rules.pro\"\n            )\n        }\n    }\n}\n\nkotlin {\n    compilerOptions {\n        jvmTarget.set(JvmTarget.JVM_11)\n    }\n}\n\ndependencies {\n    implementation(\"androidx.work:work-runtime-ktx:2.9.0\")\n    implementation(\"androidx.multidex:multidex:2.0.1\")\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")\n    implementation(platform(\"com.google.firebase:firebase-bom:33.1.2\"))\n}\n\nflutter {\n    source = \"../..\"\n}");
+wire("copy2","org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=2G -XX:+HeapDumpOnOutOfMemoryError\norg.gradle.parallel=true\norg.gradle.caching=true\n\nandroid.useAndroidX=true\nandroid.enableJetifier=true\n\nkotlin.incremental=false\n# This builtInKotlin flag was added automatically by Flutter migrator\nandroid.builtInKotlin=false\n# This newDsl flag was added automatically by Flutter migrator\nandroid.newDsl=false\nandroid.r8.strictFullModeForKeepRules=false");
+wire("copy3","import org.jetbrains.kotlin.gradle.dsl.JvmTarget\nimport java.util.Properties\nimport java.io.FileInputStream\n\nplugins {\n    id(\"com.android.application\")\n    id(\"dev.flutter.flutter-gradle-plugin\")\n    id(\"com.google.gms.google-services\")\n    id(\"com.google.firebase.crashlytics\")\n}\n\n// ✅ قراءة إعدادات التوقيع من ملف key.properties\nval keystoreProperties = Properties()\nval keystorePropertiesFile = rootProject.file(\"key.properties\")\nif (keystorePropertiesFile.exists()) {\n    keystoreProperties.load(FileInputStream(keystorePropertiesFile))\n}\n\nandroid {\n    namespace = \"com.ahmed.wallhub\"\n    compileSdk = 36\n    ndkVersion = flutter.ndkVersion\n\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_11\n        targetCompatibility = JavaVersion.VERSION_11\n        isCoreLibraryDesugaringEnabled = true\n    }\n\n    defaultConfig {\n        applicationId = \"com.ahmed.wallhub\"\n        minSdk = flutter.minSdkVersion\n        targetSdk = 36\n        versionCode = flutter.versionCode.toInt()\n        versionName = flutter.versionName\n        multiDexEnabled = true\n    }\n\n    // ✅ إعداد مفتاح التوقيع الرسمي\n    signingConfigs {\n        create(\"release\") {\n            keyAlias = keystoreProperties[\"keyAlias\"] as String\n            keyPassword = keystoreProperties[\"keyPassword\"] as String\n            storeFile = file(keystoreProperties[\"storeFile\"] as String)\n            storePassword = keystoreProperties[\"storePassword\"] as String\n        }\n    }\n\n    buildTypes {\n        release {\n            // ✅ استخدام مفتاح الإصدار\n            signingConfig = signingConfigs.getByName(\"release\")\n            \n            // ✅ تفعيل R8 (لحل تحذير DEX من Google Play)\n            isMinifyEnabled = true\n            isShrinkResources = true\n            \n            // ✅ ملفات قواعد ProGuard\n            proguardFiles(\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\n                \"proguard-rules.pro\"\n            )\n        }\n    }\n}\n\nkotlin {\n    compilerOptions {\n        jvmTarget.set(JvmTarget.JVM_11)\n    }\n}\n\ndependencies {\n    implementation(\"androidx.work:work-runtime-ktx:2.9.0\")\n    implementation(\"androidx.multidex:multidex:2.0.1\")\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")\n    implementation(platform(\"com.google.firebase:firebase-bom:33.1.2\"))\n}\n\nflutter {\n    source = \"../..\"\n}");
 </script>
 </body></html>
