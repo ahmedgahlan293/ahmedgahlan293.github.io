@@ -1,0 +1,1104 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعديل شاشة الدخول — زرار جوجل | WallHub | تطبيقاتي</title>
+<meta name="description" content="كود Dart جاهز للنسخ بضغطة واحدة: تعديل شاشة الدخول — زرار جوجل | WallHub">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/wallhub-login2/">
+<meta property="og:title" content="تعديل شاشة الدخول — زرار جوجل | WallHub"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/wallhub-login2/"><meta name="theme-color" content="#0a1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16233d}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;font-size:19px}.brand b{color:#22d3ee}
+.nav a{margin-inline-start:14px;font-size:14px;color:#9fb2d0}.nav a:hover{color:#22d3ee}
+.crumbs{font-size:13px;color:#7b8dab;padding:14px 0 0}.crumbs a:hover{color:#22d3ee}
+.hero{padding:10px 0 6px}
+h1{font-size:clamp(20px,3.4vw,28px);margin:6px 0 8px;line-height:1.35}
+h1 code{font-size:.85em}
+h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
+.place{color:#c8d6ef;background:#101a2e;border:1px solid #1d2c4a;border-radius:12px;padding:11px 14px;font-size:14.5px;margin:0 0 14px}
+.place span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee;direction:ltr;unicode-bidi:isolate}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.copy{flex:1 1 240px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5);cursor:pointer;padding:14px 20px}
+.copy:active{transform:scale(.99)}
+.copy.done{background:#12b981;color:#04140d}
+.copy.small{min-height:48px;font-size:15px;flex:0 1 240px}
+.hint{font-size:13px;color:#7b8dab;margin:0}
+.codebox{direction:ltr;border:1px solid #16233d;border-radius:14px;background:#070d19;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;margin:0 0 12px}
+.codeinner{display:flex;min-width:max-content;direction:ltr}
+.gutter,.code{margin:0;padding:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;white-space:pre;tab-size:2}
+.gutter{position:sticky;left:0;background:#070d19;border-inline-end:1px solid #16233d;color:#4b5f80;text-align:right;padding-inline:12px;user-select:none;-webkit-user-select:none}
+.code{padding-inline:14px 20px;color:#d7e3f7;direction:ltr;unicode-bidi:isolate}
+.t-kw{color:#22d3ee}.t-str{color:#a7f3d0}.t-com{color:#64748b;font-style:italic}.t-num{color:#f0abfc}.t-typ{color:#93c5fd}
+footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}</style></head><body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">ت<b>طبيقاتي</b></div>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <section class="hero">
+    <h1>تعديل شاشة الدخول — زرار جوجل</h1>
+    <p class="place">ملف الكود كامل بزرار نسخ، ومكتوب فوقه مكانه بالظبط. الزرار بينسخ الملف كله من غير أي قص.</p>
+<div style="background:#0e1728;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;margin:0 0 18px"><div style="font-size:15px;font-weight:700;color:#e8eefc;margin:0 0 10px">التعديلات التلاتة</div><ul style="margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14px;line-height:1.9"><li>شعار جوجل جوه زرار «متابعة باستخدام جوجل» بقى 30×30 بدل 22×22.</li><li>مساحة الزرار اتوسّعت (padding أفقي 18) وشعار جوجل بقى في نص الزرار رأسياً (<span dir="ltr">iconAlignment: IconAlignment.center</span>).</li><li>الأيقونة البديلة (لو الصورة مش موجودة) بقت 34 بدل 26.</li></ul></div>
+  </section>
+<h3 style="font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4"><span dir="ltr">login_screen.dart</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 515 سطر</span></h3>
+<p class="place">ملف كامل: شاشة الدخول بعد تعديل زرار جوجل. حطه مكان <span dir="ltr">lib/presentation/screens/login_screen.dart</span>. الصورة <span dir="ltr">assets/google_logo.png</span> زي ما هي، مفيش تغيير فيها.</p>
+<div class="copybar"><button class="copy small" id="copy1" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515</pre><pre class="code" id="code1"><span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:provider/provider.dart'</span>;
+
+<span class="t-kw">import</span> <span class="t-str">'../../core/localization/app_localizations.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../providers/app_providers.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'home_screen.dart'</span>;
+
+<span class="t-kw">class</span> LoginScreen <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">const</span> LoginScreen({<span class="t-kw">super</span>.key});
+
+  @override
+  State&lt;LoginScreen&gt; createState() =&gt; _LoginScreenState();
+}
+
+<span class="t-kw">class</span> _LoginScreenState <span class="t-kw">extends</span> State&lt;LoginScreen&gt; {
+  <span class="t-kw">final</span> _formKey = GlobalKey&lt;FormState&gt;();
+  <span class="t-kw">final</span> _emailController = TextEditingController();
+  <span class="t-kw">final</span> _passwordController = TextEditingController();
+  <span class="t-kw">final</span> _nameController = TextEditingController();
+
+  <span class="t-kw">bool</span> _isLogin = <span class="t-kw">true</span>;
+  <span class="t-kw">bool</span> _obscurePassword = <span class="t-kw">true</span>;
+
+  @override
+  <span class="t-kw">void</span> initState() {
+    <span class="t-kw">super</span>.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read&lt;AuthProvider&gt;().loadInitialState();
+    });
+  }
+
+  @override
+  <span class="t-kw">void</span> dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    _nameController.dispose();
+    <span class="t-kw">super</span>.dispose();
+  }
+
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _submit() <span class="t-kw">async</span> {
+    <span class="t-kw">if</span> (!_formKey.currentState!.validate()) <span class="t-kw">return</span>;
+
+    <span class="t-kw">final</span> authProvider = context.read&lt;AuthProvider&gt;();
+    <span class="t-kw">bool</span> success;
+
+    <span class="t-kw">if</span> (_isLogin) {
+      success = <span class="t-kw">await</span> authProvider.signIn(
+        _emailController.text.trim(),
+        _passwordController.text,
+      );
+    } <span class="t-kw">else</span> {
+      success = <span class="t-kw">await</span> authProvider.register(
+        _emailController.text.trim(),
+        _passwordController.text,
+        _nameController.text.trim(),
+      );
+    }
+
+    <span class="t-kw">if</span> (success &amp;&amp; mounted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> HomeScreen()),
+      );
+    }
+  }
+
+  <span class="t-com">/// ✅ تسجيل الدخول عبر Google</span>
+  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _signInWithGoogle() <span class="t-kw">async</span> {
+    <span class="t-kw">final</span> authProvider = context.read&lt;AuthProvider&gt;();
+    <span class="t-kw">final</span> success = <span class="t-kw">await</span> authProvider.signInWithGoogle();
+
+    <span class="t-kw">if</span> (success &amp;&amp; mounted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> HomeScreen()),
+      );
+    }
+  }
+
+  <span class="t-kw">void</span> _continueAsGuest() <span class="t-kw">async</span> {
+    <span class="t-kw">await</span> context.read&lt;AuthProvider&gt;().continueAsGuest();
+    <span class="t-kw">if</span> (mounted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) =&gt; <span class="t-kw">const</span> HomeScreen()),
+      );
+    }
+  }
+
+  @override
+  <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
+    <span class="t-kw">return</span> Scaffold(
+      body: Container(
+        decoration: <span class="t-kw">const</span> BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(<span class="t-num">0xFF1A1A2E</span>), Color(<span class="t-num">0xFF0F0F1E</span>)],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">24</span>),
+              child: Consumer&lt;AuthProvider&gt;(
+                builder: (context, auth, child) {
+                  <span class="t-kw">return</span> Form(
+                    key: _formKey,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        <span class="t-com">// ===== شعار التطبيق (مربع ومش مقصوص) =====</span>
+                        Center(
+                          child: Container(
+                            width: <span class="t-num">120</span>,
+                            height: <span class="t-num">120</span>,
+                            margin: <span class="t-kw">const</span> EdgeInsets.only(bottom: <span class="t-num">16</span>),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(<span class="t-num">32</span>),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>)
+                                      .withValues(alpha: <span class="t-num">0.4</span>),
+                                  blurRadius: <span class="t-num">24</span>,
+                                  offset: <span class="t-kw">const</span> Offset(<span class="t-num">0</span>, <span class="t-num">8</span>),
+                                ),
+                              ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(<span class="t-num">32</span>),
+                              child: Image.asset(
+                                <span class="t-str">'assets/logo.png'</span>,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  <span class="t-kw">return</span> Container(
+                                    decoration: <span class="t-kw">const</span> BoxDecoration(
+                                      gradient: LinearGradient(
+                                        colors: [
+                                          Color(<span class="t-num">0xFF8B5CF6</span>),
+                                          Color(<span class="t-num">0xFFEC4899</span>)
+                                        ],
+                                      ),
+                                    ),
+                                    child: <span class="t-kw">const</span> Icon(
+                                      Icons.wallpaper,
+                                      color: Colors.white,
+                                      size: <span class="t-num">56</span>,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                        Text(
+                          AppLocalizations.t(context, <span class="t-str">'app_name'</span>),
+                          textAlign: TextAlign.center,
+                          style: <span class="t-kw">const</span> TextStyle(
+                            color: Colors.white,
+                            fontSize: <span class="t-num">32</span>,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          AppLocalizations.t(context, <span class="t-str">'app_tagline'</span>),
+                          textAlign: TextAlign.center,
+                          style: <span class="t-kw">const</span> TextStyle(
+                            color: Colors.white54,
+                            fontSize: <span class="t-num">14</span>,
+                          ),
+                        ),
+                        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">24</span>),
+
+                        <span class="t-com">// ===== ✅ زر Google =====</span>
+                        SizedBox(
+                          height: <span class="t-num">56</span>,
+                          child: OutlinedButton.icon(
+                            onPressed: auth.isLoading
+                                ? <span class="t-kw">null</span>
+                                : _signInWithGoogle,
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: Colors.black87,
+                              side: BorderSide(
+                                  color: Colors.white.withValues(alpha: <span class="t-num">0.2</span>)),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+                              ),
+                              elevation: <span class="t-num">0</span>,
+                              padding: <span class="t-kw">const</span> EdgeInsets.symmetric(
+                                  horizontal: <span class="t-num">18</span>, vertical: <span class="t-num">0</span>),
+                            ),
+                            icon: _buildGoogleLogo(),
+                            iconAlignment: IconAlignment.center,
+                            label: Text(
+                              AppLocalizations.t(
+                                  context, <span class="t-str">'continue_with_google'</span>),
+                              style: <span class="t-kw">const</span> TextStyle(
+                                color: Colors.black87,
+                                fontSize: <span class="t-num">15</span>,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+
+                        <span class="t-com">// ===== فاصل "أو" =====</span>
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Divider(
+                                color: Colors.white.withValues(alpha: <span class="t-num">0.15</span>),
+                                thickness: <span class="t-num">1</span>,
+                              ),
+                            ),
+                            Padding(
+                              padding:
+                                  <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">12</span>),
+                              child: Text(
+                                AppLocalizations.t(context, <span class="t-str">'or'</span>),
+                                style: <span class="t-kw">const</span> TextStyle(
+                                  color: Colors.white38,
+                                  fontSize: <span class="t-num">12</span>,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Divider(
+                                color: Colors.white.withValues(alpha: <span class="t-num">0.15</span>),
+                                thickness: <span class="t-num">1</span>,
+                              ),
+                            ),
+                          ],
+                        ),
+                        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+
+                        <span class="t-com">// ===== تبديل دخول/تسجيل =====</span>
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: <span class="t-num">0.05</span>),
+                            borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+                          ),
+                          padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">4</span>),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: GestureDetector(
+                                  onTap: () =&gt; setState(() =&gt; _isLogin = <span class="t-kw">true</span>),
+                                  child: Container(
+                                    padding:
+                                        <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">12</span>),
+                                    decoration: BoxDecoration(
+                                      gradient: _isLogin
+                                          ? <span class="t-kw">const</span> LinearGradient(
+                                              colors: [
+                                                Color(<span class="t-num">0xFF8B5CF6</span>),
+                                                Color(<span class="t-num">0xFFEC4899</span>)
+                                              ],
+                                            )
+                                          : <span class="t-kw">null</span>,
+                                      borderRadius: BorderRadius.circular(<span class="t-num">10</span>),
+                                    ),
+                                    child: Text(
+                                      AppLocalizations.t(
+                                          context, <span class="t-str">'login_tab'</span>),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: _isLogin
+                                            ? Colors.white
+                                            : Colors.white54,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: GestureDetector(
+                                  onTap: () =&gt; setState(() =&gt; _isLogin = <span class="t-kw">false</span>),
+                                  child: Container(
+                                    padding:
+                                        <span class="t-kw">const</span> EdgeInsets.symmetric(vertical: <span class="t-num">12</span>),
+                                    decoration: BoxDecoration(
+                                      gradient: !_isLogin
+                                          ? <span class="t-kw">const</span> LinearGradient(
+                                              colors: [
+                                                Color(<span class="t-num">0xFF8B5CF6</span>),
+                                                Color(<span class="t-num">0xFFEC4899</span>)
+                                              ],
+                                            )
+                                          : <span class="t-kw">null</span>,
+                                      borderRadius: BorderRadius.circular(<span class="t-num">10</span>),
+                                    ),
+                                    child: Text(
+                                      AppLocalizations.t(
+                                          context, <span class="t-str">'register_tab'</span>),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: !_isLogin
+                                            ? Colors.white
+                                            : Colors.white54,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">24</span>),
+
+                        <span class="t-com">// ===== حقل الاسم =====</span>
+                        <span class="t-kw">if</span> (!_isLogin) ...[
+                          TextFormField(
+                            controller: _nameController,
+                            style: <span class="t-kw">const</span> TextStyle(color: Colors.white),
+                            textDirection: TextDirection.rtl,
+                            decoration: _inputDecoration(
+                                AppLocalizations.t(context, <span class="t-str">'name'</span>),
+                                Icons.person),
+                            validator: (value) {
+                              <span class="t-kw">if</span> (!_isLogin &amp;&amp;
+                                  (value == <span class="t-kw">null</span> || value.isEmpty)) {
+                                <span class="t-kw">return</span> AppLocalizations.t(
+                                    context, <span class="t-str">'enter_name'</span>);
+                              }
+                              <span class="t-kw">return</span> <span class="t-kw">null</span>;
+                            },
+                          ),
+                          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+                        ],
+
+                        <span class="t-com">// ===== حقل البريد =====</span>
+                        TextFormField(
+                          controller: _emailController,
+                          style: <span class="t-kw">const</span> TextStyle(color: Colors.white),
+                          keyboardType: TextInputType.emailAddress,
+                          decoration: _inputDecoration(
+                              AppLocalizations.t(context, <span class="t-str">'email'</span>),
+                              Icons.email),
+                          validator: (value) {
+                            <span class="t-kw">if</span> (value == <span class="t-kw">null</span> || value.isEmpty) {
+                              <span class="t-kw">return</span> AppLocalizations.t(
+                                  context, <span class="t-str">'enter_email'</span>);
+                            }
+                            <span class="t-kw">if</span> (!value.contains(<span class="t-str">'@'</span>)) {
+                              <span class="t-kw">return</span> AppLocalizations.t(
+                                  context, <span class="t-str">'invalid_email'</span>);
+                            }
+                            <span class="t-kw">return</span> <span class="t-kw">null</span>;
+                          },
+                        ),
+                        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+
+                        <span class="t-com">// ===== حقل كلمة المرور =====</span>
+                        TextFormField(
+                          controller: _passwordController,
+                          style: <span class="t-kw">const</span> TextStyle(color: Colors.white),
+                          obscureText: _obscurePassword,
+                          decoration: _inputDecoration(
+                                  AppLocalizations.t(context, <span class="t-str">'password'</span>),
+                                  Icons.lock)
+                              .copyWith(
+                            suffixIcon: IconButton(
+                              icon: _obscurePassword
+                                  ? <span class="t-kw">const</span> Icon(Icons.visibility_off,
+                                      color: Colors.white54)
+                                  : <span class="t-kw">const</span> Icon(Icons.visibility,
+                                      color: Colors.white54),
+                              onPressed: () {
+                                setState(() {
+                                  _obscurePassword = !_obscurePassword;
+                                });
+                              },
+                            ),
+                          ),
+                          validator: (value) {
+                            <span class="t-kw">if</span> (value == <span class="t-kw">null</span> || value.isEmpty) {
+                              <span class="t-kw">return</span> AppLocalizations.t(
+                                  context, <span class="t-str">'enter_password'</span>);
+                            }
+                            <span class="t-kw">if</span> (value.length &lt; <span class="t-num">6</span>) {
+                              <span class="t-kw">return</span> AppLocalizations.t(
+                                  context, <span class="t-str">'short_password'</span>);
+                            }
+                            <span class="t-kw">return</span> <span class="t-kw">null</span>;
+                          },
+                        ),
+                        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">24</span>),
+
+                        <span class="t-com">// ===== رسالة الخطأ =====</span>
+                        <span class="t-kw">if</span> (auth.errorMessage != <span class="t-kw">null</span>) ...[
+                          Container(
+                            padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">12</span>),
+                            decoration: BoxDecoration(
+                              color: Colors.red.withValues(alpha: <span class="t-num">0.1</span>),
+                              borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+                              border: Border.all(
+                                  color: Colors.red.withValues(alpha: <span class="t-num">0.3</span>)),
+                            ),
+                            child: Text(
+                              auth.errorMessage!,
+                              style: <span class="t-kw">const</span> TextStyle(
+                                  color: Colors.red, fontSize: <span class="t-num">13</span>),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                          <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+                        ],
+
+                        <span class="t-com">// ===== زر الإرسال =====</span>
+                        SizedBox(
+                          height: <span class="t-num">56</span>,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              gradient: <span class="t-kw">const</span> LinearGradient(
+                                colors: [Color(<span class="t-num">0xFF8B5CF6</span>), Color(<span class="t-num">0xFFEC4899</span>)],
+                              ),
+                              borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+                            ),
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(<span class="t-num">16</span>),
+                                onTap: auth.isLoading ? <span class="t-kw">null</span> : _submit,
+                                child: Center(
+                                  child: auth.isLoading
+                                      ? <span class="t-kw">const</span> SizedBox(
+                                          width: <span class="t-num">24</span>,
+                                          height: <span class="t-num">24</span>,
+                                          child: CircularProgressIndicator(
+                                            color: Colors.white,
+                                            strokeWidth: <span class="t-num">2</span>,
+                                          ),
+                                        )
+                                      : Text(
+                                          AppLocalizations.t(context,
+                                              _isLogin ? <span class="t-str">'sign_in_btn'</span> : <span class="t-str">'register_btn'</span>),
+                                          style: <span class="t-kw">const</span> TextStyle(
+                                            color: Colors.white,
+                                            fontSize: <span class="t-num">16</span>,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        <span class="t-kw">const</span> SizedBox(height: <span class="t-num">16</span>),
+
+                        <span class="t-com">// ===== الدخول كزائر =====</span>
+                        TextButton(
+                          onPressed: auth.isLoading ? <span class="t-kw">null</span> : _continueAsGuest,
+                          child: Text(
+                            AppLocalizations.t(
+                                context, <span class="t-str">'continue_as_guest'</span>),
+                            style: <span class="t-kw">const</span> TextStyle(
+                                color: Colors.white54, fontSize: <span class="t-num">14</span>),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  <span class="t-com">/// شعار Google الرسمي من assets</span>
+  <span class="t-kw">Widget</span> _buildGoogleLogo() {
+    <span class="t-kw">return</span> SizedBox(
+      width: <span class="t-num">30</span>,
+      height: <span class="t-num">30</span>,
+      child: Image.asset(
+        <span class="t-str">'assets/google_logo.png'</span>,
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) =&gt; <span class="t-kw">const</span> Icon(
+          Icons.g_mobiledata,
+          size: <span class="t-num">34</span>,
+          color: Color(<span class="t-num">0xFF4285F4</span>),
+        ),
+      ),
+    );
+  }
+
+  InputDecoration _inputDecoration(<span class="t-kw">String</span> label, IconData icon) {
+    <span class="t-kw">return</span> InputDecoration(
+      labelText: label,
+      labelStyle: <span class="t-kw">const</span> TextStyle(color: Colors.white54),
+      prefixIcon: Icon(icon, color: Colors.white54),
+      filled: <span class="t-kw">true</span>,
+      fillColor: Colors.white.withValues(alpha: <span class="t-num">0.05</span>),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: <span class="t-num">0.1</span>)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+        borderSide: BorderSide(color: Colors.white.withValues(alpha: <span class="t-num">0.1</span>)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+        borderSide: <span class="t-kw">const</span> BorderSide(color: Color(<span class="t-num">0xFF8B5CF6</span>)),
+      ),
+    );
+  }
+}</pre></div></div>
+</main>
+<div class="toast" id="toast">تم نسخ الكود ✓</div>
+<footer><div class="wrap"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://t.me/tatbiqati_app" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></div>© تطبيقاتي — كود WallHub</div></footer>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function legacyCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(ta.setSelectionRange){ta.setSelectionRange(0,text.length);}var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);return ok;}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
+function wire(btnId,data){
+  var btn=document.getElementById(btnId); if(!btn) return;
+  var label=btn.getAttribute('data-label');
+  function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
+  btn.addEventListener('click',function(){
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
+  });
+}
+wire("copy1","import 'package:flutter/material.dart';\nimport 'package:provider/provider.dart';\n\nimport '../../core/localization/app_localizations.dart';\nimport '../providers/app_providers.dart';\nimport 'home_screen.dart';\n\nclass LoginScreen extends StatefulWidget {\n  const LoginScreen({super.key});\n\n  @override\n  State<LoginScreen> createState() => _LoginScreenState();\n}\n\nclass _LoginScreenState extends State<LoginScreen> {\n  final _formKey = GlobalKey<FormState>();\n  final _emailController = TextEditingController();\n  final _passwordController = TextEditingController();\n  final _nameController = TextEditingController();\n\n  bool _isLogin = true;\n  bool _obscurePassword = true;\n\n  @override\n  void initState() {\n    super.initState();\n    WidgetsBinding.instance.addPostFrameCallback((_) {\n      context.read<AuthProvider>().loadInitialState();\n    });\n  }\n\n  @override\n  void dispose() {\n    _emailController.dispose();\n    _passwordController.dispose();\n    _nameController.dispose();\n    super.dispose();\n  }\n\n  Future<void> _submit() async {\n    if (!_formKey.currentState!.validate()) return;\n\n    final authProvider = context.read<AuthProvider>();\n    bool success;\n\n    if (_isLogin) {\n      success = await authProvider.signIn(\n        _emailController.text.trim(),\n        _passwordController.text,\n      );\n    } else {\n      success = await authProvider.register(\n        _emailController.text.trim(),\n        _passwordController.text,\n        _nameController.text.trim(),\n      );\n    }\n\n    if (success && mounted) {\n      Navigator.pushReplacement(\n        context,\n        MaterialPageRoute(builder: (_) => const HomeScreen()),\n      );\n    }\n  }\n\n  /// ✅ تسجيل الدخول عبر Google\n  Future<void> _signInWithGoogle() async {\n    final authProvider = context.read<AuthProvider>();\n    final success = await authProvider.signInWithGoogle();\n\n    if (success && mounted) {\n      Navigator.pushReplacement(\n        context,\n        MaterialPageRoute(builder: (_) => const HomeScreen()),\n      );\n    }\n  }\n\n  void _continueAsGuest() async {\n    await context.read<AuthProvider>().continueAsGuest();\n    if (mounted) {\n      Navigator.pushReplacement(\n        context,\n        MaterialPageRoute(builder: (_) => const HomeScreen()),\n      );\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      body: Container(\n        decoration: const BoxDecoration(\n          gradient: LinearGradient(\n            begin: Alignment.topCenter,\n            end: Alignment.bottomCenter,\n            colors: [Color(0xFF1A1A2E), Color(0xFF0F0F1E)],\n          ),\n        ),\n        child: SafeArea(\n          child: Center(\n            child: SingleChildScrollView(\n              padding: const EdgeInsets.all(24),\n              child: Consumer<AuthProvider>(\n                builder: (context, auth, child) {\n                  return Form(\n                    key: _formKey,\n                    child: Column(\n                      mainAxisAlignment: MainAxisAlignment.center,\n                      crossAxisAlignment: CrossAxisAlignment.stretch,\n                      children: [\n                        // ===== شعار التطبيق (مربع ومش مقصوص) =====\n                        Center(\n                          child: Container(\n                            width: 120,\n                            height: 120,\n                            margin: const EdgeInsets.only(bottom: 16),\n                            decoration: BoxDecoration(\n                              borderRadius: BorderRadius.circular(32),\n                              boxShadow: [\n                                BoxShadow(\n                                  color: const Color(0xFF8B5CF6)\n                                      .withValues(alpha: 0.4),\n                                  blurRadius: 24,\n                                  offset: const Offset(0, 8),\n                                ),\n                              ],\n                            ),\n                            child: ClipRRect(\n                              borderRadius: BorderRadius.circular(32),\n                              child: Image.asset(\n                                'assets/logo.png',\n                                fit: BoxFit.cover,\n                                errorBuilder: (context, error, stackTrace) {\n                                  return Container(\n                                    decoration: const BoxDecoration(\n                                      gradient: LinearGradient(\n                                        colors: [\n                                          Color(0xFF8B5CF6),\n                                          Color(0xFFEC4899)\n                                        ],\n                                      ),\n                                    ),\n                                    child: const Icon(\n                                      Icons.wallpaper,\n                                      color: Colors.white,\n                                      size: 56,\n                                    ),\n                                  );\n                                },\n                              ),\n                            ),\n                          ),\n                        ),\n                        Text(\n                          AppLocalizations.t(context, 'app_name'),\n                          textAlign: TextAlign.center,\n                          style: const TextStyle(\n                            color: Colors.white,\n                            fontSize: 32,\n                            fontWeight: FontWeight.bold,\n                          ),\n                        ),\n                        Text(\n                          AppLocalizations.t(context, 'app_tagline'),\n                          textAlign: TextAlign.center,\n                          style: const TextStyle(\n                            color: Colors.white54,\n                            fontSize: 14,\n                          ),\n                        ),\n                        const SizedBox(height: 24),\n\n                        // ===== ✅ زر Google =====\n                        SizedBox(\n                          height: 56,\n                          child: OutlinedButton.icon(\n                            onPressed: auth.isLoading\n                                ? null\n                                : _signInWithGoogle,\n                            style: OutlinedButton.styleFrom(\n                              backgroundColor: Colors.white,\n                              foregroundColor: Colors.black87,\n                              side: BorderSide(\n                                  color: Colors.white.withValues(alpha: 0.2)),\n                              shape: RoundedRectangleBorder(\n                                borderRadius: BorderRadius.circular(16),\n                              ),\n                              elevation: 0,\n                              padding: const EdgeInsets.symmetric(\n                                  horizontal: 18, vertical: 0),\n                            ),\n                            icon: _buildGoogleLogo(),\n                            iconAlignment: IconAlignment.center,\n                            label: Text(\n                              AppLocalizations.t(\n                                  context, 'continue_with_google'),\n                              style: const TextStyle(\n                                color: Colors.black87,\n                                fontSize: 15,\n                                fontWeight: FontWeight.w600,\n                              ),\n                            ),\n                          ),\n                        ),\n                        const SizedBox(height: 16),\n\n                        // ===== فاصل \"أو\" =====\n                        Row(\n                          children: [\n                            Expanded(\n                              child: Divider(\n                                color: Colors.white.withValues(alpha: 0.15),\n                                thickness: 1,\n                              ),\n                            ),\n                            Padding(\n                              padding:\n                                  const EdgeInsets.symmetric(horizontal: 12),\n                              child: Text(\n                                AppLocalizations.t(context, 'or'),\n                                style: const TextStyle(\n                                  color: Colors.white38,\n                                  fontSize: 12,\n                                ),\n                              ),\n                            ),\n                            Expanded(\n                              child: Divider(\n                                color: Colors.white.withValues(alpha: 0.15),\n                                thickness: 1,\n                              ),\n                            ),\n                          ],\n                        ),\n                        const SizedBox(height: 16),\n\n                        // ===== تبديل دخول/تسجيل =====\n                        Container(\n                          decoration: BoxDecoration(\n                            color: Colors.white.withValues(alpha: 0.05),\n                            borderRadius: BorderRadius.circular(12),\n                          ),\n                          padding: const EdgeInsets.all(4),\n                          child: Row(\n                            children: [\n                              Expanded(\n                                child: GestureDetector(\n                                  onTap: () => setState(() => _isLogin = true),\n                                  child: Container(\n                                    padding:\n                                        const EdgeInsets.symmetric(vertical: 12),\n                                    decoration: BoxDecoration(\n                                      gradient: _isLogin\n                                          ? const LinearGradient(\n                                              colors: [\n                                                Color(0xFF8B5CF6),\n                                                Color(0xFFEC4899)\n                                              ],\n                                            )\n                                          : null,\n                                      borderRadius: BorderRadius.circular(10),\n                                    ),\n                                    child: Text(\n                                      AppLocalizations.t(\n                                          context, 'login_tab'),\n                                      textAlign: TextAlign.center,\n                                      style: TextStyle(\n                                        color: _isLogin\n                                            ? Colors.white\n                                            : Colors.white54,\n                                        fontWeight: FontWeight.bold,\n                                      ),\n                                    ),\n                                  ),\n                                ),\n                              ),\n                              Expanded(\n                                child: GestureDetector(\n                                  onTap: () => setState(() => _isLogin = false),\n                                  child: Container(\n                                    padding:\n                                        const EdgeInsets.symmetric(vertical: 12),\n                                    decoration: BoxDecoration(\n                                      gradient: !_isLogin\n                                          ? const LinearGradient(\n                                              colors: [\n                                                Color(0xFF8B5CF6),\n                                                Color(0xFFEC4899)\n                                              ],\n                                            )\n                                          : null,\n                                      borderRadius: BorderRadius.circular(10),\n                                    ),\n                                    child: Text(\n                                      AppLocalizations.t(\n                                          context, 'register_tab'),\n                                      textAlign: TextAlign.center,\n                                      style: TextStyle(\n                                        color: !_isLogin\n                                            ? Colors.white\n                                            : Colors.white54,\n                                        fontWeight: FontWeight.bold,\n                                      ),\n                                    ),\n                                  ),\n                                ),\n                              ),\n                            ],\n                          ),\n                        ),\n                        const SizedBox(height: 24),\n\n                        // ===== حقل الاسم =====\n                        if (!_isLogin) ...[\n                          TextFormField(\n                            controller: _nameController,\n                            style: const TextStyle(color: Colors.white),\n                            textDirection: TextDirection.rtl,\n                            decoration: _inputDecoration(\n                                AppLocalizations.t(context, 'name'),\n                                Icons.person),\n                            validator: (value) {\n                              if (!_isLogin &&\n                                  (value == null || value.isEmpty)) {\n                                return AppLocalizations.t(\n                                    context, 'enter_name');\n                              }\n                              return null;\n                            },\n                          ),\n                          const SizedBox(height: 16),\n                        ],\n\n                        // ===== حقل البريد =====\n                        TextFormField(\n                          controller: _emailController,\n                          style: const TextStyle(color: Colors.white),\n                          keyboardType: TextInputType.emailAddress,\n                          decoration: _inputDecoration(\n                              AppLocalizations.t(context, 'email'),\n                              Icons.email),\n                          validator: (value) {\n                            if (value == null || value.isEmpty) {\n                              return AppLocalizations.t(\n                                  context, 'enter_email');\n                            }\n                            if (!value.contains('@')) {\n                              return AppLocalizations.t(\n                                  context, 'invalid_email');\n                            }\n                            return null;\n                          },\n                        ),\n                        const SizedBox(height: 16),\n\n                        // ===== حقل كلمة المرور =====\n                        TextFormField(\n                          controller: _passwordController,\n                          style: const TextStyle(color: Colors.white),\n                          obscureText: _obscurePassword,\n                          decoration: _inputDecoration(\n                                  AppLocalizations.t(context, 'password'),\n                                  Icons.lock)\n                              .copyWith(\n                            suffixIcon: IconButton(\n                              icon: _obscurePassword\n                                  ? const Icon(Icons.visibility_off,\n                                      color: Colors.white54)\n                                  : const Icon(Icons.visibility,\n                                      color: Colors.white54),\n                              onPressed: () {\n                                setState(() {\n                                  _obscurePassword = !_obscurePassword;\n                                });\n                              },\n                            ),\n                          ),\n                          validator: (value) {\n                            if (value == null || value.isEmpty) {\n                              return AppLocalizations.t(\n                                  context, 'enter_password');\n                            }\n                            if (value.length < 6) {\n                              return AppLocalizations.t(\n                                  context, 'short_password');\n                            }\n                            return null;\n                          },\n                        ),\n                        const SizedBox(height: 24),\n\n                        // ===== رسالة الخطأ =====\n                        if (auth.errorMessage != null) ...[\n                          Container(\n                            padding: const EdgeInsets.all(12),\n                            decoration: BoxDecoration(\n                              color: Colors.red.withValues(alpha: 0.1),\n                              borderRadius: BorderRadius.circular(12),\n                              border: Border.all(\n                                  color: Colors.red.withValues(alpha: 0.3)),\n                            ),\n                            child: Text(\n                              auth.errorMessage!,\n                              style: const TextStyle(\n                                  color: Colors.red, fontSize: 13),\n                              textAlign: TextAlign.center,\n                            ),\n                          ),\n                          const SizedBox(height: 16),\n                        ],\n\n                        // ===== زر الإرسال =====\n                        SizedBox(\n                          height: 56,\n                          child: Container(\n                            decoration: BoxDecoration(\n                              gradient: const LinearGradient(\n                                colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],\n                              ),\n                              borderRadius: BorderRadius.circular(16),\n                            ),\n                            child: Material(\n                              color: Colors.transparent,\n                              child: InkWell(\n                                borderRadius: BorderRadius.circular(16),\n                                onTap: auth.isLoading ? null : _submit,\n                                child: Center(\n                                  child: auth.isLoading\n                                      ? const SizedBox(\n                                          width: 24,\n                                          height: 24,\n                                          child: CircularProgressIndicator(\n                                            color: Colors.white,\n                                            strokeWidth: 2,\n                                          ),\n                                        )\n                                      : Text(\n                                          AppLocalizations.t(context,\n                                              _isLogin ? 'sign_in_btn' : 'register_btn'),\n                                          style: const TextStyle(\n                                            color: Colors.white,\n                                            fontSize: 16,\n                                            fontWeight: FontWeight.bold,\n                                          ),\n                                        ),\n                                ),\n                              ),\n                            ),\n                          ),\n                        ),\n                        const SizedBox(height: 16),\n\n                        // ===== الدخول كزائر =====\n                        TextButton(\n                          onPressed: auth.isLoading ? null : _continueAsGuest,\n                          child: Text(\n                            AppLocalizations.t(\n                                context, 'continue_as_guest'),\n                            style: const TextStyle(\n                                color: Colors.white54, fontSize: 14),\n                          ),\n                        ),\n                      ],\n                    ),\n                  );\n                },\n              ),\n            ),\n          ),\n        ),\n      ),\n    );\n  }\n\n  /// شعار Google الرسمي من assets\n  Widget _buildGoogleLogo() {\n    return SizedBox(\n      width: 30,\n      height: 30,\n      child: Image.asset(\n        'assets/google_logo.png',\n        fit: BoxFit.contain,\n        errorBuilder: (context, error, stackTrace) => const Icon(\n          Icons.g_mobiledata,\n          size: 34,\n          color: Color(0xFF4285F4),\n        ),\n      ),\n    );\n  }\n\n  InputDecoration _inputDecoration(String label, IconData icon) {\n    return InputDecoration(\n      labelText: label,\n      labelStyle: const TextStyle(color: Colors.white54),\n      prefixIcon: Icon(icon, color: Colors.white54),\n      filled: true,\n      fillColor: Colors.white.withValues(alpha: 0.05),\n      border: OutlineInputBorder(\n        borderRadius: BorderRadius.circular(12),\n        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),\n      ),\n      enabledBorder: OutlineInputBorder(\n        borderRadius: BorderRadius.circular(12),\n        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),\n      ),\n      focusedBorder: OutlineInputBorder(\n        borderRadius: BorderRadius.circular(12),\n        borderSide: const BorderSide(color: Color(0xFF8B5CF6)),\n      ),\n    );\n  }\n}");
+</script>
+</body></html>
