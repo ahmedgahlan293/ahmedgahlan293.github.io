@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شريط أقسام خلفياتي + شاشة البحث | تطبيقاتي</title>
-<meta name="description" content="كود Dart جاهز للنسخ بضغطة واحدة: شريط أقسام خلفياتي + شاشة البحث">
+<title>أقسام خلفياتي — شاشة البحث + شاشة القسم | تطبيقاتي</title>
+<meta name="description" content="كود Dart جاهز للنسخ بضغطة واحدة: أقسام خلفياتي — شاشة البحث + شاشة القسم">
 <link rel="canonical" href="https://ahmedgahlan293.github.io/code/wallhub-categories/">
-<meta property="og:title" content="شريط أقسام خلفياتي + شاشة البحث"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/wallhub-categories/"><meta name="theme-color" content="#0a1020">
+<meta property="og:title" content="أقسام خلفياتي — شاشة البحث + شاشة القسم"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/wallhub-categories/"><meta name="theme-color" content="#0a1020">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>*{box-sizing:border-box}html,body{margin:0;padding:0}
 body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
@@ -42,347 +42,13 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 <main class="wrap">
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
   <section class="hero">
-    <h1>شريط أقسام خلفياتي + شاشة البحث</h1>
-    <p class="place">الملفين كاملين جاهزين للنسخ. <span dir="ltr">category_bar.dart</span> هو اللي بيرسم شريط الأقسام فوق، و<span dir="ltr">search_screen.dart</span> شاشة البحث اللي بتستخدمه.</p>
-<div class="hint">ملفين كاملين، كل واحد بقسمه وزرار نسخ لوحده. انسخ الملف كامل والصقه بدل الملف عندك — متحطش جزء منه بس.</div>
+    <h1>أقسام خلفياتي — شاشة البحث + شاشة القسم</h1>
+    <p class="place">النسخة المعدّلة النهائية: ملفين كاملين جاهزين للنسخ، كل واحد بقسمه وزرار نسخ لوحده. انسخ الملف كامل والصقه بدل الملف عندك.</p>
+<div style="background:#0e1728;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;margin:0 0 18px"><div style="font-size:15px;font-weight:700;color:#e8eefc;margin:0 0 10px">إيه اللي اتغير</div><div style="margin:0 0 10px"><div style="font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;color:#22d3ee;font-size:13.5px;margin:0 0 4px">search_screen.dart</div><ul style="margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14px;line-height:1.9"><li>الشريط بقى 18 قسم بدل 8، وكل قسم ليه إيموجي ولون ثابت.</li><li>الأقسام بتتبني من الخلفيات نفسها (الاسم العربي + <span dir="ltr">categoryId</span> + عدد الخلفيات)، والأكثر خلفيات بييجي الأول.</li><li>رمضان وعيد الفطر وعيد الأضحى لوحدهم، وبيظهروا بس لما يبقى فيهم خلفيات.</li><li>الضغط على أي قسم بيفتح شاشة القسم الحقيقية بدل البحث بالكلمة، وبقى بيحمّل الخلفيات لوحده لو مش محمّلة.</li></ul></div><div><div style="font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;color:#22d3ee;font-size:13.5px;margin:0 0 4px">category_screen.dart</div><ul style="margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14px;line-height:1.9"><li>سطر الفلترة بس: بقى يطابق <span dir="ltr">categoryId</span> أو اسم القسم العربي، عشان الخلفيات اللي <span dir="ltr">categoryId</span> بتاعها فاضي تفتح صح.</li></ul></div><div style="margin:12px 0 0;padding:10px 12px;background:#0b2a24;border:1px solid #12564a;border-radius:10px;color:#7ff0d4;font-size:14px">الخلاصة: أي قسم جديد ترفعه بيظهر في الشريط لوحده، من غير أي تعديل في الكود.</div></div>
   </section>
-<h2><span dir="ltr">category_bar.dart</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 166 سطر</span></h2>
-<p class="place">ملف كامل: شريط الأقسام (WallpaperCategory + CategoryBar). حطه مكان <span dir="ltr">lib/presentation/widgets/category_bar.dart</span> — search_screen بيستورده من <span dir="ltr">../widgets/category_bar.dart</span>.</p>
+<h2><span dir="ltr">search_screen.dart</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 451 سطر</span></h2>
+<p class="place">ملف كامل: شاشة البحث بالشريط الجديد. حطه مكان <span dir="ltr">lib/presentation/screens/search_screen.dart</span>. بيستورد <span dir="ltr">category_screen.dart</span> و <span dir="ltr">../providers/app_providers.dart</span> و <span dir="ltr">../../services/ad_service.dart</span>.</p>
 <div class="copybar"><button class="copy small" id="copy1" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
-<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136
-137
-138
-139
-140
-141
-142
-143
-144
-145
-146
-147
-148
-149
-150
-151
-152
-153
-154
-155
-156
-157
-158
-159
-160
-161
-162
-163
-164
-165
-166</pre><pre class="code" id="code1"><span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
-<span class="t-kw">import</span> <span class="t-str">'package:flutter/services.dart'</span>;
-
-<span class="t-com">/// تصنيف واحد في شريط الأقسام.</span>
-<span class="t-kw">class</span> WallpaperCategory {
-  <span class="t-com">/// اللي المستخدم بيشوفه على الشريط.</span>
-  <span class="t-kw">final</span> <span class="t-kw">String</span> label;
-
-  <span class="t-com">/// القيمة اللي بنفلتر بيها في Firebase — لازم تطابق حقل category بالحرف.</span>
-  <span class="t-kw">final</span> <span class="t-kw">String</span> value;
-
-  <span class="t-kw">const</span> WallpaperCategory(<span class="t-kw">this</span>.label, <span class="t-kw">this</span>.value);
-}
-
-<span class="t-com">/// كل الأقسام بالترتيب.</span>
-<span class="t-com">/// القيم دي مأخوذة من بيانات Firebase نفسها (حقل category)، مش مخترعة.</span>
-<span class="t-kw">const</span> <span class="t-kw">List</span>&lt;WallpaperCategory&gt; kWallpaperCategories = &lt;WallpaperCategory&gt;[
-  <span class="t-com">// التمانية اللي كانوا في الشريط، بنفس الترتيب</span>
-  WallpaperCategory(<span class="t-str">'جبال'</span>, <span class="t-str">'جبال'</span>),
-  WallpaperCategory(<span class="t-str">'أنمي'</span>, <span class="t-str">'أنمي'</span>),
-  WallpaperCategory(<span class="t-str">'فضاء'</span>, <span class="t-str">'فضاء'</span>),
-  WallpaperCategory(<span class="t-str">'طبيعة'</span>, <span class="t-str">'طبيعة'</span>),
-  WallpaperCategory(<span class="t-str">'سيارات'</span>, <span class="t-str">'سيارات'</span>),
-  WallpaperCategory(<span class="t-str">'ورود'</span>, <span class="t-str">'ورود'</span>),
-  WallpaperCategory(<span class="t-str">'صحراء'</span>, <span class="t-str">'صحراء'</span>),
-  WallpaperCategory(<span class="t-str">'مدينة'</span>, <span class="t-str">'مدينة'</span>),
-
-  <span class="t-com">// الباقي من الـ18 قسم اللي في البيانات</span>
-  WallpaperCategory(<span class="t-str">'ألوان'</span>, <span class="t-str">'ألوان'</span>),
-  WallpaperCategory(<span class="t-str">'قفل الشاشة'</span>, <span class="t-str">'قفل الشاشة'</span>),
-  WallpaperCategory(<span class="t-str">'إسلامي'</span>, <span class="t-str">'إسلامي'</span>),
-  WallpaperCategory(<span class="t-str">'رياضة'</span>, <span class="t-str">'رياضة'</span>),
-  WallpaperCategory(<span class="t-str">'فن رقمي'</span>, <span class="t-str">'فن رقمي'</span>),
-  WallpaperCategory(<span class="t-str">'خط عربي'</span>, <span class="t-str">'خط عربي'</span>),
-  WallpaperCategory(<span class="t-str">'حيوانات'</span>, <span class="t-str">'حيوانات'</span>),
-  WallpaperCategory(<span class="t-str">'تجريدي'</span>, <span class="t-str">'تجريدي'</span>),
-  WallpaperCategory(<span class="t-str">'خيال'</span>, <span class="t-str">'خيال'</span>),
-  WallpaperCategory(<span class="t-str">'نيون'</span>, <span class="t-str">'نيون'</span>),
-
-  <span class="t-com">// موسمية جديدة — فاضية دلوقتي، وهتظهر لوحدها أول ما يبقى فيها صور</span>
-  WallpaperCategory(<span class="t-str">'رمضان'</span>, <span class="t-str">'رمضان'</span>),
-  WallpaperCategory(<span class="t-str">'عيد الفطر'</span>, <span class="t-str">'عيد الفطر'</span>),
-  WallpaperCategory(<span class="t-str">'عيد الأضحى'</span>, <span class="t-str">'عيد الأضحى'</span>),
-];
-
-<span class="t-com">/// عدد الخلفيات في كل قسم (من بيانات Firebase وقت تجهيز الملف).</span>
-<span class="t-com">/// أي قسم رقمه صفر بيتخفي من الشريط تلقائيًا.</span>
-<span class="t-com">///</span>
-<span class="t-com">/// مهم: أول ما ترفع صور لقسم موسمي (رمضان مثلًا)، غيّر الصفر اللي قدامه</span>
-<span class="t-com">/// لرقم أكبر (أو خلي hideEmpty: false في الشاشة وكل الأقسام هتظهر).</span>
-<span class="t-kw">const</span> <span class="t-kw">Map</span>&lt;<span class="t-kw">String</span>, <span class="t-kw">int</span>&gt; kCategoryCounts = &lt;<span class="t-kw">String</span>, <span class="t-kw">int</span>&gt;{
-  <span class="t-str">'ألوان'</span>: <span class="t-num">379</span>,
-  <span class="t-str">'طبيعة'</span>: <span class="t-num">148</span>,
-  <span class="t-str">'ورود'</span>: <span class="t-num">72</span>,
-  <span class="t-str">'قفل الشاشة'</span>: <span class="t-num">66</span>,
-  <span class="t-str">'فضاء'</span>: <span class="t-num">63</span>,
-  <span class="t-str">'إسلامي'</span>: <span class="t-num">47</span>,
-  <span class="t-str">'أنمي'</span>: <span class="t-num">45</span>,
-  <span class="t-str">'سيارات'</span>: <span class="t-num">43</span>,
-  <span class="t-str">'جبال'</span>: <span class="t-num">30</span>,
-  <span class="t-str">'مدينة'</span>: <span class="t-num">29</span>,
-  <span class="t-str">'صحراء'</span>: <span class="t-num">22</span>,
-  <span class="t-str">'رياضة'</span>: <span class="t-num">19</span>,
-  <span class="t-str">'فن رقمي'</span>: <span class="t-num">15</span>,
-  <span class="t-str">'خط عربي'</span>: <span class="t-num">13</span>,
-  <span class="t-str">'حيوانات'</span>: <span class="t-num">8</span>,
-  <span class="t-str">'تجريدي'</span>: <span class="t-num">3</span>,
-  <span class="t-str">'خيال'</span>: <span class="t-num">2</span>,
-  <span class="t-str">'نيون'</span>: <span class="t-num">1</span>,
-  <span class="t-str">'رمضان'</span>: <span class="t-num">0</span>,
-  <span class="t-str">'عيد الفطر'</span>: <span class="t-num">0</span>,
-  <span class="t-str">'عيد الأضحى'</span>: <span class="t-num">0</span>,
-};
-
-<span class="t-com">/// شريط الأقسام الأفقي.</span>
-<span class="t-com">///</span>
-<span class="t-com">/// - [selected]: القسم المختار حاليًا (أو null).</span>
-<span class="t-com">/// - [onSelect]: بيتنادى بالقيمة الحقيقية للقسم، وفاضي '' لما يتدوس "الكل".</span>
-<span class="t-com">/// - [hideEmpty]: يخفي الأقسام اللي عددها صفر.</span>
-<span class="t-com">/// - [showAll]: يعرض شريحة "الكل" في الأول.</span>
-<span class="t-kw">class</span> CategoryBar <span class="t-kw">extends</span> StatelessWidget {
-  <span class="t-kw">final</span> <span class="t-kw">String</span>? selected;
-  <span class="t-kw">final</span> ValueChanged&lt;<span class="t-kw">String</span>&gt; onSelect;
-  <span class="t-kw">final</span> <span class="t-kw">bool</span> hideEmpty;
-  <span class="t-kw">final</span> <span class="t-kw">bool</span> showAll;
-
-  <span class="t-kw">const</span> CategoryBar({
-    <span class="t-kw">super</span>.key,
-    <span class="t-kw">this</span>.selected,
-    <span class="t-kw">required</span> <span class="t-kw">this</span>.onSelect,
-    <span class="t-kw">this</span>.hideEmpty = <span class="t-kw">true</span>,
-    <span class="t-kw">this</span>.showAll = <span class="t-kw">true</span>,
-  });
-
-  @override
-  <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
-    <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;WallpaperCategory&gt; items = hideEmpty
-        ? kWallpaperCategories
-            .where((WallpaperCategory c) =&gt; (kCategoryCounts[c.value] ?? <span class="t-num">0</span>) &gt; <span class="t-num">0</span>)
-            .toList(growable: <span class="t-kw">false</span>)
-        : kWallpaperCategories;
-
-    <span class="t-kw">return</span> SizedBox(
-      height: <span class="t-num">38</span>,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">16</span>),
-        itemCount: items.length + (showAll ? <span class="t-num">1</span> : <span class="t-num">0</span>),
-        separatorBuilder: (<span class="t-kw">BuildContext</span> context, <span class="t-kw">int</span> index) =&gt;
-            <span class="t-kw">const</span> SizedBox(width: <span class="t-num">8</span>),
-        itemBuilder: (<span class="t-kw">BuildContext</span> context, <span class="t-kw">int</span> index) {
-          <span class="t-kw">if</span> (showAll &amp;&amp; index == <span class="t-num">0</span>) {
-            <span class="t-kw">final</span> <span class="t-kw">bool</span> isAll = selected == <span class="t-kw">null</span> || selected!.isEmpty;
-            <span class="t-kw">return</span> _buildChip(
-              label: <span class="t-str">'الكل'</span>,
-              isSelected: isAll,
-              onTap: () =&gt; onSelect(<span class="t-str">''</span>),
-            );
-          }
-          <span class="t-kw">final</span> WallpaperCategory item = items[showAll ? index - <span class="t-num">1</span> : index];
-          <span class="t-kw">return</span> _buildChip(
-            label: item.label,
-            isSelected: selected == item.value,
-            onTap: () =&gt; onSelect(item.value),
-          );
-        },
-      ),
-    );
-  }
-
-  <span class="t-kw">Widget</span> _buildChip({
-    <span class="t-kw">required</span> <span class="t-kw">String</span> label,
-    <span class="t-kw">required</span> <span class="t-kw">bool</span> isSelected,
-    <span class="t-kw">required</span> VoidCallback onTap,
-  }) {
-    <span class="t-kw">return</span> GestureDetector(
-      onTap: () {
-        HapticFeedback.selectionClick();
-        onTap();
-      },
-      child: Container(
-        alignment: Alignment.center,
-        padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">14</span>),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>)
-              : Colors.white.withValues(alpha: <span class="t-num">0.08</span>),
-          borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
-          border: Border.all(
-            color: isSelected
-                ? <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>)
-                : Colors.white.withValues(alpha: <span class="t-num">0.1</span>),
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isSelected ? Colors.white : Colors.white70,
-            fontSize: <span class="t-num">12</span>,
-            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-      ),
-    );
-  }
-}</pre></div></div>
-<h2><span dir="ltr">search_screen.dart</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 349 سطر</span></h2>
-<p class="place">ملف كامل: شاشة البحث. حطه مكان <span dir="ltr">lib/presentation/screens/search_screen.dart</span>. بيستورد <span dir="ltr">../widgets/category_bar.dart</span> و <span dir="ltr">../../services/ad_service.dart</span>.</p>
-<div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
@@ -731,16 +397,119 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 346
 347
 348
-349</pre><pre class="code" id="code2"><span class="t-kw">import</span> <span class="t-str">'package:cloud_firestore/cloud_firestore.dart'</span>;
-<span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451</pre><pre class="code" id="code1"><span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'package:google_mobile_ads/google_mobile_ads.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:provider/provider.dart'</span>;
 
 <span class="t-kw">import</span> <span class="t-str">'../../core/localization/app_localizations.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'../../data/models/models.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'../../data/repositories/wallpaper_repository.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'../../services/ad_service.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'../../services/subscription_service.dart'</span>;
-<span class="t-kw">import</span> <span class="t-str">'../widgets/category_bar.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../providers/app_providers.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'category_screen.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'preview_screen.dart'</span>;
 
 <span class="t-kw">class</span> SearchScreen <span class="t-kw">extends</span> StatefulWidget {
@@ -761,14 +530,136 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   <span class="t-kw">bool</span> _isBannerLoaded = <span class="t-kw">false</span>;
   <span class="t-kw">bool</span> _isUserPremium = <span class="t-kw">false</span>;
 
-  <span class="t-com">// ✅ القسم المختار من شريط الأقسام</span>
-  <span class="t-kw">String</span>? _selectedCategory;
+  <span class="t-com">// إيموجي الأقسام المعروفة (أي قسم جديد مش موجود هنا بياخد 🖼️)</span>
+  <span class="t-kw">static</span> <span class="t-kw">const</span> <span class="t-kw">Map</span>&lt;<span class="t-kw">String</span>, <span class="t-kw">String</span>&gt; _categoryEmojis = &lt;<span class="t-kw">String</span>, <span class="t-kw">String</span>&gt;{
+    <span class="t-str">'جبال'</span>: <span class="t-str">'⛰️'</span>,
+    <span class="t-str">'أنمي'</span>: <span class="t-str">'🌸'</span>,
+    <span class="t-str">'فضاء'</span>: <span class="t-str">'🌌'</span>,
+    <span class="t-str">'طبيعة'</span>: <span class="t-str">'🌿'</span>,
+    <span class="t-str">'سيارات'</span>: <span class="t-str">'🚗'</span>,
+    <span class="t-str">'ورود'</span>: <span class="t-str">'🌹'</span>,
+    <span class="t-str">'صحراء'</span>: <span class="t-str">'🏜️'</span>,
+    <span class="t-str">'مدينة'</span>: <span class="t-str">'🌆'</span>,
+    <span class="t-str">'ألوان'</span>: <span class="t-str">'🎨'</span>,
+    <span class="t-str">'قفل الشاشة'</span>: <span class="t-str">'🔒'</span>,
+    <span class="t-str">'إسلامي'</span>: <span class="t-str">'🕌'</span>,
+    <span class="t-str">'رياضة'</span>: <span class="t-str">'⚽'</span>,
+    <span class="t-str">'فن رقمي'</span>: <span class="t-str">'🖌️'</span>,
+    <span class="t-str">'خط عربي'</span>: <span class="t-str">'✒️'</span>,
+    <span class="t-str">'حيوانات'</span>: <span class="t-str">'🐾'</span>,
+    <span class="t-str">'تجريدي'</span>: <span class="t-str">'🔷'</span>,
+    <span class="t-str">'خيال'</span>: <span class="t-str">'🐉'</span>,
+    <span class="t-str">'نيون'</span>: <span class="t-str">'💡'</span>,
+    <span class="t-str">'رمضان'</span>: <span class="t-str">'🌙'</span>,
+    <span class="t-str">'عيد الفطر'</span>: <span class="t-str">'🎉'</span>,
+    <span class="t-str">'عيد الأضحى'</span>: <span class="t-str">'🐑'</span>,
+  };
+
+  <span class="t-com">// لون ثابت لكل قسم (من ألوان التطبيق)</span>
+  <span class="t-kw">static</span> <span class="t-kw">const</span> <span class="t-kw">Map</span>&lt;<span class="t-kw">String</span>, Color&gt; _categoryColors = &lt;<span class="t-kw">String</span>, Color&gt;{
+    <span class="t-str">'جبال'</span>: Color(<span class="t-num">0xFF10B981</span>),
+    <span class="t-str">'أنمي'</span>: Color(<span class="t-num">0xFFEC4899</span>),
+    <span class="t-str">'فضاء'</span>: Color(<span class="t-num">0xFF8B5CF6</span>),
+    <span class="t-str">'طبيعة'</span>: Color(<span class="t-num">0xFF22C55E</span>),
+    <span class="t-str">'سيارات'</span>: Color(<span class="t-num">0xFFEF4444</span>),
+    <span class="t-str">'ورود'</span>: Color(<span class="t-num">0xFFF43F5E</span>),
+    <span class="t-str">'صحراء'</span>: Color(<span class="t-num">0xFFF59E0B</span>),
+    <span class="t-str">'مدينة'</span>: Color(<span class="t-num">0xFF3B82F6</span>),
+    <span class="t-str">'ألوان'</span>: Color(<span class="t-num">0xFFA855F7</span>),
+    <span class="t-str">'قفل الشاشة'</span>: Color(<span class="t-num">0xFF06B6D4</span>),
+    <span class="t-str">'إسلامي'</span>: Color(<span class="t-num">0xFF14B8A6</span>),
+    <span class="t-str">'رياضة'</span>: Color(<span class="t-num">0xFFF97316</span>),
+    <span class="t-str">'فن رقمي'</span>: Color(<span class="t-num">0xFF6366F1</span>),
+    <span class="t-str">'خط عربي'</span>: Color(<span class="t-num">0xFFD946EF</span>),
+    <span class="t-str">'حيوانات'</span>: Color(<span class="t-num">0xFF84CC16</span>),
+    <span class="t-str">'تجريدي'</span>: Color(<span class="t-num">0xFF0EA5E9</span>),
+    <span class="t-str">'خيال'</span>: Color(<span class="t-num">0xFF7C3AED</span>),
+    <span class="t-str">'نيون'</span>: Color(<span class="t-num">0xFFEAB308</span>),
+    <span class="t-str">'رمضان'</span>: Color(<span class="t-num">0xFF6366F1</span>),
+    <span class="t-str">'عيد الفطر'</span>: Color(<span class="t-num">0xFF22C55E</span>),
+    <span class="t-str">'عيد الأضحى'</span>: Color(<span class="t-num">0xFFF59E0B</span>),
+  };
+
+  <span class="t-com">// الأقسام الموسمية الجديدة — بتظهر لوحدها أول ما يبقى فيها خلفيات</span>
+  <span class="t-kw">static</span> <span class="t-kw">const</span> <span class="t-kw">List</span>&lt;<span class="t-kw">List</span>&lt;<span class="t-kw">String</span>&gt;&gt; _seasonal = &lt;<span class="t-kw">List</span>&lt;<span class="t-kw">String</span>&gt;&gt;[
+    &lt;<span class="t-kw">String</span>&gt;[<span class="t-str">'ramadan'</span>, <span class="t-str">'رمضان'</span>],
+    &lt;<span class="t-kw">String</span>&gt;[<span class="t-str">'eid-fitr'</span>, <span class="t-str">'عيد الفطر'</span>],
+    &lt;<span class="t-kw">String</span>&gt;[<span class="t-str">'eid-adha'</span>, <span class="t-str">'عيد الأضحى'</span>],
+  ];
+
+  <span class="t-kw">String</span> _emojiFor(<span class="t-kw">String</span> name) =&gt; _categoryEmojis[name] ?? <span class="t-str">'🖼️'</span>;
+
+  Color _colorFor(<span class="t-kw">String</span> name) =&gt; _categoryColors[name] ?? <span class="t-kw">const</span> Color(<span class="t-num">0xFF8B5CF6</span>);
+
+  <span class="t-com">/// عدد خلفيات قسم معيّن (بالـ id أو بالاسم العربي)</span>
+  <span class="t-kw">static</span> <span class="t-kw">int</span> _countIn(<span class="t-kw">List</span>&lt;Wallpaper&gt; wallpapers, <span class="t-kw">String</span> id, <span class="t-kw">String</span> name) {
+    <span class="t-kw">return</span> wallpapers
+        .where((Wallpaper w) =&gt;
+            (id.isNotEmpty &amp;&amp; w.categoryId == id) || w.category == name)
+        .length;
+  }
+
+  <span class="t-com">/// بيبني الأقسام من الخلفيات نفسها: أي قسم جديد يظهر لوحده</span>
+  <span class="t-kw">List</span>&lt;Category&gt; _buildCategories(<span class="t-kw">List</span>&lt;Wallpaper&gt; wallpapers) {
+    <span class="t-kw">final</span> <span class="t-kw">Map</span>&lt;<span class="t-kw">String</span>, Category&gt; byName = &lt;<span class="t-kw">String</span>, Category&gt;{};
+
+    <span class="t-kw">for</span> (<span class="t-kw">final</span> Wallpaper w <span class="t-kw">in</span> wallpapers) {
+      <span class="t-kw">final</span> <span class="t-kw">String</span> name = w.category.trim().isEmpty ? <span class="t-str">'عام'</span> : w.category.trim();
+      <span class="t-kw">final</span> <span class="t-kw">String</span> id = w.categoryId.trim();
+      <span class="t-kw">final</span> Category? existing = byName[name];
+      <span class="t-kw">if</span> (existing == <span class="t-kw">null</span>) {
+        byName[name] = Category(
+          id: id,
+          name: name,
+          emoji: _emojiFor(name),
+          color: _colorFor(name),
+          count: <span class="t-num">1</span>,
+        );
+      } <span class="t-kw">else</span> {
+        byName[name] = Category(
+          id: existing.id.isNotEmpty ? existing.id : id,
+          name: name,
+          emoji: existing.emoji,
+          color: existing.color,
+          count: existing.count + <span class="t-num">1</span>,
+        );
+      }
+    }
+
+    <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;Category&gt; all = &lt;Category&gt;[...byName.values];
+    <span class="t-kw">for</span> (<span class="t-kw">final</span> <span class="t-kw">List</span>&lt;<span class="t-kw">String</span>&gt; s <span class="t-kw">in</span> _seasonal) {
+      <span class="t-kw">final</span> <span class="t-kw">int</span> count = _countIn(wallpapers, s[<span class="t-num">0</span>], s[<span class="t-num">1</span>]);
+      <span class="t-kw">if</span> (count &gt; <span class="t-num">0</span> &amp;&amp; !byName.containsKey(s[<span class="t-num">1</span>])) {
+        all.add(Category(
+          id: s[<span class="t-num">0</span>],
+          name: s[<span class="t-num">1</span>],
+          emoji: _emojiFor(s[<span class="t-num">1</span>]),
+          color: _colorFor(s[<span class="t-num">1</span>]),
+          count: count,
+        ));
+      }
+    }
+
+    <span class="t-com">// الأكثر خلفيات الأول، ولو العدد متساوي بالاسم</span>
+    all.sort((Category a, Category b) {
+      <span class="t-kw">final</span> <span class="t-kw">int</span> byCount = b.count.compareTo(a.count);
+      <span class="t-kw">return</span> byCount != <span class="t-num">0</span> ? byCount : a.name.compareTo(b.name);
+    });
+    <span class="t-kw">return</span> all;
+  }
 
   @override
   <span class="t-kw">void</span> initState() {
     <span class="t-kw">super</span>.initState();
     <span class="t-com">// ✅ تحميل إعلان Banner — بيتجاهل المشتركين في البريميوم</span>
     _loadBannerAd();
+    <span class="t-com">// ✅ نتأكد إن الخلفيات محمّلة عشان شريط الأقسام يتبني منها</span>
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      <span class="t-kw">final</span> WallpaperProvider provider = context.read&lt;WallpaperProvider&gt;();
+      <span class="t-kw">if</span> (provider.wallpapers.isEmpty &amp;&amp; !provider.isLoading) {
+        provider.loadWallpapers();
+      }
+    });
   }
 
   <span class="t-com">/// ✅ البانر: مش بيتحمّل خالص لو المستخدم مشترك في البريميوم</span>
@@ -820,7 +711,6 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
       setState(() {
         _results = [];
         _hasSearched = <span class="t-kw">false</span>;
-        _selectedCategory = <span class="t-kw">null</span>;
       });
       <span class="t-kw">return</span>;
     }
@@ -828,7 +718,6 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
     setState(() {
       _isSearching = <span class="t-kw">true</span>;
       _hasSearched = <span class="t-kw">true</span>;
-      _selectedCategory = <span class="t-kw">null</span>;
     });
 
     <span class="t-kw">try</span> {
@@ -838,63 +727,6 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
         _isSearching = <span class="t-kw">false</span>;
       });
     } <span class="t-kw">catch</span> (e) {
-      setState(() {
-        _results = [];
-        _isSearching = <span class="t-kw">false</span>;
-      });
-    }
-  }
-
-  <span class="t-com">/// ✅ بيجيب خلفيات قسم واحد من Firebase بحقل category</span>
-  <span class="t-kw">Future</span>&lt;<span class="t-kw">List</span>&lt;Wallpaper&gt;&gt; _fetchCategory(<span class="t-kw">String</span> collection, <span class="t-kw">String</span> category) <span class="t-kw">async</span> {
-    <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;Wallpaper&gt; list = &lt;Wallpaper&gt;[];
-    <span class="t-kw">final</span> snap = <span class="t-kw">await</span> FirebaseFirestore.instance
-        .collection(collection)
-        .where(<span class="t-str">'category'</span>, isEqualTo: category)
-        .limit(<span class="t-num">300</span>)
-        .<span class="t-kw">get</span>();
-    <span class="t-kw">for</span> (<span class="t-kw">final</span> doc <span class="t-kw">in</span> snap.docs) {
-      <span class="t-kw">try</span> {
-        list.add(Wallpaper.fromFirestore(doc));
-      } <span class="t-kw">catch</span> (_) {}
-    }
-    <span class="t-kw">return</span> list;
-  }
-
-  <span class="t-com">/// ✅ لما يتدوس على قسم في الشريط</span>
-  <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _openCategory(<span class="t-kw">String</span> category) <span class="t-kw">async</span> {
-    <span class="t-com">// '' يعني "الكل" — نرجّع شريط الأقسام زي الأول</span>
-    <span class="t-kw">if</span> (category.isEmpty) {
-      _searchController.clear();
-      setState(() {
-        _selectedCategory = <span class="t-kw">null</span>;
-        _results = [];
-        _hasSearched = <span class="t-kw">false</span>;
-      });
-      <span class="t-kw">return</span>;
-    }
-
-    setState(() {
-      _selectedCategory = category;
-      _searchController.text = category;
-      _isSearching = <span class="t-kw">true</span>;
-      _hasSearched = <span class="t-kw">true</span>;
-    });
-
-    <span class="t-kw">try</span> {
-      <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;<span class="t-kw">List</span>&lt;Wallpaper&gt;&gt; lists = <span class="t-kw">await</span> <span class="t-kw">Future</span>.wait(&lt;<span class="t-kw">Future</span>&lt;<span class="t-kw">List</span>&lt;Wallpaper&gt;&gt;&gt;[
-        _fetchCategory(<span class="t-str">'wallpapers'</span>, category),
-        _fetchCategory(<span class="t-str">'ai_wallpapers'</span>, category),
-      ]);
-      <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;Wallpaper&gt; all = &lt;Wallpaper&gt;[...lists[<span class="t-num">0</span>], ...lists[<span class="t-num">1</span>]];
-      all.sort((Wallpaper a, Wallpaper b) =&gt; b.createdAt.compareTo(a.createdAt));
-      <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
-      setState(() {
-        _results = all;
-        _isSearching = <span class="t-kw">false</span>;
-      });
-    } <span class="t-kw">catch</span> (e) {
-      <span class="t-kw">if</span> (!mounted) <span class="t-kw">return</span>;
       setState(() {
         _results = [];
         _isSearching = <span class="t-kw">false</span>;
@@ -981,16 +813,54 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   }
 
   <span class="t-kw">Widget</span> _buildSuggestions() {
-    <span class="t-kw">return</span> SingleChildScrollView(
-      padding: <span class="t-kw">const</span> EdgeInsets.only(top: <span class="t-num">16</span>, bottom: <span class="t-num">100</span>),
-      child: CategoryBar(
-        selected: _selectedCategory,
-        onSelect: _openCategory,
-        <span class="t-com">// ✅ الأقسام اللي عددها صفر (رمضان، العيد) بتختفي.</span>
-        <span class="t-com">// عايز تشوفها كلها؟ خليها false.</span>
-        hideEmpty: <span class="t-kw">true</span>,
-        showAll: <span class="t-kw">false</span>,
-      ),
+    <span class="t-kw">return</span> Consumer&lt;WallpaperProvider&gt;(
+      builder: (context, provider, _) {
+        <span class="t-kw">final</span> <span class="t-kw">List</span>&lt;Category&gt; categories = _buildCategories(provider.wallpapers);
+
+        <span class="t-kw">if</span> (categories.isEmpty) {
+          <span class="t-kw">if</span> (provider.isLoading) {
+            <span class="t-kw">return</span> <span class="t-kw">const</span> Center(
+              child: CircularProgressIndicator(color: Color(<span class="t-num">0xFF8B5CF6</span>)),
+            );
+          }
+          <span class="t-kw">return</span> Center(
+            child: Text(
+              AppLocalizations.t(context, <span class="t-str">'no_results'</span>),
+              style: <span class="t-kw">const</span> TextStyle(color: Colors.white54, fontSize: <span class="t-num">16</span>),
+            ),
+          );
+        }
+
+        <span class="t-kw">return</span> SingleChildScrollView(
+          padding: <span class="t-kw">const</span> EdgeInsets.fromLTRB(<span class="t-num">16</span>, <span class="t-num">16</span>, <span class="t-num">16</span>, <span class="t-num">100</span>),
+          child: Wrap(
+            spacing: <span class="t-num">8</span>,
+            runSpacing: <span class="t-num">8</span>,
+            children: categories.map((Category category) {
+              <span class="t-kw">return</span> GestureDetector(
+                onTap: () =&gt; Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =&gt; CategoryScreen(category: category),
+                  ),
+                ),
+                child: Container(
+                  padding: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">14</span>, vertical: <span class="t-num">8</span>),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: <span class="t-num">0.08</span>),
+                    borderRadius: BorderRadius.circular(<span class="t-num">20</span>),
+                    border: Border.all(color: Colors.white.withValues(alpha: <span class="t-num">0.1</span>)),
+                  ),
+                  child: Text(
+                    <span class="t-str">'${category.emoji} ${category.name}'</span>,
+                    style: <span class="t-kw">const</span> TextStyle(color: Colors.white70, fontSize: <span class="t-num">12</span>),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        );
+      },
     );
   }
 
@@ -1080,6 +950,290 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
     );
   }
 }</pre></div></div>
+<h2><span dir="ltr">category_screen.dart</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 141 سطر</span></h2>
+<p class="place">ملف كامل: شاشة القسم اللي بتفتح من الشريط. حطه مكان <span dir="ltr">lib/presentation/screens/category_screen.dart</span>.</p>
+<div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الكود كامل" type="button">نسخ الكود كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141</pre><pre class="code" id="code2"><span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'package:provider/provider.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../core/theme/app_colors.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../../data/models/models.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../providers/app_providers.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'../widgets/wallpaper_card.dart'</span>;
+<span class="t-kw">import</span> <span class="t-str">'preview_screen.dart'</span>;
+
+<span class="t-kw">class</span> CategoryScreen <span class="t-kw">extends</span> StatefulWidget {
+  <span class="t-kw">final</span> Category? category;
+
+  <span class="t-kw">const</span> CategoryScreen({<span class="t-kw">super</span>.key, <span class="t-kw">this</span>.category});
+
+  @override
+  State&lt;CategoryScreen&gt; createState() =&gt; _CategoryScreenState();
+}
+
+<span class="t-kw">class</span> _CategoryScreenState <span class="t-kw">extends</span> State&lt;CategoryScreen&gt;
+    <span class="t-kw">with</span> SingleTickerProviderStateMixin {
+  <span class="t-kw">late</span> TabController _tabController;
+
+  @override
+  <span class="t-kw">void</span> initState() {
+    <span class="t-kw">super</span>.initState();
+    _tabController = TabController(length: <span class="t-num">3</span>, vsync: <span class="t-kw">this</span>);
+  }
+
+  @override
+  <span class="t-kw">void</span> dispose() {
+    _tabController.dispose();
+    <span class="t-kw">super</span>.dispose();
+  }
+
+  @override
+  <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
+    <span class="t-kw">return</span> Scaffold(
+      appBar: AppBar(
+        leading: widget.category != <span class="t-kw">null</span>
+            ? IconButton(
+                icon: <span class="t-kw">const</span> Icon(Icons.arrow_back, color: Colors.white),
+                onPressed: () =&gt; Navigator.pop(context),
+              )
+            : <span class="t-kw">null</span>,
+        title: Text(
+          widget.category != <span class="t-kw">null</span>
+              ? <span class="t-str">'${widget.category!.emoji} ${widget.category!.name}'</span>
+              : <span class="t-str">'كل التصنيفات'</span>,
+        ),
+      ),
+      body: Column(
+        children: [
+          Container(
+            margin: <span class="t-kw">const</span> EdgeInsets.symmetric(horizontal: <span class="t-num">16</span>, vertical: <span class="t-num">8</span>),
+            padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">4</span>),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(<span class="t-num">12</span>),
+            ),
+            child: TabBar(
+              controller: _tabController,
+              indicator: BoxDecoration(
+                gradient: AppColors.primaryGradient,
+                borderRadius: BorderRadius.circular(<span class="t-num">8</span>),
+              ),
+              dividerColor: Colors.transparent,
+              labelColor: Colors.white,
+              unselectedLabelColor: AppColors.textHint,
+              labelStyle: <span class="t-kw">const</span> TextStyle(fontSize: <span class="t-num">12</span>, fontWeight: FontWeight.w800),
+              unselectedLabelStyle: <span class="t-kw">const</span> TextStyle(fontSize: <span class="t-num">12</span>, fontWeight: FontWeight.w700),
+              tabs: <span class="t-kw">const</span> [
+                Tab(text: <span class="t-str">'الأحدث'</span>),
+                Tab(text: <span class="t-str">'الأكثر تحميلاً'</span>),
+                Tab(text: <span class="t-str">'الأعلى تقييماً'</span>),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Consumer&lt;WallpaperProvider&gt;(
+              builder: (context, provider, _) {
+                <span class="t-kw">List</span>&lt;Wallpaper&gt; wallpapers = provider.wallpapers;
+
+                <span class="t-kw">if</span> (widget.category != <span class="t-kw">null</span>) {
+                  <span class="t-com">// ✅ بيطابق الـ id أو الاسم العربي</span>
+                  <span class="t-com">// (بعض المستندات categoryId فاضي، فبنعتمد على الاسم)</span>
+                  wallpapers = wallpapers
+                      .where((w) =&gt;
+                          (widget.category!.id.isNotEmpty &amp;&amp;
+                              w.categoryId == widget.category!.id) ||
+                          w.category == widget.category!.name)
+                      .toList();
+                }
+
+                <span class="t-kw">if</span> (wallpapers.isEmpty) {
+                  <span class="t-kw">return</span> <span class="t-kw">const</span> Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.photo_library, color: AppColors.textHint, size: <span class="t-num">60</span>),
+                        SizedBox(height: <span class="t-num">16</span>),
+                        Text(<span class="t-str">'لا توجد خلفيات في هذا القسم بعد'</span>, style: TextStyle(color: AppColors.textSecondary)),
+                      ],
+                    ),
+                  );
+                }
+
+                <span class="t-kw">return</span> GridView.builder(
+                  padding: <span class="t-kw">const</span> EdgeInsets.all(<span class="t-num">16</span>),
+                  gridDelegate: <span class="t-kw">const</span> SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: <span class="t-num">2</span>,
+                    mainAxisSpacing: <span class="t-num">12</span>,
+                    crossAxisSpacing: <span class="t-num">12</span>,
+                    childAspectRatio: <span class="t-num">0.7</span>,
+                  ),
+                  itemCount: wallpapers.length,
+                  itemBuilder: (context, index) {
+                    <span class="t-kw">final</span> wallpaper = wallpapers[index];
+                    <span class="t-kw">return</span> Consumer&lt;FavoritesProvider&gt;(
+                      builder: (context, favProvider, _) {
+                        <span class="t-kw">return</span> WallpaperCard(
+                          wallpaper: wallpaper,
+                          isFavorite: favProvider.isFavorite(wallpaper.id),
+                          onTap: () =&gt; Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =&gt; PreviewScreen(wallpapers: wallpapers, initialIndex: index),
+                            ),
+                          ),
+                          onFavoriteTap: () =&gt; favProvider.toggleFavorite(wallpaper.id),
+                        );
+                      },
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</pre></div></div>
 </main>
 <div class="toast" id="toast">تم نسخ الكود ✓</div>
 <footer><div class="wrap"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://t.me/tatbiqati_app" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></div>© تطبيقاتي — كود WallHub</div></footer>
@@ -1101,7 +1255,7 @@ function wire(btnId,data){
     } else { no(); }
   });
 }
-wire("copy1","import 'package:flutter/material.dart';\nimport 'package:flutter/services.dart';\n\n/// تصنيف واحد في شريط الأقسام.\nclass WallpaperCategory {\n  /// اللي المستخدم بيشوفه على الشريط.\n  final String label;\n\n  /// القيمة اللي بنفلتر بيها في Firebase — لازم تطابق حقل category بالحرف.\n  final String value;\n\n  const WallpaperCategory(this.label, this.value);\n}\n\n/// كل الأقسام بالترتيب.\n/// القيم دي مأخوذة من بيانات Firebase نفسها (حقل category)، مش مخترعة.\nconst List<WallpaperCategory> kWallpaperCategories = <WallpaperCategory>[\n  // التمانية اللي كانوا في الشريط، بنفس الترتيب\n  WallpaperCategory('جبال', 'جبال'),\n  WallpaperCategory('أنمي', 'أنمي'),\n  WallpaperCategory('فضاء', 'فضاء'),\n  WallpaperCategory('طبيعة', 'طبيعة'),\n  WallpaperCategory('سيارات', 'سيارات'),\n  WallpaperCategory('ورود', 'ورود'),\n  WallpaperCategory('صحراء', 'صحراء'),\n  WallpaperCategory('مدينة', 'مدينة'),\n\n  // الباقي من الـ18 قسم اللي في البيانات\n  WallpaperCategory('ألوان', 'ألوان'),\n  WallpaperCategory('قفل الشاشة', 'قفل الشاشة'),\n  WallpaperCategory('إسلامي', 'إسلامي'),\n  WallpaperCategory('رياضة', 'رياضة'),\n  WallpaperCategory('فن رقمي', 'فن رقمي'),\n  WallpaperCategory('خط عربي', 'خط عربي'),\n  WallpaperCategory('حيوانات', 'حيوانات'),\n  WallpaperCategory('تجريدي', 'تجريدي'),\n  WallpaperCategory('خيال', 'خيال'),\n  WallpaperCategory('نيون', 'نيون'),\n\n  // موسمية جديدة — فاضية دلوقتي، وهتظهر لوحدها أول ما يبقى فيها صور\n  WallpaperCategory('رمضان', 'رمضان'),\n  WallpaperCategory('عيد الفطر', 'عيد الفطر'),\n  WallpaperCategory('عيد الأضحى', 'عيد الأضحى'),\n];\n\n/// عدد الخلفيات في كل قسم (من بيانات Firebase وقت تجهيز الملف).\n/// أي قسم رقمه صفر بيتخفي من الشريط تلقائيًا.\n///\n/// مهم: أول ما ترفع صور لقسم موسمي (رمضان مثلًا)، غيّر الصفر اللي قدامه\n/// لرقم أكبر (أو خلي hideEmpty: false في الشاشة وكل الأقسام هتظهر).\nconst Map<String, int> kCategoryCounts = <String, int>{\n  'ألوان': 379,\n  'طبيعة': 148,\n  'ورود': 72,\n  'قفل الشاشة': 66,\n  'فضاء': 63,\n  'إسلامي': 47,\n  'أنمي': 45,\n  'سيارات': 43,\n  'جبال': 30,\n  'مدينة': 29,\n  'صحراء': 22,\n  'رياضة': 19,\n  'فن رقمي': 15,\n  'خط عربي': 13,\n  'حيوانات': 8,\n  'تجريدي': 3,\n  'خيال': 2,\n  'نيون': 1,\n  'رمضان': 0,\n  'عيد الفطر': 0,\n  'عيد الأضحى': 0,\n};\n\n/// شريط الأقسام الأفقي.\n///\n/// - [selected]: القسم المختار حاليًا (أو null).\n/// - [onSelect]: بيتنادى بالقيمة الحقيقية للقسم، وفاضي '' لما يتدوس \"الكل\".\n/// - [hideEmpty]: يخفي الأقسام اللي عددها صفر.\n/// - [showAll]: يعرض شريحة \"الكل\" في الأول.\nclass CategoryBar extends StatelessWidget {\n  final String? selected;\n  final ValueChanged<String> onSelect;\n  final bool hideEmpty;\n  final bool showAll;\n\n  const CategoryBar({\n    super.key,\n    this.selected,\n    required this.onSelect,\n    this.hideEmpty = true,\n    this.showAll = true,\n  });\n\n  @override\n  Widget build(BuildContext context) {\n    final List<WallpaperCategory> items = hideEmpty\n        ? kWallpaperCategories\n            .where((WallpaperCategory c) => (kCategoryCounts[c.value] ?? 0) > 0)\n            .toList(growable: false)\n        : kWallpaperCategories;\n\n    return SizedBox(\n      height: 38,\n      child: ListView.separated(\n        scrollDirection: Axis.horizontal,\n        padding: const EdgeInsets.symmetric(horizontal: 16),\n        itemCount: items.length + (showAll ? 1 : 0),\n        separatorBuilder: (BuildContext context, int index) =>\n            const SizedBox(width: 8),\n        itemBuilder: (BuildContext context, int index) {\n          if (showAll && index == 0) {\n            final bool isAll = selected == null || selected!.isEmpty;\n            return _buildChip(\n              label: 'الكل',\n              isSelected: isAll,\n              onTap: () => onSelect(''),\n            );\n          }\n          final WallpaperCategory item = items[showAll ? index - 1 : index];\n          return _buildChip(\n            label: item.label,\n            isSelected: selected == item.value,\n            onTap: () => onSelect(item.value),\n          );\n        },\n      ),\n    );\n  }\n\n  Widget _buildChip({\n    required String label,\n    required bool isSelected,\n    required VoidCallback onTap,\n  }) {\n    return GestureDetector(\n      onTap: () {\n        HapticFeedback.selectionClick();\n        onTap();\n      },\n      child: Container(\n        alignment: Alignment.center,\n        padding: const EdgeInsets.symmetric(horizontal: 14),\n        decoration: BoxDecoration(\n          color: isSelected\n              ? const Color(0xFF8B5CF6)\n              : Colors.white.withValues(alpha: 0.08),\n          borderRadius: BorderRadius.circular(20),\n          border: Border.all(\n            color: isSelected\n                ? const Color(0xFF8B5CF6)\n                : Colors.white.withValues(alpha: 0.1),\n          ),\n        ),\n        child: Text(\n          label,\n          style: TextStyle(\n            color: isSelected ? Colors.white : Colors.white70,\n            fontSize: 12,\n            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,\n          ),\n        ),\n      ),\n    );\n  }\n}");
-wire("copy2","import 'package:cloud_firestore/cloud_firestore.dart';\nimport 'package:flutter/material.dart';\nimport 'package:google_mobile_ads/google_mobile_ads.dart';\n\nimport '../../core/localization/app_localizations.dart';\nimport '../../data/models/models.dart';\nimport '../../data/repositories/wallpaper_repository.dart';\nimport '../../services/ad_service.dart';\nimport '../../services/subscription_service.dart';\nimport '../widgets/category_bar.dart';\nimport 'preview_screen.dart';\n\nclass SearchScreen extends StatefulWidget {\n  const SearchScreen({super.key});\n\n  @override\n  State<SearchScreen> createState() => _SearchScreenState();\n}\n\nclass _SearchScreenState extends State<SearchScreen> {\n  final TextEditingController _searchController = TextEditingController();\n  List<Wallpaper> _results = [];\n  bool _isSearching = false;\n  bool _hasSearched = false;\n\n  // ✅ متغيرات إعلان Banner\n  BannerAd? _bannerAd;\n  bool _isBannerLoaded = false;\n  bool _isUserPremium = false;\n\n  // ✅ القسم المختار من شريط الأقسام\n  String? _selectedCategory;\n\n  @override\n  void initState() {\n    super.initState();\n    // ✅ تحميل إعلان Banner — بيتجاهل المشتركين في البريميوم\n    _loadBannerAd();\n  }\n\n  /// ✅ البانر: مش بيتحمّل خالص لو المستخدم مشترك في البريميوم\n  Future<void> _loadBannerAd() async {\n    final isPremium = await SubscriptionService.isPremium();\n    if (!mounted) return;\n    if (isPremium) {\n      setState(() => _isUserPremium = true);\n      return;\n    }\n    setState(() => _isUserPremium = false);\n\n    await AdService.initialize();\n    if (!mounted) return;\n    if (await SubscriptionService.isPremium()) {\n      if (mounted) setState(() => _isUserPremium = true);\n      return;\n    }\n\n    _bannerAd = AdService.createBannerAd(\n      onLoaded: () {\n        if (mounted) {\n          setState(() {\n            _isBannerLoaded = true;\n          });\n        }\n      },\n      onError: (error) {\n        if (mounted) {\n          setState(() {\n            _isBannerLoaded = false;\n            _bannerAd = null;\n          });\n        }\n      },\n    );\n    _bannerAd!.load();\n  }\n\n  @override\n  void dispose() {\n    _searchController.dispose();\n    _bannerAd?.dispose();\n    super.dispose();\n  }\n\n  Future<void> _performSearch(String query) async {\n    if (query.trim().isEmpty) {\n      setState(() {\n        _results = [];\n        _hasSearched = false;\n        _selectedCategory = null;\n      });\n      return;\n    }\n\n    setState(() {\n      _isSearching = true;\n      _hasSearched = true;\n      _selectedCategory = null;\n    });\n\n    try {\n      final results = await WallpaperRepository().searchWallpapers(query);\n      setState(() {\n        _results = results;\n        _isSearching = false;\n      });\n    } catch (e) {\n      setState(() {\n        _results = [];\n        _isSearching = false;\n      });\n    }\n  }\n\n  /// ✅ بيجيب خلفيات قسم واحد من Firebase بحقل category\n  Future<List<Wallpaper>> _fetchCategory(String collection, String category) async {\n    final List<Wallpaper> list = <Wallpaper>[];\n    final snap = await FirebaseFirestore.instance\n        .collection(collection)\n        .where('category', isEqualTo: category)\n        .limit(300)\n        .get();\n    for (final doc in snap.docs) {\n      try {\n        list.add(Wallpaper.fromFirestore(doc));\n      } catch (_) {}\n    }\n    return list;\n  }\n\n  /// ✅ لما يتدوس على قسم في الشريط\n  Future<void> _openCategory(String category) async {\n    // '' يعني \"الكل\" — نرجّع شريط الأقسام زي الأول\n    if (category.isEmpty) {\n      _searchController.clear();\n      setState(() {\n        _selectedCategory = null;\n        _results = [];\n        _hasSearched = false;\n      });\n      return;\n    }\n\n    setState(() {\n      _selectedCategory = category;\n      _searchController.text = category;\n      _isSearching = true;\n      _hasSearched = true;\n    });\n\n    try {\n      final List<List<Wallpaper>> lists = await Future.wait(<Future<List<Wallpaper>>>[\n        _fetchCategory('wallpapers', category),\n        _fetchCategory('ai_wallpapers', category),\n      ]);\n      final List<Wallpaper> all = <Wallpaper>[...lists[0], ...lists[1]];\n      all.sort((Wallpaper a, Wallpaper b) => b.createdAt.compareTo(a.createdAt));\n      if (!mounted) return;\n      setState(() {\n        _results = all;\n        _isSearching = false;\n      });\n    } catch (e) {\n      if (!mounted) return;\n      setState(() {\n        _results = [];\n        _isSearching = false;\n      });\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    final isArabic = Localizations.localeOf(context).languageCode == 'ar';\n\n    return Container(\n      decoration: const BoxDecoration(\n        gradient: LinearGradient(\n          begin: Alignment.topCenter,\n          end: Alignment.bottomCenter,\n          colors: [Color(0xFF1A1A2E), Color(0xFF0F0F1E)],\n        ),\n      ),\n      child: SafeArea(\n        child: Padding(\n          padding: const EdgeInsets.only(top: 150),\n          child: Column(\n            children: [\n              // ===== حقل البحث =====\n              Padding(\n                padding: const EdgeInsets.symmetric(horizontal: 16),\n                child: Container(\n                  decoration: BoxDecoration(\n                    color: Colors.white.withValues(alpha: 0.05),\n                    borderRadius: BorderRadius.circular(16),\n                    border: Border.all(color: Colors.white.withValues(alpha: 0.1)),\n                  ),\n                  child: TextField(\n                    controller: _searchController,\n                    style: const TextStyle(color: Colors.white),\n                    textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,\n                    decoration: InputDecoration(\n                      hintText: AppLocalizations.t(context, 'search_hint'),\n                      hintStyle: const TextStyle(color: Colors.white38),\n                      prefixIcon: const Icon(Icons.search, color: Colors.white54),\n                      suffixIcon: _searchController.text.isNotEmpty\n                          ? IconButton(\n                              icon: const Icon(Icons.clear, color: Colors.white54),\n                              onPressed: () {\n                                _searchController.clear();\n                                _performSearch('');\n                              },\n                            )\n                          : null,\n                      border: InputBorder.none,\n                      contentPadding: const EdgeInsets.all(16),\n                    ),\n                    onSubmitted: _performSearch,\n                    onChanged: (value) => setState(() {}),\n                  ),\n                ),\n              ),\n\n              // ===== الاقتراحات أو النتائج =====\n              Expanded(\n                child: _isSearching\n                    ? const Center(child: CircularProgressIndicator(color: Color(0xFF8B5CF6)))\n                    : _hasSearched\n                        ? _results.isEmpty\n                            ? _buildEmptyState()\n                            : _buildResultsList()\n                        : _buildSuggestions(),\n              ),\n\n              // ✅ البانر مش بيظهر للمشتركين\n              if (!_isUserPremium && _isBannerLoaded && _bannerAd != null)\n                Container(\n                  height: _bannerAd!.size.height.toDouble(),\n                  width: _bannerAd!.size.width.toDouble(),\n                  alignment: Alignment.center,\n                  child: AdWidget(ad: _bannerAd!),\n                ),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n\n  Widget _buildSuggestions() {\n    return SingleChildScrollView(\n      padding: const EdgeInsets.only(top: 16, bottom: 100),\n      child: CategoryBar(\n        selected: _selectedCategory,\n        onSelect: _openCategory,\n        // ✅ الأقسام اللي عددها صفر (رمضان، العيد) بتختفي.\n        // عايز تشوفها كلها؟ خليها false.\n        hideEmpty: true,\n        showAll: false,\n      ),\n    );\n  }\n\n  Widget _buildEmptyState() {\n    return Center(\n      child: Column(\n        mainAxisAlignment: MainAxisAlignment.center,\n        children: [\n          const Icon(Icons.search_off, color: Colors.white30, size: 64),\n          const SizedBox(height: 16),\n          Text(\n            AppLocalizations.t(context, 'no_results'),\n            style: const TextStyle(color: Colors.white54, fontSize: 16),\n          ),\n        ],\n      ),\n    );\n  }\n\n  Widget _buildResultsList() {\n    return GridView.builder(\n      padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),\n      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(\n        crossAxisCount: 2,\n        crossAxisSpacing: 12,\n        mainAxisSpacing: 12,\n        childAspectRatio: 0.7,\n      ),\n      itemCount: _results.length,\n      itemBuilder: (context, index) {\n        final wallpaper = _results[index];\n        return GestureDetector(\n          onTap: () => Navigator.push(\n            context,\n            MaterialPageRoute(\n              builder: (_) => PreviewScreen(\n                wallpapers: [wallpaper],\n                initialIndex: 0,\n              ),\n            ),\n          ),\n          child: Container(\n            decoration: BoxDecoration(\n              borderRadius: BorderRadius.circular(16),\n              color: Colors.white.withValues(alpha: 0.05),\n            ),\n            child: ClipRRect(\n              borderRadius: BorderRadius.circular(16),\n              child: Stack(\n                fit: StackFit.expand,\n                children: [\n                  Image.network(\n                    wallpaper.imageUrl,\n                    fit: BoxFit.cover,\n                    errorBuilder: (_, __, ___) => Container(\n                      color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),\n                      child: const Icon(Icons.image, color: Colors.white54),\n                    ),\n                  ),\n                  Positioned(\n                    bottom: 0,\n                    left: 0,\n                    right: 0,\n                    child: Container(\n                      padding: const EdgeInsets.all(8),\n                      decoration: BoxDecoration(\n                        gradient: LinearGradient(\n                          begin: Alignment.topCenter,\n                          end: Alignment.bottomCenter,\n                          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.7)],\n                        ),\n                      ),\n                      child: Text(\n                        wallpaper.title,\n                        style: const TextStyle(color: Colors.white, fontSize: 12),\n                        maxLines: 1,\n                        overflow: TextOverflow.ellipsis,\n                      ),\n                    ),\n                  ),\n                ],\n              ),\n            ),\n          ),\n        );\n      },\n    );\n  }\n}");
+wire("copy1","import 'package:flutter/material.dart';\nimport 'package:google_mobile_ads/google_mobile_ads.dart';\nimport 'package:provider/provider.dart';\n\nimport '../../core/localization/app_localizations.dart';\nimport '../../data/models/models.dart';\nimport '../../data/repositories/wallpaper_repository.dart';\nimport '../../services/ad_service.dart';\nimport '../../services/subscription_service.dart';\nimport '../providers/app_providers.dart';\nimport 'category_screen.dart';\nimport 'preview_screen.dart';\n\nclass SearchScreen extends StatefulWidget {\n  const SearchScreen({super.key});\n\n  @override\n  State<SearchScreen> createState() => _SearchScreenState();\n}\n\nclass _SearchScreenState extends State<SearchScreen> {\n  final TextEditingController _searchController = TextEditingController();\n  List<Wallpaper> _results = [];\n  bool _isSearching = false;\n  bool _hasSearched = false;\n\n  // ✅ متغيرات إعلان Banner\n  BannerAd? _bannerAd;\n  bool _isBannerLoaded = false;\n  bool _isUserPremium = false;\n\n  // إيموجي الأقسام المعروفة (أي قسم جديد مش موجود هنا بياخد 🖼️)\n  static const Map<String, String> _categoryEmojis = <String, String>{\n    'جبال': '⛰️',\n    'أنمي': '🌸',\n    'فضاء': '🌌',\n    'طبيعة': '🌿',\n    'سيارات': '🚗',\n    'ورود': '🌹',\n    'صحراء': '🏜️',\n    'مدينة': '🌆',\n    'ألوان': '🎨',\n    'قفل الشاشة': '🔒',\n    'إسلامي': '🕌',\n    'رياضة': '⚽',\n    'فن رقمي': '🖌️',\n    'خط عربي': '✒️',\n    'حيوانات': '🐾',\n    'تجريدي': '🔷',\n    'خيال': '🐉',\n    'نيون': '💡',\n    'رمضان': '🌙',\n    'عيد الفطر': '🎉',\n    'عيد الأضحى': '🐑',\n  };\n\n  // لون ثابت لكل قسم (من ألوان التطبيق)\n  static const Map<String, Color> _categoryColors = <String, Color>{\n    'جبال': Color(0xFF10B981),\n    'أنمي': Color(0xFFEC4899),\n    'فضاء': Color(0xFF8B5CF6),\n    'طبيعة': Color(0xFF22C55E),\n    'سيارات': Color(0xFFEF4444),\n    'ورود': Color(0xFFF43F5E),\n    'صحراء': Color(0xFFF59E0B),\n    'مدينة': Color(0xFF3B82F6),\n    'ألوان': Color(0xFFA855F7),\n    'قفل الشاشة': Color(0xFF06B6D4),\n    'إسلامي': Color(0xFF14B8A6),\n    'رياضة': Color(0xFFF97316),\n    'فن رقمي': Color(0xFF6366F1),\n    'خط عربي': Color(0xFFD946EF),\n    'حيوانات': Color(0xFF84CC16),\n    'تجريدي': Color(0xFF0EA5E9),\n    'خيال': Color(0xFF7C3AED),\n    'نيون': Color(0xFFEAB308),\n    'رمضان': Color(0xFF6366F1),\n    'عيد الفطر': Color(0xFF22C55E),\n    'عيد الأضحى': Color(0xFFF59E0B),\n  };\n\n  // الأقسام الموسمية الجديدة — بتظهر لوحدها أول ما يبقى فيها خلفيات\n  static const List<List<String>> _seasonal = <List<String>>[\n    <String>['ramadan', 'رمضان'],\n    <String>['eid-fitr', 'عيد الفطر'],\n    <String>['eid-adha', 'عيد الأضحى'],\n  ];\n\n  String _emojiFor(String name) => _categoryEmojis[name] ?? '🖼️';\n\n  Color _colorFor(String name) => _categoryColors[name] ?? const Color(0xFF8B5CF6);\n\n  /// عدد خلفيات قسم معيّن (بالـ id أو بالاسم العربي)\n  static int _countIn(List<Wallpaper> wallpapers, String id, String name) {\n    return wallpapers\n        .where((Wallpaper w) =>\n            (id.isNotEmpty && w.categoryId == id) || w.category == name)\n        .length;\n  }\n\n  /// بيبني الأقسام من الخلفيات نفسها: أي قسم جديد يظهر لوحده\n  List<Category> _buildCategories(List<Wallpaper> wallpapers) {\n    final Map<String, Category> byName = <String, Category>{};\n\n    for (final Wallpaper w in wallpapers) {\n      final String name = w.category.trim().isEmpty ? 'عام' : w.category.trim();\n      final String id = w.categoryId.trim();\n      final Category? existing = byName[name];\n      if (existing == null) {\n        byName[name] = Category(\n          id: id,\n          name: name,\n          emoji: _emojiFor(name),\n          color: _colorFor(name),\n          count: 1,\n        );\n      } else {\n        byName[name] = Category(\n          id: existing.id.isNotEmpty ? existing.id : id,\n          name: name,\n          emoji: existing.emoji,\n          color: existing.color,\n          count: existing.count + 1,\n        );\n      }\n    }\n\n    final List<Category> all = <Category>[...byName.values];\n    for (final List<String> s in _seasonal) {\n      final int count = _countIn(wallpapers, s[0], s[1]);\n      if (count > 0 && !byName.containsKey(s[1])) {\n        all.add(Category(\n          id: s[0],\n          name: s[1],\n          emoji: _emojiFor(s[1]),\n          color: _colorFor(s[1]),\n          count: count,\n        ));\n      }\n    }\n\n    // الأكثر خلفيات الأول، ولو العدد متساوي بالاسم\n    all.sort((Category a, Category b) {\n      final int byCount = b.count.compareTo(a.count);\n      return byCount != 0 ? byCount : a.name.compareTo(b.name);\n    });\n    return all;\n  }\n\n  @override\n  void initState() {\n    super.initState();\n    // ✅ تحميل إعلان Banner — بيتجاهل المشتركين في البريميوم\n    _loadBannerAd();\n    // ✅ نتأكد إن الخلفيات محمّلة عشان شريط الأقسام يتبني منها\n    WidgetsBinding.instance.addPostFrameCallback((_) {\n      final WallpaperProvider provider = context.read<WallpaperProvider>();\n      if (provider.wallpapers.isEmpty && !provider.isLoading) {\n        provider.loadWallpapers();\n      }\n    });\n  }\n\n  /// ✅ البانر: مش بيتحمّل خالص لو المستخدم مشترك في البريميوم\n  Future<void> _loadBannerAd() async {\n    final isPremium = await SubscriptionService.isPremium();\n    if (!mounted) return;\n    if (isPremium) {\n      setState(() => _isUserPremium = true);\n      return;\n    }\n    setState(() => _isUserPremium = false);\n\n    await AdService.initialize();\n    if (!mounted) return;\n    if (await SubscriptionService.isPremium()) {\n      if (mounted) setState(() => _isUserPremium = true);\n      return;\n    }\n\n    _bannerAd = AdService.createBannerAd(\n      onLoaded: () {\n        if (mounted) {\n          setState(() {\n            _isBannerLoaded = true;\n          });\n        }\n      },\n      onError: (error) {\n        if (mounted) {\n          setState(() {\n            _isBannerLoaded = false;\n            _bannerAd = null;\n          });\n        }\n      },\n    );\n    _bannerAd!.load();\n  }\n\n  @override\n  void dispose() {\n    _searchController.dispose();\n    _bannerAd?.dispose();\n    super.dispose();\n  }\n\n  Future<void> _performSearch(String query) async {\n    if (query.trim().isEmpty) {\n      setState(() {\n        _results = [];\n        _hasSearched = false;\n      });\n      return;\n    }\n\n    setState(() {\n      _isSearching = true;\n      _hasSearched = true;\n    });\n\n    try {\n      final results = await WallpaperRepository().searchWallpapers(query);\n      setState(() {\n        _results = results;\n        _isSearching = false;\n      });\n    } catch (e) {\n      setState(() {\n        _results = [];\n        _isSearching = false;\n      });\n    }\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    final isArabic = Localizations.localeOf(context).languageCode == 'ar';\n\n    return Container(\n      decoration: const BoxDecoration(\n        gradient: LinearGradient(\n          begin: Alignment.topCenter,\n          end: Alignment.bottomCenter,\n          colors: [Color(0xFF1A1A2E), Color(0xFF0F0F1E)],\n        ),\n      ),\n      child: SafeArea(\n        child: Padding(\n          padding: const EdgeInsets.only(top: 150),\n          child: Column(\n            children: [\n              // ===== حقل البحث =====\n              Padding(\n                padding: const EdgeInsets.symmetric(horizontal: 16),\n                child: Container(\n                  decoration: BoxDecoration(\n                    color: Colors.white.withValues(alpha: 0.05),\n                    borderRadius: BorderRadius.circular(16),\n                    border: Border.all(color: Colors.white.withValues(alpha: 0.1)),\n                  ),\n                  child: TextField(\n                    controller: _searchController,\n                    style: const TextStyle(color: Colors.white),\n                    textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,\n                    decoration: InputDecoration(\n                      hintText: AppLocalizations.t(context, 'search_hint'),\n                      hintStyle: const TextStyle(color: Colors.white38),\n                      prefixIcon: const Icon(Icons.search, color: Colors.white54),\n                      suffixIcon: _searchController.text.isNotEmpty\n                          ? IconButton(\n                              icon: const Icon(Icons.clear, color: Colors.white54),\n                              onPressed: () {\n                                _searchController.clear();\n                                _performSearch('');\n                              },\n                            )\n                          : null,\n                      border: InputBorder.none,\n                      contentPadding: const EdgeInsets.all(16),\n                    ),\n                    onSubmitted: _performSearch,\n                    onChanged: (value) => setState(() {}),\n                  ),\n                ),\n              ),\n\n              // ===== الاقتراحات أو النتائج =====\n              Expanded(\n                child: _isSearching\n                    ? const Center(child: CircularProgressIndicator(color: Color(0xFF8B5CF6)))\n                    : _hasSearched\n                        ? _results.isEmpty\n                            ? _buildEmptyState()\n                            : _buildResultsList()\n                        : _buildSuggestions(),\n              ),\n\n              // ✅ البانر مش بيظهر للمشتركين\n              if (!_isUserPremium && _isBannerLoaded && _bannerAd != null)\n                Container(\n                  height: _bannerAd!.size.height.toDouble(),\n                  width: _bannerAd!.size.width.toDouble(),\n                  alignment: Alignment.center,\n                  child: AdWidget(ad: _bannerAd!),\n                ),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n\n  Widget _buildSuggestions() {\n    return Consumer<WallpaperProvider>(\n      builder: (context, provider, _) {\n        final List<Category> categories = _buildCategories(provider.wallpapers);\n\n        if (categories.isEmpty) {\n          if (provider.isLoading) {\n            return const Center(\n              child: CircularProgressIndicator(color: Color(0xFF8B5CF6)),\n            );\n          }\n          return Center(\n            child: Text(\n              AppLocalizations.t(context, 'no_results'),\n              style: const TextStyle(color: Colors.white54, fontSize: 16),\n            ),\n          );\n        }\n\n        return SingleChildScrollView(\n          padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),\n          child: Wrap(\n            spacing: 8,\n            runSpacing: 8,\n            children: categories.map((Category category) {\n              return GestureDetector(\n                onTap: () => Navigator.push(\n                  context,\n                  MaterialPageRoute(\n                    builder: (_) => CategoryScreen(category: category),\n                  ),\n                ),\n                child: Container(\n                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),\n                  decoration: BoxDecoration(\n                    color: Colors.white.withValues(alpha: 0.08),\n                    borderRadius: BorderRadius.circular(20),\n                    border: Border.all(color: Colors.white.withValues(alpha: 0.1)),\n                  ),\n                  child: Text(\n                    '${category.emoji} ${category.name}',\n                    style: const TextStyle(color: Colors.white70, fontSize: 12),\n                  ),\n                ),\n              );\n            }).toList(),\n          ),\n        );\n      },\n    );\n  }\n\n  Widget _buildEmptyState() {\n    return Center(\n      child: Column(\n        mainAxisAlignment: MainAxisAlignment.center,\n        children: [\n          const Icon(Icons.search_off, color: Colors.white30, size: 64),\n          const SizedBox(height: 16),\n          Text(\n            AppLocalizations.t(context, 'no_results'),\n            style: const TextStyle(color: Colors.white54, fontSize: 16),\n          ),\n        ],\n      ),\n    );\n  }\n\n  Widget _buildResultsList() {\n    return GridView.builder(\n      padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),\n      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(\n        crossAxisCount: 2,\n        crossAxisSpacing: 12,\n        mainAxisSpacing: 12,\n        childAspectRatio: 0.7,\n      ),\n      itemCount: _results.length,\n      itemBuilder: (context, index) {\n        final wallpaper = _results[index];\n        return GestureDetector(\n          onTap: () => Navigator.push(\n            context,\n            MaterialPageRoute(\n              builder: (_) => PreviewScreen(\n                wallpapers: [wallpaper],\n                initialIndex: 0,\n              ),\n            ),\n          ),\n          child: Container(\n            decoration: BoxDecoration(\n              borderRadius: BorderRadius.circular(16),\n              color: Colors.white.withValues(alpha: 0.05),\n            ),\n            child: ClipRRect(\n              borderRadius: BorderRadius.circular(16),\n              child: Stack(\n                fit: StackFit.expand,\n                children: [\n                  Image.network(\n                    wallpaper.imageUrl,\n                    fit: BoxFit.cover,\n                    errorBuilder: (_, __, ___) => Container(\n                      color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),\n                      child: const Icon(Icons.image, color: Colors.white54),\n                    ),\n                  ),\n                  Positioned(\n                    bottom: 0,\n                    left: 0,\n                    right: 0,\n                    child: Container(\n                      padding: const EdgeInsets.all(8),\n                      decoration: BoxDecoration(\n                        gradient: LinearGradient(\n                          begin: Alignment.topCenter,\n                          end: Alignment.bottomCenter,\n                          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.7)],\n                        ),\n                      ),\n                      child: Text(\n                        wallpaper.title,\n                        style: const TextStyle(color: Colors.white, fontSize: 12),\n                        maxLines: 1,\n                        overflow: TextOverflow.ellipsis,\n                      ),\n                    ),\n                  ),\n                ],\n              ),\n            ),\n          ),\n        );\n      },\n    );\n  }\n}");
+wire("copy2","import 'package:flutter/material.dart';\nimport 'package:provider/provider.dart';\nimport '../../core/theme/app_colors.dart';\nimport '../../data/models/models.dart';\nimport '../providers/app_providers.dart';\nimport '../widgets/wallpaper_card.dart';\nimport 'preview_screen.dart';\n\nclass CategoryScreen extends StatefulWidget {\n  final Category? category;\n\n  const CategoryScreen({super.key, this.category});\n\n  @override\n  State<CategoryScreen> createState() => _CategoryScreenState();\n}\n\nclass _CategoryScreenState extends State<CategoryScreen>\n    with SingleTickerProviderStateMixin {\n  late TabController _tabController;\n\n  @override\n  void initState() {\n    super.initState();\n    _tabController = TabController(length: 3, vsync: this);\n  }\n\n  @override\n  void dispose() {\n    _tabController.dispose();\n    super.dispose();\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      appBar: AppBar(\n        leading: widget.category != null\n            ? IconButton(\n                icon: const Icon(Icons.arrow_back, color: Colors.white),\n                onPressed: () => Navigator.pop(context),\n              )\n            : null,\n        title: Text(\n          widget.category != null\n              ? '${widget.category!.emoji} ${widget.category!.name}'\n              : 'كل التصنيفات',\n        ),\n      ),\n      body: Column(\n        children: [\n          Container(\n            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),\n            padding: const EdgeInsets.all(4),\n            decoration: BoxDecoration(\n              color: AppColors.surface,\n              borderRadius: BorderRadius.circular(12),\n            ),\n            child: TabBar(\n              controller: _tabController,\n              indicator: BoxDecoration(\n                gradient: AppColors.primaryGradient,\n                borderRadius: BorderRadius.circular(8),\n              ),\n              dividerColor: Colors.transparent,\n              labelColor: Colors.white,\n              unselectedLabelColor: AppColors.textHint,\n              labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),\n              unselectedLabelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),\n              tabs: const [\n                Tab(text: 'الأحدث'),\n                Tab(text: 'الأكثر تحميلاً'),\n                Tab(text: 'الأعلى تقييماً'),\n              ],\n            ),\n          ),\n          Expanded(\n            child: Consumer<WallpaperProvider>(\n              builder: (context, provider, _) {\n                List<Wallpaper> wallpapers = provider.wallpapers;\n\n                if (widget.category != null) {\n                  // ✅ بيطابق الـ id أو الاسم العربي\n                  // (بعض المستندات categoryId فاضي، فبنعتمد على الاسم)\n                  wallpapers = wallpapers\n                      .where((w) =>\n                          (widget.category!.id.isNotEmpty &&\n                              w.categoryId == widget.category!.id) ||\n                          w.category == widget.category!.name)\n                      .toList();\n                }\n\n                if (wallpapers.isEmpty) {\n                  return const Center(\n                    child: Column(\n                      mainAxisAlignment: MainAxisAlignment.center,\n                      children: [\n                        Icon(Icons.photo_library, color: AppColors.textHint, size: 60),\n                        SizedBox(height: 16),\n                        Text('لا توجد خلفيات في هذا القسم بعد', style: TextStyle(color: AppColors.textSecondary)),\n                      ],\n                    ),\n                  );\n                }\n\n                return GridView.builder(\n                  padding: const EdgeInsets.all(16),\n                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(\n                    crossAxisCount: 2,\n                    mainAxisSpacing: 12,\n                    crossAxisSpacing: 12,\n                    childAspectRatio: 0.7,\n                  ),\n                  itemCount: wallpapers.length,\n                  itemBuilder: (context, index) {\n                    final wallpaper = wallpapers[index];\n                    return Consumer<FavoritesProvider>(\n                      builder: (context, favProvider, _) {\n                        return WallpaperCard(\n                          wallpaper: wallpaper,\n                          isFavorite: favProvider.isFavorite(wallpaper.id),\n                          onTap: () => Navigator.push(\n                            context,\n                            MaterialPageRoute(\n                              builder: (_) => PreviewScreen(wallpapers: wallpapers, initialIndex: index),\n                            ),\n                          ),\n                          onFavoriteTap: () => favProvider.toggleFavorite(wallpaper.id),\n                        );\n                      },\n                    );\n                  },\n                );\n              },\n            ),\n          ),\n        ],\n      ),\n    );\n  }\n}");
 </script>
 </body></html>
