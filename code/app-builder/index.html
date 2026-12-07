@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة بناء التطبيقات: الشرح الكامل وخطة أول نسخة | تطبيقاتي</title>
+<meta name="description" content="شرح كامل لفكرة أداة عربية أوفلاين تبني هيكل تطبيقات Flutter: إيه اللي بتطلّعه، الشاشات الخمس، إزاي تكسب منها، ترتيب التنفيذ، والمخاطر بصراحة.">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/app-builder/">
+<meta property="og:title" content="أداة بناء التطبيقات: الشرح الكامل وخطة أول نسخة"><meta property="og:description" content="أداة أوفلاين من غير سيرفر ولا تكلفة: بتسأل ٨ أسئلة وتطلّع خطة كاملة + مشروع Flutter جاهز. الشرح والخطة والفلوس والمخاطر."><meta property="og:type" content="article"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/app-builder/"><meta name="theme-color" content="#0a1020">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "أداة بناء التطبيقات: الشرح الكامل وخطة أول نسخة", "description": "فكرة أداة عربية أوفلاين تبني هيكل تطبيقات Flutter من ٨ أسئلة، وخطة أول نسخة، وطرق الكسب، والمخاطر.", "datePublished": "2026-12-07", "inLanguage": "ar", "author": {"@type": "Person", "name": "أحمد عبدالوهاب"}, "mainEntityOfPage": "https://ahmedgahlan293.github.io/code/app-builder/"}</script>
+<style>
+.prose{max-width:820px}
+.tldr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:22px 0}
+.tldr h2{margin:0 0 8px;font-size:17px}
+.tldr ul{margin:0;padding-inline-start:20px}
+.tldr li{font-size:15.5px;margin:5px 0}
+.tscroll{overflow-x:auto;margin:16px 0 6px;-webkit-overflow-scrolling:touch}.tbl{width:100%;border-collapse:collapse;margin:0;font-size:15px}.tscroll .tbl{min-width:540px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+.tbl th{background:var(--card);color:var(--text);font-size:14.5px}
+.tbl td{color:var(--muted)}
+.tbl td:first-child{color:var(--text);font-weight:600;width:26%}
+.tbl td b{color:var(--text)}
+.out{display:grid;gap:12px;margin:16px 0}
+.out .o{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.out .o h3{margin:0 0 5px;font-size:16.5px;color:var(--text)}
+.out .o p{margin:0;font-size:15.5px}
+.steps{list-style:none;padding:0;margin:16px 0;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;direction:rtl;padding:13px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card);color:var(--muted);font-size:15.5px}
+.steps .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.steps b{color:var(--text)}.steps .c{flex:1 1 auto;min-width:0}
+.steps .d{display:inline-block;font-size:12.5px;color:var(--c1);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin-inline-start:6px;white-space:nowrap}
+.note{border-inline-start:3px solid var(--c1);background:rgba(34,211,238,.07);border-radius:10px;padding:12px 16px;margin:16px 0}
+.note.warn{border-inline-start-color:#fbbf24;background:rgba(251,191,36,.07)}
+.note p{margin:0;font-size:15.5px}
+.note b{color:var(--text)}
+.qs{list-style:none;padding:0;margin:12px 0}
+.qs li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card);color:var(--muted);font-size:15.5px}
+.qs li b{color:var(--text)}
+.btn-copy{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;border:0;border-radius:12px;padding:10px 20px;color:#fff;background:var(--g);box-shadow:0 8px 22px rgba(99,102,241,.35)}
+.btn-copy.ok{background:#12b981}
+.prose .cta{margin:34px 0 10px}
+.prose .cta p{color:rgba(255,255,255,.92)}
+</style></head><body>
+<header class="top"><div class="wrap bar"><a class="brand" href="/"><span class="logo">ت</span><b>تطبيقاتي</b></a><form class="sform" action="/search/" method="get" role="search"><input type="search" name="q" placeholder="ابحث في الموقع..." aria-label="بحث"><button type="submit" aria-label="بحث">🔍</button></form><button class="burger" aria-label="القائمة" onclick="document.body.classList.toggle('menu')">☰</button><nav><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">معرض الخلفيات</a><a href="/blog/">المدونة</a><a href="/about/">عن المطوّر</a><a href="/publish/">خدماتنا</a><a href="/advertise/">أعلن معنا</a></nav></div></header>
+<main><article class="prose">
+<span class="chip">خطة مشروع</span>
+<h1>أداة بناء التطبيقات: الفكرة، أول نسخة، وإزاي تكسب منها</h1>
+<small class="m">2026-12-07 · قراءة ٧ دقائق</small>
+
+<p>الفكرة كلها في سطر: تطبيق أوفلاين بياخد فكرتك، يسألك ٨ أسئلة بسيطة، ويطلّع لك حاجتين — خطة كاملة، ومشروع Flutter جاهز تفتحه وتكمّل عليه. من غير إنترنت، ومن غير أي AI، ومن غير سيرفر. يعني مفيش فاتورة شهرية، ومفيش تكلفة على كل استخدام.</p>
+
+<div class="tldr">
+<h2>الملخص في خمس سطور</h2>
+<ul>
+<li>الأداة بتطلّع <b>مشروع فلاتر شغال</b> + خطة + برومبتات، مش ورق وكلام.</li>
+<li>أول نسخة: <b>٥ شاشات</b> و<b>٨ أسئلة</b> وقوالب جاهزة جوّه التطبيق.</li>
+<li>الفلوس: <b>إعلانات</b> من الأول، و<b>نسخة Pro مرة واحدة</b> في المرحلة التانية.</li>
+<li>أهم يوم في المشروع هو <b>القالب الأول</b>، وأكبر خطر إنه ميعملش build.</li>
+<li>الترتيب: بعد ما نخلص تحديث حالة ورسالة أو قياس. ده مش أول تطبيق في القايمة.</li>
+</ul>
+</div>
+
+<h2 id="s1">١. ليه مش «أداة تبني التطبيق لوحدها»؟</h2>
+<p>لأن النسخة الكبيرة محتاجة سيرفر شغال ٢٤ ساعة، ومفتاح AI بيتحاسب على كل استخدام. يعني فاتورة شهرية بتكبر كل ما الناس تستخدمها، والفاتورة بتيجي الأول والإعلان بيرجع فلوسه بعدين. ده عكس قاعدة شغلك: تطبيقات خفيفة، أوفلاين، من غير سيرفر. فمش هي اللي هتتبني.</p>
+<div class="tscroll"><table class="tbl">
+<tr><th>المقارنة</th><th>النسخة الكبيرة (AI)</th><th>النسخة الخفيفة (اللي تنفع)</th></tr>
+<tr><td>سيرفر</td><td>مطلوب ٢٤ ساعة</td><td><b>مش مطلوب خالص</b></td></tr>
+<tr><td>التكلفة</td><td>مفتاح AI بيتحاسب على كل استخدام</td><td><b>صفر</b></td></tr>
+<tr><td>الإنترنت</td><td>مطلوب دايمًا</td><td><b>مش مطلوب</b></td></tr>
+<tr><td>المخرج</td><td>كود مبعزق محتاج مراجعة</td><td><b>مشروع فلاتر نضيف على قوالب معروفة</b></td></tr>
+<tr><td>الحكم</td><td>فاتورة قبل الإيراد</td><td><b>ماشي مع قاعدة الشغل</b></td></tr>
+</table></div>
+
+<h2 id="s2">٢. الأداة الخفيفة بتطلّع إيه بالظبط؟</h2>
+<div class="out">
+<div class="o"><h3>١) مشروع Flutter شغال (ملف zip)</h3><p><code>pubspec.yaml</code> و<code>lib/main.dart</code> والشاشات الأساسية بالكود، مبنية من قوالب جوّه التطبيق، وفيها اسم التطبيق وألوانه والتنقل بين الشاشات. تنزّله، تفتحه في VS Code، وتكمّل.</p></div>
+<div class="o"><h3>٢) خطة كاملة (ملف .md)</h3><p>نظرة عامة على التطبيق، الشاشات، وجداول قاعدة البيانات — كلها مكتوبة بالعربي وجاهزة.</p></div>
+<div class="o"><h3>٣) برومبتات جاهزة لكل خطوة</h3><p>بالعربي وبالإنجليزي، مع زرار نسخ لكل واحد، عشان تكمّل مع Claude أو أي أداة بتستخدمها.</p></div>
+</div>
+<p>يعني المخرج مش ورق وبرومبتات وبس — ده <b>كود شغال تبدأ منه</b>. وده اللي بيفرّقها عن أي أداة برومبتات على المتجر.</p>
+
+<h2 id="s3">٣. اللي الأداة مش بتعمله (بصراحة)</h2>
+<div class="note warn"><p><b>مش بتكتب كود جديد من الصفر، ومش بتكلّم أي AI، ومش هتطلّع تطبيق كامل جاهز للنشر.</b> بتطلّع هيكل شغال وشاشات فاضية، وأنت أو Claude تكمّل المنطق. الوعد بيبقى على قدر اللي بتعمله بالظبط.</p></div>
+
+<h2 id="s4">٤. الشاشات الخمس (أول نسخة)</h2>
+<ol class="steps">
+<li><span class="n">١</span><div class="c"><b>الرئيسية:</b> قائمة مشاريعك + زر «مشروع جديد».</div></li>
+<li><span class="n">٢</span><div class="c"><b>الأسئلة:</b> ٧-٨ أسئلة بخطوات — نوع التطبيق، لمين، الشاشات، تخزين محلي، إعلانات، اللغة، اسم التطبيق.</div></li>
+<li><span class="n">٣</span><div class="c"><b>الخطة:</b> ٤ تابات — نظرة عامة / الشاشات / قاعدة البيانات / البرومبتات.</div></li>
+<li><span class="n">٤</span><div class="c"><b>التصدير:</b> خطة .md + مشروع zip، وزرار نسخ لكل برومبت، ومشاركة على واتساب أو درايف.</div></li>
+<li><span class="n">٥</span><div class="c"><b>الإعدادات.</b></div></li>
+</ol>
+<p>التخزين كله محلي، والقوالب جوّه التطبيق كملفات <code>assets</code>، والـzip بيتعمل على التليفون نفسه. كله أوفلاين.</p>
+
+<h2 id="s5">٥. الفلوس: إزاي تكسب منها</h2>
+<div class="tscroll"><table class="tbl">
+<tr><th>المصدر</th><th>التفاصيل</th></tr>
+<tr><td>إعلانات</td><td>بانر تحت في الرئيسية + إنترستيشن عند التصدير (كل ٣ تصديرات، مش كل مرة) + ريووردد لو عايز يفتح أنواع زيادة.</td></tr>
+<tr><td>نسخة Pro</td><td>دفعة مرة واحدة: كل الأنواع + كل القوالب + مشاريع غير محدودة. تتأجل للمرحلة التانية لحد ما نشوف فيه حد بيستخدمه فعلًا.</td></tr>
+</table></div>
+<div class="note"><p><b>الحقيقة بصراحة:</b> ده مش تطبيق يومي زي الخلفيات، فالإعلانات هتجيب ملاليم في الأول. قيمته الحقيقية إنه <b>أداة تسويق</b> — أول أداة عربية في النيش بتطلّع مشروع شغال — وممكن يبقى <b>محتوى</b> لقناة «من الصفر للمتجر».</p></div>
+
+<h2 id="s6">٦. الترتيب اللي تبنيه بيه</h2>
+<ol class="steps">
+<li><span class="n">٠</span><div class="c"><b>خطوة صفر (ساعة، ورقة وقلم):</b> اكتب الـ٨ أسئلة، واختار نوعين أو تلاتة بس تبدأ بيهم. المقترح: محول وحدات، خلفيات، أذكار/سبحة — لأنك عملتهم فعلًا وعارف تفاصيلهم.</div></li>
+<li><span class="n">١</span><div class="c"><span class="d">يوم</span><b>مشروع Flutter + شاشة الرئيسية + حفظ المشاريع محليًا</b></div></li>
+<li><span class="n">٢</span><div class="c"><span class="d">يوم</span><b>قالب واحد كامل لنوع واحد</b> (محول الوحدات مثلًا): الشاشات + الكود + pubspec + الاستبدال بالاسم والألوان. <b>ده أهم يوم في المشروع.</b></div></li>
+<li><span class="n">٣</span><div class="c"><span class="d">يوم إلى يومين</span><b>محرك التوليد:</b> يقرا الأجوبة، يملأ القالب، ويطلّع الـzip.</div></li>
+<li><span class="n">٤</span><div class="c"><span class="d">٢-٣ أيام</span><b>باقي القوالب.</b> ده الشغل الحقيقي.</div></li>
+<li><span class="n">٥</span><div class="c"><span class="d">يوم</span><b>شاشة الخطة + البرومبتات + تصدير .md</b></div></li>
+<li><span class="n">٦</span><div class="c"><span class="d">يوم</span><b>AdMob + الخصوصية + الأيقونة + نسخة اختبار</b></div></li>
+</ol>
+<p>أول خطوة فعليًا: <code>flutter create</code> + الشاشة الرئيسية بالقائمة وزر الإضافة، وبعدها على طول القالب الأول.</p>
+
+<h2 id="s7">٧. المخاطر بصراحة</h2>
+<div class="out">
+<div class="o"><h3>فيه شبهها على المتجر</h3><p>App Prompter (حوالي ٢٥ ألف تنزيل، تقييم ٤.٠) و App Hub (ألف تنزيل، ٢.٦). النيش موجود ومش مشبع، بس الأرقام مش كبيرة — مفيش كنز مستخبي.</p></div>
+<div class="o"><h3>المنافس الحقيقي مجاني</h3><p>Google AI Studio وBolt بيبنوا التطبيق نفسه. الفرق إن مخرجهم كود مبعزق، وإحنا مشروع فلاتر نضيف على قوالب معروفة.</p></div>
+<div class="o"><h3>أكبر خطر: القوالب</h3><p>لو طلعت مشروع مش بيعمل build، الثقة تروح من أول تجربة. كل قالب لازم يتجرب بـ <code>flutter build</code> مرة قبل ما يتحط جوّه التطبيق.</p></div>
+<div class="o"><h3>الوقت</h3><p>ده خامس تطبيق في القايمة. ميتبدأش قبل ما نقفل تحديث حالة ورسالة أو قياس.</p></div>
+</div>
+<p><b>اللي يخليه ينجح:</b> أول أداة عربية في النيش، مجانية وأوفلاين، وبتطلّع مشروع شغال مش كلام.</p>
+<p>وفي خيار مستقبلي (مش وعد): AI اختياري بمفتاح المستخدم نفسه — هو اللي بيدفع لو حب، وأنت مش عليك تكلفة.</p>
+
+<h2 id="s8">٨. مسودة الـ٨ أسئلة — تبدأ بيها الخطوة صفر</h2>
+<p>دي مسودة مبدئية، عدّلها زي ما تحب:</p>
+<ul class="qs" id="qs">
+<li><b>١. نوع التطبيق إيه؟</b> محول وحدات / خلفيات / أذكار / حاسبة / غير ده.</li>
+<li><b>٢. التطبيق لمين؟</b> مستخدم عادي / طلبة / شغل / أطفال.</li>
+<li><b>٣. كام شاشة وإيه أسماؤهم؟</b> الرئيسية + الشاشات اللي بعدها.</li>
+<li><b>٤. التخزين محلي إزاي؟</b> بدون / SharedPreferences / SQLite.</li>
+<li><b>٥. إعلانات؟</b> بدون / بانر / بانر + بيني / ريووردد كمان.</li>
+<li><b>٦. اللغة؟</b> عربي / إنجليزي / الاتنين.</li>
+<li><b>٧. اسم التطبيق إيه؟</b> الاسم اللي هيظهر على الشاشة وفي pubspec.</li>
+<li><b>٨. الألوان؟</b> لون أساسي + ثانوي، أو «زي خلفياتي».</li>
+</ul>
+<button class="btn-copy" id="copyQs" type="button">انسخ الأسئلة الثمانية</button>
+
+<div class="cta">
+<h2>الخطوة الأولى مش كود</h2>
+<p>ساعة واحدة على الورق: الـ٨ أسئلة + نوعين أو تلاتة تبدأ بيهم. وبعدها <code>flutter create</code> والقالب الأول.</p>
+<a class="btn" href="/code/">شوف كل صفحات الكود</a>
+</div>
+
+<p><small class="m">آخر تحديث: 2026-12-07. الأرقام والتقييمات المذكورة للمنافسين من بحث وقت كتابة الصفحة، وبتتغير مع الوقت.</small></p>
+</article></main>
+<footer><div class="wrap fgrid"><div><div class="brand"><span class="logo">ت</span><b>تطبيقاتي</b></div><p class="m">تطبيقات أندرويد عربية بجودة عالية، من تطوير أحمد عبدالوهاب.</p></div>
+<div><h5>الموقع</h5><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">معرض الخلفيات</a><a href="/blog/">المدونة</a><a href="/about/">عن المطوّر</a><a href="/publish/">خدماتنا</a><a href="/advertise/">أعلن معنا</a></div>
+<div><h5>التطبيقات</h5><a href="/apps/wallhub.html">خلفياتي</a><a href="/apps/halat-wa-risala.html">حالة ورسالة</a><a href="/apps/qiyas.html">قياس</a><a href="/apps/hiwar.html">حوار</a><a href="/apps/ghars.html">غرس</a></div>
+<div><h5>تواصل</h5><a href="mailto:phahmed842@gmail.com">phahmed842@gmail.com</a><a href="/privacy/">الخصوصية</a><a href="/contact/">اتصل بنا</a></div></div>
+<div class="wrap copy"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://t.me/tatbiqati_app" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></div>© 2026 تطبيقاتي. جميع الحقوق محفوظة. Google Play وشعاره علامتان تجاريتان لشركة Google LLC.</div></footer>
+<script src="/assets/app.js"></script>
+<script>
+(function(){
+  var b=document.getElementById('copyQs'); if(!b) return;
+  var box=document.getElementById('qs');
+  function txt(){var out=[];box.querySelectorAll('li').forEach(function(li){out.push(li.textContent.trim());});return out.join('\n');}
+  function ok(){b.classList.add('ok');var o=b.textContent;b.textContent='تم النسخ ✓';setTimeout(function(){b.classList.remove('ok');b.textContent=o;},2400);}
+  function legacy(t){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return r;}
+  b.addEventListener('click',function(){
+    var t=txt();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){if(legacy(t))ok();});}
+    else if(legacy(t)){ok();}
+  });
+})();
+</script>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
