@@ -1,56 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ahmedgahlan293.github.io/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/apps/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/apps/wallhub.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/apps/halat-wa-risala.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/apps/qiyas.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/apps/hiwar.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/apps/ghars.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/blog/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/blog/what-is-app-ads-txt.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/blog/wallhub-from-zero.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/about/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/publish/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/advertise/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/contact/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/privacy/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/privacy/wallhub.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/privacy/halat-wa-risala.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/privacy/qiyas.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/app_localizations/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/ad_service/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/hiwar/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/nature/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/anime/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/cars/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/space/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/desert/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/city/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/mountains/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/flowers/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/colors/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/arabic-type/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/animals/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/general/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/ghars.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/halat-wa-risala.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/hiwar.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/qiyas.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/apps/wallhub.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/blog/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/blog/wallhub-from-zero.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/blog/what-is-app-ads-txt.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/code/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/code/about_screen/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/premium_banner/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/subscription_service/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/subscription_screen/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/ad_service/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/app_localizations/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/code/favorites_screen/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/search_screen/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/code/home_screen/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/wallpapers_list/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/wallpaper_card/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/premium_banner/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/code/proguard_rules/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/wallhub-speed/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/wallhub-fix/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/wallhub-updates/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/subscription_service_friends/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/code/qiyas-home/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
-  <url><loc>https://ahmedgahlan293.github.io/code/qiyas-update/</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
   <url><loc>https://ahmedgahlan293.github.io/code/qiyas-store/</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/qiyas-update/</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/search_screen/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/subscription_screen/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/subscription_service/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/subscription_service_friends/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/wallhub-fix/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/wallhub-speed/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/wallhub-updates/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/wallpaper_card/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/code/wallpapers_list/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/contact/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/abstract/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/animals/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/anime/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/arabic-type/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/cars/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/city/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/colors/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/desert/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/digital-art/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/fantasy/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/flowers/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/islamic/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/mountains/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/nature/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/neon/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/screen-lock/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/space/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/gallery/wallpapers/sports/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/hiwar/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/privacy/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/privacy/halat-wa-risala.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/privacy/qiyas.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/privacy/wallhub.html</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://ahmedgahlan293.github.io/publish/</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
 </urlset>

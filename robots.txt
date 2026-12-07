@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ahmedgahlan293.github.io/sitemap.xml
+Sitemap: https://ahmedgahlan293.github.io/image-sitemap.xml
