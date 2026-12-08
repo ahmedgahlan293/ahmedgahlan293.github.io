@@ -266,6 +266,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       trailing: const Icon(Icons.chevron_right, color: AppColors.textHint),
                       onTap: () => _openSubscriptionScreen(),
                     ),
+                  if (auth.isLoggedIn) ...[
+                    const Divider(color: AppColors.border, height: 1),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => _showLogoutDialog(context),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.error,
+                            side: const BorderSide(color: AppColors.error),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                          ),
+                          icon: const Icon(Icons.logout, size: 18),
+                          label: Text(
+                            AppLocalizations.t(context, 'logout'),
+                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                   if (auth.isLoggedIn && !auth.isGuest) ...[
                     const Divider(color: AppColors.border, height: 1),
                     ListTile(
@@ -360,24 +382,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-            if (auth.isLoggedIn)
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: () => _showLogoutDialog(context),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.error,
-                    side: const BorderSide(color: AppColors.error),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                  ),
-                  icon: const Icon(Icons.logout, size: 18),
-                  label: Text(
-                    AppLocalizations.t(context, 'logout'),
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ),
             const SizedBox(height: 32),
           ],
         ),
