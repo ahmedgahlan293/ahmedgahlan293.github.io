@@ -43,10 +43,10 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
   <section class="hero">
     <h1><span dir="ltr">category_chips_bar.dart</span></h1>
-    <p class="place">الملف كامل — 249 سطر — آخر تحديث 08/12/2026. الزرار بينسخ الملف كله من غير قص.</p>
+    <p class="place">الملف كامل — 278 سطر — آخر تحديث 08/12/2026. الزرار بينسخ الملف كله من غير قص.</p>
 <div style="background:#2a2312;border:1px solid #5a4a12;border-radius:12px;padding:11px 14px;margin:0 0 16px;color:#f0d98a;font-size:13.5px">صفحة مخفية — مش مربوطة من أي قائمة في الموقع، ومش موجودة في خريطة الموقع، وممنوع فهرستها. بتتفتح باللينك بس.</div>
   </section>
-<p class="place"><span dir="ltr">lib/presentation/widgets/category_chips_bar.dart</span> — ملف جديد: شريط أقسام شاشة البحث. الأسماء جواه هي القيم الحقيقية في حقل category في Firestore (18 قسم من بيانات المعرض)، فأي اسم مش مطابق للداتا بيرجّع صفر نتايج.</p><p class="place" style="background:#101a2e">محتاج <span dir="ltr">search_screen.dart</span> الجديد اللي بيستورده.</p><div class="copybar"><button class="copy small" id="copy1" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div><div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+<p class="place"><span dir="ltr">lib/presentation/widgets/category_chips_bar.dart</span> — شريط أقسام شاشة البحث. الأسماء جواه هي القيم الحقيقية في حقل category في Firestore (18 قسم من بيانات المعرض)، فأي اسم مش مطابق للداتا بيرجّع صفر نتايج.</p><p class="place" style="background:#101a2e">محتاج <span dir="ltr">search_screen.dart</span> اللي بيستورده.</p><div class="copybar"><button class="copy small" id="copy1" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div><div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
 4
@@ -295,7 +295,36 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 247
 248
 249
-250</pre><pre class="code" id="code1"><span class="t-com">// ============================================================</span>
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279</pre><pre class="code" id="code1"><span class="t-com">// ============================================================</span>
 <span class="t-com">// category_chips_bar.dart — شريط أقسام شاشة البحث</span>
 <span class="t-com">// الملف الجديد: lib/presentation/widgets/category_chips_bar.dart</span>
 <span class="t-com">// ------------------------------------------------------------</span>
@@ -303,6 +332,8 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 <span class="t-com">// (مأخوذة من بيانات المعرض: 1005 خلفية على 18 قسم).</span>
 <span class="t-com">// أي اسم مش مطابق للقيمة اللي في الداتا بيرجّع صفر نتايج.</span>
 <span class="t-com">// ============================================================</span>
+<span class="t-kw">import</span> <span class="t-str">'dart:async'</span>;
+
 <span class="t-kw">import</span> <span class="t-str">'package:cloud_firestore/cloud_firestore.dart'</span>;
 <span class="t-kw">import</span> <span class="t-str">'package:flutter/material.dart'</span>;
 
@@ -431,18 +462,40 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 }
 
 <span class="t-kw">class</span> _CategoryChipsBarState <span class="t-kw">extends</span> State&lt;CategoryChipsBar&gt; {
-  <span class="t-com">/// أسماء الأقسام الموسمية الفاضية — محفوظة لكل التشغيل مش كل فتحة شاشة</span>
+  <span class="t-com">/// أسماء الأقسام الموسمية الفاضية — مشتركة بين كل الشاشات في نفس التشغيل</span>
   <span class="t-kw">static</span> <span class="t-kw">Set</span>&lt;<span class="t-kw">String</span>&gt;? _emptySeasonalLabels;
+
+  <span class="t-com">/// صلاحية الفحص: ساعة لو نجح، 10 دقايق لو فشل (عشان نجرب تاني بدري)</span>
+  <span class="t-kw">static</span> <span class="t-kw">DateTime</span>? _cacheExpiresAt;
+  <span class="t-kw">static</span> <span class="t-kw">const</span> <span class="t-kw">Duration</span> _cacheTtl = <span class="t-kw">Duration</span>(hours: <span class="t-num">1</span>);
+  <span class="t-kw">static</span> <span class="t-kw">const</span> <span class="t-kw">Duration</span> _retryTtl = <span class="t-kw">Duration</span>(minutes: <span class="t-num">10</span>);
+
+  Timer? _timer;
+  <span class="t-kw">bool</span> _isChecking = <span class="t-kw">false</span>;
+
+  <span class="t-kw">bool</span> <span class="t-kw">get</span> _cacheFresh =&gt;
+      _emptySeasonalLabels != <span class="t-kw">null</span> &amp;&amp;
+      _cacheExpiresAt != <span class="t-kw">null</span> &amp;&amp;
+      <span class="t-kw">DateTime</span>.now().isBefore(_cacheExpiresAt!);
 
   @override
   <span class="t-kw">void</span> initState() {
     <span class="t-kw">super</span>.initState();
+    <span class="t-com">// فحص عند فتح الشاشة + تحديث دوري كل ساعة</span>
     _checkSeasonal();
+    _timer = Timer.periodic(_cacheTtl, (_) =&gt; _checkSeasonal());
+  }
+
+  @override
+  <span class="t-kw">void</span> dispose() {
+    _timer?.cancel();
+    <span class="t-kw">super</span>.dispose();
   }
 
   <span class="t-kw">Future</span>&lt;<span class="t-kw">void</span>&gt; _checkSeasonal() <span class="t-kw">async</span> {
     <span class="t-kw">if</span> (!widget.hideEmptySeasonal) <span class="t-kw">return</span>;
-    <span class="t-kw">if</span> (_emptySeasonalLabels != <span class="t-kw">null</span>) <span class="t-kw">return</span>;
+    <span class="t-kw">if</span> (_isChecking) <span class="t-kw">return</span>;
+    <span class="t-kw">if</span> (_cacheFresh) <span class="t-kw">return</span>;
 
     <span class="t-kw">final</span> seasonalValues = &lt;<span class="t-kw">String</span>&gt;[];
     <span class="t-kw">for</span> (<span class="t-kw">final</span> c <span class="t-kw">in</span> widget.categories) {
@@ -450,6 +503,7 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
     }
     <span class="t-kw">if</span> (seasonalValues.isEmpty) <span class="t-kw">return</span>;
 
+    _isChecking = <span class="t-kw">true</span>;
     <span class="t-kw">try</span> {
       <span class="t-kw">final</span> counts = &lt;<span class="t-kw">String</span>, <span class="t-kw">int</span>&gt;{};
       <span class="t-kw">for</span> (<span class="t-kw">final</span> collection <span class="t-kw">in</span> <span class="t-kw">const</span> [<span class="t-str">'wallpapers'</span>, <span class="t-str">'ai_wallpapers'</span>]) {
@@ -473,9 +527,13 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
         <span class="t-kw">if</span> (total == <span class="t-num">0</span>) empty.add(c.label);
       }
       _emptySeasonalLabels = empty;
+      _cacheExpiresAt = <span class="t-kw">DateTime</span>.now().add(_cacheTtl);
     } <span class="t-kw">catch</span> (_) {
-      <span class="t-com">// فشل الفحص؟ نعرض كل الأقسام وأحسن من إننا نخبي قسم فيه صور</span>
+      <span class="t-com">// فشل الفحص؟ نعرض كل الأقسام (أحسن من إخفاء قسم فيه صور) ونجرب تاني بعد 10 دقايق</span>
       _emptySeasonalLabels = &lt;<span class="t-kw">String</span>&gt;{};
+      _cacheExpiresAt = <span class="t-kw">DateTime</span>.now().add(_retryTtl);
+    } <span class="t-kw">finally</span> {
+      _isChecking = <span class="t-kw">false</span>;
     }
 
     <span class="t-kw">if</span> (mounted) setState(() {});
@@ -484,7 +542,7 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   @override
   <span class="t-kw">Widget</span> build(<span class="t-kw">BuildContext</span> context) {
     <span class="t-kw">final</span> isArabic = Localizations.localeOf(context).languageCode == <span class="t-str">'ar'</span>;
-    <span class="t-kw">final</span> hidden = _emptySeasonalLabels ?? <span class="t-kw">const</span> &lt;<span class="t-kw">String</span>&gt;{};
+    <span class="t-kw">final</span> hidden = _cacheFresh ? (_emptySeasonalLabels ?? <span class="t-kw">const</span> &lt;<span class="t-kw">String</span>&gt;{}) : <span class="t-kw">const</span> &lt;<span class="t-kw">String</span>&gt;{};
 
     <span class="t-kw">final</span> visible = widget.categories
         .where((c) =&gt; !(c.seasonal &amp;&amp; hidden.contains(c.label)))
@@ -566,6 +624,6 @@ function wire(btnId,data){
     } else { no(); }
   });
 }
-wire("copy1","// ============================================================\n// category_chips_bar.dart — شريط أقسام شاشة البحث\n// الملف الجديد: lib/presentation/widgets/category_chips_bar.dart\n// ------------------------------------------------------------\n// الأسماء هنا هي القيم الحقيقية المخزّنة في حقل category في Firestore\n// (مأخوذة من بيانات المعرض: 1005 خلفية على 18 قسم).\n// أي اسم مش مطابق للقيمة اللي في الداتا بيرجّع صفر نتايج.\n// ============================================================\nimport 'package:cloud_firestore/cloud_firestore.dart';\nimport 'package:flutter/material.dart';\n\n/// قسم واحد في شريط البحث.\nclass WallCategory {\n  /// الاسم اللي بيتعرض للمستخدم\n  final String label;\n  final String labelEn;\n  final String emoji;\n\n  /// القيم الحقيقية في حقل category في Firestore.\n  /// أول قيمة هي اللي بنستخدمها في البحث، وكلها بتتحسب في الفلترة.\n  final List<String> dataValues;\n\n  /// موسمي = بيتخفي لوحده طول ما مفيش صور فيه\n  final bool seasonal;\n\n  const WallCategory({\n    required this.label,\n    required this.labelEn,\n    required this.emoji,\n    required this.dataValues,\n    this.seasonal = false,\n  });\n}\n\n/// كل الأقسام: الـ18 الحقيقية + 3 موسمية جديدة.\n/// الترتيب: الثمانية اللي في الشريط دلوقتي، وبعدهم الباقي، وبعدهم الموسمية.\nconst List<WallCategory> kWallCategories = <WallCategory>[\n  // ===== الثمانية اللي في الشريط دلوقتي =====\n  WallCategory(\n      label: 'جبال', labelEn: 'Mountains', emoji: '🏔️', dataValues: ['جبال']),\n  WallCategory(\n      label: 'أنمي', labelEn: 'Anime', emoji: '🎌', dataValues: ['أنمي']),\n  WallCategory(label: 'فضاء', labelEn: 'Space', emoji: '🌌', dataValues: ['فضاء']),\n  WallCategory(\n      label: 'طبيعة', labelEn: 'Nature', emoji: '🌿', dataValues: ['طبيعة']),\n  WallCategory(\n      label: 'سيارات', labelEn: 'Cars', emoji: '🚗', dataValues: ['سيارات']),\n  WallCategory(\n      label: 'ورود', labelEn: 'Flowers', emoji: '🌸', dataValues: ['ورود']),\n  WallCategory(\n      label: 'صحراء', labelEn: 'Desert', emoji: '🏜️', dataValues: ['صحراء']),\n  WallCategory(label: 'مدينة', labelEn: 'City', emoji: '🏙️', dataValues: ['مدينة']),\n\n  // ===== اللي اتضافوا بعد التصنيف =====\n  WallCategory(\n      label: 'ألوان', labelEn: 'Colors', emoji: '🎨', dataValues: ['ألوان']),\n  WallCategory(\n      label: 'قفل الشاشة',\n      labelEn: 'Lock Screen',\n      emoji: '🔒',\n      dataValues: ['قفل الشاشة']),\n  WallCategory(\n      label: 'رياضة', labelEn: 'Sports', emoji: '⚽', dataValues: ['رياضة']),\n  WallCategory(\n      label: 'فن رقمي',\n      labelEn: 'Digital Art',\n      emoji: '🖼️',\n      dataValues: ['فن رقمي']),\n  WallCategory(\n      label: 'خط عربي',\n      labelEn: 'Arabic Type',\n      emoji: '✍️',\n      dataValues: ['خط عربي']),\n  WallCategory(\n      label: 'حيوانات', labelEn: 'Animals', emoji: '🐾', dataValues: ['حيوانات']),\n  WallCategory(\n      label: 'تجريدي', labelEn: 'Abstract', emoji: '🔷', dataValues: ['تجريدي']),\n  WallCategory(\n      label: 'خيال', labelEn: 'Fantasy', emoji: '🐉', dataValues: ['خيال']),\n  WallCategory(label: 'نيون', labelEn: 'Neon', emoji: '💡', dataValues: ['نيون']),\n\n  // إسلامي موجود في الداتا باسم «إسلامي» — بنعرضه «إسلاميات»\n  // وبنقبل الاسمين، فلو اتضافت خلفيات بـ«إسلاميات» هتظهر برضه.\n  WallCategory(\n      label: 'إسلاميات',\n      labelEn: 'Islamic',\n      emoji: '🕌',\n      dataValues: ['إسلامي', 'إسلاميات']),\n\n  // ===== موسمية جديدة (فاضية دلوقتي — بتظهر لوحدها أول ما يبقى فيها صور) =====\n  WallCategory(\n      label: 'رمضان',\n      labelEn: 'Ramadan',\n      emoji: '🌙',\n      dataValues: ['رمضان'],\n      seasonal: true),\n  WallCategory(\n      label: 'عيد الفطر',\n      labelEn: 'Eid al-Fitr',\n      emoji: '🎉',\n      dataValues: ['عيد الفطر'],\n      seasonal: true),\n  WallCategory(\n      label: 'عيد الأضحى',\n      labelEn: 'Eid al-Adha',\n      emoji: '🐏',\n      dataValues: ['عيد الأضحى'],\n      seasonal: true),\n];\n\n/// شريط الأقسام الأفقي.\n///\n/// - بيعرض كل الأقسام، والموسمية منها بس اللي فيها صور.\n/// - لو القسم رجّع صفر نتايج مش بيحصل أي حاجة غريبة، الشاشة بتعرض «لا توجد نتائج».\n/// - لو فحص الأقسام الموسمية فشل (نت مقطوع) بيظهر كل حاجة، مش بيخبي غلط.\nclass CategoryChipsBar extends StatefulWidget {\n  final List<WallCategory> categories;\n  final WallCategory? selected;\n  final ValueChanged<WallCategory> onSelected;\n\n  /// إخفاء الأقسام الموسمية الفاضية تلقائيًا\n  final bool hideEmptySeasonal;\n\n  const CategoryChipsBar({\n    super.key,\n    this.categories = kWallCategories,\n    this.selected,\n    required this.onSelected,\n    this.hideEmptySeasonal = true,\n  });\n\n  @override\n  State<CategoryChipsBar> createState() => _CategoryChipsBarState();\n}\n\nclass _CategoryChipsBarState extends State<CategoryChipsBar> {\n  /// أسماء الأقسام الموسمية الفاضية — محفوظة لكل التشغيل مش كل فتحة شاشة\n  static Set<String>? _emptySeasonalLabels;\n\n  @override\n  void initState() {\n    super.initState();\n    _checkSeasonal();\n  }\n\n  Future<void> _checkSeasonal() async {\n    if (!widget.hideEmptySeasonal) return;\n    if (_emptySeasonalLabels != null) return;\n\n    final seasonalValues = <String>[];\n    for (final c in widget.categories) {\n      if (c.seasonal) seasonalValues.addAll(c.dataValues);\n    }\n    if (seasonalValues.isEmpty) return;\n\n    try {\n      final counts = <String, int>{};\n      for (final collection in const ['wallpapers', 'ai_wallpapers']) {\n        final snap = await FirebaseFirestore.instance\n            .collection(collection)\n            .where('category', whereIn: seasonalValues)\n            .get();\n        for (final doc in snap.docs) {\n          final value = (doc.data()['category'] ?? '') as String;\n          counts[value] = (counts[value] ?? 0) + 1;\n        }\n      }\n\n      final empty = <String>{};\n      for (final c in widget.categories) {\n        if (!c.seasonal) continue;\n        var total = 0;\n        for (final v in c.dataValues) {\n          total += counts[v] ?? 0;\n        }\n        if (total == 0) empty.add(c.label);\n      }\n      _emptySeasonalLabels = empty;\n    } catch (_) {\n      // فشل الفحص؟ نعرض كل الأقسام وأحسن من إننا نخبي قسم فيه صور\n      _emptySeasonalLabels = <String>{};\n    }\n\n    if (mounted) setState(() {});\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    final isArabic = Localizations.localeOf(context).languageCode == 'ar';\n    final hidden = _emptySeasonalLabels ?? const <String>{};\n\n    final visible = widget.categories\n        .where((c) => !(c.seasonal && hidden.contains(c.label)))\n        .toList();\n\n    if (visible.isEmpty) return const SizedBox.shrink();\n\n    return SizedBox(\n      height: 40,\n      child: ListView.separated(\n        scrollDirection: Axis.horizontal,\n        padding: const EdgeInsets.symmetric(horizontal: 16),\n        itemCount: visible.length,\n        separatorBuilder: (_, __) => const SizedBox(width: 8),\n        itemBuilder: (context, index) {\n          final category = visible[index];\n          final isSelected = widget.selected?.label == category.label;\n          return GestureDetector(\n            onTap: () => widget.onSelected(category),\n            child: Container(\n              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),\n              decoration: BoxDecoration(\n                gradient: isSelected\n                    ? const LinearGradient(\n                        colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],\n                      )\n                    : null,\n                color: isSelected ? null : Colors.white.withValues(alpha: 0.08),\n                borderRadius: BorderRadius.circular(20),\n                border: Border.all(\n                  color: isSelected\n                      ? Colors.transparent\n                      : Colors.white.withValues(alpha: 0.1),\n                ),\n              ),\n              child: Row(\n                mainAxisSize: MainAxisSize.min,\n                children: [\n                  Text(category.emoji,\n                      style: const TextStyle(fontSize: 13, height: 1.2)),\n                  const SizedBox(width: 6),\n                  Text(\n                    isArabic ? category.label : category.labelEn,\n                    style: TextStyle(\n                      color: isSelected ? Colors.white : Colors.white70,\n                      fontSize: 12,\n                      fontWeight:\n                          isSelected ? FontWeight.w600 : FontWeight.w400,\n                    ),\n                  ),\n                ],\n              ),\n            ),\n          );\n        },\n      ),\n    );\n  }\n}\n");
+wire("copy1","// ============================================================\n// category_chips_bar.dart — شريط أقسام شاشة البحث\n// الملف الجديد: lib/presentation/widgets/category_chips_bar.dart\n// ------------------------------------------------------------\n// الأسماء هنا هي القيم الحقيقية المخزّنة في حقل category في Firestore\n// (مأخوذة من بيانات المعرض: 1005 خلفية على 18 قسم).\n// أي اسم مش مطابق للقيمة اللي في الداتا بيرجّع صفر نتايج.\n// ============================================================\nimport 'dart:async';\n\nimport 'package:cloud_firestore/cloud_firestore.dart';\nimport 'package:flutter/material.dart';\n\n/// قسم واحد في شريط البحث.\nclass WallCategory {\n  /// الاسم اللي بيتعرض للمستخدم\n  final String label;\n  final String labelEn;\n  final String emoji;\n\n  /// القيم الحقيقية في حقل category في Firestore.\n  /// أول قيمة هي اللي بنستخدمها في البحث، وكلها بتتحسب في الفلترة.\n  final List<String> dataValues;\n\n  /// موسمي = بيتخفي لوحده طول ما مفيش صور فيه\n  final bool seasonal;\n\n  const WallCategory({\n    required this.label,\n    required this.labelEn,\n    required this.emoji,\n    required this.dataValues,\n    this.seasonal = false,\n  });\n}\n\n/// كل الأقسام: الـ18 الحقيقية + 3 موسمية جديدة.\n/// الترتيب: الثمانية اللي في الشريط دلوقتي، وبعدهم الباقي، وبعدهم الموسمية.\nconst List<WallCategory> kWallCategories = <WallCategory>[\n  // ===== الثمانية اللي في الشريط دلوقتي =====\n  WallCategory(\n      label: 'جبال', labelEn: 'Mountains', emoji: '🏔️', dataValues: ['جبال']),\n  WallCategory(\n      label: 'أنمي', labelEn: 'Anime', emoji: '🎌', dataValues: ['أنمي']),\n  WallCategory(label: 'فضاء', labelEn: 'Space', emoji: '🌌', dataValues: ['فضاء']),\n  WallCategory(\n      label: 'طبيعة', labelEn: 'Nature', emoji: '🌿', dataValues: ['طبيعة']),\n  WallCategory(\n      label: 'سيارات', labelEn: 'Cars', emoji: '🚗', dataValues: ['سيارات']),\n  WallCategory(\n      label: 'ورود', labelEn: 'Flowers', emoji: '🌸', dataValues: ['ورود']),\n  WallCategory(\n      label: 'صحراء', labelEn: 'Desert', emoji: '🏜️', dataValues: ['صحراء']),\n  WallCategory(label: 'مدينة', labelEn: 'City', emoji: '🏙️', dataValues: ['مدينة']),\n\n  // ===== اللي اتضافوا بعد التصنيف =====\n  WallCategory(\n      label: 'ألوان', labelEn: 'Colors', emoji: '🎨', dataValues: ['ألوان']),\n  WallCategory(\n      label: 'قفل الشاشة',\n      labelEn: 'Lock Screen',\n      emoji: '🔒',\n      dataValues: ['قفل الشاشة']),\n  WallCategory(\n      label: 'رياضة', labelEn: 'Sports', emoji: '⚽', dataValues: ['رياضة']),\n  WallCategory(\n      label: 'فن رقمي',\n      labelEn: 'Digital Art',\n      emoji: '🖼️',\n      dataValues: ['فن رقمي']),\n  WallCategory(\n      label: 'خط عربي',\n      labelEn: 'Arabic Type',\n      emoji: '✍️',\n      dataValues: ['خط عربي']),\n  WallCategory(\n      label: 'حيوانات', labelEn: 'Animals', emoji: '🐾', dataValues: ['حيوانات']),\n  WallCategory(\n      label: 'تجريدي', labelEn: 'Abstract', emoji: '🔷', dataValues: ['تجريدي']),\n  WallCategory(\n      label: 'خيال', labelEn: 'Fantasy', emoji: '🐉', dataValues: ['خيال']),\n  WallCategory(label: 'نيون', labelEn: 'Neon', emoji: '💡', dataValues: ['نيون']),\n\n  // إسلامي موجود في الداتا باسم «إسلامي» — بنعرضه «إسلاميات»\n  // وبنقبل الاسمين، فلو اتضافت خلفيات بـ«إسلاميات» هتظهر برضه.\n  WallCategory(\n      label: 'إسلاميات',\n      labelEn: 'Islamic',\n      emoji: '🕌',\n      dataValues: ['إسلامي', 'إسلاميات']),\n\n  // ===== موسمية جديدة (فاضية دلوقتي — بتظهر لوحدها أول ما يبقى فيها صور) =====\n  WallCategory(\n      label: 'رمضان',\n      labelEn: 'Ramadan',\n      emoji: '🌙',\n      dataValues: ['رمضان'],\n      seasonal: true),\n  WallCategory(\n      label: 'عيد الفطر',\n      labelEn: 'Eid al-Fitr',\n      emoji: '🎉',\n      dataValues: ['عيد الفطر'],\n      seasonal: true),\n  WallCategory(\n      label: 'عيد الأضحى',\n      labelEn: 'Eid al-Adha',\n      emoji: '🐏',\n      dataValues: ['عيد الأضحى'],\n      seasonal: true),\n];\n\n/// شريط الأقسام الأفقي.\n///\n/// - بيعرض كل الأقسام، والموسمية منها بس اللي فيها صور.\n/// - لو القسم رجّع صفر نتايج مش بيحصل أي حاجة غريبة، الشاشة بتعرض «لا توجد نتائج».\n/// - لو فحص الأقسام الموسمية فشل (نت مقطوع) بيظهر كل حاجة، مش بيخبي غلط.\nclass CategoryChipsBar extends StatefulWidget {\n  final List<WallCategory> categories;\n  final WallCategory? selected;\n  final ValueChanged<WallCategory> onSelected;\n\n  /// إخفاء الأقسام الموسمية الفاضية تلقائيًا\n  final bool hideEmptySeasonal;\n\n  const CategoryChipsBar({\n    super.key,\n    this.categories = kWallCategories,\n    this.selected,\n    required this.onSelected,\n    this.hideEmptySeasonal = true,\n  });\n\n  @override\n  State<CategoryChipsBar> createState() => _CategoryChipsBarState();\n}\n\nclass _CategoryChipsBarState extends State<CategoryChipsBar> {\n  /// أسماء الأقسام الموسمية الفاضية — مشتركة بين كل الشاشات في نفس التشغيل\n  static Set<String>? _emptySeasonalLabels;\n\n  /// صلاحية الفحص: ساعة لو نجح، 10 دقايق لو فشل (عشان نجرب تاني بدري)\n  static DateTime? _cacheExpiresAt;\n  static const Duration _cacheTtl = Duration(hours: 1);\n  static const Duration _retryTtl = Duration(minutes: 10);\n\n  Timer? _timer;\n  bool _isChecking = false;\n\n  bool get _cacheFresh =>\n      _emptySeasonalLabels != null &&\n      _cacheExpiresAt != null &&\n      DateTime.now().isBefore(_cacheExpiresAt!);\n\n  @override\n  void initState() {\n    super.initState();\n    // فحص عند فتح الشاشة + تحديث دوري كل ساعة\n    _checkSeasonal();\n    _timer = Timer.periodic(_cacheTtl, (_) => _checkSeasonal());\n  }\n\n  @override\n  void dispose() {\n    _timer?.cancel();\n    super.dispose();\n  }\n\n  Future<void> _checkSeasonal() async {\n    if (!widget.hideEmptySeasonal) return;\n    if (_isChecking) return;\n    if (_cacheFresh) return;\n\n    final seasonalValues = <String>[];\n    for (final c in widget.categories) {\n      if (c.seasonal) seasonalValues.addAll(c.dataValues);\n    }\n    if (seasonalValues.isEmpty) return;\n\n    _isChecking = true;\n    try {\n      final counts = <String, int>{};\n      for (final collection in const ['wallpapers', 'ai_wallpapers']) {\n        final snap = await FirebaseFirestore.instance\n            .collection(collection)\n            .where('category', whereIn: seasonalValues)\n            .get();\n        for (final doc in snap.docs) {\n          final value = (doc.data()['category'] ?? '') as String;\n          counts[value] = (counts[value] ?? 0) + 1;\n        }\n      }\n\n      final empty = <String>{};\n      for (final c in widget.categories) {\n        if (!c.seasonal) continue;\n        var total = 0;\n        for (final v in c.dataValues) {\n          total += counts[v] ?? 0;\n        }\n        if (total == 0) empty.add(c.label);\n      }\n      _emptySeasonalLabels = empty;\n      _cacheExpiresAt = DateTime.now().add(_cacheTtl);\n    } catch (_) {\n      // فشل الفحص؟ نعرض كل الأقسام (أحسن من إخفاء قسم فيه صور) ونجرب تاني بعد 10 دقايق\n      _emptySeasonalLabels = <String>{};\n      _cacheExpiresAt = DateTime.now().add(_retryTtl);\n    } finally {\n      _isChecking = false;\n    }\n\n    if (mounted) setState(() {});\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    final isArabic = Localizations.localeOf(context).languageCode == 'ar';\n    final hidden = _cacheFresh ? (_emptySeasonalLabels ?? const <String>{}) : const <String>{};\n\n    final visible = widget.categories\n        .where((c) => !(c.seasonal && hidden.contains(c.label)))\n        .toList();\n\n    if (visible.isEmpty) return const SizedBox.shrink();\n\n    return SizedBox(\n      height: 40,\n      child: ListView.separated(\n        scrollDirection: Axis.horizontal,\n        padding: const EdgeInsets.symmetric(horizontal: 16),\n        itemCount: visible.length,\n        separatorBuilder: (_, __) => const SizedBox(width: 8),\n        itemBuilder: (context, index) {\n          final category = visible[index];\n          final isSelected = widget.selected?.label == category.label;\n          return GestureDetector(\n            onTap: () => widget.onSelected(category),\n            child: Container(\n              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),\n              decoration: BoxDecoration(\n                gradient: isSelected\n                    ? const LinearGradient(\n                        colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],\n                      )\n                    : null,\n                color: isSelected ? null : Colors.white.withValues(alpha: 0.08),\n                borderRadius: BorderRadius.circular(20),\n                border: Border.all(\n                  color: isSelected\n                      ? Colors.transparent\n                      : Colors.white.withValues(alpha: 0.1),\n                ),\n              ),\n              child: Row(\n                mainAxisSize: MainAxisSize.min,\n                children: [\n                  Text(category.emoji,\n                      style: const TextStyle(fontSize: 13, height: 1.2)),\n                  const SizedBox(width: 6),\n                  Text(\n                    isArabic ? category.label : category.labelEn,\n                    style: TextStyle(\n                      color: isSelected ? Colors.white : Colors.white70,\n                      fontSize: 12,\n                      fontWeight:\n                          isSelected ? FontWeight.w600 : FontWeight.w400,\n                    ),\n                  ),\n                ],\n              ),\n            ),\n          );\n        },\n      ),\n    );\n  }\n}\n");
 </script>
 </body></html>
