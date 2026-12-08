@@ -288,31 +288,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                   ],
-                  if (auth.isLoggedIn && !auth.isGuest) ...[
-                    const Divider(color: AppColors.border, height: 1),
-                    ListTile(
-                      onTap: _deletingAccount ? null : _startAccountDeletion,
-                      leading: const Icon(Icons.delete_forever, color: AppColors.error, size: 20),
-                      title: Text(
-                        _deleteAccountText('delete_account'),
-                        style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.w700),
-                      ),
-                      subtitle: Text(
-                        _deleteAccountText('delete_account_subtitle'),
-                        style: const TextStyle(color: AppColors.textHint, fontSize: 11),
-                      ),
-                      trailing: _deletingAccount
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: AppColors.error,
-                              ),
-                            )
-                          : const Icon(Icons.chevron_right, color: AppColors.textHint),
-                    ),
-                  ],
                 ],
               ),
             ),
@@ -382,6 +357,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
+            const SizedBox(height: 24),
+            if (auth.isLoggedIn && !auth.isGuest)
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: _deletingAccount ? null : _startAccountDeletion,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.error,
+                    side: const BorderSide(color: AppColors.error),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  icon: _deletingAccount
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.error,
+                          ),
+                        )
+                      : const Icon(Icons.delete_forever, size: 18),
+                  label: Text(
+                    _deleteAccountText('delete_account'),
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
             const SizedBox(height: 32),
           ],
         ),
