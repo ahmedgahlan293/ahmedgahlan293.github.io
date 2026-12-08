@@ -64,21 +64,20 @@ h2.langtitle{font-size:20px;margin:0 0 14px;color:#e8eefc}
 <section id="ar">
   <h2 class="langtitle">بالعربي</h2>
   <div class="card">
-    <p>تقدر تحذف حسابك وكل بياناتك في أي وقت، من جوه التطبيق أو عن طريق الإيميل. الصفحة دي بتشرح إيه اللي بيتمسح، وإيه اللي بيفضل، ومدة التنفيذ، وإزاي تطلب الحذف.</p>
+    <p>تقدر تحذف حسابك والبيانات المربوطة بيه في أي وقت، من جوه التطبيق أو عن طريق الإيميل. الصفحة دي بتشرح إيه اللي بيتمسح بالظبط، وإيه اللي بيفضل، ومدة التنفيذ، وإزاي تطلب الحذف.</p>
   </div>
   <div class="card">
     <h2>البيانات اللي بتتمسح</h2>
     <ul class="li">
-      <li>حسابك نفسه: البريد الإلكتروني، الاسم، وصورة الحساب.</li>
-      <li>المفضلة: الخلفيات اللي ضفتها في المفضلة.</li>
-      <li>التحميلات: سجل الخلفيات اللي نزّلتها من التطبيق.</li>
-      <li>إعداداتك المحفوظة على حسابك، وحالة الاشتراك (الخطة وتاريخ الانتهاء).</li>
-      <li>أي بيانات تانية متخزنة تحت حسابك في قاعدة بيانات التطبيق.</li>
+      <li>حسابك نفسه: البريد الإلكتروني، الاسم، وصورة الحساب (بيانات الدخول في Firebase).</li>
+      <li>مستند حسابك في قاعدة بيانات التطبيق، واللي فيه حالة الاشتراك (الخطة وتاريخ الانتهاء).</li>
+      <li>المفضلة: الخلفيات اللي ضفتها في المفضلة (مجموعة favorites).</li>
+      <li>التحميلات: سجل الخلفيات اللي نزّلتها من التطبيق (مجموعة downloads).</li>
     </ul>
   </div>
   <div class="card">
     <h2>إيه اللي بيفضل بعد الحذف</h2>
-    <p><b>مفيش.</b> بعد ما الحذف يتم، مش بنحتفظ بأي بيانات شخصية عنك على السيرفرات بتاعتنا.</p>
+    <p><b>مفيش بيانات شخصية بتفضل عندنا.</b> الحذف بيمسح حسابك ومستند حسابك والمفضلة والتحميلات مع بعض، ومش بنحتفظ بعد كده بحساب ولا ببيانات مربوطة بيه.</p>
     <div class="note">ملاحظة عن الاشتراكات: الاشتراك المدفوع بيتم من خلال Google Play، وجوجل بتحتفظ بسجل الشراء في حساب Google بتاعك، وإحنا مش بنقدر نلغي اشتراكك من عندنا. لو عندك اشتراك شغال، الغيه من <b>Play Store ← الاشتراكات</b> قبل ما تحذف الحساب عشان ما يتجددش.</div>
   </div>
   <div class="card">
@@ -93,7 +92,7 @@ h2.langtitle{font-size:20px;margin:0 0 14px;color:#e8eefc}
     <ul class="li">
       <li>افتح التطبيق وسجّل دخول بحسابك.</li>
       <li>افتح <b>الإعدادات</b>.</li>
-      <li>في قسم <b>الحساب</b> اضغط على <b>«حذف الحساب»</b>.</li>
+      <li>انزل لآخر صفحة الإعدادات — زرار <b>«حذف الحساب»</b> موجود في الآخر، تحت قسم <b>«عن التطبيق»</b>.</li>
       <li>اضغط <b>«متابعة»</b> في التحذير الأول، وبعدها <b>«حذف نهائي»</b> في التأكيد الأخير.</li>
       <li>لو التطبيق طلب كلمة المرور، اكتبها لتأكيد إنك صاحب الحساب (ده بيحصل لو آخر تسجيل دخول قديم).</li>
       <li>هترجع لشاشة الدخول، وحسابك بيبقى اتحذف.</li>
@@ -117,21 +116,20 @@ h2.langtitle{font-size:20px;margin:0 0 14px;color:#e8eefc}
 <section id="en" class="en" lang="en">
   <h2 class="langtitle">English</h2>
   <div class="card">
-    <p>You can delete your account and all of your data at any time, from inside the app or by email. This page explains what gets deleted, what stays, how long it takes, and how to ask for deletion.</p>
+    <p>You can delete your account and the data tied to it at any time, from inside the app or by email. This page explains exactly what gets deleted, what stays, how long it takes, and how to ask for deletion.</p>
   </div>
   <div class="card">
     <h2>What gets deleted</h2>
     <ul class="li">
-      <li>Your account itself: email address, display name and profile photo.</li>
-      <li>Your favorites: the wallpapers you saved to favorites.</li>
-      <li>Your downloads: the wallpapers you downloaded from the app.</li>
-      <li>Your saved settings and subscription state (plan and expiry date).</li>
-      <li>Any other data stored under your account in the app database.</li>
+      <li>Your account itself: email address, display name and profile photo (your Firebase sign-in).</li>
+      <li>Your account document in the app database, which holds your subscription state (plan and expiry date).</li>
+      <li>Your favorites: the wallpapers you saved to favorites (the favorites collection).</li>
+      <li>Your downloads: the wallpapers you downloaded from the app (the downloads collection).</li>
     </ul>
   </div>
   <div class="card">
     <h2>What stays after deletion</h2>
-    <p><b>Nothing.</b> Once the deletion completes, we keep no personal data about you on our servers.</p>
+    <p><b>No personal data stays with us.</b> Deletion removes your account, your account document, your favorites and your downloads together, and we keep no account or data tied to it afterwards.</p>
     <div class="note">A note about subscriptions: paid subscriptions are handled by Google Play. Google keeps the purchase record in your Google account, and we can't cancel a subscription from our side. If you have an active subscription, cancel it in <b>Play Store &rarr; Subscriptions</b> before deleting your account so it doesn't renew.</div>
   </div>
   <div class="card">
@@ -146,7 +144,7 @@ h2.langtitle{font-size:20px;margin:0 0 14px;color:#e8eefc}
     <ul class="li">
       <li>Open the app and sign in.</li>
       <li>Open <b>Settings</b>.</li>
-      <li>In the <b>Account</b> section, tap <b>Delete account</b>.</li>
+      <li>Scroll to the end of the Settings page. <b>Delete account</b> is the last item, under the <b>About app</b> section.</li>
       <li>Tap <b>Continue</b> on the first warning, then <b>Delete permanently</b> on the final confirmation.</li>
       <li>If the app asks for your password, enter it to confirm you own the account (this happens when your last sign-in is old).</li>
       <li>You'll be returned to the sign-in screen and your account will be gone.</li>
