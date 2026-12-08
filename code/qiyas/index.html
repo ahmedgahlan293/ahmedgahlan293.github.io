@@ -1,0 +1,1724 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كود قياس — كل الملفات | تطبيقاتي</title>
+<meta name="description" content="كود Dart جاهز للنسخ بضغطة واحدة: كود قياس — كل الملفات">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/qiyas/">
+<meta property="og:title" content="كود قياس — كل الملفات"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/qiyas/"><meta name="theme-color" content="#0a1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16233d}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;font-size:19px}.brand b{color:#22d3ee}
+.nav a{margin-inline-start:14px;font-size:14px;color:#9fb2d0}.nav a:hover{color:#22d3ee}
+.crumbs{font-size:13px;color:#7b8dab;padding:14px 0 0}.crumbs a:hover{color:#22d3ee}
+.hero{padding:10px 0 6px}
+h1{font-size:clamp(20px,3.4vw,28px);margin:6px 0 8px;line-height:1.35}
+h1 code{font-size:.85em}
+h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
+.place{color:#c8d6ef;background:#101a2e;border:1px solid #1d2c4a;border-radius:12px;padding:11px 14px;font-size:14.5px;margin:0 0 14px}
+.place span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee;direction:ltr;unicode-bidi:isolate}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.copy{flex:1 1 240px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5);cursor:pointer;padding:14px 20px}
+.copy:active{transform:scale(.99)}
+.copy.done{background:#12b981;color:#04140d}
+.copy.small{min-height:48px;font-size:15px;flex:0 1 240px}
+.hint{font-size:13px;color:#7b8dab;margin:0}
+.codebox{direction:ltr;border:1px solid #16233d;border-radius:14px;background:#070d19;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;margin:0 0 12px}
+.codeinner{display:flex;min-width:max-content;direction:ltr}
+.gutter,.code{margin:0;padding:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;white-space:pre;tab-size:2}
+.gutter{position:sticky;left:0;background:#070d19;border-inline-end:1px solid #16233d;color:#4b5f80;text-align:right;padding-inline:12px;user-select:none;-webkit-user-select:none}
+.code{padding-inline:14px 20px;color:#d7e3f7;direction:ltr;unicode-bidi:isolate}
+.t-kw{color:#22d3ee}.t-str{color:#a7f3d0}.t-com{color:#64748b;font-style:italic}.t-num{color:#f0abfc}.t-typ{color:#93c5fd}
+footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}</style></head><body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">ت<b>طبيقاتي</b></div>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <section class="hero">
+    <h1>كود قياس — كل الملفات</h1>
+    <p class="place">كل ملف بقسمه، مكتوب فوقه مكانه وآخر تحديث، وزرار «نسخ الملف كامل» بينسخ الملف كله من غير قص.</p>
+<div style="background:#2a2312;border:1px solid #5a4a12;border-radius:12px;padding:11px 14px;margin:0 0 16px;color:#f0d98a;font-size:13.5px">صفحة مخفية — مش مربوطة من أي قائمة في الموقع، ومش موجودة في خريطة الموقع، وممنوع فهرستها. بتتفتح باللينك بس.</div><p class="place">كود شاشة قياس الرئيسية (النسخة النهائية) + النصوص + شرح التركيب، والأيقونات كملف تحميل.</p><div style="background:#0e1728;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;margin:0 0 18px"><div style="font-size:15px;font-weight:700;color:#e8eefc;margin:0 0 8px">الملفات (3)</div><ol style="margin:0;padding-inline-start:22px;color:#c8d6ef;font-size:14px;line-height:1.85"><li><a href="#f1" style="color:#22d3ee;text-decoration:none"><span dir="ltr" style="unicode-bidi:isolate">HomeScreen.kt</span></a> — 742 سطر — <span style="color:#7b8dab">08/12/2026</span></li><li><a href="#f2" style="color:#22d3ee;text-decoration:none"><span dir="ltr" style="unicode-bidi:isolate">strings_full.xml</span></a> — 25 سطر — <span style="color:#7b8dab">08/12/2026</span></li><li><a href="#f3" style="color:#22d3ee;text-decoration:none"><span dir="ltr" style="unicode-bidi:isolate">qiyas-home-notes.md</span></a> — 55 سطر — <span style="color:#7b8dab">08/12/2026</span></li></ol></div><div style="background:#0e1728;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;margin:0 0 18px"><div style="font-size:15px;font-weight:700;color:#e8eefc;margin:0 0 8px">أيقونات قياس — 12 أيقونة 256×256</div><div style="font-size:13.5px;color:#c8d6ef;margin:0 0 10px">فك الضغط في <span dir="ltr">app/src/main/res/drawable-nodpi/</span> قبل لصق <span dir="ltr">HomeScreen.kt</span>، وإلا هيطلع 12 خطأ Unresolved reference.</div><div class="copybar"><a class="copy small" href="qiyas-icons-256.zip" download="qiyas-icons-256.zip" style="text-decoration:none;display:inline-flex;align-items:center">تحميل الأيقونات (ZIP)</a></div><div style="font-size:12.5px;color:#7b8dab">حجم الملف 1,076,257 بايت — SHA-256: <span dir="ltr" style="font-family:ui-monospace,Menlo,Consolas,monospace;unicode-bidi:isolate">b235fd350aef0840d5d64087ce649dca53771fb23e6b2e9fee01ad3b34186bce</span></div></div>
+  </section>
+<h3 id="f1" style="font-size:clamp(17px,2.6vw,21px);margin:34px 0 6px;line-height:1.4"><span dir="ltr">HomeScreen.kt</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 742 سطر — آخر تحديث 08/12/2026</span></h3>
+<p class="place"><span dir="ltr">app/src/main/java/com/ahmed/qiyas/ui/home/HomeScreen.kt</span> — الشاشة الرئيسية: 12 كارت، الألوان جواها، وضع ليلي.</p>
+<div class="copybar"><button class="copy small" id="copy1" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+522
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+584
+585
+586
+587
+588
+589
+590
+591
+592
+593
+594
+595
+596
+597
+598
+599
+600
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618
+619
+620
+621
+622
+623
+624
+625
+626
+627
+628
+629
+630
+631
+632
+633
+634
+635
+636
+637
+638
+639
+640
+641
+642
+643
+644
+645
+646
+647
+648
+649
+650
+651
+652
+653
+654
+655
+656
+657
+658
+659
+660
+661
+662
+663
+664
+665
+666
+667
+668
+669
+670
+671
+672
+673
+674
+675
+676
+677
+678
+679
+680
+681
+682
+683
+684
+685
+686
+687
+688
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698
+699
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720
+721
+722
+723
+724
+725
+726
+727
+728
+729
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+742</pre><pre class="code" id="code1">package com.ahmed.qiyas.ui.home
+
+<span class="t-kw">import</span> android.graphics.Bitmap
+<span class="t-kw">import</span> android.graphics.Canvas
+<span class="t-kw">import</span> android.widget.Toast
+<span class="t-kw">import</span> androidx.compose.foundation.Image
+<span class="t-kw">import</span> androidx.compose.foundation.background
+<span class="t-kw">import</span> androidx.compose.foundation.border
+<span class="t-kw">import</span> androidx.compose.foundation.clickable
+<span class="t-kw">import</span> androidx.compose.foundation.layout.Arrangement
+<span class="t-kw">import</span> androidx.compose.foundation.layout.Box
+<span class="t-kw">import</span> androidx.compose.foundation.layout.BoxWithConstraints
+<span class="t-kw">import</span> androidx.compose.foundation.layout.Column
+<span class="t-kw">import</span> androidx.compose.foundation.layout.PaddingValues
+<span class="t-kw">import</span> androidx.compose.foundation.layout.Row
+<span class="t-kw">import</span> androidx.compose.foundation.layout.Spacer
+<span class="t-kw">import</span> androidx.compose.foundation.layout.consumeWindowInsets
+<span class="t-kw">import</span> androidx.compose.foundation.layout.fillMaxSize
+<span class="t-kw">import</span> androidx.compose.foundation.layout.fillMaxWidth
+<span class="t-kw">import</span> androidx.compose.foundation.layout.height
+<span class="t-kw">import</span> androidx.compose.foundation.layout.heightIn
+<span class="t-kw">import</span> androidx.compose.foundation.layout.imePadding
+<span class="t-kw">import</span> androidx.compose.foundation.layout.padding
+<span class="t-kw">import</span> androidx.compose.foundation.layout.size
+<span class="t-kw">import</span> androidx.compose.foundation.lazy.LazyColumn
+<span class="t-kw">import</span> androidx.compose.foundation.lazy.items
+<span class="t-kw">import</span> androidx.compose.foundation.shape.CircleShape
+<span class="t-kw">import</span> androidx.compose.foundation.shape.RoundedCornerShape
+<span class="t-kw">import</span> androidx.compose.material.icons.Icons
+<span class="t-kw">import</span> androidx.compose.material.icons.filled.Clear
+<span class="t-kw">import</span> androidx.compose.material.icons.filled.Favorite
+<span class="t-kw">import</span> androidx.compose.material.icons.filled.Search
+<span class="t-kw">import</span> androidx.compose.material.icons.filled.Settings
+<span class="t-kw">import</span> androidx.compose.material3.ExperimentalMaterial3Api
+<span class="t-kw">import</span> androidx.compose.material3.Icon
+<span class="t-kw">import</span> androidx.compose.material3.IconButton
+<span class="t-kw">import</span> androidx.compose.material3.MaterialTheme
+<span class="t-kw">import</span> androidx.compose.material3.OutlinedTextField
+<span class="t-kw">import</span> androidx.compose.material3.Scaffold
+<span class="t-kw">import</span> androidx.compose.material3.Text
+<span class="t-kw">import</span> androidx.compose.material3.TopAppBar
+<span class="t-kw">import</span> androidx.compose.material3.TopAppBarDefaults
+<span class="t-kw">import</span> androidx.compose.runtime.Composable
+<span class="t-kw">import</span> androidx.compose.runtime.getValue
+<span class="t-kw">import</span> androidx.compose.runtime.remember
+<span class="t-kw">import</span> androidx.compose.ui.Alignment
+<span class="t-kw">import</span> androidx.compose.ui.Modifier
+<span class="t-kw">import</span> androidx.compose.ui.draw.clip
+<span class="t-kw">import</span> androidx.compose.ui.draw.drawBehind
+<span class="t-kw">import</span> androidx.compose.ui.draw.shadow
+<span class="t-kw">import</span> androidx.compose.ui.geometry.Offset
+<span class="t-kw">import</span> androidx.compose.ui.graphics.Brush
+<span class="t-kw">import</span> androidx.compose.ui.graphics.Color
+<span class="t-kw">import</span> androidx.compose.ui.graphics.ImageBitmap
+<span class="t-kw">import</span> androidx.compose.ui.graphics.asImageBitmap
+<span class="t-kw">import</span> androidx.compose.ui.graphics.lerp
+<span class="t-kw">import</span> androidx.compose.ui.graphics.luminance
+<span class="t-kw">import</span> androidx.compose.ui.layout.ContentScale
+<span class="t-kw">import</span> androidx.compose.ui.platform.LocalConfiguration
+<span class="t-kw">import</span> androidx.compose.ui.platform.LocalContext
+<span class="t-kw">import</span> androidx.compose.ui.res.painterResource
+<span class="t-kw">import</span> androidx.compose.ui.res.stringResource
+<span class="t-kw">import</span> androidx.compose.ui.text.font.FontWeight
+<span class="t-kw">import</span> androidx.compose.ui.text.style.TextOverflow
+<span class="t-kw">import</span> androidx.compose.ui.unit.Dp
+<span class="t-kw">import</span> androidx.compose.ui.unit.dp
+<span class="t-kw">import</span> androidx.core.content.res.ResourcesCompat
+<span class="t-kw">import</span> androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+<span class="t-kw">import</span> androidx.lifecycle.compose.collectAsStateWithLifecycle
+<span class="t-kw">import</span> com.ahmed.qiyas.R
+<span class="t-kw">import</span> com.ahmed.qiyas.domain.CalculatorKind
+<span class="t-kw">import</span> com.ahmed.qiyas.domain.Dimension
+<span class="t-kw">import</span> com.ahmed.qiyas.domain.SearchNormalizer
+<span class="t-kw">import</span> com.ahmed.qiyas.domain.UnitDef
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.calculators.CalculatorCard
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.calculators.QiyasCardShape
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.components.LtrContent
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.components.QiyasCard
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.iconRes
+<span class="t-kw">import</span> com.ahmed.qiyas.ui.labelRes
+
+<span class="t-com">/** لون القلب الأحمر في شريط العنوان */</span>
+private val FavoriteRed = Color(<span class="t-num">0xFFE53935</span>)
+
+<span class="t-com">/** شكل كارت الشبكة */</span>
+private val TileShape = RoundedCornerShape(<span class="t-num">18.d</span>p)
+
+<span class="t-com">/** المسافة بين الكروت */</span>
+private val TileGap = <span class="t-num">10.d</span>p
+
+<span class="t-com">/**</span>
+<span class="t-com"> * أقل ارتفاع تقدر الشبكة تنزل له (٦ صفوف). لو الشاشة أطول، الشبكة بتتمدد</span>
+<span class="t-com"> * وتاخد الارتفاع كله فمافيش فراغ تحت، ولو الشاشة أقصر بتسكرول.</span>
+<span class="t-com"> */</span>
+private val MinGridHeight: Dp = (<span class="t-num">88.d</span>p * <span class="t-num">6</span>) + (TileGap * <span class="t-num">5</span>)
+
+<span class="t-com">/**</span>
+<span class="t-com"> * ألوان كروت محوّلات الوحدات القديمة: بتُستخدم في نتايج البحث بس،</span>
+<span class="t-com"> * عشان الكارت القديم بيكتب الاسم بنفس اللون ومحتاج لون غامق.</span>
+<span class="t-com"> */</span>
+private val CardAccents = listOf(
+    Color(<span class="t-num">0xFF0F4A76</span>), <span class="t-com">// 1  حاسبة العمر</span>
+    Color(<span class="t-num">0xFF760F17</span>), <span class="t-com">// 2  النسبة والخصم</span>
+    Color(<span class="t-num">0xFF0F763B</span>), <span class="t-com">// 3  حاسبة BMI</span>
+    Color(<span class="t-num">0xFF6E0F76</span>), <span class="t-com">// 4  حاسبة فرق التواريخ</span>
+    Color(<span class="t-num">0xFF4B760F</span>), <span class="t-com">// 5  تحويل العملات</span>
+    Color(<span class="t-num">0xFF0F1776</span>), <span class="t-com">// 6  حاسبة الذهب</span>
+    Color(<span class="t-num">0xFF763A0F</span>), <span class="t-com">// 7  مقاسات الملابس والأحذية</span>
+    Color(<span class="t-num">0xFF0F766E</span>), <span class="t-com">// 8  الطول</span>
+    Color(<span class="t-num">0xFF760F4A</span>), <span class="t-com">// 9  الكتلة</span>
+    Color(<span class="t-num">0xFF17760F</span>), <span class="t-com">// 10 المساحة</span>
+    Color(<span class="t-num">0xFF3A0F76</span>), <span class="t-com">// 11 الحرارة</span>
+    Color(<span class="t-num">0xFF766E0F</span>)  <span class="t-com">// 12 السرعة</span>
+)
+
+private <span class="t-kw">const</span> val FirstDimensionAccentIndex = <span class="t-num">7</span>
+
+private fun dimensionAccent(ordinal: Int): Color =
+    CardAccents[(FirstDimensionAccentIndex + ordinal) % CardAccents.size]
+
+<span class="t-com">/**</span>
+<span class="t-com"> * ألوان الشاشة الرئيسية: خلفية فاتحة وكروت بتاخد لون الأيقونة في النهاري،</span>
+<span class="t-com"> * وفي الليلي نفس اللون بشفافية أعلى فوق خلفية داكنة ملوّنة (تيل) مش سوداء.</span>
+<span class="t-com"> */</span>
+private data <span class="t-kw">class</span> HomeColors(
+    val background: Color,
+    val card: Color,
+    val title: Color,
+    val description: Color,
+    val cardElevation: Dp,
+    val tintAlpha: Float,
+    val borderAlpha: Float,
+    val isDark: Boolean
+)
+
+private val HomeColorsLight = HomeColors(
+    background = Color(<span class="t-num">0xFFF2F5FA</span>),
+    card = Color(<span class="t-num">0xFFFFFFFF</span>),
+    title = Color(<span class="t-num">0xFF15242B</span>),
+    description = Color(<span class="t-num">0xFF6C7A82</span>),
+    cardElevation = <span class="t-num">3.d</span>p,
+    tintAlpha = <span class="t-num">0.13f</span>,
+    borderAlpha = <span class="t-num">0.22f</span>,
+    isDark = <span class="t-kw">false</span>
+)
+
+private val HomeColorsDark = HomeColors(
+    background = Color(<span class="t-num">0xFF0B1A1A</span>),
+    card = Color(<span class="t-num">0xFF17302E</span>),
+    title = Color(<span class="t-num">0xFFE6F2F0</span>),
+    description = Color(<span class="t-num">0xFF9BB5B1</span>),
+    cardElevation = <span class="t-num">0.d</span>p,
+    tintAlpha = <span class="t-num">0.08f</span>,
+    borderAlpha = <span class="t-num">0.28f</span>,
+    isDark = <span class="t-kw">true</span>
+)
+
+<span class="t-com">/** نفس طريقة اكتشاف الوضع الليلي اللي مستخدمة في شاشات الحاسبات. */</span>
+@Composable
+private fun homeColors(): HomeColors =
+    <span class="t-kw">if</span> (MaterialTheme.colorScheme.background.luminance() &lt; <span class="t-num">0.5f</span>) HomeColorsDark <span class="t-kw">else</span> HomeColorsLight
+
+<span class="t-com">/** كارت واحد في شبكة الشاشة الرئيسية: حاسبة جاهزة أو قسم محوّلات. */</span>
+private sealed <span class="t-kw">interface</span> HomeTile {
+    val titleRes: Int
+    val descRes: Int
+
+    <span class="t-com">/** لون الأيقونة: بيلوّن الكارت */</span>
+    val accent: Color
+
+    <span class="t-com">/** لون غامق للكارت القديم في نتايج البحث */</span>
+    val searchAccent: Color
+
+    <span class="t-com">/** صورة الأيقونة اللي من تصميم أحمد، أو 0 لو لسه مش موجودة */</span>
+    val artRes: Int
+
+    <span class="t-com">/** الأيقونة القديمة: fallback لو الصورة مش موجودة، وبتُستخدم في نتايج البحث */</span>
+    val vectorIconRes: Int
+
+    <span class="t-com">/** حاسبة */</span>
+    data <span class="t-kw">class</span> Calculator(
+        val kind: CalculatorKind,
+        override val titleRes: Int,
+        override val descRes: Int,
+        override val accent: Color,
+        override val searchAccent: Color,
+        override val artRes: Int,
+        override val vectorIconRes: Int
+    ) : HomeTile
+
+    <span class="t-com">/** قسم محوّلات وحدات */</span>
+    data <span class="t-kw">class</span> Category(
+        val dimension: Dimension,
+        override val titleRes: Int,
+        override val descRes: Int,
+        override val accent: Color,
+        override val searchAccent: Color,
+        override val artRes: Int,
+        override val vectorIconRes: Int
+    ) : HomeTile
+}
+
+<span class="t-com">/**</span>
+<span class="t-com"> * كروت الحاسبات السبعة بترتيب التصميم المعتمد.</span>
+<span class="t-com"> *</span>
+<span class="t-com"> * accent = لون الأيقونة اللي الكارت بياخده.</span>
+<span class="t-com"> * artRes = اسم صورة الأيقونة في app/src/main/res/drawable-nodpi/.</span>
+<span class="t-com"> * لو خلّيت artRes = 0 هيرسم الأيقونة القديمة في مربع بلون الكارت.</span>
+<span class="t-com"> */</span>
+private val CalculatorTiles: <span class="t-kw">List</span>&lt;HomeTile.Calculator&gt; = listOf(
+    HomeTile.Calculator(
+        kind = CalculatorKind.AGE,
+        titleRes = R.string.calc_age_title,
+        descRes = R.string.calc_age_desc,
+        accent = Color(<span class="t-num">0xFFDF803C</span>),
+        searchAccent = Color(<span class="t-num">0xFFF2790B</span>),
+        artRes = R.drawable.ic_age_art,
+        vectorIconRes = R.drawable.ic_calc_age
+    ),
+    HomeTile.Calculator(
+        kind = CalculatorKind.PERCENT,
+        titleRes = R.string.calc_percent_title,
+        descRes = R.string.calc_percent_desc,
+        accent = Color(<span class="t-num">0xFF81B9F1</span>),
+        searchAccent = Color(<span class="t-num">0xFF2C7BE5</span>),
+        artRes = R.drawable.ic_percent_art,
+        vectorIconRes = R.drawable.ic_calc_percent
+    ),
+    HomeTile.Calculator(
+        kind = CalculatorKind.BMI,
+        titleRes = R.string.calc_bmi_title,
+        descRes = R.string.calc_bmi_desc,
+        accent = Color(<span class="t-num">0xFFEF9EA0</span>),
+        searchAccent = Color(<span class="t-num">0xFFE63E63</span>),
+        artRes = R.drawable.ic_bmi_art,
+        vectorIconRes = R.drawable.ic_calc_bmi
+    ),
+    HomeTile.Calculator(
+        kind = CalculatorKind.DATE_DIFF,
+        titleRes = R.string.calc_date_diff_title,
+        descRes = R.string.calc_date_diff_desc,
+        accent = Color(<span class="t-num">0xFFBA97E3</span>),
+        searchAccent = Color(<span class="t-num">0xFF7A4BE0</span>),
+        artRes = R.drawable.ic_date_diff_art,
+        vectorIconRes = R.drawable.ic_calc_date_diff
+    ),
+    HomeTile.Calculator(
+        kind = CalculatorKind.GOLD,
+        titleRes = R.string.calc_gold_title,
+        descRes = R.string.calc_gold_desc,
+        accent = Color(<span class="t-num">0xFFE6BC50</span>),
+        searchAccent = Color(<span class="t-num">0xFFD9A22B</span>),
+        artRes = R.drawable.ic_gold_art,
+        vectorIconRes = R.drawable.ic_calc_gold
+    ),
+    HomeTile.Calculator(
+        kind = CalculatorKind.CURRENCY,
+        titleRes = R.string.calc_currency_title,
+        descRes = R.string.calc_currency_desc,
+        accent = Color(<span class="t-num">0xFF53A984</span>),
+        searchAccent = Color(<span class="t-num">0xFF12857A</span>),
+        artRes = R.drawable.ic_currency_art,
+        vectorIconRes = R.drawable.ic_calc_currency
+    ),
+    HomeTile.Calculator(
+        kind = CalculatorKind.SIZES,
+        titleRes = R.string.calc_sizes_title,
+        descRes = R.string.calc_sizes_desc,
+        accent = Color(<span class="t-num">0xFFF29F90</span>),
+        searchAccent = Color(<span class="t-num">0xFF4F9E3F</span>),
+        artRes = R.drawable.ic_sizes_art,
+        vectorIconRes = R.drawable.ic_calc_sizes
+    )
+)
+
+<span class="t-com">/**</span>
+<span class="t-com"> * مفتاح القسم: بنعرف بيه القسم من اسمه وبعنوانه، مش من ترتيبه في Dimension.entries.</span>
+<span class="t-com"> */</span>
+private fun dimensionKey(dimension: Dimension, label: <span class="t-kw">String</span>): <span class="t-kw">String</span> =
+    (dimension.id.toString() + <span class="t-str">" "</span> + dimension.name + <span class="t-str">" "</span> + label).lowercase()
+
+<span class="t-com">/** صورة أيقونة القسم، أو 0 لو مش عارفينه (فيرجع للأيقونة القديمة). */</span>
+private fun dimensionArtRes(dimension: Dimension, label: <span class="t-kw">String</span>): Int {
+    val key = dimensionKey(dimension, label)
+    <span class="t-kw">return</span> when {
+        key.contains(<span class="t-str">"length"</span>) || key.contains(<span class="t-str">"طول"</span>) -&gt; R.drawable.ic_length_art
+        key.contains(<span class="t-str">"mass"</span>) || key.contains(<span class="t-str">"weight"</span>) || key.contains(<span class="t-str">"كتل"</span>) ||
+            key.contains(<span class="t-str">"وزن"</span>) -&gt; R.drawable.ic_mass_art
+        key.contains(<span class="t-str">"area"</span>) || key.contains(<span class="t-str">"مساح"</span>) -&gt; R.drawable.ic_area_art
+        key.contains(<span class="t-str">"temp"</span>) || key.contains(<span class="t-str">"حرار"</span>) -&gt; R.drawable.ic_temp_art
+        key.contains(<span class="t-str">"speed"</span>) || key.contains(<span class="t-str">"سرع"</span>) -&gt; R.drawable.ic_speed_art
+        <span class="t-kw">else</span> -&gt; <span class="t-num">0</span>
+    }
+}
+
+<span class="t-com">/** لون أيقونة القسم. */</span>
+private fun dimensionColor(dimension: Dimension, label: <span class="t-kw">String</span>): Color {
+    val key = dimensionKey(dimension, label)
+    <span class="t-kw">return</span> when {
+        key.contains(<span class="t-str">"length"</span>) || key.contains(<span class="t-str">"طول"</span>) -&gt; Color(<span class="t-num">0xFF969696</span>)
+        key.contains(<span class="t-str">"mass"</span>) || key.contains(<span class="t-str">"weight"</span>) || key.contains(<span class="t-str">"كتل"</span>) ||
+            key.contains(<span class="t-str">"وزن"</span>) -&gt; Color(<span class="t-num">0xFF89394E</span>)
+        key.contains(<span class="t-str">"area"</span>) || key.contains(<span class="t-str">"مساح"</span>) -&gt; Color(<span class="t-num">0xFF40752C</span>)
+        key.contains(<span class="t-str">"temp"</span>) || key.contains(<span class="t-str">"حرار"</span>) -&gt; Color(<span class="t-num">0xFFAB252D</span>)
+        key.contains(<span class="t-str">"speed"</span>) || key.contains(<span class="t-str">"سرع"</span>) -&gt; Color(<span class="t-num">0xFF4F4F52</span>)
+        <span class="t-kw">else</span> -&gt; Color(<span class="t-num">0xFF969696</span>)
+    }
+}
+
+<span class="t-com">/** وصف القسم، بنفس طريقة المفتاح. */</span>
+private fun dimensionDescRes(dimension: Dimension, label: <span class="t-kw">String</span>): Int {
+    val key = dimensionKey(dimension, label)
+    <span class="t-kw">return</span> when {
+        key.contains(<span class="t-str">"length"</span>) || key.contains(<span class="t-str">"طول"</span>) -&gt; R.string.dim_length_desc
+        key.contains(<span class="t-str">"mass"</span>) || key.contains(<span class="t-str">"weight"</span>) || key.contains(<span class="t-str">"كتل"</span>) ||
+            key.contains(<span class="t-str">"وزن"</span>) -&gt; R.string.dim_mass_desc
+        key.contains(<span class="t-str">"area"</span>) || key.contains(<span class="t-str">"مساح"</span>) -&gt; R.string.dim_area_desc
+        key.contains(<span class="t-str">"temp"</span>) || key.contains(<span class="t-str">"حرار"</span>) -&gt; R.string.dim_temp_desc
+        key.contains(<span class="t-str">"speed"</span>) || key.contains(<span class="t-str">"سرع"</span>) -&gt; R.string.dim_speed_desc
+        <span class="t-kw">else</span> -&gt; R.string.dim_length_desc
+    }
+}
+
+<span class="t-com">/** ١٢ كارت: ٧ حاسبات + ٥ أقسام محوّلات، ٦ صفوف في عمودين. */</span>
+@Composable
+private fun rememberHomeTiles(): <span class="t-kw">List</span>&lt;HomeTile&gt; {
+    val context = LocalContext.current
+    val tiles: <span class="t-kw">List</span>&lt;HomeTile&gt; = remember(context) {
+        CalculatorTiles + Dimension.entries.map { dimension -&gt;
+            val label = context.getString(dimension.labelRes())
+            HomeTile.Category(
+                dimension = dimension,
+                titleRes = dimension.labelRes(),
+                descRes = dimensionDescRes(dimension, label),
+                accent = dimensionColor(dimension, label),
+                searchAccent = dimensionAccent(dimension.ordinal),
+                artRes = dimensionArtRes(dimension, label),
+                vectorIconRes = dimension.iconRes()
+            )
+        }
+    }
+    <span class="t-kw">return</span> tiles
+}
+
+@OptIn(ExperimentalMaterial3Api::<span class="t-kw">class</span>)
+@Composable
+fun HomeScreen(
+    onOpenCategory: (Dimension) -&gt; Unit,
+    onOpenUnit: (UnitDef) -&gt; Unit,
+    onOpenLibrary: () -&gt; Unit,
+    onOpenSettings: () -&gt; Unit,
+    onOpenCalculator: (CalculatorKind) -&gt; Unit = {},
+    viewModel: HomeViewModel = hiltViewModel()
+) {
+    val query by viewModel.query.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val index = remember(configuration) { SearchIndex.build(context) }
+    val colors = homeColors()
+    val homeTiles = rememberHomeTiles()
+    val appIcon: ImageBitmap? = remember {
+        ResourcesCompat.getDrawable(context.resources, R.mipmap.ic_launcher, context.theme)?.let { drawable -&gt;
+            val w = drawable.intrinsicWidth.takeIf { it &gt; <span class="t-num">0</span> } ?: <span class="t-num">108</span>
+            val h = drawable.intrinsicHeight.takeIf { it &gt; <span class="t-num">0</span> } ?: <span class="t-num">108</span>
+            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            drawable.setBounds(<span class="t-num">0</span>, <span class="t-num">0</span>, w, h)
+            drawable.draw(canvas)
+            bitmap.asImageBitmap()
+        }
+    }
+    val isSearching = query.isNotBlank()
+
+    val calculatorResults = remember(query, configuration) {
+        <span class="t-kw">if</span> (query.isBlank()) {
+            CalculatorTiles
+        } <span class="t-kw">else</span> {
+            CalculatorTiles.filter { tile -&gt;
+                SearchNormalizer.matches(query, context.getString(tile.titleRes))
+            }
+        }
+    }
+
+    val categoryResults = remember(query, index) {
+        index.categories.filter { SearchNormalizer.matches(query, it.name) }
+    }
+    val unitResults = remember(query, index) {
+        index.units.filter { SearchNormalizer.matches(query, it.name, it.unit.symbol) }
+    }
+
+    Scaffold(
+        containerColor = colors.background,
+        topBar = {
+            TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = colors.background,
+                    titleContentColor = colors.title,
+                    actionIconContentColor = colors.title
+                ),
+                title = {
+                    <span class="t-com">// أيقونة التطبيق على أقصى اليمين في RTL والاسم جنبها</span>
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(<span class="t-num">10.d</span>p)
+                    ) {
+                        appIcon?.let { bitmap -&gt;
+                            Image(
+                                bitmap = bitmap,
+                                contentDescription = <span class="t-kw">null</span>,
+                                modifier = Modifier
+                                    .size(<span class="t-num">32.d</span>p)
+                                    .clip(CircleShape)
+                            )
+                        }
+                        Text(stringResource(R.string.app_name))
+                    }
+                },
+                actions = {
+                    <span class="t-com">// في RTL أول عنصر بيقعد على اليمين، فترتيبهم هنا: القلب جوه والترس على أقصى الشمال</span>
+                    IconButton(onClick = onOpenLibrary) {
+                        Icon(
+                            imageVector = Icons.Filled.Favorite,
+                            contentDescription = stringResource(R.string.home_library),
+                            tint = FavoriteRed
+                        )
+                    }
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(
+                            imageVector = Icons.Filled.Settings,
+                            contentDescription = stringResource(R.string.home_settings)
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding -&gt;
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .consumeWindowInsets(padding)
+                .imePadding()
+        ) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = viewModel::onQueryChange,
+                singleLine = <span class="t-kw">true</span>,
+                label = { Text(stringResource(R.string.home_search_hint)) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = <span class="t-kw">null</span>) },
+                trailingIcon = {
+                    <span class="t-kw">if</span> (query.isNotEmpty()) {
+                        IconButton(onClick = { viewModel.onQueryChange(<span class="t-str">""</span>) }) {
+                            Icon(
+                                Icons.Default.Clear,
+                                contentDescription = stringResource(R.string.home_search_clear_cd)
+                            )
+                        }
+                    }
+                },
+                shape = QiyasCardShape,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = <span class="t-num">16.d</span>p, vertical = <span class="t-num">8.d</span>p)
+                    .heightIn(min = <span class="t-num">62.d</span>p)
+            )
+
+            <span class="t-kw">if</span> (isSearching) {
+                LazyColumn(
+                    contentPadding = PaddingValues(<span class="t-num">16.d</span>p),
+                    verticalArrangement = Arrangement.spacedBy(<span class="t-num">10.d</span>p)
+                ) {
+                    <span class="t-kw">if</span> (calculatorResults.isEmpty() &amp;&amp; categoryResults.isEmpty() &amp;&amp; unitResults.isEmpty()) {
+                        item(key = <span class="t-str">"no_results"</span>) {
+                            Text(
+                                text = stringResource(R.string.home_no_results),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = colors.title
+                            )
+                        }
+                    }
+                    items(calculatorResults, key = { <span class="t-str">"calc_"</span> + it.kind.route }) { tile -&gt;
+                        CalculatorItem(tile = tile, onOpenCalculator = onOpenCalculator)
+                    }
+                    items(categoryResults, key = { <span class="t-str">"c_"</span> + it.dimension.id }) { entry -&gt;
+                        CalculatorCard(
+                            title = entry.name,
+                            accent = dimensionAccent(entry.dimension.ordinal),
+                            iconRes = entry.dimension.iconRes(),
+                            onClick = { onOpenCategory(entry.dimension) }
+                        )
+                    }
+                    items(unitResults, key = { <span class="t-str">"u_"</span> + it.unit.id }) { entry -&gt;
+                        UnitResultCard(entry = entry, onClick = { onOpenUnit(entry.unit) })
+                    }
+                }
+            } <span class="t-kw">else</span> {
+                <span class="t-com">// الشبكة بتاخد ارتفاع الشاشة المتاح بالظبط، فمافيش فراغ تحتها.</span>
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(<span class="t-num">1f</span>)
+                ) {
+                    val available: Dp = maxHeight - <span class="t-num">4.d</span>p
+                    val gridHeight: Dp = <span class="t-kw">if</span> (available &lt; MinGridHeight) MinGridHeight <span class="t-kw">else</span> available
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(start = <span class="t-num">12.d</span>p, end = <span class="t-num">12.d</span>p, top = <span class="t-num">4.d</span>p)
+                    ) {
+                        item(key = <span class="t-str">"home_grid"</span>) {
+                            HomeGrid(
+                                tiles = homeTiles,
+                                height = gridHeight,
+                                onOpenCalculator = onOpenCalculator,
+                                onOpenCategory = onOpenCategory
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+<span class="t-com">/**</span>
+<span class="t-com"> * شبكة الشاشة الرئيسية: صفوف بارتفاع متساوي، كل صف كارتين،</span>
+<span class="t-com"> * بتتمدد لآخر الشاشة.</span>
+<span class="t-com"> */</span>
+@Composable
+private fun HomeGrid(
+    tiles: <span class="t-kw">List</span>&lt;HomeTile&gt;,
+    height: Dp,
+    onOpenCalculator: (CalculatorKind) -&gt; Unit,
+    onOpenCategory: (Dimension) -&gt; Unit
+) {
+    val rows = remember(tiles) { tiles.chunked(<span class="t-num">2</span>) }
+    val rowHeight: Dp = (height - (TileGap * (rows.size - <span class="t-num">1</span>))) / rows.size.toFloat()
+    <span class="t-com">// حجم الأيقونة على قد ارتفاع الصف: كبيرة على الشاشات الطويلة،</span>
+    <span class="t-com">// وبتنزل شوية على القصيرة عشان الكارت ما يتقطعش</span>
+    val iconSize: Dp = when {
+        rowHeight &gt;= <span class="t-num">104.d</span>p -&gt; <span class="t-num">56.d</span>p
+        rowHeight &gt;= <span class="t-num">90.d</span>p -&gt; <span class="t-num">50.d</span>p
+        <span class="t-kw">else</span> -&gt; <span class="t-num">44.d</span>p
+    }
+    val descLines = <span class="t-kw">if</span> (rowHeight &gt;= <span class="t-num">104.d</span>p) <span class="t-num">2</span> <span class="t-kw">else</span> <span class="t-num">1</span>
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(height),
+        verticalArrangement = Arrangement.spacedBy(TileGap)
+    ) {
+        rows.forEach { rowTiles -&gt;
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(<span class="t-num">1f</span>),
+                horizontalArrangement = Arrangement.spacedBy(TileGap)
+            ) {
+                rowTiles.forEach { tile -&gt;
+                    HomeTileCard(
+                        tile = tile,
+                        iconSize = iconSize,
+                        descLines = descLines,
+                        onOpenCalculator = onOpenCalculator,
+                        onOpenCategory = onOpenCategory,
+                        modifier = Modifier.weight(<span class="t-num">1f</span>)
+                    )
+                }
+            }
+        }
+    }
+}
+
+<span class="t-com">/**</span>
+<span class="t-com"> * كارت في الشبكة: خلفيته تدرّج خفيف من لون الأيقونة، الأيقونة على اليمين،</span>
+<span class="t-com"> * الاسم جنبها، والوصف تحتها.</span>
+<span class="t-com"> */</span>
+@Composable
+private fun HomeTileCard(
+    tile: HomeTile,
+    iconSize: Dp,
+    descLines: Int,
+    onOpenCalculator: (CalculatorKind) -&gt; Unit,
+    onOpenCategory: (Dimension) -&gt; Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val colors = homeColors()
+    val isReady = tile !<span class="t-kw">is</span> HomeTile.Calculator || tile.kind.isReady
+    <span class="t-com">// لون مقروء من نفس لون الأيقونة، للاسم الصغير "قريبًا" وللأيقونة البديلة</span>
+    val readableAccent = <span class="t-kw">if</span> (colors.isDark) {
+        lerp(tile.accent, Color.White, <span class="t-num">0.35f</span>)
+    } <span class="t-kw">else</span> {
+        lerp(tile.accent, Color.Black, <span class="t-num">0.45f</span>)
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .shadow(colors.cardElevation, TileShape)
+            .clip(TileShape)
+            .background(colors.card)
+            <span class="t-com">// تدرّج لون الأيقونة من أعلى اليمين لأسفل الشمال</span>
+            .drawBehind {
+                drawRect(
+                    brush = Brush.linearGradient(
+                        <span class="t-num">0f</span> to tile.accent.copy(alpha = colors.tintAlpha),
+                        <span class="t-num">1f</span> to Color.Transparent,
+                        start = Offset(size.width, <span class="t-num">0f</span>),
+                        end = Offset(<span class="t-num">0f</span>, size.height)
+                    )
+                )
+            }
+            .border(<span class="t-num">1.5.d</span>p, tile.accent.copy(alpha = colors.borderAlpha), TileShape)
+            .clickable {
+                when (tile) {
+                    <span class="t-kw">is</span> HomeTile.Calculator -&gt; {
+                        <span class="t-kw">if</span> (tile.kind.isReady) {
+                            onOpenCalculator(tile.kind)
+                        } <span class="t-kw">else</span> {
+                            Toast.makeText(context, R.string.calc_soon, Toast.LENGTH_SHORT).<span class="t-kw">show</span>()
+                        }
+                    }
+                    <span class="t-kw">is</span> HomeTile.Category -&gt; onOpenCategory(tile.dimension)
+                }
+            }
+            .padding(horizontal = <span class="t-num">8.d</span>p, vertical = <span class="t-num">6.d</span>p),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(<span class="t-num">6.d</span>p)
+        ) {
+            <span class="t-kw">if</span> (tile.artRes != <span class="t-num">0</span>) {
+                <span class="t-com">// الصور بتيجي على خلفية بيضا، فبنقصّها بحواف متدورة</span>
+                <span class="t-com">// عشان الخلفية ما تبانش على الكارت الملوّن</span>
+                Image(
+                    painter = painterResource(tile.artRes),
+                    contentDescription = <span class="t-kw">null</span>,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .size(iconSize)
+                        .clip(RoundedCornerShape(iconSize * <span class="t-num">0.26f</span>))
+                )
+            } <span class="t-kw">else</span> {
+                TileVectorIcon(res = tile.vectorIconRes, size = iconSize, accent = tile.searchAccent)
+            }
+            Text(
+                text = stringResource(tile.titleRes),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.title,
+                maxLines = <span class="t-num">1</span>,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(<span class="t-num">1f</span>)
+            )
+        }
+        Spacer(Modifier.height(<span class="t-num">4.d</span>p))
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                text = stringResource(tile.descRes),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.description,
+                maxLines = descLines,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(<span class="t-num">1f</span>)
+            )
+            <span class="t-kw">if</span> (!isReady) {
+                Text(
+                    text = stringResource(R.string.calc_soon),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = readableAccent,
+                    modifier = Modifier.padding(start = <span class="t-num">6.d</span>p)
+                )
+            }
+        }
+    }
+}
+
+<span class="t-com">/** أيقونة قديمة (vector) جوه مربع بلون الكارت، لحد ما صورة الأيقونة توصل. */</span>
+@Composable
+private fun TileVectorIcon(res: Int, size: Dp, accent: Color) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(RoundedCornerShape(size / <span class="t-num">3f</span>))
+            .background(accent),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            painter = painterResource(res),
+            contentDescription = <span class="t-kw">null</span>,
+            tint = Color.White,
+            modifier = Modifier.size(size / <span class="t-num">2f</span>)
+        )
+    }
+}
+
+<span class="t-com">/** كارت حاسبة في نتايج البحث: الشاشات الجاهزة بتفتح، والباقي بيقول "قريبًا". */</span>
+@Composable
+private fun CalculatorItem(
+    tile: HomeTile.Calculator,
+    onOpenCalculator: (CalculatorKind) -&gt; Unit
+) {
+    val context = LocalContext.current
+    val isReady = tile.kind.isReady
+    CalculatorCard(
+        title = stringResource(tile.titleRes),
+        accent = tile.searchAccent,
+        iconRes = tile.vectorIconRes,
+        soonLabel = <span class="t-kw">if</span> (isReady) <span class="t-kw">null</span> <span class="t-kw">else</span> stringResource(R.string.calc_soon),
+        onClick = {
+            <span class="t-kw">if</span> (isReady) {
+                onOpenCalculator(tile.kind)
+            } <span class="t-kw">else</span> {
+                Toast.makeText(context, R.string.calc_soon, Toast.LENGTH_SHORT).<span class="t-kw">show</span>()
+            }
+        }
+    )
+}
+
+@Composable
+private fun UnitResultCard(entry: SearchIndex.UnitEntry, onClick: () -&gt; Unit) {
+    QiyasCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = <span class="t-num">64.d</span>p)
+                .padding(<span class="t-num">16.d</span>p),
+            verticalArrangement = Arrangement.spacedBy(<span class="t-num">4.d</span>p)
+        ) {
+            Text(text = entry.name, style = MaterialTheme.typography.titleMedium)
+            Text(text = entry.categoryName, style = MaterialTheme.typography.bodyMedium)
+            entry.unit.symbol?.let { symbol -&gt;
+                LtrContent {
+                    Text(text = symbol, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}</pre></div></div>
+<h3 id="f2" style="font-size:clamp(17px,2.6vw,21px);margin:34px 0 6px;line-height:1.4"><span dir="ltr">strings_full.xml</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 25 سطر — آخر تحديث 08/12/2026</span></h3>
+<p class="place"><span dir="ltr">app/src/main/res/values/strings.xml</span> — الـ12 وصف — تتنسخ جوه <resources>.</p>
+<div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25</pre><pre class="code" id="code2">&lt;?xml version=<span class="t-str">"1.0"</span> encoding=<span class="t-str">"utf-8"</span>?&gt;
+&lt;!--
+  الـ١٢ string الناقصة اللي HomeScreen.kt بيستخدمها.
+  تتنسخ جوه &lt;resources&gt; في app/src/main/res/values/strings.xml
+  (لو الملف فيه &lt;resources&gt; أصلاً، انسخ السطور بس من غير السطر الأول والأخير).
+--&gt;
+&lt;resources&gt;
+
+    &lt;!-- وصف كل حاسبة، بيظهر تحت الاسم جوه الكارت --&gt;
+    &lt;string name=<span class="t-str">"calc_age_desc"</span>&gt;عمرك بالسنين والشهور&lt;/string&gt;
+    &lt;string name=<span class="t-str">"calc_percent_desc"</span>&gt;نسبة أو خصم أو ضريبة&lt;/string&gt;
+    &lt;string name=<span class="t-str">"calc_bmi_desc"</span>&gt;وزنك مناسب لطولك؟&lt;/string&gt;
+    &lt;string name=<span class="t-str">"calc_date_diff_desc"</span>&gt;كام يوم بين تاريخين&lt;/string&gt;
+    &lt;string name=<span class="t-str">"calc_gold_desc"</span>&gt;سعر الذهب بعياراته&lt;/string&gt;
+    &lt;string name=<span class="t-str">"calc_currency_desc"</span>&gt;حوّل بين العملات&lt;/string&gt;
+    &lt;string name=<span class="t-str">"calc_sizes_desc"</span>&gt;سم، بوصة، قدم، مقاس&lt;/string&gt;
+
+    &lt;!-- وصف أقسام محوّلات الوحدات الخمسة --&gt;
+    &lt;string name=<span class="t-str">"dim_length_desc"</span>&gt;متر، سم، قدم، بوصة&lt;/string&gt;
+    &lt;string name=<span class="t-str">"dim_mass_desc"</span>&gt;كيلو، جرام، رطل&lt;/string&gt;
+    &lt;string name=<span class="t-str">"dim_area_desc"</span>&gt;متر مربع، فدان، قيراط&lt;/string&gt;
+    &lt;string name=<span class="t-str">"dim_temp_desc"</span>&gt;مئوي، فهرنهايت، كلفن&lt;/string&gt;
+    &lt;string name=<span class="t-str">"dim_speed_desc"</span>&gt;كم/س، ميل/س، متر/ث&lt;/string&gt;
+
+&lt;/resources&gt;</pre></div></div>
+<h3 id="f3" style="font-size:clamp(17px,2.6vw,21px);margin:34px 0 6px;line-height:1.4"><span dir="ltr">qiyas-home-notes.md</span> <span style="color:#7b8dab;font-size:14px;font-weight:400">— 55 سطر — آخر تحديث 08/12/2026</span></h3>
+<p class="place">شرح الألوان وأسماء الأيقونات وخطوات التركيب.</p>
+<div class="copybar"><button class="copy small" id="copy3" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55</pre><pre class="code" id="code3"># شاشة قياس الرئيسية — النسخة النهائية (<span class="t-num">٨</span> ديسمبر <span class="t-num">٢٠٢٦</span>)
+
+## الملفات
+- **HomeScreen.kt** — يستبدل `app/src/main/java/com/ahmed/qiyas/ui/home/HomeScreen.kt` بالكامل.
+- **strings_full.xml** — الـ١٢ وصف المطلوبين، تتنسخ جوه `&lt;resources&gt;` في
+  `app/src/main/res/values/strings.xml`.
+- **qiyas-icons-<span class="t-num">256.</span>zip** — الـ١٢ أيقونة <span class="t-num">٢٥٦</span>×<span class="t-num">٢٥٦</span> جاهزة لفك الضغط في
+  `app/src/main/res/drawable-nodpi/`.
+
+مفيش ملف ألوان منفصل: كل ألوان الشاشة جوه `HomeScreen.kt` نفسه (قايمة الألوان
+في أول الملف + `HomeColors` للنهاري والليلي).
+
+## ألوان الأيقونات (<span class="t-num">١٢</span> لون)
+| الكارت | اللون |
+|---|---|
+| العمر | `#DF803C` |
+| النسبة | `#<span class="t-num">81B9F1</span>` |
+| كتلة الجسم | `#EF9EA0` |
+| فرق التاريخ | `#BA97E3` |
+| الذهب | `#E6BC50` |
+| العملة | `#<span class="t-num">53A984</span>` |
+| المقاسات | `#F29F90` |
+| الطول | `#<span class="t-num">969696</span>` |
+| الكتلة | `#<span class="t-num">89394E</span>` |
+| المساحة | `#<span class="t-num">40752C</span>` |
+| الحرارة | `#AB252D` |
+| السرعة | `#<span class="t-num">4F4F52</span>` |
+
+## أسماء الصور
+`ic_age_art` · `ic_percent_art` · `ic_bmi_art` · `ic_date_diff_art` ·
+`ic_gold_art` · `ic_currency_art` · `ic_sizes_art` · `ic_length_art` ·
+`ic_mass_art` · `ic_area_art` · `ic_temp_art` · `ic_speed_art`
+(كلها `.png`)
+
+## الشكل
+- <span class="t-num">١٢</span> كارت في شبكة عمودين × <span class="t-num">٦</span> صفوف، بارتفاع متساوي، والشبكة بتاخد ارتفاع
+  الشاشة المتاح بالظبط فمافيش فراغ تحت.
+- الكارت بياخد لون أيقونته: تدرّج <span class="t-num">١٣</span>٪ من أعلى اليمين لحد شفاف عند أسفل الشمال
+  فوق خلفية بيضا، وإطار <span class="t-num">١.٥d</span>p بشفافية <span class="t-num">٢٢</span>٪.
+- الوضع الليلي: نفس اللون بشفافية <span class="t-num">٨</span>٪ للتدرّج و٢٨٪ للإطار فوق كارت `#<span class="t-num">17302E</span>`
+  على خلفية `#<span class="t-num">0B1A1A</span>`، والاسم أبيض.
+- جوه الكارت: الأيقونة على اليمين، الاسم جنبها، وسطر وصف صغير تحتهم.
+- الأيقونة <span class="t-num">٥٦d</span>p على الشاشات الطويلة، <span class="t-num">٥٠d</span>p على العادية (<span class="t-num">٣٦٠</span>×<span class="t-num">٨٠٠</span>)، <span class="t-num">٤٤d</span>p على
+  القصيرة — مفيش كارت بيتقطع.
+- الأيقونات بتيجي بخلفية بيضا، فالكود بيقصّها بحواف متدورة <span class="t-num">٢٦</span>٪ عشان الخلفية
+  ما تبانش على الكارت الملوّن.
+- نتايج البحث لسه بالشكل القديم وبلونه الغامق (الكارت القديم بيكتب الاسم بنفس
+  اللون، فالألوان الفاتحة مش هتتقرا).
+
+## ملاحظات تركيب
+- الـ١٢ صورة لازم تكون في `drawable-nodpi` قبل اللصق، وإلا <span class="t-num">١٢</span> خطأ
+  `Unresolved reference`.
+- لو أي اسم من الـ١٢ string موجود بالفعل في `strings.xml`، امسح السطر القديم
+  قبل اللصق عشان ما يطلعش Duplicate resources.
+- استخدم نسخة <span class="t-num">٢٥٦</span> بكسل مش <span class="t-num">١٠٢٤</span>: الـ١٠٢٤ بتاخد <span class="t-num">٤</span> ميجا في الذاكرة للصورة الواحدة.</pre></div></div>
+</main>
+<div class="toast" id="toast">تم نسخ الكود ✓</div>
+<footer><div class="wrap"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://t.me/tatbiqati_app" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></div>© تطبيقاتي — كود WallHub</div></footer>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function legacyCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(ta.setSelectionRange){ta.setSelectionRange(0,text.length);}var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);return ok;}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
+function wire(btnId,data){
+  var btn=document.getElementById(btnId); if(!btn) return;
+  var label=btn.getAttribute('data-label');
+  function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
+  btn.addEventListener('click',function(){
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
+  });
+}
+wire("copy1","package com.ahmed.qiyas.ui.home\n\nimport android.graphics.Bitmap\nimport android.graphics.Canvas\nimport android.widget.Toast\nimport androidx.compose.foundation.Image\nimport androidx.compose.foundation.background\nimport androidx.compose.foundation.border\nimport androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.BoxWithConstraints\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.PaddingValues\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.Spacer\nimport androidx.compose.foundation.layout.consumeWindowInsets\nimport androidx.compose.foundation.layout.fillMaxSize\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.height\nimport androidx.compose.foundation.layout.heightIn\nimport androidx.compose.foundation.layout.imePadding\nimport androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.lazy.LazyColumn\nimport androidx.compose.foundation.lazy.items\nimport androidx.compose.foundation.shape.CircleShape\nimport androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.material.icons.Icons\nimport androidx.compose.material.icons.filled.Clear\nimport androidx.compose.material.icons.filled.Favorite\nimport androidx.compose.material.icons.filled.Search\nimport androidx.compose.material.icons.filled.Settings\nimport androidx.compose.material3.ExperimentalMaterial3Api\nimport androidx.compose.material3.Icon\nimport androidx.compose.material3.IconButton\nimport androidx.compose.material3.MaterialTheme\nimport androidx.compose.material3.OutlinedTextField\nimport androidx.compose.material3.Scaffold\nimport androidx.compose.material3.Text\nimport androidx.compose.material3.TopAppBar\nimport androidx.compose.material3.TopAppBarDefaults\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.getValue\nimport androidx.compose.runtime.remember\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.draw.clip\nimport androidx.compose.ui.draw.drawBehind\nimport androidx.compose.ui.draw.shadow\nimport androidx.compose.ui.geometry.Offset\nimport androidx.compose.ui.graphics.Brush\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.graphics.ImageBitmap\nimport androidx.compose.ui.graphics.asImageBitmap\nimport androidx.compose.ui.graphics.lerp\nimport androidx.compose.ui.graphics.luminance\nimport androidx.compose.ui.layout.ContentScale\nimport androidx.compose.ui.platform.LocalConfiguration\nimport androidx.compose.ui.platform.LocalContext\nimport androidx.compose.ui.res.painterResource\nimport androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.text.font.FontWeight\nimport androidx.compose.ui.text.style.TextOverflow\nimport androidx.compose.ui.unit.Dp\nimport androidx.compose.ui.unit.dp\nimport androidx.core.content.res.ResourcesCompat\nimport androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel\nimport androidx.lifecycle.compose.collectAsStateWithLifecycle\nimport com.ahmed.qiyas.R\nimport com.ahmed.qiyas.domain.CalculatorKind\nimport com.ahmed.qiyas.domain.Dimension\nimport com.ahmed.qiyas.domain.SearchNormalizer\nimport com.ahmed.qiyas.domain.UnitDef\nimport com.ahmed.qiyas.ui.calculators.CalculatorCard\nimport com.ahmed.qiyas.ui.calculators.QiyasCardShape\nimport com.ahmed.qiyas.ui.components.LtrContent\nimport com.ahmed.qiyas.ui.components.QiyasCard\nimport com.ahmed.qiyas.ui.iconRes\nimport com.ahmed.qiyas.ui.labelRes\n\n/** لون القلب الأحمر في شريط العنوان */\nprivate val FavoriteRed = Color(0xFFE53935)\n\n/** شكل كارت الشبكة */\nprivate val TileShape = RoundedCornerShape(18.dp)\n\n/** المسافة بين الكروت */\nprivate val TileGap = 10.dp\n\n/**\n * أقل ارتفاع تقدر الشبكة تنزل له (٦ صفوف). لو الشاشة أطول، الشبكة بتتمدد\n * وتاخد الارتفاع كله فمافيش فراغ تحت، ولو الشاشة أقصر بتسكرول.\n */\nprivate val MinGridHeight: Dp = (88.dp * 6) + (TileGap * 5)\n\n/**\n * ألوان كروت محوّلات الوحدات القديمة: بتُستخدم في نتايج البحث بس،\n * عشان الكارت القديم بيكتب الاسم بنفس اللون ومحتاج لون غامق.\n */\nprivate val CardAccents = listOf(\n    Color(0xFF0F4A76), // 1  حاسبة العمر\n    Color(0xFF760F17), // 2  النسبة والخصم\n    Color(0xFF0F763B), // 3  حاسبة BMI\n    Color(0xFF6E0F76), // 4  حاسبة فرق التواريخ\n    Color(0xFF4B760F), // 5  تحويل العملات\n    Color(0xFF0F1776), // 6  حاسبة الذهب\n    Color(0xFF763A0F), // 7  مقاسات الملابس والأحذية\n    Color(0xFF0F766E), // 8  الطول\n    Color(0xFF760F4A), // 9  الكتلة\n    Color(0xFF17760F), // 10 المساحة\n    Color(0xFF3A0F76), // 11 الحرارة\n    Color(0xFF766E0F)  // 12 السرعة\n)\n\nprivate const val FirstDimensionAccentIndex = 7\n\nprivate fun dimensionAccent(ordinal: Int): Color =\n    CardAccents[(FirstDimensionAccentIndex + ordinal) % CardAccents.size]\n\n/**\n * ألوان الشاشة الرئيسية: خلفية فاتحة وكروت بتاخد لون الأيقونة في النهاري،\n * وفي الليلي نفس اللون بشفافية أعلى فوق خلفية داكنة ملوّنة (تيل) مش سوداء.\n */\nprivate data class HomeColors(\n    val background: Color,\n    val card: Color,\n    val title: Color,\n    val description: Color,\n    val cardElevation: Dp,\n    val tintAlpha: Float,\n    val borderAlpha: Float,\n    val isDark: Boolean\n)\n\nprivate val HomeColorsLight = HomeColors(\n    background = Color(0xFFF2F5FA),\n    card = Color(0xFFFFFFFF),\n    title = Color(0xFF15242B),\n    description = Color(0xFF6C7A82),\n    cardElevation = 3.dp,\n    tintAlpha = 0.13f,\n    borderAlpha = 0.22f,\n    isDark = false\n)\n\nprivate val HomeColorsDark = HomeColors(\n    background = Color(0xFF0B1A1A),\n    card = Color(0xFF17302E),\n    title = Color(0xFFE6F2F0),\n    description = Color(0xFF9BB5B1),\n    cardElevation = 0.dp,\n    tintAlpha = 0.08f,\n    borderAlpha = 0.28f,\n    isDark = true\n)\n\n/** نفس طريقة اكتشاف الوضع الليلي اللي مستخدمة في شاشات الحاسبات. */\n@Composable\nprivate fun homeColors(): HomeColors =\n    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) HomeColorsDark else HomeColorsLight\n\n/** كارت واحد في شبكة الشاشة الرئيسية: حاسبة جاهزة أو قسم محوّلات. */\nprivate sealed interface HomeTile {\n    val titleRes: Int\n    val descRes: Int\n\n    /** لون الأيقونة: بيلوّن الكارت */\n    val accent: Color\n\n    /** لون غامق للكارت القديم في نتايج البحث */\n    val searchAccent: Color\n\n    /** صورة الأيقونة اللي من تصميم أحمد، أو 0 لو لسه مش موجودة */\n    val artRes: Int\n\n    /** الأيقونة القديمة: fallback لو الصورة مش موجودة، وبتُستخدم في نتايج البحث */\n    val vectorIconRes: Int\n\n    /** حاسبة */\n    data class Calculator(\n        val kind: CalculatorKind,\n        override val titleRes: Int,\n        override val descRes: Int,\n        override val accent: Color,\n        override val searchAccent: Color,\n        override val artRes: Int,\n        override val vectorIconRes: Int\n    ) : HomeTile\n\n    /** قسم محوّلات وحدات */\n    data class Category(\n        val dimension: Dimension,\n        override val titleRes: Int,\n        override val descRes: Int,\n        override val accent: Color,\n        override val searchAccent: Color,\n        override val artRes: Int,\n        override val vectorIconRes: Int\n    ) : HomeTile\n}\n\n/**\n * كروت الحاسبات السبعة بترتيب التصميم المعتمد.\n *\n * accent = لون الأيقونة اللي الكارت بياخده.\n * artRes = اسم صورة الأيقونة في app/src/main/res/drawable-nodpi/.\n * لو خلّيت artRes = 0 هيرسم الأيقونة القديمة في مربع بلون الكارت.\n */\nprivate val CalculatorTiles: List<HomeTile.Calculator> = listOf(\n    HomeTile.Calculator(\n        kind = CalculatorKind.AGE,\n        titleRes = R.string.calc_age_title,\n        descRes = R.string.calc_age_desc,\n        accent = Color(0xFFDF803C),\n        searchAccent = Color(0xFFF2790B),\n        artRes = R.drawable.ic_age_art,\n        vectorIconRes = R.drawable.ic_calc_age\n    ),\n    HomeTile.Calculator(\n        kind = CalculatorKind.PERCENT,\n        titleRes = R.string.calc_percent_title,\n        descRes = R.string.calc_percent_desc,\n        accent = Color(0xFF81B9F1),\n        searchAccent = Color(0xFF2C7BE5),\n        artRes = R.drawable.ic_percent_art,\n        vectorIconRes = R.drawable.ic_calc_percent\n    ),\n    HomeTile.Calculator(\n        kind = CalculatorKind.BMI,\n        titleRes = R.string.calc_bmi_title,\n        descRes = R.string.calc_bmi_desc,\n        accent = Color(0xFFEF9EA0),\n        searchAccent = Color(0xFFE63E63),\n        artRes = R.drawable.ic_bmi_art,\n        vectorIconRes = R.drawable.ic_calc_bmi\n    ),\n    HomeTile.Calculator(\n        kind = CalculatorKind.DATE_DIFF,\n        titleRes = R.string.calc_date_diff_title,\n        descRes = R.string.calc_date_diff_desc,\n        accent = Color(0xFFBA97E3),\n        searchAccent = Color(0xFF7A4BE0),\n        artRes = R.drawable.ic_date_diff_art,\n        vectorIconRes = R.drawable.ic_calc_date_diff\n    ),\n    HomeTile.Calculator(\n        kind = CalculatorKind.GOLD,\n        titleRes = R.string.calc_gold_title,\n        descRes = R.string.calc_gold_desc,\n        accent = Color(0xFFE6BC50),\n        searchAccent = Color(0xFFD9A22B),\n        artRes = R.drawable.ic_gold_art,\n        vectorIconRes = R.drawable.ic_calc_gold\n    ),\n    HomeTile.Calculator(\n        kind = CalculatorKind.CURRENCY,\n        titleRes = R.string.calc_currency_title,\n        descRes = R.string.calc_currency_desc,\n        accent = Color(0xFF53A984),\n        searchAccent = Color(0xFF12857A),\n        artRes = R.drawable.ic_currency_art,\n        vectorIconRes = R.drawable.ic_calc_currency\n    ),\n    HomeTile.Calculator(\n        kind = CalculatorKind.SIZES,\n        titleRes = R.string.calc_sizes_title,\n        descRes = R.string.calc_sizes_desc,\n        accent = Color(0xFFF29F90),\n        searchAccent = Color(0xFF4F9E3F),\n        artRes = R.drawable.ic_sizes_art,\n        vectorIconRes = R.drawable.ic_calc_sizes\n    )\n)\n\n/**\n * مفتاح القسم: بنعرف بيه القسم من اسمه وبعنوانه، مش من ترتيبه في Dimension.entries.\n */\nprivate fun dimensionKey(dimension: Dimension, label: String): String =\n    (dimension.id.toString() + \" \" + dimension.name + \" \" + label).lowercase()\n\n/** صورة أيقونة القسم، أو 0 لو مش عارفينه (فيرجع للأيقونة القديمة). */\nprivate fun dimensionArtRes(dimension: Dimension, label: String): Int {\n    val key = dimensionKey(dimension, label)\n    return when {\n        key.contains(\"length\") || key.contains(\"طول\") -> R.drawable.ic_length_art\n        key.contains(\"mass\") || key.contains(\"weight\") || key.contains(\"كتل\") ||\n            key.contains(\"وزن\") -> R.drawable.ic_mass_art\n        key.contains(\"area\") || key.contains(\"مساح\") -> R.drawable.ic_area_art\n        key.contains(\"temp\") || key.contains(\"حرار\") -> R.drawable.ic_temp_art\n        key.contains(\"speed\") || key.contains(\"سرع\") -> R.drawable.ic_speed_art\n        else -> 0\n    }\n}\n\n/** لون أيقونة القسم. */\nprivate fun dimensionColor(dimension: Dimension, label: String): Color {\n    val key = dimensionKey(dimension, label)\n    return when {\n        key.contains(\"length\") || key.contains(\"طول\") -> Color(0xFF969696)\n        key.contains(\"mass\") || key.contains(\"weight\") || key.contains(\"كتل\") ||\n            key.contains(\"وزن\") -> Color(0xFF89394E)\n        key.contains(\"area\") || key.contains(\"مساح\") -> Color(0xFF40752C)\n        key.contains(\"temp\") || key.contains(\"حرار\") -> Color(0xFFAB252D)\n        key.contains(\"speed\") || key.contains(\"سرع\") -> Color(0xFF4F4F52)\n        else -> Color(0xFF969696)\n    }\n}\n\n/** وصف القسم، بنفس طريقة المفتاح. */\nprivate fun dimensionDescRes(dimension: Dimension, label: String): Int {\n    val key = dimensionKey(dimension, label)\n    return when {\n        key.contains(\"length\") || key.contains(\"طول\") -> R.string.dim_length_desc\n        key.contains(\"mass\") || key.contains(\"weight\") || key.contains(\"كتل\") ||\n            key.contains(\"وزن\") -> R.string.dim_mass_desc\n        key.contains(\"area\") || key.contains(\"مساح\") -> R.string.dim_area_desc\n        key.contains(\"temp\") || key.contains(\"حرار\") -> R.string.dim_temp_desc\n        key.contains(\"speed\") || key.contains(\"سرع\") -> R.string.dim_speed_desc\n        else -> R.string.dim_length_desc\n    }\n}\n\n/** ١٢ كارت: ٧ حاسبات + ٥ أقسام محوّلات، ٦ صفوف في عمودين. */\n@Composable\nprivate fun rememberHomeTiles(): List<HomeTile> {\n    val context = LocalContext.current\n    val tiles: List<HomeTile> = remember(context) {\n        CalculatorTiles + Dimension.entries.map { dimension ->\n            val label = context.getString(dimension.labelRes())\n            HomeTile.Category(\n                dimension = dimension,\n                titleRes = dimension.labelRes(),\n                descRes = dimensionDescRes(dimension, label),\n                accent = dimensionColor(dimension, label),\n                searchAccent = dimensionAccent(dimension.ordinal),\n                artRes = dimensionArtRes(dimension, label),\n                vectorIconRes = dimension.iconRes()\n            )\n        }\n    }\n    return tiles\n}\n\n@OptIn(ExperimentalMaterial3Api::class)\n@Composable\nfun HomeScreen(\n    onOpenCategory: (Dimension) -> Unit,\n    onOpenUnit: (UnitDef) -> Unit,\n    onOpenLibrary: () -> Unit,\n    onOpenSettings: () -> Unit,\n    onOpenCalculator: (CalculatorKind) -> Unit = {},\n    viewModel: HomeViewModel = hiltViewModel()\n) {\n    val query by viewModel.query.collectAsStateWithLifecycle()\n    val context = LocalContext.current\n    val configuration = LocalConfiguration.current\n    val index = remember(configuration) { SearchIndex.build(context) }\n    val colors = homeColors()\n    val homeTiles = rememberHomeTiles()\n    val appIcon: ImageBitmap? = remember {\n        ResourcesCompat.getDrawable(context.resources, R.mipmap.ic_launcher, context.theme)?.let { drawable ->\n            val w = drawable.intrinsicWidth.takeIf { it > 0 } ?: 108\n            val h = drawable.intrinsicHeight.takeIf { it > 0 } ?: 108\n            val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)\n            val canvas = Canvas(bitmap)\n            drawable.setBounds(0, 0, w, h)\n            drawable.draw(canvas)\n            bitmap.asImageBitmap()\n        }\n    }\n    val isSearching = query.isNotBlank()\n\n    val calculatorResults = remember(query, configuration) {\n        if (query.isBlank()) {\n            CalculatorTiles\n        } else {\n            CalculatorTiles.filter { tile ->\n                SearchNormalizer.matches(query, context.getString(tile.titleRes))\n            }\n        }\n    }\n\n    val categoryResults = remember(query, index) {\n        index.categories.filter { SearchNormalizer.matches(query, it.name) }\n    }\n    val unitResults = remember(query, index) {\n        index.units.filter { SearchNormalizer.matches(query, it.name, it.unit.symbol) }\n    }\n\n    Scaffold(\n        containerColor = colors.background,\n        topBar = {\n            TopAppBar(\n                colors = TopAppBarDefaults.topAppBarColors(\n                    containerColor = colors.background,\n                    titleContentColor = colors.title,\n                    actionIconContentColor = colors.title\n                ),\n                title = {\n                    // أيقونة التطبيق على أقصى اليمين في RTL والاسم جنبها\n                    Row(\n                        verticalAlignment = Alignment.CenterVertically,\n                        horizontalArrangement = Arrangement.spacedBy(10.dp)\n                    ) {\n                        appIcon?.let { bitmap ->\n                            Image(\n                                bitmap = bitmap,\n                                contentDescription = null,\n                                modifier = Modifier\n                                    .size(32.dp)\n                                    .clip(CircleShape)\n                            )\n                        }\n                        Text(stringResource(R.string.app_name))\n                    }\n                },\n                actions = {\n                    // في RTL أول عنصر بيقعد على اليمين، فترتيبهم هنا: القلب جوه والترس على أقصى الشمال\n                    IconButton(onClick = onOpenLibrary) {\n                        Icon(\n                            imageVector = Icons.Filled.Favorite,\n                            contentDescription = stringResource(R.string.home_library),\n                            tint = FavoriteRed\n                        )\n                    }\n                    IconButton(onClick = onOpenSettings) {\n                        Icon(\n                            imageVector = Icons.Filled.Settings,\n                            contentDescription = stringResource(R.string.home_settings)\n                        )\n                    }\n                }\n            )\n        }\n    ) { padding ->\n        Column(\n            modifier = Modifier\n                .padding(padding)\n                .consumeWindowInsets(padding)\n                .imePadding()\n        ) {\n            OutlinedTextField(\n                value = query,\n                onValueChange = viewModel::onQueryChange,\n                singleLine = true,\n                label = { Text(stringResource(R.string.home_search_hint)) },\n                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },\n                trailingIcon = {\n                    if (query.isNotEmpty()) {\n                        IconButton(onClick = { viewModel.onQueryChange(\"\") }) {\n                            Icon(\n                                Icons.Default.Clear,\n                                contentDescription = stringResource(R.string.home_search_clear_cd)\n                            )\n                        }\n                    }\n                },\n                shape = QiyasCardShape,\n                modifier = Modifier\n                    .fillMaxWidth()\n                    .padding(horizontal = 16.dp, vertical = 8.dp)\n                    .heightIn(min = 62.dp)\n            )\n\n            if (isSearching) {\n                LazyColumn(\n                    contentPadding = PaddingValues(16.dp),\n                    verticalArrangement = Arrangement.spacedBy(10.dp)\n                ) {\n                    if (calculatorResults.isEmpty() && categoryResults.isEmpty() && unitResults.isEmpty()) {\n                        item(key = \"no_results\") {\n                            Text(\n                                text = stringResource(R.string.home_no_results),\n                                style = MaterialTheme.typography.bodyLarge,\n                                color = colors.title\n                            )\n                        }\n                    }\n                    items(calculatorResults, key = { \"calc_\" + it.kind.route }) { tile ->\n                        CalculatorItem(tile = tile, onOpenCalculator = onOpenCalculator)\n                    }\n                    items(categoryResults, key = { \"c_\" + it.dimension.id }) { entry ->\n                        CalculatorCard(\n                            title = entry.name,\n                            accent = dimensionAccent(entry.dimension.ordinal),\n                            iconRes = entry.dimension.iconRes(),\n                            onClick = { onOpenCategory(entry.dimension) }\n                        )\n                    }\n                    items(unitResults, key = { \"u_\" + it.unit.id }) { entry ->\n                        UnitResultCard(entry = entry, onClick = { onOpenUnit(entry.unit) })\n                    }\n                }\n            } else {\n                // الشبكة بتاخد ارتفاع الشاشة المتاح بالظبط، فمافيش فراغ تحتها.\n                BoxWithConstraints(\n                    modifier = Modifier\n                        .fillMaxWidth()\n                        .weight(1f)\n                ) {\n                    val available: Dp = maxHeight - 4.dp\n                    val gridHeight: Dp = if (available < MinGridHeight) MinGridHeight else available\n                    LazyColumn(\n                        modifier = Modifier.fillMaxSize(),\n                        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp)\n                    ) {\n                        item(key = \"home_grid\") {\n                            HomeGrid(\n                                tiles = homeTiles,\n                                height = gridHeight,\n                                onOpenCalculator = onOpenCalculator,\n                                onOpenCategory = onOpenCategory\n                            )\n                        }\n                    }\n                }\n            }\n        }\n    }\n}\n\n/**\n * شبكة الشاشة الرئيسية: صفوف بارتفاع متساوي، كل صف كارتين،\n * بتتمدد لآخر الشاشة.\n */\n@Composable\nprivate fun HomeGrid(\n    tiles: List<HomeTile>,\n    height: Dp,\n    onOpenCalculator: (CalculatorKind) -> Unit,\n    onOpenCategory: (Dimension) -> Unit\n) {\n    val rows = remember(tiles) { tiles.chunked(2) }\n    val rowHeight: Dp = (height - (TileGap * (rows.size - 1))) / rows.size.toFloat()\n    // حجم الأيقونة على قد ارتفاع الصف: كبيرة على الشاشات الطويلة،\n    // وبتنزل شوية على القصيرة عشان الكارت ما يتقطعش\n    val iconSize: Dp = when {\n        rowHeight >= 104.dp -> 56.dp\n        rowHeight >= 90.dp -> 50.dp\n        else -> 44.dp\n    }\n    val descLines = if (rowHeight >= 104.dp) 2 else 1\n\n    Column(\n        modifier = Modifier\n            .fillMaxWidth()\n            .height(height),\n        verticalArrangement = Arrangement.spacedBy(TileGap)\n    ) {\n        rows.forEach { rowTiles ->\n            Row(\n                modifier = Modifier\n                    .fillMaxWidth()\n                    .weight(1f),\n                horizontalArrangement = Arrangement.spacedBy(TileGap)\n            ) {\n                rowTiles.forEach { tile ->\n                    HomeTileCard(\n                        tile = tile,\n                        iconSize = iconSize,\n                        descLines = descLines,\n                        onOpenCalculator = onOpenCalculator,\n                        onOpenCategory = onOpenCategory,\n                        modifier = Modifier.weight(1f)\n                    )\n                }\n            }\n        }\n    }\n}\n\n/**\n * كارت في الشبكة: خلفيته تدرّج خفيف من لون الأيقونة، الأيقونة على اليمين،\n * الاسم جنبها، والوصف تحتها.\n */\n@Composable\nprivate fun HomeTileCard(\n    tile: HomeTile,\n    iconSize: Dp,\n    descLines: Int,\n    onOpenCalculator: (CalculatorKind) -> Unit,\n    onOpenCategory: (Dimension) -> Unit,\n    modifier: Modifier = Modifier\n) {\n    val context = LocalContext.current\n    val colors = homeColors()\n    val isReady = tile !is HomeTile.Calculator || tile.kind.isReady\n    // لون مقروء من نفس لون الأيقونة، للاسم الصغير \"قريبًا\" وللأيقونة البديلة\n    val readableAccent = if (colors.isDark) {\n        lerp(tile.accent, Color.White, 0.35f)\n    } else {\n        lerp(tile.accent, Color.Black, 0.45f)\n    }\n\n    Column(\n        modifier = modifier\n            .fillMaxSize()\n            .shadow(colors.cardElevation, TileShape)\n            .clip(TileShape)\n            .background(colors.card)\n            // تدرّج لون الأيقونة من أعلى اليمين لأسفل الشمال\n            .drawBehind {\n                drawRect(\n                    brush = Brush.linearGradient(\n                        0f to tile.accent.copy(alpha = colors.tintAlpha),\n                        1f to Color.Transparent,\n                        start = Offset(size.width, 0f),\n                        end = Offset(0f, size.height)\n                    )\n                )\n            }\n            .border(1.5.dp, tile.accent.copy(alpha = colors.borderAlpha), TileShape)\n            .clickable {\n                when (tile) {\n                    is HomeTile.Calculator -> {\n                        if (tile.kind.isReady) {\n                            onOpenCalculator(tile.kind)\n                        } else {\n                            Toast.makeText(context, R.string.calc_soon, Toast.LENGTH_SHORT).show()\n                        }\n                    }\n                    is HomeTile.Category -> onOpenCategory(tile.dimension)\n                }\n            }\n            .padding(horizontal = 8.dp, vertical = 6.dp),\n        verticalArrangement = Arrangement.Center\n    ) {\n        Row(\n            modifier = Modifier.fillMaxWidth(),\n            verticalAlignment = Alignment.CenterVertically,\n            horizontalArrangement = Arrangement.spacedBy(6.dp)\n        ) {\n            if (tile.artRes != 0) {\n                // الصور بتيجي على خلفية بيضا، فبنقصّها بحواف متدورة\n                // عشان الخلفية ما تبانش على الكارت الملوّن\n                Image(\n                    painter = painterResource(tile.artRes),\n                    contentDescription = null,\n                    contentScale = ContentScale.Fit,\n                    modifier = Modifier\n                        .size(iconSize)\n                        .clip(RoundedCornerShape(iconSize * 0.26f))\n                )\n            } else {\n                TileVectorIcon(res = tile.vectorIconRes, size = iconSize, accent = tile.searchAccent)\n            }\n            Text(\n                text = stringResource(tile.titleRes),\n                style = MaterialTheme.typography.titleSmall,\n                fontWeight = FontWeight.Bold,\n                color = colors.title,\n                maxLines = 1,\n                overflow = TextOverflow.Ellipsis,\n                modifier = Modifier.weight(1f)\n            )\n        }\n        Spacer(Modifier.height(4.dp))\n        Row(verticalAlignment = Alignment.Bottom) {\n            Text(\n                text = stringResource(tile.descRes),\n                style = MaterialTheme.typography.bodySmall,\n                color = colors.description,\n                maxLines = descLines,\n                overflow = TextOverflow.Ellipsis,\n                modifier = Modifier.weight(1f)\n            )\n            if (!isReady) {\n                Text(\n                    text = stringResource(R.string.calc_soon),\n                    style = MaterialTheme.typography.labelSmall,\n                    fontWeight = FontWeight.SemiBold,\n                    color = readableAccent,\n                    modifier = Modifier.padding(start = 6.dp)\n                )\n            }\n        }\n    }\n}\n\n/** أيقونة قديمة (vector) جوه مربع بلون الكارت، لحد ما صورة الأيقونة توصل. */\n@Composable\nprivate fun TileVectorIcon(res: Int, size: Dp, accent: Color) {\n    Box(\n        modifier = Modifier\n            .size(size)\n            .clip(RoundedCornerShape(size / 3f))\n            .background(accent),\n        contentAlignment = Alignment.Center\n    ) {\n        Icon(\n            painter = painterResource(res),\n            contentDescription = null,\n            tint = Color.White,\n            modifier = Modifier.size(size / 2f)\n        )\n    }\n}\n\n/** كارت حاسبة في نتايج البحث: الشاشات الجاهزة بتفتح، والباقي بيقول \"قريبًا\". */\n@Composable\nprivate fun CalculatorItem(\n    tile: HomeTile.Calculator,\n    onOpenCalculator: (CalculatorKind) -> Unit\n) {\n    val context = LocalContext.current\n    val isReady = tile.kind.isReady\n    CalculatorCard(\n        title = stringResource(tile.titleRes),\n        accent = tile.searchAccent,\n        iconRes = tile.vectorIconRes,\n        soonLabel = if (isReady) null else stringResource(R.string.calc_soon),\n        onClick = {\n            if (isReady) {\n                onOpenCalculator(tile.kind)\n            } else {\n                Toast.makeText(context, R.string.calc_soon, Toast.LENGTH_SHORT).show()\n            }\n        }\n    )\n}\n\n@Composable\nprivate fun UnitResultCard(entry: SearchIndex.UnitEntry, onClick: () -> Unit) {\n    QiyasCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {\n        Column(\n            modifier = Modifier\n                .fillMaxWidth()\n                .heightIn(min = 64.dp)\n                .padding(16.dp),\n            verticalArrangement = Arrangement.spacedBy(4.dp)\n        ) {\n            Text(text = entry.name, style = MaterialTheme.typography.titleMedium)\n            Text(text = entry.categoryName, style = MaterialTheme.typography.bodyMedium)\n            entry.unit.symbol?.let { symbol ->\n                LtrContent {\n                    Text(text = symbol, style = MaterialTheme.typography.bodyMedium)\n                }\n            }\n        }\n    }\n}");
+wire("copy2","<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--\n  الـ١٢ string الناقصة اللي HomeScreen.kt بيستخدمها.\n  تتنسخ جوه <resources> في app/src/main/res/values/strings.xml\n  (لو الملف فيه <resources> أصلاً، انسخ السطور بس من غير السطر الأول والأخير).\n-->\n<resources>\n\n    <!-- وصف كل حاسبة، بيظهر تحت الاسم جوه الكارت -->\n    <string name=\"calc_age_desc\">عمرك بالسنين والشهور<\/string>\n    <string name=\"calc_percent_desc\">نسبة أو خصم أو ضريبة<\/string>\n    <string name=\"calc_bmi_desc\">وزنك مناسب لطولك؟<\/string>\n    <string name=\"calc_date_diff_desc\">كام يوم بين تاريخين<\/string>\n    <string name=\"calc_gold_desc\">سعر الذهب بعياراته<\/string>\n    <string name=\"calc_currency_desc\">حوّل بين العملات<\/string>\n    <string name=\"calc_sizes_desc\">سم، بوصة، قدم، مقاس<\/string>\n\n    <!-- وصف أقسام محوّلات الوحدات الخمسة -->\n    <string name=\"dim_length_desc\">متر، سم، قدم، بوصة<\/string>\n    <string name=\"dim_mass_desc\">كيلو، جرام، رطل<\/string>\n    <string name=\"dim_area_desc\">متر مربع، فدان، قيراط<\/string>\n    <string name=\"dim_temp_desc\">مئوي، فهرنهايت، كلفن<\/string>\n    <string name=\"dim_speed_desc\">كم/س، ميل/س، متر/ث<\/string>\n\n<\/resources>");
+wire("copy3","# شاشة قياس الرئيسية — النسخة النهائية (٨ ديسمبر ٢٠٢٦)\n\n## الملفات\n- **HomeScreen.kt** — يستبدل `app/src/main/java/com/ahmed/qiyas/ui/home/HomeScreen.kt` بالكامل.\n- **strings_full.xml** — الـ١٢ وصف المطلوبين، تتنسخ جوه `<resources>` في\n  `app/src/main/res/values/strings.xml`.\n- **qiyas-icons-256.zip** — الـ١٢ أيقونة ٢٥٦×٢٥٦ جاهزة لفك الضغط في\n  `app/src/main/res/drawable-nodpi/`.\n\nمفيش ملف ألوان منفصل: كل ألوان الشاشة جوه `HomeScreen.kt` نفسه (قايمة الألوان\nفي أول الملف + `HomeColors` للنهاري والليلي).\n\n## ألوان الأيقونات (١٢ لون)\n| الكارت | اللون |\n|---|---|\n| العمر | `#DF803C` |\n| النسبة | `#81B9F1` |\n| كتلة الجسم | `#EF9EA0` |\n| فرق التاريخ | `#BA97E3` |\n| الذهب | `#E6BC50` |\n| العملة | `#53A984` |\n| المقاسات | `#F29F90` |\n| الطول | `#969696` |\n| الكتلة | `#89394E` |\n| المساحة | `#40752C` |\n| الحرارة | `#AB252D` |\n| السرعة | `#4F4F52` |\n\n## أسماء الصور\n`ic_age_art` · `ic_percent_art` · `ic_bmi_art` · `ic_date_diff_art` ·\n`ic_gold_art` · `ic_currency_art` · `ic_sizes_art` · `ic_length_art` ·\n`ic_mass_art` · `ic_area_art` · `ic_temp_art` · `ic_speed_art`\n(كلها `.png`)\n\n## الشكل\n- ١٢ كارت في شبكة عمودين × ٦ صفوف، بارتفاع متساوي، والشبكة بتاخد ارتفاع\n  الشاشة المتاح بالظبط فمافيش فراغ تحت.\n- الكارت بياخد لون أيقونته: تدرّج ١٣٪ من أعلى اليمين لحد شفاف عند أسفل الشمال\n  فوق خلفية بيضا، وإطار ١.٥dp بشفافية ٢٢٪.\n- الوضع الليلي: نفس اللون بشفافية ٨٪ للتدرّج و٢٨٪ للإطار فوق كارت `#17302E`\n  على خلفية `#0B1A1A`، والاسم أبيض.\n- جوه الكارت: الأيقونة على اليمين، الاسم جنبها، وسطر وصف صغير تحتهم.\n- الأيقونة ٥٦dp على الشاشات الطويلة، ٥٠dp على العادية (٣٦٠×٨٠٠)، ٤٤dp على\n  القصيرة — مفيش كارت بيتقطع.\n- الأيقونات بتيجي بخلفية بيضا، فالكود بيقصّها بحواف متدورة ٢٦٪ عشان الخلفية\n  ما تبانش على الكارت الملوّن.\n- نتايج البحث لسه بالشكل القديم وبلونه الغامق (الكارت القديم بيكتب الاسم بنفس\n  اللون، فالألوان الفاتحة مش هتتقرا).\n\n## ملاحظات تركيب\n- الـ١٢ صورة لازم تكون في `drawable-nodpi` قبل اللصق، وإلا ١٢ خطأ\n  `Unresolved reference`.\n- لو أي اسم من الـ١٢ string موجود بالفعل في `strings.xml`، امسح السطر القديم\n  قبل اللصق عشان ما يطلعش Duplicate resources.\n- استخدم نسخة ٢٥٦ بكسل مش ١٠٢٤: الـ١٠٢٤ بتاخد ٤ ميجا في الذاكرة للصورة الواحدة.");
+</script>
+</body></html>
