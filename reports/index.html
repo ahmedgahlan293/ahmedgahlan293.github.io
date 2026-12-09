@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>التقارير — تطبيقاتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#0a1020;color:#f2f6ff;font-family:Cairo,Tajawal,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;line-height:1.95}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+header{padding:8px 2px 22px}
+h1{margin:0 0 6px;font-size:30px;line-height:1.4;font-weight:800}
+h1 b{color:#22d3ee}
+.sub{margin:0;color:#aebbd6;font-size:16px}
+.card{background:#111a30;border:1px solid #22345a;border-radius:20px;padding:20px 18px 14px;margin:0 0 22px}
+.card h2{margin:0 0 4px;font-size:24px;line-height:1.5;font-weight:800;color:#fff}
+.when{display:inline-block;margin:0 0 14px;padding:3px 12px;border-radius:999px;background:#0b2a38;color:#7fe7ff;font-size:15px;font-weight:600}
+.card h3{margin:20px 0 6px;font-size:19px;font-weight:800;color:#ffd479}
+.card p{margin:0 0 14px}
+.card ul{list-style:none;margin:0 0 14px;padding:0}
+.card li{position:relative;padding:8px 22px 8px 0;border-top:1px solid #1b2a4a}
+.card li:first-child{border-top:0}
+.card li::before{content:"";position:absolute;right:2px;top:20px;width:8px;height:8px;border-radius:50%;background:#22d3ee}
+.card li a{color:#7fe7ff;word-break:break-all;font-size:16px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.card strong{color:#fff;font-weight:800}
+.card .lbl{color:#7fe7ff;font-weight:800}
+.card .num{color:#ffd479;font-weight:800}
+.status{padding:20px;color:#aebbd6}
+footer{color:#7b8dab;font-size:14px;text-align:center;margin-top:30px}
+@media (min-width:700px){body{font-size:19px}.card{padding:24px 26px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1><b>التقارير</b> — تطبيقاتي</h1>
+<p class="sub">كل تقرير في كارت لوحده، والأحدث فوق.</p>
+</header>
+<main id="list"><div class="status">بحمّل التقارير…</div></main>
+<footer>الصفحة بتقرا التقارير من الملف reports.json</footer>
+</div>
+<script>
+(function(){
+var APPS=['جوجل بلاي','تيك توك','فيسبوك','انستجرام','ثريدز','بينترست','يوتيوب','بلوجر','خلفياتي','غرس','قياس','wallhub','AdMob','AdSense'];
+var RE=new RegExp('('+APPS.join('|')+')|([0-9\u0660-\u0669]+(?:[:.,\u066B][0-9\u0660-\u0669]+)*(?:\\s?[\u066A%+])?)','g');
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function emph(s){return esc(s).replace(RE,function(m,a,n){return a?'<strong>'+a+'</strong>':'<span class="num">'+m+'</span>'})}
+function when(iso){
+  var d=new Date(iso);
+  var day=new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+  var t=new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',hour12:true}).format(d);
+  return day+' — '+t;
+}
+function item(it){
+  if(it.url){var u=esc(it.url);return '<li><a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a></li>'}
+  return '<li>'+(it.label?'<span class="lbl">'+esc(it.label)+':</span> ':'')+emph(it.text)+'</li>';
+}
+function block(b){
+  if(b.t==='h')return '<h3>'+esc(b.text)+'</h3>';
+  if(b.t==='ul')return '<ul>'+b.items.map(item).join('')+'</ul>';
+  return '<p>'+emph(b.text)+'</p>';
+}
+function card(r){
+  return '<article class="card" id="'+esc(r.id)+'"><h2>'+esc(r.title)+'</h2><div class="when">'+when(r.time)+'</div>'+r.blocks.map(block).join('')+'</article>';
+}
+var box=document.getElementById('list');
+fetch('reports.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var rs=(d.reports||[]).slice().sort(function(a,b){return new Date(b.time)-new Date(a.time)});
+  box.innerHTML=rs.length?rs.map(card).join(''):'<div class="status">مفيش تقارير لسه.</div>';
+}).catch(function(){box.innerHTML='<div class="status">مقدرتش أحمّل التقارير. جرّب تعمل تحديث للصفحة.</div>'});
+})();
+</script>
+</body>
+</html>
