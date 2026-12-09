@@ -273,7 +273,7 @@ End your reply with: the files you changed, anything you could not do, and any v
 قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
 الملفات المسموح تعديلها: lib/widgets/app_bottom_nav.dart (جديد) · pubspec.yaml (إضافة مجلد الأيقونات) · الملف الوحيد الذي يبني الشريط السفلي حاليًا (تغيير استدعاء الشريط فقط، دون أي تغيير آخر فيه).
 الخطوات:
-1. الأيقونات موجودة في assets/icons/nav/ بالأسماء: misbaha.png · qibla.png · home.png · times.png · quran.png (مربّعة، زوايا شفافة). إن كانت أي أيقونة ناقصة، توقّف وأخبرني.
+1. الأيقونات موجودة في assets/nav/ بالأسماء: misbaha.png · qibla.png · home.png · times.png · quran.png (مربّعة، زوايا شفافة). إن كانت أي أيقونة ناقصة، توقّف وأخبرني.
 2. ابنِ AppBottomNav: شريط زجاجي بنفس قيم الزجاج أدناه وبنصف قطر 30، أيقونات بمقاس 28dp، نصوص 10sp بوزن 600، والعنصر النشط يتوهّج بلونه المميز.
 3. الترتيب من اليمين إلى اليسار: المسبحة · القبلة · الرئيسية · المواقيت · التحفيظ. العنصر الأوسط (الرئيسية) يستخدم home.png (أيقونة المسجد التي رسمها) ويكون نشطًا على الشاشة الرئيسية.
 4. كل عنصر من الخمسة يفتح نفس الشاشة التي كان يفتحها قبل التعديل، بنفس المسار تمامًا.
@@ -316,7 +316,7 @@ Goal: replace the bottom navigation bar with the new glass bar using the user's 
 Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
 Files you may change: lib/widgets/app_bottom_nav.dart (new) · pubspec.yaml (add the icon folder) · the single file that currently builds the bottom bar (swap the bar instantiation only, nothing else in that file).
 Steps:
-1. The icons are in assets/icons/nav/ named: misbaha.png · qibla.png · home.png · times.png · quran.png (square, transparent corners). If any icon is missing, stop and tell me.
+1. The icons are in assets/nav/ named: misbaha.png · qibla.png · home.png · times.png · quran.png (square, transparent corners). If any icon is missing, stop and tell me.
 2. Build AppBottomNav: a glass bar with the same glass values below and radius 30, icons at 28dp, labels 10sp weight 600, and the active item glowing in its accent colour.
 3. Order from right to left: المسبحة · القبلة · الرئيسية · المواقيت · التحفيظ. The middle item (الرئيسية) uses home.png (his mosque icon) and is active on the home screen.
 4. Each of the five items must open exactly the screen it opened before the change, through the same route.
