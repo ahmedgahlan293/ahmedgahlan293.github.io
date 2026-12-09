@@ -75,57 +75,80 @@ footer{margin:40px 0 0;text-align:center;font-size:12.5px;color:var(--ink2)}
     <li>شغّل التطبيق وتأكد أنه يفتح، ثم انتقل للمرحلة التالية. لا تلصق مرحلتين مع بعض.</li>
     <li>لو توقّف في النص: اكتب له «أكمل من حيث توقّفت في المرحلة X، ولا تعمل أي شيء خارج قائمة ملفاتها».</li>
     <li>المرحلة 0 تعمل فرعًا جديدًا redesign/glass، فلو حصل خلل ترجع للفرع القديم بضغطة.</li>
+    <li>استخدم D:\flutter\bin\flutter.bat في كل أوامر Flutter: اللي على PATH نسخة 3.13.7 ومش بتعرف تحل sdk ^3.14.0، والصح Flutter 3.50.0 / Dart 3.14.0.</li>
   </ol>
 </div>
 
 <div class="glass warn">
-  <h3>الخط الأحمر</h3>
-  <p>شاشات التحفيظ الموجودة (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تخطيط ولا ترتيب ولا نصوص. كل مرحلة تكرّر هذا الشرط على الأداة، والمرحلة 11 تراجعها مقابل لقطات خط الأساس.</p>
+  <h3>ثلاث قواعد قبل ما تبدأ</h3>
+  <ul style="margin:6px 0;padding-inline-start:20px;font-size:14.5px;color:#E6DFF5;line-height:1.85">
+    <li>ممنوع إضافة شريط تنقّل سفلي في أي مرحلة. الأيقونات الخمسة في assets/nav/ تبقى غير مربوطة.</li>
+    <li>لا تُنشئ أي شاشة جديدة غير شاشة الإعدادات في المرحلة 8، ولا تفترض وجود أذكار أو مسبحة أو مواقيت أو قبلة.</li>
+    <li>أي شاشة غير موجودة في جرد المرحلة 0: لا تنشئها، اقفز للمرحلة التالية واذكر ذلك في التقرير.</li>
+  </ul>
+  <p style="margin:16px 0 4px;font-size:13px;color:#FF8FA3;font-weight:700" dir="ltr">Three rules before you start</p>
+  <ul dir="ltr" style="margin:6px 0;padding-inline-start:20px;font-size:14.5px;color:#E6DFF5;line-height:1.85;text-align:left">
+    <li>Never add a bottom navigation bar in any stage. The five icons in assets/nav/ stay unwired.</li>
+    <li>Create no new screen other than the settings screen in stage 8, and assume no adhkar, misbaha, prayer-times or qibla screen exists.</li>
+    <li>Any screen that is not in the stage 0 inventory: do not create it, skip to the next stage and say so in the report.</li>
+  </ul>
 </div>
 
-<nav class="toc"><a href="#s0"><b>0</b><span>خط الأساس وتجميد شاشات التحفيظ</span></a><a href="#s1"><b>1</b><span>أساس الثيم: الألوان والخط والزجاج ومفتاح الأرقام</span></a><a href="#s2"><b>2</b><span>شريط التنقّل السفلي بأيقونات المستخدم</span></a><a href="#s3"><b>3</b><span>الشاشة الرئيسية (١): الهيكل وورد اليوم</span></a><a href="#s4"><b>4</b><span>الشاشة الرئيسية (٢): بقية البطاقات</span></a><a href="#s5"><b>5</b><span>شاشة الإعدادات ومفتاح الأرقام والمظهر</span></a><a href="#s6"><b>6</b><span>شاشة الأذكار</span></a><a href="#s7"><b>7</b><span>شاشة المسبحة</span></a><a href="#s8"><b>8</b><span>شاشة المواقيت</span></a><a href="#s9"><b>9</b><span>شاشة القبلة</span></a><a href="#s10"><b>10</b><span>شاشة الأحاديث</span></a><a href="#s11"><b>11</b><span>المراجعة النهائية والتحقّق من عدم تغيّر شاشات التحفيظ</span></a></nav>
-
+<nav class="toc"><a href="#s0"><b>0</b><span>خط الأساس وجرد الشاشات</span></a><a href="#s1"><b>1</b><span>أساس الثيم: الألوان والخط والزجاج ومفتاح الأرقام</span></a><a href="#s2"><b>2</b><span>شاشة اختيار المسار بالزجاج (PathSelectionScreen في main.dart)</span></a><a href="#s3"><b>3</b><span>شاشة التسجيل بالزجاج (RegistrationScreen)</span></a><a href="#s4"><b>4</b><span>شاشة إعداد جلسة الحفظ بالزجاج (SessionSetupScreen)</span></a><a href="#s5"><b>5</b><span>شاشة الحفظ والتلقين بالزجاج (MemorizationScreen)</span></a><a href="#s6"><b>6</b><span>شاشة التسميع الصوتي بالزجاج (RecitationScreen)</span></a><a href="#s7"><b>7</b><span>شاشة تقدّم الطفل / حديقة غرس بالزجاج (ProgressScreen)</span></a><a href="#s8"><b>8</b><span>شاشة الإعدادات الصغيرة (جديدة)</span></a><a href="#s9"><b>9</b><span>حالات التحميل والفراغ والخطأ بالزجاج</span></a><a href="#s10"><b>10</b><span>اللمسات النهائية: التدرّجات والأيقونات والاتساق بين الثيمين</span></a><a href="#s11"><b>11</b><span>المراجعة النهائية مقابل لقطات خط الأساس</span></a></nav>
 <section class="stage" id="s0">
-  <div class="stitle"><span class="num">0</span><div><h2>خط الأساس وتجميد شاشات التحفيظ</h2><p class="en-t">Baseline and freezing the memorization screens</p></div></div>
+  <div class="stitle"><span class="num">0</span><div><h2>خط الأساس وجرد الشاشات</h2><p class="en-t">Baseline and the screen inventory</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a0">نسخ</button></div>
     <pre id="a0" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 0 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 0: خط الأساس وتجميد شاشات التحفيظ
+المرحلة 0: خط الأساس وجرد الشاشات
 
-الهدف: إنشاء نسخة آمنة من المشروع وتسجيل حالته الحالية قبل أي تغيير، بدون تعديل أي كود.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: لا يوجد أي ملف Dart. يُسمح فقط بإنشاء ملف واحد جديد: docs/redesign/BASELINE.md (وما يلزمه git من ملفات).
+الهدف: نسخة آمنة من المشروع، وجرد مكتوب لكل شاشة موجودة فعلًا، ولقطات شاشة لكل شاشة قبل أي تغيير. لا تعديل على أي كود في هذه المرحلة.
+الملفات المسموح تعديلها: docs/redesign/BASELINE.md (جديد) · docs/redesign/baseline/ (لقطات الشاشات) · ملفات git فقط.
+الملفات الممنوع لمسها: أي ملف .dart · pubspec.yaml · أي ملف داخل assets/ · أي شاشة أو كلاس أو مفتاح تخزين.
 الخطوات:
-1. أنشئ فرعًا جديدًا باسم redesign/glass واعمل commit للحالة الحالية كما هي.
-2. شغّل flutter analyze و flutter test وسجّل نتيجتهما في BASELINE.md.
-3. اكتب في BASELINE.md جدولًا بكل شاشة في المشروع: مسار ملفها، وما تعرضه في سطر واحد. ضع كلمة «مجمّدة» أمام شاشات التحفيظ (تقدّم الطفل / الولي، القصص، الحلقات) لأنها مجمّدة: الألوان فقط.
-4. سجّل في BASELINE.md: الملف الذي يبني شريط التنقّل السفلي الحالي، وكيف يُوجَّه كل عنصر إلى شاشته، والملف/الكلاس الذي يُخزَّن فيه إعداد المستخدم.
-5. اكتب في BASELINE.md جدول الألوان والقياسات المعتمد (مرفق أدناه) ليكون المرجع الوحيد في المراحل التالية.
-6. لا تغيّر شكل التطبيق ولا سلوكه إطلاقًا.
+1. ملاحظة عملية مهمة: استخدم D:\flutter\bin\flutter.bat في كل أوامر Flutter. النسخة اللي على PATH هي Flutter 3.13.7، ومش هتعرف تحل sdk ^3.14.0. النسخة الصح Flutter 3.50.0 / Dart 3.14.0.
+2. أنشئ فرعًا جديدًا باسم redesign/glass واعمل commit للحالة الحالية كما هي.
+3. شغّل D:\flutter\bin\flutter.bat analyze و D:\flutter\bin\flutter.bat test، وسجّل نتيجة كل واحد في BASELINE.md.
+4. خد لقطة شاشة لكل شاشة من الستة دول، واحفظها في docs/redesign/baseline/:
+   - PathSelectionScreen — main.dart — الشاشة الرئيسية، اختيار المسار
+   - RegistrationScreen — registration_screen.dart
+   - SessionSetupScreen — session_setup_screen.dart
+   - MemorizationScreen — memorization_screen.dart
+   - RecitationScreen — recitation_screen.dart
+   - ProgressScreen — progress_screen.dart — تقدّم الطفل / حديقة غرس (مجمّدة)
+5. اكتب لكل شاشة في الجدول: مسار ملفها، وعناصرها بالترتيب، والوجهة اللي بيروحها كل عنصر.
+6. سجّل في BASELINE.md إن مفيش شريط تنقّل سفلي في المشروع خالص، وإن الأيقونات الخمسة في assets/nav/ وترس الإعدادات في assets/icons/settings_gear.png موجودين كأصول غير مربوطة بأي شاشة.
+7. سجّل مكان تخزين الإعدادات (SharedPreferences) وأسماء المفاتيح الموجودة حاليًا.
+8. انسخ جدول الألوان والقياسات اللي تحت في BASELINE.md، عشان يكون المرجع الوحيد في المراحل اللي بعده.
+9. لا تغيّر شكل التطبيق ولا سلوكه إطلاقًا.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- git status بيظهر ملفات docs/ بس، ومفيش ولا ملف .dart اتغيّر.
+- التطبيق بيفتح وبيرسم كل شاشة زي ما كانت.
+- BASELINE.md فيه جدول الشاشات الست، وعناصر كل شاشة بالترتيب، ولقطات baseline/ محفوظة.
+- مكتوب فيه صريح: مفيش شريط تنقّل سفلي، ومفيش شاشات أذكار أو مسبحة أو مواقيت أو قبلة.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- git status يُظهر ملفات docs/ فقط، ولا ملف .dart واحد.
-- التطبيق يفتح ويعمل كما كان تمامًا.
-- BASELINE.md يحتوي جدول الشاشات مع كلمة «مجمّدة» وجدول الألوان.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -135,45 +158,59 @@ footer{margin:40px 0 0;text-align:center;font-size:12.5px;color:var(--ink2)}
 This is stage 0 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 0: Baseline and freezing the memorization screens
+Stage 0: Baseline and the screen inventory
 
-Goal: create a safe copy of the project and record its current state before any change, without editing any code.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: no Dart file at all. You may only create one new file: docs/redesign/BASELINE.md (plus whatever git itself needs).
+Goal: a safe copy of the project, a written inventory of every screen that really exists, and screenshots of every screen before any change. No code change in this stage.
+Files you may change: docs/redesign/BASELINE.md (new) · docs/redesign/baseline/ (screen screenshots) · git files only.
+Files you must not touch: any .dart file · pubspec.yaml · any file under assets/ · any screen, class or storage key.
 Steps:
-1. Create a new branch named redesign/glass and commit the current state exactly as it is.
-2. Run flutter analyze and flutter test and record both results in BASELINE.md.
-3. In BASELINE.md write a table of every screen in the project: its file path and one line on what it shows. Put the word FROZEN next to the memorization screens (child / guardian progress, stories, halaqat) because they are frozen: colours only.
-4. Record in BASELINE.md: the file that builds the current bottom navigation bar, how each item routes to its screen, and the file/class where user settings are stored.
-5. Write the approved colour and measurement table (below) into BASELINE.md as the single source of truth for later stages.
-6. Do not change the app's appearance or behaviour at all.
+1. Important practical note: use D:\flutter\bin\flutter.bat for every Flutter command. The flutter on PATH is 3.13.7 and cannot resolve sdk ^3.14.0. The right one is Flutter 3.50.0 / Dart 3.14.0.
+2. Create a new branch called redesign/glass and commit the current state as it is.
+3. Run D:\flutter\bin\flutter.bat analyze and D:\flutter\bin\flutter.bat test, and record both results in BASELINE.md.
+4. Take a screenshot of each of these six screens and save them in docs/redesign/baseline/:
+   - PathSelectionScreen — main.dart — the main screen, path selection
+   - RegistrationScreen — registration_screen.dart
+   - SessionSetupScreen — session_setup_screen.dart
+   - MemorizationScreen — memorization_screen.dart
+   - RecitationScreen — recitation_screen.dart
+   - ProgressScreen — progress_screen.dart — child progress / حديقة غرس (frozen)
+5. For each screen, write in the table: its file path, its elements in order, and the destination each element opens.
+6. Record in BASELINE.md that there is no bottom navigation bar anywhere in the project, and that the five icons in assets/nav/ and the settings gear at assets/icons/settings_gear.png exist as assets not wired to any screen.
+7. Record where settings are stored (SharedPreferences) and the names of the keys that exist today.
+8. Copy the colour and measurement table below into BASELINE.md so it is the single reference in the stages after this one.
+9. Do not change the app's look or behaviour at all.
+Acceptance criteria (do not end the stage until these hold):
+- git status shows only docs/ files, and not one .dart file changed.
+- The app opens and every screen renders as it did.
+- BASELINE.md holds the six-screen table, each screen's elements in order, and the saved baseline/ screenshots.
+- It states plainly: there is no bottom navigation bar, and there are no adhkar, misbaha, prayer-times or qibla screens.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- git status shows only docs/ files, not a single .dart file.
-- The app opens and behaves exactly as before.
-- BASELINE.md contains the screen table with FROZEN marks and the colour table.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s1">
-  <div class="stitle"><span class="num">1</span><div><h2>أساس الثيم: الألوان والخط والزجاج ومفتاح الأرقام</h2><p class="en-t">Theme foundation: colours, font, glass, numerals plumbing</p></div></div>
+  <div class="stitle"><span class="num">1</span><div><h2>أساس الثيم: الألوان والخط والزجاج ومفتاح الأرقام</h2><p class="en-t">Theme foundation: colours, font, glass and numerals switch</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a1">نسخ</button></div>
     <pre id="a1" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
@@ -185,34 +222,39 @@ End your reply with: the files you changed, anything you could not do, and any v
 الهدف: إضافة أساس التصميم الجديد كملفات مستقلة، بدون أن يتغيّر شكل أي شاشة في هذه المرحلة.
 قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
 الملفات المسموح تعديلها: lib/theme/app_colors.dart (جديد) · lib/theme/app_theme.dart (جديد) · lib/theme/glass.dart (جديد) · lib/theme/numerals.dart (جديد) · pubspec.yaml (الخط والأصول فقط) · lib/main.dart (تهيئة الخط ومفتاح الأرقام فقط، دون تغيير الثيم الحالي أو أي شاشة).
+الملفات الممنوع لمسها: أي شاشة قائمة · أي منطق أو تخزين أو تنقّل · أي ملف خارج القائمة اللي فوق.
 الخطوات:
 1. أضف خط Cairo: نزّل أوزان 400 و600 و700 من Google Fonts (رخصة OFL) وضعها في assets/fonts/، وسجّل العائلة باسم Cairo في pubspec.yaml.
-2. app_colors.dart: كلاس GharsColors يحتوي مجموعتَي ألوان (داكنة وفاتحة) لكل ما في جدول الألوان أدناه.
-3. app_theme.dart: دالتان GharsTheme.dark() و GharsTheme.light() تُرجعان ThemeData كاملًا: الخط Cairo لكل أنماط النص، شكل الكروت بنصف قطر 26، واتجاه RTL. مهم: لا تُسنِد هذه الثيمات إلى التطبيق بعد، فقط اعرضها.
-4. glass.dart: ويدجت GlassCard (BackdropFilter بضبابية 26 وتشبّع 165%، تدرّج أبيض من .145 إلى .045 إلى .075، وحدّ أبيض .17، ونصف قطر 26) تقبل padding وchild وonTap ولونًا مميزًا، ونسخة GlassCard.strong للبطاقات المتداخلة (زجاج داخل زجاج).
-5. numerals.dart: enum NumeralStyle يحتوي arabicIndic و western، ودالة formatNumber() تُرجع الأرقام عربية-هندية أو غربية حسب الاختيار، مع عزل اتجاه صحيح حتى لا ينقلب الرقم داخل نص عربي، وتُحفظ في كلاس الإعدادات الموجود بمفتاح جديد اسمه numerals_style. القيمة الافتراضية = ما يعرضه التطبيق اليوم بالضبط. لا واجهة لهذا المفتاح بعد.
+2. app_colors.dart: كلاس GharsColors فيه مجموعتان (داكنة وفاتحة) لكل ما في جدول الألوان تحت، بما فيه حبر النص في الداكن #F6F1FF، ولون الرئيسية #2CE0A5 ولون التحفيظ #FF6E8A (وفي الفاتح #0E8F66 و#D63A5E).
+3. app_theme.dart: دالتان GharsTheme.dark() و GharsTheme.light() ترجّعان ThemeData كاملًا: الخط Cairo لكل أنماط النص، شكل الكروت بنصف قطر 26، والاتجاه RTL. مهم: لا تُسنِد هذه الثيمات إلى التطبيق في هذه المرحلة، اعرضها فقط.
+4. glass.dart: ويدجت GlassCard (BackdropFilter بضبابية 26 وتشبّع 165%، تدرّج أبيض من .145 إلى .045 إلى .075، وحدّ أبيض .17، ونصف قطر 26) يقبل padding وchild وonTap ولونًا مميزًا، ونسخة GlassCard.strong للبطاقات المتداخلة.
+5. numerals.dart: enum NumeralStyle فيه arabicIndic و western، ودالة formatNumber() ترجّع الأرقام عربية-هندية أو غربية حسب الاختيار، مع عزل اتجاه صحيح حتى لا ينقلب الرقم داخل نص عربي، وتُحفظ في SharedPreferences بمفتاح جديد اسمه numerals_style. القيمة الافتراضية لازم تكون هي بالظبط اللي التطبيق بيعرضه اليوم، عشان المرحلة دي متغيّرش شكل أي شاشة.
 6. main.dart: تهيئة الخط والأرقام فقط. لا تغيّر الثيم الحالي، ولا شكل أي شاشة.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- التطبيق يبدو كما كان تمامًا قبل هذه المرحلة (قارن لقطة شاشة قبل وبعد).
+- الملفات الأربعة الجديدة موجودة وتُترجم بلا أخطاء.
+- الأرقام الافتراضية هي بالظبط اللي التطبيق بيعرضه اليوم.
+- flutter analyze نظيف، ولا شاشة قائمة تغيّرت.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- التطبيق يبدو كما كان تمامًا قبل هذه المرحلة (قارن لقطة شاشة قبل وبعد).
-- الملفات الأربعة الجديدة موجودة وتُترجم بلا أخطاء.
-- flutter analyze نظيف، ولا شاشة قائمة تغيّرت.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -222,85 +264,94 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 1 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 1: Theme foundation: colours, font, glass, numerals plumbing
+Stage 1: Theme foundation: colours, font, glass and numerals switch
 
-Goal: add the foundation of the new design as standalone files, with no visible change to any screen in this stage.
+Goal: add the new design foundation as standalone files, without changing how any screen looks in this stage.
 Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
 Files you may change: lib/theme/app_colors.dart (new) · lib/theme/app_theme.dart (new) · lib/theme/glass.dart (new) · lib/theme/numerals.dart (new) · pubspec.yaml (font and assets only) · lib/main.dart (font and numerals initialisation only, without changing the current theme or any screen).
+Files you must not touch: any existing screen · any logic, storage or navigation · any file outside the list above.
 Steps:
 1. Add the Cairo font: download weights 400, 600 and 700 from Google Fonts (OFL licence), put them in assets/fonts/, and declare the family as Cairo in pubspec.yaml.
-2. app_colors.dart: a GharsColors class with a dark and a light set for everything in the colour table below.
-3. app_theme.dart: two factories, GharsTheme.dark() and GharsTheme.light(), returning a complete ThemeData: Cairo for every text style, card shape radius 26, RTL direction. Important: do not assign these themes to the app yet, only expose them.
-4. glass.dart: a GlassCard widget (BackdropFilter with blur 26 and saturation 165%, white gradient .145 -&gt; .045 -&gt; .075, white border .17, radius 26) that accepts padding, child, onTap and an accent colour, plus a GlassCard.strong variant for nested cards (glass inside glass).
-5. numerals.dart: enum NumeralStyle with arabicIndic and western, and a formatNumber() function that returns Arabic-Indic or Western digits according to the choice, with correct direction isolation so the number does not flip inside Arabic text, persisted in the existing settings class under a new key named numerals_style. The default must be exactly what the app shows today. No UI for this key yet.
-6. main.dart: initialise the font and numerals only. Do not change the current theme or the look of any screen.
+2. app_colors.dart: a GharsColors class with two sets (dark and light) for everything in the colour table below, including the dark text ink #F6F1FF, the home accent #2CE0A5 and the memorization accent #FF6E8A (and #0E8F66 and #D63A5E on light).
+3. app_theme.dart: two functions, GharsTheme.dark() and GharsTheme.light(), returning a complete ThemeData: the Cairo font on every text style, card shape with radius 26, and RTL direction. Important: do not assign these themes to the app in this stage, only expose them.
+4. glass.dart: a GlassCard widget (BackdropFilter with blur 26 and saturation 165%, white gradient .145 to .045 to .075, white border .17, radius 26) taking padding, child, onTap and an accent colour, plus a GlassCard.strong variant for nested cards.
+5. numerals.dart: a NumeralStyle enum with arabicIndic and western, and a formatNumber() function returning Arabic-Indic or Western digits by choice, with correct direction isolation so a number never flips inside Arabic text, saved in SharedPreferences under a new key called numerals_style. The default value must be exactly what the app shows today, so this stage changes no screen.
+6. main.dart: font and numerals initialisation only. Do not change the current theme or the look of any screen.
+Acceptance criteria (do not end the stage until these hold):
+- The app looks exactly as it did before this stage (compare a before and after screenshot).
+- The four new files exist and compile with no errors.
+- The default numerals are exactly what the app shows today.
+- flutter analyze is clean, and no existing screen changed.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- The app looks exactly as it did before this stage (compare a before and after screenshot).
-- The four new files exist and compile with no errors.
-- flutter analyze is clean and no existing screen changed.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s2">
-  <div class="stitle"><span class="num">2</span><div><h2>شريط التنقّل السفلي بأيقونات المستخدم</h2><p class="en-t">Bottom navigation bar with the user's own icons</p></div></div>
+  <div class="stitle"><span class="num">2</span><div><h2>شاشة اختيار المسار بالزجاج (PathSelectionScreen في main.dart)</h2><p class="en-t">Path selection screen in glass (PathSelectionScreen in main.dart)</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a2">نسخ</button></div>
     <pre id="a2" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 2 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 2: شريط التنقّل السفلي بأيقونات المستخدم
+المرحلة 2: شاشة اختيار المسار بالزجاج (PathSelectionScreen في main.dart)
 
-الهدف: استبدال شريط التنقّل السفلي بالشريط الزجاجي الجديد بأيقونات المستخدم الخمس التي رسمها بنفسه.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/widgets/app_bottom_nav.dart (جديد) · pubspec.yaml (إضافة مجلد الأيقونات) · الملف الوحيد الذي يبني الشريط السفلي حاليًا (تغيير استدعاء الشريط فقط، دون أي تغيير آخر فيه).
+الهدف: نفس شاشة اختيار المسار الموجودة الآن في main.dart — نفس العناصر ونفس الترتيب ونفس الوجهات — لكن بشكل زجاجي وألوان الثيم وخط Cairo. لا عنصر جديد ولا عنصر بيتشال.
+الملفات المسموح تعديلها: main.dart (ويدجت PathSelectionScreen فقط) · أي ويدجت جديد تحت lib/widgets/home/.
+الملفات الممنوع لمسها: أي شاشة تانية · التخزين (SharedPreferences) · إدارة الحالة · التنقّل · أي منطق أو مؤقّت · pubspec.yaml.
 الخطوات:
-1. الأيقونات موجودة في assets/nav/ بالأسماء: misbaha.png · qibla.png · home.png · times.png · quran.png (مربّعة، زوايا شفافة). إن كانت أي أيقونة ناقصة، توقّف وأخبرني.
-2. ابنِ AppBottomNav: شريط زجاجي بنفس قيم الزجاج أدناه وبنصف قطر 30، أيقونات بمقاس 28dp، نصوص 10sp بوزن 600، والعنصر النشط يتوهّج بلونه المميز.
-3. الترتيب من اليمين إلى اليسار: المسبحة · القبلة · الرئيسية · المواقيت · التحفيظ. العنصر الأوسط (الرئيسية) يستخدم home.png (أيقونة المسجد التي رسمها) ويكون نشطًا على الشاشة الرئيسية.
-4. كل عنصر من الخمسة يفتح نفس الشاشة التي كان يفتحها قبل التعديل، بنفس المسار تمامًا.
-5. أي شاشة لم تبقَ في الشريط (مثل الأذكار والأحاديث) تبقى موجودة كما هي وتُفتح من بطاقات الشاشة الرئيسية. لا تحذفها ولا تغيّر مساراتها.
-6. استخدم الأيقونات كما هي بالضبط: لا تُعِد رسمها ولا تُغيّر ألوانها ولا تضف لها ظلًا يشوّهها. يُسمح فقط بتصغير المقاس.
-7. اجعل الشريط يحترم المساحة الآمنة أسفل الشاشة (SafeArea) على الهواتف ذات الشريط السفلي.
+1. اقرأ PathSelectionScreen وسجّل في أول ردّك عناصرها بالترتيب والوجهة اللي بيفتحها كل عنصر.
+2. أعد بناء الشكل بس: نفس العناصر بنفس الترتيب، جوه كروت زجاجية بمواصفات الزجاج المعتمدة، ولون الرئيسية #2CE0A5 في الداكن و#0E8F66 في الفاتح.
+3. الهيدر: اسم «غرس» على اليمين وسطر صغير أسفله، وزر الإعدادات على الشمال بأيقونة assets/icons/settings_gear.png. لو الأيقونة مش موجودة، توقّف وقولّي. الزر بيفتح شاشة الإعدادات الجديدة اللي بتتعمل في المرحلة 8.
+4. خلفية الشاشة تدرّج الثيم الداكن المعتمد، وحبر النص #F6F1FF.
+5. كل عنصر بيفتح نفس الوجهة اللي كان بيفتحها بالظبط قبل التعديل.
+6. مفيش شريط تنقّل سفلي، ومفيش أيقونة من assets/nav/ بتربط في الشاشة دي.
+7. اختبر على عرض 360dp وتأكد إن مفيش overflow، وشغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق وتأكد إن كل الوجهات شغالة.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- الشاشة بتفتح، وكل عناصرها زي ما كانت بالترتيب، ومفيش عنصر زاد أو نقص.
+- زر الإعدادات بيفتح شاشة الإعدادات الجديدة.
+- مفيش overflow على 360dp، وanalyze نظيف.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- الضغط على كل عنصر من الخمسة يفتح نفس الشاشة التي كان يفتحها قبل التعديل.
-- شاشات التحفيظ تُفتح وتظهر كما هي بلا أي تغيير.
-- لا تغيير في أي ملف منطق أو تنقّل، وflutter analyze نظيف.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -310,88 +361,92 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 2 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 2: Bottom navigation bar with the user's own icons
+Stage 2: Path selection screen in glass (PathSelectionScreen in main.dart)
 
-Goal: replace the bottom navigation bar with the new glass bar using the user's own five hand-drawn icons.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/widgets/app_bottom_nav.dart (new) · pubspec.yaml (add the icon folder) · the single file that currently builds the bottom bar (swap the bar instantiation only, nothing else in that file).
+Goal: the same path-selection screen that is in main.dart now — same elements, same order, same destinations — but in glass with the theme colours and the Cairo font. No new element and no element removed.
+Files you may change: main.dart (the PathSelectionScreen widget only) · any new widget under lib/widgets/home/.
+Files you must not touch: any other screen · storage (SharedPreferences) · state management · navigation · any logic or timer · pubspec.yaml.
 Steps:
-1. The icons are in assets/nav/ named: misbaha.png · qibla.png · home.png · times.png · quran.png (square, transparent corners). If any icon is missing, stop and tell me.
-2. Build AppBottomNav: a glass bar with the same glass values below and radius 30, icons at 28dp, labels 10sp weight 600, and the active item glowing in its accent colour.
-3. Order from right to left: المسبحة · القبلة · الرئيسية · المواقيت · التحفيظ. The middle item (الرئيسية) uses home.png (his mosque icon) and is active on the home screen.
-4. Each of the five items must open exactly the screen it opened before the change, through the same route.
-5. Any screen that is no longer in the bar (for example adhkar and hadith) stays exactly as it is and is opened from the home screen cards. Do not delete it or change its routes.
-6. Use the icons exactly as supplied: do not redraw them, recolour them or add a shadow that distorts them. Scaling down is the only change allowed.
-7. Make the bar respect the bottom safe area (SafeArea) on phones with a gesture bar.
+1. Read PathSelectionScreen and record its elements in your first reply, in order, with the destination each one opens.
+2. Rebuild the look only: the same elements in the same order, inside glass cards with the approved glass values, using the home accent #2CE0A5 on dark and #0E8F66 on light.
+3. Header: the name «غرس» on the right with a small line beneath it, and the settings button on the left using the icon assets/icons/settings_gear.png. If the icon is missing, stop and tell me. The button opens the new settings screen built in stage 8.
+4. Screen background: the approved dark theme gradient, with text ink #F6F1FF.
+5. Every element opens exactly the same destination it opened before the change.
+6. No bottom navigation bar, and no icon from assets/nav/ is wired into this screen.
+7. Test at 360dp width and make sure there is no overflow, then run D:\flutter\bin\flutter.bat analyze and run the app to confirm every destination works.
+Acceptance criteria (do not end the stage until these hold):
+- The screen opens, every element is where it was in the same order, and nothing was added or removed.
+- The settings button opens the new settings screen.
+- No overflow at 360dp, and analyze is clean.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- Tapping each of the five items opens the same screen it opened before the change.
-- The memorization screens open and look unchanged.
-- No logic or navigation file changed, and flutter analyze is clean.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s3">
-  <div class="stitle"><span class="num">3</span><div><h2>الشاشة الرئيسية (١): الهيكل وورد اليوم</h2><p class="en-t">Home screen (1): shell and today's portion</p></div></div>
+  <div class="stitle"><span class="num">3</span><div><h2>شاشة التسجيل بالزجاج (RegistrationScreen)</h2><p class="en-t">Registration screen in glass (RegistrationScreen)</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a3">نسخ</button></div>
     <pre id="a3" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 3 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة ٣: الشاشة الرئيسية الحالية بالزجاج
+المرحلة 3: شاشة التسجيل بالزجاج (RegistrationScreen)
 
-الهدف: نفس الشاشة الرئيسية الموجودة في المشروع الآن — نفس العناصر ونفس الترتيب ونفس الوجهات — لكن بكروت زجاجية وألوان الثيم وخط Cairo. لا عنصر جديد ولا عنصر يُحذف.
-
-مهم جدًا: المشروع لا يحتوي شريط تنقّل سفلي، ولن نضيفه في هذه المرحلة. الملف lib/widgets/app_bottom_nav.dart يبقى مكانه بدون أي توصيل، ولا يُستدعى من أي مكان.
-
-الملفات المسموح تعديلها: ملف الشاشة الرئيسية فقط، وأي widget خاص بها. ممنوع لمس شاشات التحفيظ الداخلية أو التفسير أو القرّاء، وممنوع لمس التخزين أو إدارة الحالة أو التنقّل.
-
+الهدف: نفس شاشة التسجيل الموجودة الآن في registration_screen.dart — نفس الحقول ونفس الترتيب ونفس قواعد التحقق ونفس الوجهة بعد الحفظ — لكن بشكل زجاجي وخط Cairo.
+الملفات المسموح تعديلها: registration_screen.dart · أي ويدجت جديد تحت lib/widgets/registration/.
+الملفات الممنوع لمسها: أي شاشة تانية · قواعد التحقق (validation) · التخزين · التنقّل · أي استدعاء شبكي · pubspec.yaml.
 الخطوات:
-1. اقرأ الشاشة الرئيسية الحالية وسجّل في أول ردّك عناصرها بالترتيب والوجهة التي يفتحها كل عنصر.
-2. أعد بناء الشكل فقط: نفس العناصر بنفس الترتيب، داخل كروت زجاجية بمواصفات الزجاج المعتمدة.
-3. الهيدر: اسم «غرس» على اليمين وسطر صغير أسفله، وزر الإعدادات على اليسار بأيقونة المستخدم assets/icons/settings_gear.png. إن لم تكن الأيقونة موجودة، توقّف وأخبرني.
-4. خلفية الشاشة تدرّج الثيم الداكن المعتمد.
-5. كل عنصر يفتح نفس الوجهة التي كان يفتحها بالضبط قبل التعديل.
-6. شغّل flutter analyze ثم شغّل التطبيق وتأكد أن كل الوجهات تعمل.
-
-معايير القبول: لا تغيير في المنطق ولا في التخزين، وكل عنصر يفتح نفس وجهته القديمة، والزجاج والخط والتدرّج ظاهرين.
-
-ثم قواعد الألوان والقياسات المعتمدة كما هي في بقية المراحل.
+1. اقرأ registration_screen.dart وسجّل في أول ردّك الحقول بالترتيب، وقواعد التحقق اللي على كل حقل، والوجهة اللي بيروحها بعد الحفظ.
+2. أعد بناء الشكل بس: نفس الحقول بنفس الترتيب، جوه كروت زجاجية، وزر واحد أساسي بلون #2CE0A5 في الداكن و#0E8F66 في الفاتح.
+3. نفس الـvalidators ونفس رسائل الخطأ كما هي بالحرف. لو رسالة مش موجودة، متخترعش رسالة جديدة.
+4. نفس الحفظ ونفس الوجهة بعد الحفظ، من غير أي تغيير في الترتيب أو الشروط.
+5. خلفية الشاشة تدرّج الثيم الداكن، وحبر النص #F6F1FF، والحقول بحدود زجاجية مقروءة على الداكن والفاتح.
+6. اختبر على 360dp، وشغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق واعمل تسجيل تجريبي كامل.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- الحقول كلها موجودة بنفس الترتيب، وقواعد التحقق زي ما كانت بالظبط.
+- التسجيل بيكمل ويروح لنفس الوجهة القديمة.
+- مفيش overflow على 360dp، وanalyze نظيف.
 
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -401,88 +456,91 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 3 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 3: the current home screen in glass
+Stage 3: Registration screen in glass (RegistrationScreen)
 
-Goal: the same home screen that is in the project now — same elements, same order, same destinations — but with glass cards, the theme colours and the Cairo font. No new element and no element removed.
-
-Very important: the project has no bottom navigation bar, and we will not add one in this stage. The file lib/widgets/app_bottom_nav.dart stays where it is with no wiring, and is not called from anywhere.
-
-Files you may change: the home screen file only, plus any widget of its own. Do not touch the inner memorization screens, the tafsir or the reciters, and do not touch storage, state management or navigation.
-
+Goal: the same registration screen that is in registration_screen.dart now — same fields, same order, same validation rules, same destination after saving — but in glass with the Cairo font.
+Files you may change: registration_screen.dart · any new widget under lib/widgets/registration/.
+Files you must not touch: any other screen · the validation rules · storage · navigation · any network call · pubspec.yaml.
 Steps:
-1. Read the current home screen and record its elements in your first reply, in order, with the destination each one opens.
-2. Rebuild the look only: the same elements in the same order, inside glass cards with the approved glass values.
-3. Header: the name «غرس» on the right with a small line beneath it, and the settings button on the left using the user's icon assets/icons/settings_gear.png. If the icon is missing, stop and tell me.
-4. Screen background: the approved dark theme gradient.
-5. Every element opens exactly the same destination it opened before the change.
-6. Run flutter analyze, then run the app and make sure every destination works.
-
-Acceptance criteria: no change to logic or storage, every element opens its old destination, and the glass, font and gradient are visible.
-
-Then the approved colour and measurement rules as they are in the rest of the stages.
+1. Read registration_screen.dart and record in your first reply the fields in order, the validation rule on each field, and the destination after saving.
+2. Rebuild the look only: the same fields in the same order, inside glass cards, with one primary button in #2CE0A5 on dark and #0E8F66 on light.
+3. The same validators and the same error messages, word for word. If a message does not exist, do not invent one.
+4. The same save and the same destination after saving, with no change to the order or the conditions.
+5. Screen background: the dark theme gradient, text ink #F6F1FF, and fields with glass borders that stay readable on both dark and light.
+6. Test at 360dp, run D:\flutter\bin\flutter.bat analyze, then run the app and complete a test registration.
+Acceptance criteria (do not end the stage until these hold):
+- Every field is there in the same order, and the validation rules are exactly as they were.
+- Registration completes and goes to the same old destination.
+- No overflow at 360dp, and analyze is clean.
 
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s4">
-  <div class="stitle"><span class="num">4</span><div><h2>الشاشة الرئيسية (٢): بقية البطاقات</h2><p class="en-t">Home screen (2): the remaining cards</p></div></div>
+  <div class="stitle"><span class="num">4</span><div><h2>شاشة إعداد جلسة الحفظ بالزجاج (SessionSetupScreen)</h2><p class="en-t">Session setup screen in glass (SessionSetupScreen)</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a4">نسخ</button></div>
     <pre id="a4" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 4 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 4: الشاشة الرئيسية (٢): بقية البطاقات
+المرحلة 4: شاشة إعداد جلسة الحفظ بالزجاج (SessionSetupScreen)
 
-الهدف: استبدال بقية بطاقات الشاشة الرئيسية بنسخ زجاجية، بنفس البيانات والسلوك الحالي.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/screens/home_screen.dart · وأي ملفات جديدة تحت lib/widgets/home/ فقط.
+الهدف: نفس شاشة إعداد جلسة الحفظ الموجودة الآن في session_setup_screen.dart — نفس الخيارات ونفس الترتيب ونفس الوجهة — لكن بشكل زجاجي وخط Cairo.
+الملفات المسموح تعديلها: session_setup_screen.dart · أي ويدجت جديد تحت lib/widgets/session/.
+الملفات الممنوع لمسها: أي شاشة تانية · التخزين · إدارة الحالة · التنقّل · حساب الجلسة أو أي مؤقّت · pubspec.yaml.
 الخطوات:
-1. بطاقة «الصلاة القادمة»: اسم الصلاة، وقتها، العدّاد التنازلي المتبقي، وصف أوقات الصلوات الخمس. لون القسم #4F8DFF.
-2. بطاقة «أذكار المساء» بلون #2CE0A5، وبطاقة «حديث اليوم» بلون التحفيظ #FF6E8A، وبطاقة «سُبحة اليوم» بلون #F5B942.
-3. كل بطاقة زجاجية بنفس قيم الزجاج، وكل بطاقة تفتح نفس الشاشة التي كانت تفتحها قبل التعديل.
-4. احتفظ بكل نصوص البطاقات الحالية كما هي، وبكل البيانات القادمة من الخدمات الموجودة.
-5. كل الأرقام عبر formatNumber().
-6. رتّب البطاقات بنفس ترتيبها الحالي في الشاشة، من أعلى إلى أسفل.
-7. اختبر على عرض 360dp وتأكّد من عدم وجود overflow.
+1. اقرأ session_setup_screen.dart وسجّل في أول ردّك كل خيار في الشاشة بالترتيب، والقيمة الافتراضية لكل خيار، والوجهة اللي بيروحها زر البدء.
+2. أعد بناء الشكل بس: نفس الخيارات بنفس الترتيب، جوه كروت زجاجية، والعنصر المختار بحدود #2CE0A5 في الداكن و#0E8F66 في الفاتح.
+3. نفس القيم الافتراضية بالظبط، ونفس الشروط اللي بتمنع البدء لو حاجة ناقصة، ونفس رسائل الخطأ.
+4. زر البدء يفتح نفس الوجهة القديمة بنفس القيم اللي اتاختارت.
+5. خلفية الشاشة تدرّج الثيم الداكن، وحبر النص #F6F1FF.
+6. اختبر على 360dp، وشغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق واعمل جلسة تجريبية كاملة.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- كل خيار موجود بنفس الترتيب وبنفس القيمة الافتراضية.
+- البدء بيمشي لنفس الوجهة القديمة، والشروط والرسائل زي ما كانت.
+- مفيش overflow على 360dp، وanalyze نظيف.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- كل بطاقة زجاجية وتفتح نفس الشاشة التي كانت تفتحها.
-- الأرقام والأوقات مطابقة لما كان يظهر قبل التعديل.
-- لا overflow على 360dp، وflutter analyze نظيف.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -492,85 +550,91 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 4 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 4: Home screen (2): the remaining cards
+Stage 4: Session setup screen in glass (SessionSetupScreen)
 
-Goal: replace the remaining home cards with glass versions, keeping the same data and behaviour.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/screens/home_screen.dart · plus any new files under lib/widgets/home/ only.
+Goal: the same session-setup screen that is in session_setup_screen.dart now — same options, same order, same destination — but in glass with the Cairo font.
+Files you may change: session_setup_screen.dart · any new widget under lib/widgets/session/.
+Files you must not touch: any other screen · storage · state management · navigation · the session calculation or any timer · pubspec.yaml.
 Steps:
-1. "Next prayer" card: prayer name, its time, the remaining countdown, and a row of the five prayer times. Section colour #4F8DFF.
-2. "Evening adhkar" card in #2CE0A5, "hadith of the day" card in the memorization colour #FF6E8A, and "today's tasbih" card in #F5B942.
-3. Every card is glass with the same glass values, and every card opens the same screen it opened before the change.
-4. Keep every existing card text and every value that comes from the existing services.
-5. Every number goes through formatNumber().
-6. Keep the cards in their current order, top to bottom.
-7. Test at 360dp width and make sure there is no overflow.
+1. Read session_setup_screen.dart and record in your first reply every option on the screen in order, the default value of each option, and the destination the start button opens.
+2. Rebuild the look only: the same options in the same order, inside glass cards, with the selected item outlined in #2CE0A5 on dark and #0E8F66 on light.
+3. The exact same default values, the same conditions that block starting when something is missing, and the same error messages.
+4. The start button opens the same old destination with the values that were chosen.
+5. Screen background: the dark theme gradient, text ink #F6F1FF.
+6. Test at 360dp, run D:\flutter\bin\flutter.bat analyze, then run the app and do a full test session.
+Acceptance criteria (do not end the stage until these hold):
+- Every option is there in the same order with the same default value.
+- Starting goes to the same old destination, and the conditions and messages are as they were.
+- No overflow at 360dp, and analyze is clean.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- Every card is glass and opens the same screen it opened before.
-- Numbers and times match what the app showed before the change.
-- No overflow at 360dp and flutter analyze is clean.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s5">
-  <div class="stitle"><span class="num">5</span><div><h2>شاشة الإعدادات ومفتاح الأرقام والمظهر</h2><p class="en-t">Settings screen, numerals switch and theme switch</p></div></div>
+  <div class="stitle"><span class="num">5</span><div><h2>شاشة الحفظ والتلقين بالزجاج (MemorizationScreen)</h2><p class="en-t">Memorization screen in glass (MemorizationScreen)</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a5">نسخ</button></div>
     <pre id="a5" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 5 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 5: شاشة الإعدادات ومفتاح الأرقام والمظهر
+المرحلة 5: شاشة الحفظ والتلقين بالزجاج (MemorizationScreen)
 
-الهدف: إعادة تنسيق شاشة الإعدادات بالزجاج، وتشغيل مفتاح الأرقام ومفتاح المظهر، ووضع أيقونة الإعدادات التي رسمها في شريط التطبيق.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/screens/settings_screen.dart · lib/widgets/settings_gear_button.dart (جديد) · lib/theme/numerals.dart (لإضافة دالة الحفظ فقط).
+الهدف: نفس شاشة الحفظ والتلقين الموجودة الآن في memorization_screen.dart — نفس العناصر ونفس الترتيب ونفس السلوك — بشكل زجاجي وخط Cairo. الشكل بس: منطق التسميع والتوقيت زي ما هو بالحرف.
+الملفات المسموح تعديلها: memorization_screen.dart · أي ويدجت جديد تحت lib/widgets/memorization/.
+الملفات الممنوع لمسها: أي شاشة تانية · منطق التسميع أو التلقين · التوقيت والمؤقّتات · الكاميرا أو mlkit · التخزين · إدارة الحالة · التنقّل · pubspec.yaml.
 الخطوات:
-1. احتفظ بكل عنصر موجود في شاشة الإعدادات وبنفس سلوكه تمامًا (الخصوصية، حول التطبيق، التقييم، المشاركة، وأي عنصر آخر موجود). التغيير في الشكل فقط، وفي بطاقات زجاجية.
-2. أضف مفتاح «الأرقام»: عربية-هندية (١٢٣) أو غربية (123)، مربوطًا بـ numerals.dart ومحفوظًا بالمفتاح numerals_style، ويعمل فورًا في كل الشاشات دون إعادة تشغيل.
-3. أضف مفتاح «المظهر»: داكن / فاتح / حسب النظام، مربوطًا بـ ThemeMode ومحفوظًا في كلاس الإعدادات، والافتراضي داكن.
-4. ثبّت أيقونة settings_gear.png كزر الإعدادات أعلى يسار شريط التطبيق في كل شاشة لها شريط تطبيق، عبر ويدجت واحد مشترك.
-5. تأكّد أن الثيمين (الداكن والفاتح) يظهران بلا نصوص غير مقروءة في الشاشات التي أُنجزت حتى الآن فقط.
+1. اقرأ memorization_screen.dart وسجّل في أول ردّك كل عنصر في الشاشة بالترتيب، واللي بيحصل لما المستخدم يدوس على كل واحد.
+2. أعد بناء الشكل بس: نفس العناصر بنفس الترتيب، جوه كروت زجاجية، ولون التحفيظ #FF6E8A في الداكن و#D63A5E في الفاتح.
+3. أي عدّاد أو مؤقّت أو نسبة يفضل زي ما هو، والأرقام تتعرض بـformatNumber() من المرحلة 1 بنفس القيمة الافتراضية اللي الشاشة بتعرضها اليوم.
+4. نفس نصوص الشاشة الحالية بالحرف، ونفس حالات الأزرار (مفعّل / معطّل).
+5. خلفية الشاشة تدرّج الثيم الداكن، وحبر النص #F6F1FF.
+6. اختبر على 360dp، وشغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق وجرّب جلسة حفظ كاملة من الأول للآخر.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- الشاشة بتفتح وتشتغل بالظبط زي قبل التعديل، وكل عنصر بيعمل نفس اللي كان بيعمله.
+- التوقيت والتسميع والعدّادات زي ما كانت بالظبط.
+- مفيش overflow على 360dp، وanalyze نظيف.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- كل إعداد قديم ما زال يعمل كما كان.
-- تبديل الأرقام يغيّر الأرقام في كل الشاشات فورًا.
-- تبديل المظهر يغيّر التطبيق كله، والافتراضي داكن، والقيمة تبقى بعد إغلاق التطبيق.
-- flutter analyze نظيف.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -580,83 +644,91 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 5 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 5: Settings screen, numerals switch and theme switch
+Stage 5: Memorization screen in glass (MemorizationScreen)
 
-Goal: restyle the settings screen in glass, wire the numerals switch and the theme switch, and place his settings icon in the app bar.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/screens/settings_screen.dart · lib/widgets/settings_gear_button.dart (new) · lib/theme/numerals.dart (only to add the save function).
+Goal: the same memorization screen that is in memorization_screen.dart now — same elements, same order, same behaviour — in glass with the Cairo font. Shape only: the recitation and timing logic stays exactly as it is.
+Files you may change: memorization_screen.dart · any new widget under lib/widgets/memorization/.
+Files you must not touch: any other screen · the recitation logic · timing and timers · the camera or mlkit · storage · state management · navigation · pubspec.yaml.
 Steps:
-1. Keep every existing settings item and its exact behaviour (privacy, about, rate, share, and anything else present). Change presentation only, into glass cards.
-2. Add a "numbers" switch: Arabic-Indic (١٢٣) or Western (123), wired to numerals.dart and saved under numerals_style, taking effect immediately on every screen without a restart.
-3. Add a "theme" switch: dark / light / system, wired to ThemeMode and saved in the settings class, dark by default.
-4. Place settings_gear.png as the settings button at the top-left of the app bar on every screen that has an app bar, through one shared widget.
-5. Make sure both themes (dark and light) show with no unreadable text on the screens finished so far.
+1. Read memorization_screen.dart and record in your first reply every element on the screen in order, and what happens when the user taps each one.
+2. Rebuild the look only: the same elements in the same order, inside glass cards, with the memorization accent #FF6E8A on dark and #D63A5E on light.
+3. Any counter, timer or percentage stays as it is, and numbers are shown through formatNumber() from stage 1 with the same default the screen shows today.
+4. The same current screen texts, word for word, and the same button states (enabled / disabled).
+5. Screen background: the dark theme gradient, text ink #F6F1FF.
+6. Test at 360dp, run D:\flutter\bin\flutter.bat analyze, then run the app and try a full memorization session end to end.
+Acceptance criteria (do not end the stage until these hold):
+- The screen opens and behaves exactly as before the change, and every element does what it did.
+- Timing, recitation and counters are exactly as they were.
+- No overflow at 360dp, and analyze is clean.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- Every old setting still works as before.
-- Switching the numerals changes the numbers on every screen immediately.
-- Switching the theme changes the whole app, dark is the default, and the choice survives an app restart.
-- flutter analyze is clean.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s6">
-  <div class="stitle"><span class="num">6</span><div><h2>شاشة الأذكار</h2><p class="en-t">Adhkar screen</p></div></div>
+  <div class="stitle"><span class="num">6</span><div><h2>شاشة التسميع الصوتي بالزجاج (RecitationScreen)</h2><p class="en-t">Voice recitation screen in glass (RecitationScreen)</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a6">نسخ</button></div>
     <pre id="a6" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 6 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 6: شاشة الأذكار
+المرحلة 6: شاشة التسميع الصوتي بالزجاج (RecitationScreen)
 
-الهدف: إعادة بناء شاشة الأذكار بتصميم الزجاج، بنفس المحتوى ونفس المنطق.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/screens/adhkar_screen.dart · وأي ملفات جديدة تحت lib/widgets/ خاصة بهذه الشاشة فقط.
+الهدف: نفس شاشة التسميع الصوتي الموجودة الآن في recitation_screen.dart — نفس العناصر ونفس الترتيب ونفس السلوك — بشكل زجاجي وخط Cairo. الشكل بس: الكاميرا وmlkit زي ما هما.
+الملفات المسموح تعديلها: recitation_screen.dart · أي ويدجت جديد تحت lib/widgets/recitation/.
+الملفات الممنوع لمسها: أي شاشة تانية · الكاميرا · إعدادات أو نسخ mlkit · التخزين · إدارة الحالة · التنقّل · أي إذن (permission) · pubspec.yaml.
 الخطوات:
-1. احتفظ بكل الأذكار الموجودة وبنفس نصوصها وعددها وترتيبها وبنفس سلوك الضغط والعدّاد.
-2. أعد التنسيق ببطاقات زجاجية بنفس قيم الزجاج، واللون المميز للقسم #2CE0A5.
-3. كل الأرقام عبر formatNumber().
-4. تأكّد أن الشاشة تعمل في الثيمين الداكن والفاتح، وبلا overflow على عرض 360dp.
-5. لا تحذف أي عنصر أو زر موجود في الشاشة، ولا تغيّر وجهته.
+1. اقرأ recitation_screen.dart وسجّل في أول ردّك كل عنصر في الشاشة بالترتيب، وحالات الشاشة (قبل التشغيل / أثناءه / بعد النتيجة).
+2. أعد بناء الشكل بس: نفس العناصر بنفس الترتيب في كل حالة، جوه كروت زجاجية، وبلون التحفيظ #FF6E8A في الداكن و#D63A5E في الفاتح.
+3. ممنوع تغيير أي حاجة في الكاميرا أو mlkit: لا نسخة، ولا إعداد، ولا صلاحية، ولا استدعاء. نفس الكود بالحرف.
+4. نفس نصوص الشاشة الحالية بالحرف، ونفس ترتيب الأزرار ونفس حالاتها.
+5. خلفية الشاشة تدرّج الثيم الداكن، وحبر النص #F6F1FF، وأي نص فوق الكاميرا يبقى مقروء.
+6. اختبر على 360dp، وشغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق وجرّب تسميع كامل بالكاميرا.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- التسميع بيشتغل زي قبل التعديل بالظبط، ونفس النتيجة بتظهر.
+- مفيش أي تغيير في الكاميرا أو mlkit ولا في الأذونات.
+- مفيش overflow على 360dp، وanalyze نظيف.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- محتوى الأذكار مطابق تمامًا لما قبل التعديل، وكل زر يعمل كما كان.
-- الشاشة تعمل في الثيمين بلا نصوص غير مقروءة وبلا overflow على 360dp.
-- flutter analyze نظيف، ولا تغيير في أي منطق.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -666,82 +738,90 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 6 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 6: Adhkar screen
+Stage 6: Voice recitation screen in glass (RecitationScreen)
 
-Goal: rebuild the Adhkar screen in the glass design, with the same content and the same logic.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/screens/adhkar_screen.dart · plus any new files under lib/widgets/ that belong to this screen only.
+Goal: the same voice recitation screen that is in recitation_screen.dart now — same elements, same order, same behaviour — in glass with the Cairo font. Shape only: the camera and mlkit stay as they are.
+Files you may change: recitation_screen.dart · any new widget under lib/widgets/recitation/.
+Files you must not touch: any other screen · the camera · mlkit settings or versions · storage · state management · navigation · any permission · pubspec.yaml.
 Steps:
-1. Keep every existing dhikr, with the same texts, count, order, tap behaviour and counter.
-2. Restyle with glass cards using the same glass values, and the section accent #2CE0A5.
-3. Every number goes through formatNumber().
-4. Make sure the screen works in both dark and light themes, with no overflow at 360dp width.
-5. Do not remove any existing element or button, and do not change where it leads.
+1. Read recitation_screen.dart and record in your first reply every element on the screen in order, and the screen states (before running / running / after the result).
+2. Rebuild the look only: the same elements in the same order in every state, inside glass cards, with the memorization accent #FF6E8A on dark and #D63A5E on light.
+3. Change nothing in the camera or mlkit: no version, no setting, no permission, no call. The same code, word for word.
+4. The same current screen texts, word for word, and the same button order and states.
+5. Screen background: the dark theme gradient, text ink #F6F1FF, and any text over the camera stays readable.
+6. Test at 360dp, run D:\flutter\bin\flutter.bat analyze, then run the app and try a full recitation with the camera.
+Acceptance criteria (do not end the stage until these hold):
+- Recitation works exactly as before the change and shows the same result.
+- No change at all to the camera, mlkit or permissions.
+- No overflow at 360dp, and analyze is clean.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- The content of the Adhkar screen is identical to before the change and every button behaves as before.
-- The screen works in both themes with no unreadable text and no overflow at 360dp.
-- flutter analyze is clean and no logic changed.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s7">
-  <div class="stitle"><span class="num">7</span><div><h2>شاشة المسبحة</h2><p class="en-t">Tasbih counter screen</p></div></div>
+  <div class="stitle"><span class="num">7</span><div><h2>شاشة تقدّم الطفل / حديقة غرس بالزجاج (ProgressScreen)</h2><p class="en-t">Child progress / حديقة غرس in glass (ProgressScreen)</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a7">نسخ</button></div>
     <pre id="a7" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 7 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 7: شاشة المسبحة
+المرحلة 7: شاشة تقدّم الطفل / حديقة غرس بالزجاج (ProgressScreen)
 
-الهدف: إعادة بناء شاشة المسبحة بتصميم الزجاج، بنفس المحتوى ونفس المنطق.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/screens/misbaha_screen.dart · وأي ملفات جديدة تحت lib/widgets/ خاصة بهذه الشاشة فقط.
+الهدف: شاشة تقدّم الطفل (حديقة غرس) في progress_screen.dart تاخد ألوان الثيم وخط Cairo بس. الشاشة دي مجمّدة: التخطيط وترتيب العناصر والنصوص زي ما هما بالحرف.
+الملفات المسموح تعديلها: progress_screen.dart (الألوان والخط فقط).
+الملفات الممنوع لمسها: تخطيط الشاشة · ترتيب العناصر · أي نص · أسماء الملفات · أي منطق أو حساب تقدّم أو تخزين أو تنقّل · pubspec.yaml.
 الخطوات:
-1. احتفظ بمنطق العدّاد كما هو: العدد، الهدف، الاهتزاز، التصفير، وحفظ القيمة بعد إغلاق التطبيق. لا تغيّر أي مؤقّت أو اهتزاز.
-2. أعد التنسيق ببطاقات زجاجية بنفس قيم الزجاج، واللون المميز للقسم #F5B942.
-3. كل الأرقام عبر formatNumber().
-4. تأكّد أن الشاشة تعمل في الثيمين الداكن والفاتح، وبلا overflow على عرض 360dp.
-5. لا تحذف أي عنصر أو زر موجود في الشاشة، ولا تغيّر وجهته.
+1. اقرأ progress_screen.dart وسجّل في أول ردّك عناصرها بالترتيب، وأي لون أو خط مكتوب مباشرة في الكود.
+2. استبدل الألوان المكتوبة مباشرة بألوان الثيم من app_colors.dart، والخط بخط Cairo من الثيم. ممنوع أي تغيير تاني.
+3. لون التحفيظ #FF6E8A في الداكن و#D63A5E في الفاتح، وحبر النص #F6F1FF في الداكن و#241A38 في الفاتح.
+4. صوّر الشاشة قبل وبعد، وقارن اللقطتين: لازم يكونوا متطابقين في كل حاجة إلا اللون والخط.
+5. اختبر على 360dp، وشغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق وافتح الشاشة.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- التخطيط وترتيب العناصر والنصوص متطابقين مع لقطة خط الأساس.
+- الفرق الوحيد هو اللون والخط.
+- مفيش overflow على 360dp، وanalyze نظيف.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- محتوى المسبحة مطابق تمامًا لما قبل التعديل، وكل زر يعمل كما كان.
-- الشاشة تعمل في الثيمين بلا نصوص غير مقروءة وبلا overflow على 360dp.
-- flutter analyze نظيف، ولا تغيير في أي منطق.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -751,82 +831,91 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 7 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 7: Tasbih counter screen
+Stage 7: Child progress / حديقة غرس in glass (ProgressScreen)
 
-Goal: rebuild the Tasbih counter screen in the glass design, with the same content and the same logic.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/screens/misbaha_screen.dart · plus any new files under lib/widgets/ that belong to this screen only.
+Goal: the child progress screen (حديقة غرس) in progress_screen.dart takes the theme colours and the Cairo font only. This screen is frozen: the layout, element order and texts stay exactly as they are.
+Files you may change: progress_screen.dart (colours and font only).
+Files you must not touch: the screen layout · element order · any text · file names · any logic, progress calculation, storage or navigation · pubspec.yaml.
 Steps:
-1. Keep the counter logic exactly as it is: count, target, vibration, reset, and the saved value after an app restart. Do not change any timer or vibration.
-2. Restyle with glass cards using the same glass values, and the section accent #F5B942.
-3. Every number goes through formatNumber().
-4. Make sure the screen works in both dark and light themes, with no overflow at 360dp width.
-5. Do not remove any existing element or button, and do not change where it leads.
+1. Read progress_screen.dart and record in your first reply its elements in order, and any colour or font hardcoded in the file.
+2. Replace the hardcoded colours with the theme colours from app_colors.dart, and the font with Cairo from the theme. Nothing else may change.
+3. Memorization accent #FF6E8A on dark and #D63A5E on light, text ink #F6F1FF on dark and #241A38 on light.
+4. Screenshot the screen before and after, and compare: they must match in everything except colour and font.
+5. Test at 360dp, run D:\flutter\bin\flutter.bat analyze, then run the app and open the screen.
+Acceptance criteria (do not end the stage until these hold):
+- The layout, element order and texts match the baseline screenshot.
+- The only difference is colour and font.
+- No overflow at 360dp, and analyze is clean.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- The content of the Tasbih counter screen is identical to before the change and every button behaves as before.
-- The screen works in both themes with no unreadable text and no overflow at 360dp.
-- flutter analyze is clean and no logic changed.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s8">
-  <div class="stitle"><span class="num">8</span><div><h2>شاشة المواقيت</h2><p class="en-t">Prayer times screen</p></div></div>
+  <div class="stitle"><span class="num">8</span><div><h2>شاشة الإعدادات الصغيرة (جديدة)</h2><p class="en-t">The small settings screen (new)</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a8">نسخ</button></div>
     <pre id="a8" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 8 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 8: شاشة المواقيت
+المرحلة 8: شاشة الإعدادات الصغيرة (جديدة)
 
-الهدف: إعادة بناء شاشة المواقيت بتصميم الزجاج، بنفس المحتوى ونفس المنطق.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/screens/prayer_times_screen.dart · وأي ملفات جديدة تحت lib/widgets/ خاصة بهذه الشاشة فقط.
+الهدف: الشاشة الجديدة الوحيدة في التصميم كله: شاشة إعدادات صغيرة فيها مفتاحين بس — المظهر داكن/فاتح، والأرقام عربي/غربي — مربوطين بثيم التطبيق وبمفتاح numerals_style من المرحلة 1. مفيش أي إعداد تاني فيها.
+الملفات المسموح تعديلها: lib/screens/settings_screen.dart (جديد) · main.dart (تسجيل مسار الشاشة فقط) · lib/theme/ (ربط الثيم والأرقام فقط لو محتاج).
+الملفات الممنوع لمسها: أي شاشة تانية · أي إعداد غير المفتاحين دول · أي مفتاح تخزين جديد غير مفتاح المظهر وnumerals_style · أي منطق أو تنقّل أو مصدر بيانات · pubspec.yaml.
 الخطوات:
-1. لا تلمس حساب المواقيت ولا طلب الموقع ولا الأذونات. الشكل فقط.
-2. أعد التنسيق ببطاقات زجاجية بنفس قيم الزجاج، واللون المميز للقسم #4F8DFF.
-3. كل الأرقام عبر formatNumber().
-4. تأكّد أن الشاشة تعمل في الثيمين الداكن والفاتح، وبلا overflow على عرض 360dp.
-5. لا تحذف أي عنصر أو زر موجود في الشاشة، ولا تغيّر وجهته.
+1. أنشئ lib/screens/settings_screen.dart: كارت زجاجي واحد فيه مفتاحين بس — «المظهر» (داكن / فاتح) و«الأرقام» (عربية-هندية ١٢٣ / غربية 123).
+2. المظهر يتغيّر فورًا في كل الشاشات عبر ThemeMode، والقيمة تتخزن في SharedPreferences.
+3. الأرقام تتغيّر فورًا عبر formatNumber() ومفتاح numerals_style، من غير إعادة تشغيل التطبيق.
+4. اربط زر الإعدادات اللي في هيدر PathSelectionScreen (المرحلة 2) بالشاشة دي.
+5. ممنوع أي إعداد تاني: لا خصوصية، ولا حول التطبيق، ولا تقييم، ولا مشاركة، ولا حذف حساب.
+6. اختبر على 360dp، وشغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق وجرّب المفتاحين في الثيمين.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- الشاشة بتفتح من زر الإعدادات، وفيها مفتاحين بس.
+- تغيير المظهر والأرقام بيسري فورًا على كل الشاشات، وبيفضل محفوظ بعد إعادة التشغيل.
+- مفيش شاشة تانية اتغيّرت، ومفيش إعداد زاد.
+- مفيش overflow على 360dp، وanalyze نظيف.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- محتوى المواقيت مطابق تمامًا لما قبل التعديل، وكل زر يعمل كما كان.
-- الشاشة تعمل في الثيمين بلا نصوص غير مقروءة وبلا overflow على 360dp.
-- flutter analyze نظيف، ولا تغيير في أي منطق.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -836,82 +925,92 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 8 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 8: Prayer times screen
+Stage 8: The small settings screen (new)
 
-Goal: rebuild the Prayer times screen in the glass design, with the same content and the same logic.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/screens/prayer_times_screen.dart · plus any new files under lib/widgets/ that belong to this screen only.
+Goal: the only new screen in the whole design: a small settings screen with just two switches — theme dark/light, and numerals Arabic/Western — wired to the app theme and to the numerals_style key from stage 1. Nothing else lives in it.
+Files you may change: lib/screens/settings_screen.dart (new) · main.dart (registering the screen's route only) · lib/theme/ (theme and numerals wiring only, if needed).
+Files you must not touch: any other screen · any setting other than these two switches · any new storage key other than the theme key and numerals_style · any logic, navigation or data source · pubspec.yaml.
 Steps:
-1. Do not touch the prayer-time calculation, the location request or the permissions. Presentation only.
-2. Restyle with glass cards using the same glass values, and the section accent #4F8DFF.
-3. Every number goes through formatNumber().
-4. Make sure the screen works in both dark and light themes, with no overflow at 360dp width.
-5. Do not remove any existing element or button, and do not change where it leads.
+1. Create lib/screens/settings_screen.dart: one glass card with just two switches — "theme" (dark / light) and "numerals" (Arabic-Indic ١٢٣ / Western 123).
+2. The theme changes immediately on every screen through ThemeMode, and the value is saved in SharedPreferences.
+3. The numerals change immediately through formatNumber() and the numerals_style key, without restarting the app.
+4. Wire the settings button in the PathSelectionScreen header (stage 2) to this screen.
+5. No other setting is allowed: no privacy, no about, no rate, no share, no account deletion.
+6. Test at 360dp, run D:\flutter\bin\flutter.bat analyze, then run the app and try both switches in both themes.
+Acceptance criteria (do not end the stage until these hold):
+- The screen opens from the settings button and holds only two switches.
+- Changing the theme and the numerals applies immediately on every screen and stays saved after a restart.
+- No other screen changed, and no setting was added.
+- No overflow at 360dp, and analyze is clean.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- The content of the Prayer times screen is identical to before the change and every button behaves as before.
-- The screen works in both themes with no unreadable text and no overflow at 360dp.
-- flutter analyze is clean and no logic changed.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s9">
-  <div class="stitle"><span class="num">9</span><div><h2>شاشة القبلة</h2><p class="en-t">Qibla screen</p></div></div>
+  <div class="stitle"><span class="num">9</span><div><h2>حالات التحميل والفراغ والخطأ بالزجاج</h2><p class="en-t">Loading, empty and error states in glass</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a9">نسخ</button></div>
     <pre id="a9" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 9 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 9: شاشة القبلة
+المرحلة 9: حالات التحميل والفراغ والخطأ بالزجاج
 
-الهدف: إعادة بناء شاشة القبلة بتصميم الزجاج، بنفس المحتوى ونفس المنطق.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/screens/qibla_screen.dart · وأي ملفات جديدة تحت lib/widgets/ خاصة بهذه الشاشة فقط.
+الهدف: حالات التحميل والفراغ والخطأ في الشاشات الموجودة تبقى زجاجية ومقروءة في الثيمين، بنفس المنطق اللي بيحدد الحالة. الشكل بس، والمنطق زي ما هو.
+الملفات المسموح تعديلها: lib/widgets/states/ (جديد) · الشاشات اللي فيها حالة تحميل أو فراغ أو خطأ بالفعل (العرض فقط).
+الملفات الممنوع لمسها: أي منطق بيحدد الحالة · أي مصدر بيانات أو استدعاء شبكي · التنقّل · أي شاشة جديدة · pubspec.yaml.
 الخطوات:
-1. لا تلمس حساب الاتجاه ولا الحسّاسات ولا المعايرة. الشكل فقط، وبلا أي إذن جديد.
-2. أعد التنسيق ببطاقات زجاجية بنفس قيم الزجاج، واللون المميز للقسم #BB7BFF.
-3. كل الأرقام عبر formatNumber().
-4. تأكّد أن الشاشة تعمل في الثيمين الداكن والفاتح، وبلا overflow على عرض 360dp.
-5. لا تحذف أي عنصر أو زر موجود في الشاشة، ولا تغيّر وجهته.
+1. سجّل في أول ردّك كل شاشة فيها حالة تحميل أو فراغ أو خطأ، وإزاي الحالة بتتحدد في الكود.
+2. اعمل ويدجت مشترك للحالات التلاتة (GlassState): أيقونة + سطر + زر إعادة المحاولة لو موجود أصلًا في الشاشة.
+3. استبدل العرض فقط. أي شرط أو استدعاء يفضل زي ما هو بالحرف.
+4. نصوص الحالات زي ما هي بالحرف، ومتخترعش نص جديد.
+5. جرّب الحالات التلاتة: أوقف الإنترنت للتجربة، واستخدم بيانات فاضية، وتأكد إن الشكل مقروء في الداكن والفاتح.
+6. شغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق على 360dp.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- الحالات التلاتة بتظهر في نفس المواضع اللي كانت بتظهر فيها.
+- المنطق اللي بيحدد الحالة متغيّرش، ومفيش نص جديد.
+- الشكل زجاجي ومقروء في الثيمين، وanalyze نظيف.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- محتوى القبلة مطابق تمامًا لما قبل التعديل، وكل زر يعمل كما كان.
-- الشاشة تعمل في الثيمين بلا نصوص غير مقروءة وبلا overflow على 360dp.
-- flutter analyze نظيف، ولا تغيير في أي منطق.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -921,82 +1020,91 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 9 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 9: Qibla screen
+Stage 9: Loading, empty and error states in glass
 
-Goal: rebuild the Qibla screen in the glass design, with the same content and the same logic.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/screens/qibla_screen.dart · plus any new files under lib/widgets/ that belong to this screen only.
+Goal: the loading, empty and error states in the existing screens become glass and readable in both themes, with the same logic that decides the state. Shape only, the logic stays as it is.
+Files you may change: lib/widgets/states/ (new) · the screens that already have a loading, empty or error state (the presentation only).
+Files you must not touch: any logic that decides the state · any data source or network call · navigation · any new screen · pubspec.yaml.
 Steps:
-1. Do not touch the direction calculation, the sensors or the calibration. Presentation only, with no new permission.
-2. Restyle with glass cards using the same glass values, and the section accent #BB7BFF.
-3. Every number goes through formatNumber().
-4. Make sure the screen works in both dark and light themes, with no overflow at 360dp width.
-5. Do not remove any existing element or button, and do not change where it leads.
+1. Record in your first reply every screen that has a loading, empty or error state, and how the state is decided in the code.
+2. Build one shared widget for the three states (GlassState): an icon, a line, and a retry button if the screen already has one.
+3. Replace the presentation only. Every condition and call stays exactly as it is.
+4. The state texts stay word for word; invent no new text.
+5. Try the three states: cut the connection for the test, use empty data, and make sure the look is readable on dark and light.
+6. Run D:\flutter\bin\flutter.bat analyze, then run the app at 360dp.
+Acceptance criteria (do not end the stage until these hold):
+- The three states appear in the same places they appeared before.
+- The logic that decides the state is unchanged, and no new text was added.
+- The look is glass and readable in both themes, and analyze is clean.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- The content of the Qibla screen is identical to before the change and every button behaves as before.
-- The screen works in both themes with no unreadable text and no overflow at 360dp.
-- flutter analyze is clean and no logic changed.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s10">
-  <div class="stitle"><span class="num">10</span><div><h2>شاشة الأحاديث</h2><p class="en-t">Hadith screen</p></div></div>
+  <div class="stitle"><span class="num">10</span><div><h2>اللمسات النهائية: التدرّجات والأيقونات والاتساق بين الثيمين</h2><p class="en-t">Final touches: gradients, icons and consistency between the themes</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a10">نسخ</button></div>
     <pre id="a10" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 10 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 10: شاشة الأحاديث
+المرحلة 10: اللمسات النهائية: التدرّجات والأيقونات والاتساق بين الثيمين
 
-الهدف: إعادة بناء شاشة الأحاديث بتصميم الزجاج، بنفس المحتوى ونفس المنطق.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/screens/hadith_screen.dart · وأي ملفات جديدة تحت lib/widgets/ خاصة بهذه الشاشة فقط.
+الهدف: توحيد الشكل النهائي: نفس التدرّج والزجاج والمسافات ونصف القطر في كل الشاشات اللي اتحوّلت، والأصول في مساراتها الصح، ومفيش نص غير مقروء في أي ثيم.
+الملفات المسموح تعديلها: الشاشات اللي اتحوّلت في المراحل 2 إلى 9 · lib/widgets/ · lib/theme/.
+الملفات الممنوع لمسها: أي منطق أو تخزين أو تنقّل · أي شاشة جديدة · ProgressScreen غير اللون والخط · pubspec.yaml.
 الخطوات:
-1. احتفظ بمصدر الأحاديث الحالي وبنفس النصوص، وبنفس سلوك النسخ والمشاركة إن وُجدا.
-2. أعد التنسيق ببطاقات زجاجية بنفس قيم الزجاج، واللون المميز للقسم #FF6E8A.
-3. كل الأرقام عبر formatNumber().
-4. تأكّد أن الشاشة تعمل في الثيمين الداكن والفاتح، وبلا overflow على عرض 360dp.
-5. لا تحذف أي عنصر أو زر موجود في الشاشة، ولا تغيّر وجهته.
+1. اعمل جدول في ردّك: كل شاشة، ومسافاتها، ونصف قطرها، وحبر نصها، وحالة الزجاج فيها.
+2. وحّد المسافات على شبكة 4 و8، ونصف القطر 26، وقيم الزجاج كما في الجدول تحت.
+3. راجع الأصول: أيقونة التطبيق مباشرة في assets/، وترس الإعدادات في assets/icons/settings_gear.png، والخطوط في assets/fonts/.
+4. راجع كل شاشة في الثيمين الداكن والفاتح، وتأكد إن كل نص مقروء على خلفيته، وإن حبر النص #F6F1FF في الداكن و#241A38 في الفاتح.
+5. خد لقطة لكل شاشة في الثيمين، واحفظهم في docs/redesign/after/.
+6. شغّل D:\flutter\bin\flutter.bat analyze ثم شغّل التطبيق على 360dp.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- كل الشاشات بنفس قيم الزجاج ونصف القطر والمسافات.
+- مفيش نص غير مقروء في أي ثيم، ومفيش مسار أصول غلط.
+- مفيش أي تغيير في المنطق، وanalyze نظيف.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- محتوى الأحاديث مطابق تمامًا لما قبل التعديل، وكل زر يعمل كما كان.
-- الشاشة تعمل في الثيمين بلا نصوص غير مقروءة وبلا overflow على 360dp.
-- flutter analyze نظيف، ولا تغيير في أي منطق.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -1006,84 +1114,91 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 10 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 10: Hadith screen
+Stage 10: Final touches: gradients, icons and consistency between the themes
 
-Goal: rebuild the Hadith screen in the glass design, with the same content and the same logic.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/screens/hadith_screen.dart · plus any new files under lib/widgets/ that belong to this screen only.
+Goal: unify the final look: the same gradient, glass, spacing and radius across every converted screen, the assets in their right paths, and no unreadable text in either theme.
+Files you may change: the screens converted in stages 2 to 9 · lib/widgets/ · lib/theme/.
+Files you must not touch: any logic, storage or navigation · any new screen · ProgressScreen beyond colour and font · pubspec.yaml.
 Steps:
-1. Keep the current hadith source and the same texts, and the same copy and share behaviour if present.
-2. Restyle with glass cards using the same glass values, and the section accent #FF6E8A.
-3. Every number goes through formatNumber().
-4. Make sure the screen works in both dark and light themes, with no overflow at 360dp width.
-5. Do not remove any existing element or button, and do not change where it leads.
+1. Write a table in your reply: each screen, its spacing, its radius, its text ink, and the state of its glass.
+2. Unify spacing on a 4 and 8 grid, radius 26, and the glass values in the table below.
+3. Check the assets: the app icon sits directly in assets/, the settings gear is assets/icons/settings_gear.png, and the fonts are in assets/fonts/.
+4. Review every screen in both the dark and light themes, and make sure every text is readable on its background, with text ink #F6F1FF on dark and #241A38 on light.
+5. Take a screenshot of every screen in both themes and save them in docs/redesign/after/.
+6. Run D:\flutter\bin\flutter.bat analyze, then run the app at 360dp.
+Acceptance criteria (do not end the stage until these hold):
+- Every screen uses the same glass values, radius and spacing.
+- No unreadable text in either theme, and no wrong asset path.
+- No logic changed, and analyze is clean.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- The content of the Hadith screen is identical to before the change and every button behaves as before.
-- The screen works in both themes with no unreadable text and no overflow at 360dp.
-- flutter analyze is clean and no logic changed.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
 </section>
+
 <section class="stage" id="s11">
-  <div class="stitle"><span class="num">11</span><div><h2>المراجعة النهائية والتحقّق من عدم تغيّر شاشات التحفيظ</h2><p class="en-t">Final review and memorization-screen check</p></div></div>
+  <div class="stitle"><span class="num">11</span><div><h2>المراجعة النهائية مقابل لقطات خط الأساس</h2><p class="en-t">Final review against the baseline screenshots</p></div></div>
   <div class="pblock">
     <div class="phead"><span>العربية</span><button class="copy" data-t="a11">نسخ</button></div>
     <pre id="a11" dir="rtl">أنت تعمل على مشروع Flutter قائم اسمه «غرس» (تطبيق قرآن وأذكار ومواقيت).
 هذه المرحلة 11 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 11: المراجعة النهائية والتحقّق من عدم تغيّر شاشات التحفيظ
+المرحلة 11: المراجعة النهائية مقابل لقطات خط الأساس
 
-الهدف: مراجعة التطبيق كله بعد اكتمال المراحل، والتأكد أن لا شيء قديم قد انكسر، وإصلاح ما خرج عن القواعد فقط.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: لا ملفات جديدة إلا docs/redesign/QA.md. ويُسمح بإصلاح أي مخالفة للتصميم داخل الشاشات التي عدّلناها في المراحل السابقة فقط.
+الهدف: مراجعة نهائية مقابل لقطات خط الأساس، وإثبات إن كل شاشة اتحوّلت من غير ما يتغيّر منطقها ولا عناصرها ولا وجهاتها.
+الملفات المسموح تعديلها: docs/redesign/REVIEW.md (جديد) · docs/redesign/after/ (لقطات).
+الملفات الممنوع لمسها: أي ملف .dart. لو لقيت خلل، سجّله في التقرير واقف مكانك؛ ممنوع تصلحه في المرحلة دي من غير موافقتي.
 الخطوات:
-1. افتح كل شاشة في التطبيق في الثيم الداكن والفاتح، وسجّل النتيجة في QA.md: تعمل / بها مشكلة.
-2. قارن شاشات التحفيظ بلقطات خط الأساس من المرحلة صفر. إن تغيّر أي تخطيط أو ترتيب أو نص، أعِدها كما كانت فورًا. الألوان فقط هي المسموح.
-3. تأكّد أن مفتاح الأرقام يعمل في كل شاشة، وأن مفتاح المظهر يغيّر التطبيق كله ويبقى بعد إعادة التشغيل.
-4. جرّب كل شاشة على عرض 360dp، ومع تكبير الخط 1.3، وتأكّد من عدم وجود overflow.
-5. شغّل flutter analyze و flutter test، وضع نتيجتهما في QA.md.
-6. لا تُصلح شيئًا خارج الشاشات التي عدّلناها، ولا تُضِف ميزات جديدة.
+1. خد لقطة لكل شاشة من الستة في الثيمين، وحطها في docs/redesign/after/.
+2. حط كل لقطة جنب لقطة خط الأساس في REVIEW.md، واكتب الفرق في سطر واحد لكل شاشة.
+3. تأكد إن ProgressScreen متطابقة مع خط الأساس في كل حاجة إلا اللون والخط.
+4. تأكد إن مفيش شريط تنقّل سفلي اتضاف، ومفيش شاشة جديدة غير الإعدادات.
+5. شغّل D:\flutter\bin\flutter.bat analyze و D:\flutter\bin\flutter.bat test، وسجّل النتيجتين.
+6. اعمل قائمة تحقق نهائية في REVIEW.md: كل شاشة من الستة موجودة، وكل عنصر بيفتح نفس وجهته القديمة، والإعدادات فيها مفتاحين بس، والأرقام والمظهر شغالين في الثيمين.
+معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
+- REVIEW.md فيه جدول المقارنة مع لقطات قبل وبعد.
+- analyze وtest نظيفين.
+- مفيش ولا ملف .dart اتغيّر في المرحلة دي.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
+- حبر النص في الداكن: #F6F1FF
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
 - الزجاج: تعبئة بيضاء من .145 إلى .045 إلى .075، وحدّ أبيض .17، وضبابية 26px، وتشبّع 165%، ونصف قطر 26
-- ألوان الأقسام (داكن): أذكار #2CE0A5، ومسبحة #F5B942، ومواقيت #4F8DFF، وقبلة #BB7BFF، وتحفيظ #FF6E8A
-- نفس الألوان على الفاتح (أغمق للتباين): أذكار #0E8F66، ومسبحة #B4791A، ومواقيت #2F63D6، وقبلة #7B3FD4، وتحفيظ #D63A5E
-- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800)
+- لون التحفيظ: #FF6E8A في الداكن، و#D63A5E في الفاتح. ده اللون الوحيد المستخدم في شاشات التحفيظ.
+- لون الرئيسية (شاشة اختيار المسار): #2CE0A5 في الداكن، و#0E8F66 في الفاتح.
+- ألوان الأقسام الخمسة القديمة تفضل معرّفة في الكود كما هي (أذكار #2CE0A5 · مسبحة #F5B942 · مواقيت #4F8DFF · قبلة #BB7BFF · تحفيظ #FF6E8A)، لكن المستخدم منها فعلًا لونان بس: الرئيسية #2CE0A5 والتحفيظ #FF6E8A. ممنوع تخترع لونًا لأي قسم تاني.
+- الخط: Cairo في كل مكان (أوزان 400 و600 و700 و800) من assets/fonts/.
+- الأصول: الأيقونات الخمسة في assets/nav/ (غير مربوطة بأي شاشة)، وترس الإعدادات في assets/icons/settings_gear.png، وأيقونة التطبيق مباشرة في assets/، والخطوط في assets/fonts/.
 
 قواعد ثابتة لا تُخالف:
-- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (Hive / SQLite / shared_preferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا حساب مواقيت الصلاة، ولا اتجاه القبلة، ولا أي استدعاء شبكي، ولا أي إذن (permission).
-- شاشات التحفيظ الحالية (تقدّم الطفل / الولي، القصص، الحلقات) لا تتغيّر إطلاقًا: الألوان فقط. لا تلمس التخطيط ولا ترتيب العناصر ولا النصوص ولا أسماء الملفات.
+- لا تغيّر أي منطق موجود: لا تلمس التخزين المحلي (SharedPreferences)، ولا إدارة الحالة، ولا التنقّل، ولا المؤقّتات، ولا أي استدعاء شبكي، ولا الكاميرا أو mlkit، ولا أي إذن (permission).
 - لا تحذف ولا تُعِد تسمية أي ملف أو كلاس أو دالة أو مفتاح تخزين موجود.
 - لا تُضِف أي حزمة (package) جديدة إلا إذا ذُكرت بالاسم في هذه المرحلة، ولا تُحدِّث نسخ الحزم الحالية.
 - لا تلمس أي ملف خارج قائمة «الملفات المسموح تعديلها». إن احتجت ملفًا آخر، توقّف واكتب لي ما تحتاجه ولماذا، بدلًا من تعديله.
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
-- في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
-
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- QA.md فيه جدول بكل شاشة ونتيجتها في الثيمين.
-- شاشات التحفيظ مطابقة لخط الأساس ما عدا الألوان.
-- flutter analyze نظيف والاختبارات كما كانت.
-- لا ميزات جديدة ولا تغيير في المنطق.
+- لا تنشئ أي شاشة غير المذكورة في جرد المرحلة 0.
+- في نهاية المرحلة: شغّل D:\flutter\bin\flutter.bat analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وكل الشاشات القديمة ما زالت تعمل.
 
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
@@ -1093,40 +1208,42 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 11 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 11: Final review and memorization-screen check
+Stage 11: Final review against the baseline screenshots
 
-Goal: review the whole app after all stages, confirm nothing old broke, and fix only what broke the rules.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: no new files except docs/redesign/QA.md. You may fix a design violation only inside the screens we changed in earlier stages.
+Goal: a final review against the baseline screenshots, proving that every screen was converted without its logic, elements or destinations changing.
+Files you may change: docs/redesign/REVIEW.md (new) · docs/redesign/after/ (screenshots).
+Files you must not touch: any .dart file. If you find a defect, write it in your report and stop there; do not fix it in this stage without my approval.
 Steps:
-1. Open every screen in the app in both dark and light themes, and record the result in QA.md: works / has a problem.
-2. Compare the memorization screens against the baseline screenshots from stage 0. If any layout, order or text changed, put it back immediately. Colours are the only allowed difference.
-3. Confirm the numerals switch works on every screen, and that the theme switch changes the whole app and survives a restart.
-4. Try every screen at 360dp width and with text scale 1.3, and confirm there is no overflow.
-5. Run flutter analyze and flutter test, and put both results in QA.md.
-6. Do not fix anything outside the screens we changed, and do not add new features.
+1. Take a screenshot of each of the six screens in both themes and put them in docs/redesign/after/.
+2. Put each screenshot next to its baseline screenshot in REVIEW.md and write the difference in one line per screen.
+3. Make sure ProgressScreen matches the baseline in everything except colour and font.
+4. Make sure no bottom navigation bar was added and no new screen exists other than settings.
+5. Run D:\flutter\bin\flutter.bat analyze and D:\flutter\bin\flutter.bat test, and record both results.
+6. Write a final checklist in REVIEW.md: all six screens are there, every element opens its old destination, settings holds only two switches, and the numerals and theme work in both themes.
+Acceptance criteria (do not end the stage until these hold):
+- REVIEW.md holds the comparison table with before and after screenshots.
+- analyze and test are clean.
+- Not one .dart file changed in this stage.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
+- Text ink on dark: #F6F1FF
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
 - Glass: white fill .145 -&gt; .045 -&gt; .075, white border .17, blur 26px, saturation 165%, radius 26
-- Section accents (dark): adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A
-- Same accents on light (darker for contrast): adhkar #0E8F66 · misbaha #B4791A · prayer times #2F63D6 · qibla #7B3FD4 · memorization #D63A5E
-- Font: Cairo everywhere (weights 400 / 600 / 700 / 800)
+- Memorization accent: #FF6E8A on dark, #D63A5E on light. It is the only accent used on the memorization screens.
+- Home accent (the path-selection screen): #2CE0A5 on dark, #0E8F66 on light.
+- The five old section colours stay defined in the code as they are (adhkar #2CE0A5 · misbaha #F5B942 · prayer times #4F8DFF · qibla #BB7BFF · memorization #FF6E8A), but only two are actually used: home #2CE0A5 and memorization #FF6E8A. Do not invent a colour for any other section.
+- Font: Cairo everywhere (weights 400 / 600 / 700 / 800) from assets/fonts/.
+- Assets: the five icons are in assets/nav/ (not wired to any screen), the settings gear is assets/icons/settings_gear.png, the app icon sits directly in assets/, and the fonts are in assets/fonts/.
 
 Hard rules you must not break:
-- Do not change any existing logic: leave local storage (Hive / SQLite / shared_preferences), state management, navigation, timers, prayer-time calculation, qibla direction, any network call and any permission untouched.
-- The existing memorization screens (child / guardian progress, stories, halaqat) must not change at all: colours only. Do not touch their layout, element order, texts or file names.
+- Do not change any existing logic: leave local storage (SharedPreferences), state management, navigation, timers, any network call, the camera and mlkit, and any permission untouched.
 - Do not delete or rename any existing file, class, function or storage key.
 - Do not add any new package unless it is named explicitly in this stage, and do not upgrade existing package versions.
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
-- At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- QA.md has a table with every screen and its result in both themes.
-- The memorization screens match the baseline except for colours.
-- flutter analyze is clean and the tests are as before.
-- No new features and no logic changes.
+- Do not create any screen that is not in the stage 0 inventory.
+- At the end of the stage: run D:\flutter\bin\flutter.bat analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
