@@ -356,19 +356,26 @@ End your reply with: the files you changed, anything you could not do, and any v
 هذه المرحلة 3 من أصل 12 مراحل في إعادة تصميم واجهات التطبيق إلى نمط الزجاج (Glassmorphism) بالثيمين الداكن والفاتح.
 نفّذ هذه المرحلة فقط، ولا تبدأ أي شيء من المراحل التالية.
 
-المرحلة 3: الشاشة الرئيسية (١): الهيكل وورد اليوم
+المرحلة ٣: الشاشة الرئيسية الحالية بالزجاج
 
-الهدف: بناء أول جزء من الشاشة الرئيسية الجديدة: شريط التطبيق مع زر الإعدادات، وبطاقة «الورد اليومي» فقط.
-قبل أن تبدأ، ابحث في المشروع عن الملفات المذكورة وتأكّد من مساراتها. إن كانت أسماؤها مختلفة عندك، اربط كل عنصر بملفه الحقيقي واكتب المطابقة في أول ردّك، ثم اعمل على تلك الملفات فقط.
-الملفات المسموح تعديلها: lib/screens/home_screen.dart · وأي ملفات جديدة تحت lib/widgets/home/ فقط.
+الهدف: نفس الشاشة الرئيسية الموجودة في المشروع الآن — نفس العناصر ونفس الترتيب ونفس الوجهات — لكن بكروت زجاجية وألوان الثيم وخط Cairo. لا عنصر جديد ولا عنصر يُحذف.
+
+مهم جدًا: المشروع لا يحتوي شريط تنقّل سفلي، ولن نضيفه في هذه المرحلة. الملف lib/widgets/app_bottom_nav.dart يبقى مكانه بدون أي توصيل، ولا يُستدعى من أي مكان.
+
+الملفات المسموح تعديلها: ملف الشاشة الرئيسية فقط، وأي widget خاص بها. ممنوع لمس شاشات التحفيظ الداخلية أو التفسير أو القرّاء، وممنوع لمس التخزين أو إدارة الحالة أو التنقّل.
+
 الخطوات:
-1. شريط التطبيق: اسم «غرس» على اليمين مع سطر صغير أسفله، وزر الإعدادات على اليسار باستخدام أيقونة المستخدم assets/icons/settings_gear.png (إن لم تكن موجودة، توقّف وأخبرني). الزر يفتح شاشة الإعدادات الموجودة حاليًا بنفس المسار.
-2. خلفية الشاشة: التدرّج الداكن المعتمد، مع قراءة الألوان من Theme.of(context) حتى تعمل مع الثيم الفاتح لاحقًا.
-3. بطاقة «الورد اليومي» فقط، كبطاقة زجاجية: اسم السورة، نطاق الآيات، شريط تقدّم، وحلقة تقدّم بالنسبة المئوية.
-4. كل الأرقام تُعرض عبر formatNumber() من المرحلة الأولى، والنسبة تُعرض بالشكل: الرقم ثم ٪.
-5. البيانات من الخدمات والمزوّدات الموجودة في المشروع فقط. إن كانت قيمة غير متاحة اليوم، اعرض مكانها شرطة وأخبرني بها في نهاية ردّك، ولا تُنشئ خدمة أو بيانات وهمية.
-6. اترك باقي بطاقات الشاشة (الصلاة القادمة، الأذكار، الحديث، المسبحة) كما هي الآن بلا تغيير؛ سنستبدلها في المرحلة التالية.
-7. اختبر على عرض 360dp وتأكّد من عدم وجود overflow.
+1. اقرأ الشاشة الرئيسية الحالية وسجّل في أول ردّك عناصرها بالترتيب والوجهة التي يفتحها كل عنصر.
+2. أعد بناء الشكل فقط: نفس العناصر بنفس الترتيب، داخل كروت زجاجية بمواصفات الزجاج المعتمدة.
+3. الهيدر: اسم «غرس» على اليمين وسطر صغير أسفله، وزر الإعدادات على اليسار بأيقونة المستخدم assets/icons/settings_gear.png. إن لم تكن الأيقونة موجودة، توقّف وأخبرني.
+4. خلفية الشاشة تدرّج الثيم الداكن المعتمد.
+5. كل عنصر يفتح نفس الوجهة التي كان يفتحها بالضبط قبل التعديل.
+6. شغّل flutter analyze ثم شغّل التطبيق وتأكد أن كل الوجهات تعمل.
+
+معايير القبول: لا تغيير في المنطق ولا في التخزين، وكل عنصر يفتح نفس وجهته القديمة، والزجاج والخط والتدرّج ظاهرين.
+
+ثم قواعد الألوان والقياسات المعتمدة كما هي في بقية المراحل.
+
 المرجع الوحيد للألوان والقياسات (لا تختر ألوانًا من عندك):
 - الخلفية الداكنة: تدرّج من #1B0E30 إلى #25123E إلى #2B1149 إلى #140A22
 - الخلفية الفاتحة: تدرّج من #FBF8FF إلى #F1EAFF إلى #EDE6FF إلى #FFF6FB، وحبر النص #241A38
@@ -386,11 +393,6 @@ End your reply with: the files you changed, anything you could not do, and any v
 - لا تُنشئ بيانات وهمية أو قيمًا ثابتة مكان بيانات حقيقية موجودة.
 - في نهاية المرحلة: شغّل flutter analyze وتأكّد أنه بلا أخطاء، ثم شغّل التطبيق وتأكّد أنه يفتح وأن كل الشاشات القديمة ما زالت تعمل.
 
-معايير القبول (لا تنهِ المرحلة قبل أن تتحقق):
-- الشاشة الرئيسية تفتح، وبطاقة الورد اليومي زجاجية وبأرقام صحيحة من بيانات المشروع.
-- زر الإعدادات يفتح شاشة الإعدادات الحالية.
-- لا overflow على عرض 360dp، وflutter analyze نظيف، وباقي البطاقات كما كانت.
-
 اكتب في نهاية ردّك: الملفات التي غيّرتها، وما لم تستطع عمله، وأي قيمة كانت ناقصة في البيانات.</pre>
   </div>
   <div class="pblock">
@@ -399,19 +401,26 @@ End your reply with: the files you changed, anything you could not do, and any v
 This is stage 3 of 12 of redesigning the app's screens in a glassmorphism style, in both dark and light themes.
 Do only this stage, and do not start anything from the later stages.
 
-Stage 3: Home screen (1): shell and today's portion
+Stage 3: the current home screen in glass
 
-Goal: build the first part of the new home screen: the app bar with the settings button, and the "today's portion" card only.
-Before you start, search the project for the files listed below and confirm their paths. If your project uses different names, map each item to its real file, state the mapping in your first reply, then work on those files only.
-Files you may change: lib/screens/home_screen.dart · plus any new files under lib/widgets/home/ only.
+Goal: the same home screen that is in the project now — same elements, same order, same destinations — but with glass cards, the theme colours and the Cairo font. No new element and no element removed.
+
+Very important: the project has no bottom navigation bar, and we will not add one in this stage. The file lib/widgets/app_bottom_nav.dart stays where it is with no wiring, and is not called from anywhere.
+
+Files you may change: the home screen file only, plus any widget of its own. Do not touch the inner memorization screens, the tafsir or the reciters, and do not touch storage, state management or navigation.
+
 Steps:
-1. App bar: the name «غرس» on the right with a small line beneath it, and the settings button on the left using the user's icon assets/icons/settings_gear.png (if it is missing, stop and tell me). The button opens the existing settings screen through the same route.
-2. Screen background: the approved dark gradient, reading colours from Theme.of(context) so the light theme can apply later.
-3. The "today's portion" card only, as a glass card: surah name, verse range, progress bar, and a circular progress indicator with the percentage.
-4. Every number goes through formatNumber() from stage 1, and the percentage reads as the number then ٪.
-5. Data comes only from services and providers already in the project. If a value is not available today, show a dash in its place and list it at the end of your reply; do not create a service or fake data.
-6. Leave the other home cards (next prayer, adhkar, hadith, misbaha) exactly as they are now; they are replaced in the next stage.
-7. Test at 360dp width and make sure there is no overflow.
+1. Read the current home screen and record its elements in your first reply, in order, with the destination each one opens.
+2. Rebuild the look only: the same elements in the same order, inside glass cards with the approved glass values.
+3. Header: the name «غرس» on the right with a small line beneath it, and the settings button on the left using the user's icon assets/icons/settings_gear.png. If the icon is missing, stop and tell me.
+4. Screen background: the approved dark theme gradient.
+5. Every element opens exactly the same destination it opened before the change.
+6. Run flutter analyze, then run the app and make sure every destination works.
+
+Acceptance criteria: no change to logic or storage, every element opens its old destination, and the glass, font and gradient are visible.
+
+Then the approved colour and measurement rules as they are in the rest of the stages.
+
 The single reference for colours and measurements (do not invent colours):
 - Dark background: gradient #1B0E30 -&gt; #25123E -&gt; #2B1149 -&gt; #140A22
 - Light background: gradient #FBF8FF -&gt; #F1EAFF -&gt; #EDE6FF -&gt; #FFF6FB, text ink #241A38
@@ -428,11 +437,6 @@ Hard rules you must not break:
 - Do not touch any file outside the "Files you may change" list. If you need another file, stop and tell me which file and why, instead of editing it.
 - Do not create fake data or hardcoded values where real data already exists.
 - At the end of the stage: run flutter analyze and make sure it is clean, then run the app and make sure it opens and every old screen still works.
-
-Acceptance criteria (do not end the stage until these hold):
-- The home screen opens, the today's-portion card is glass and shows real numbers from the project's data.
-- The settings button opens the existing settings screen.
-- No overflow at 360dp, flutter analyze clean, and the other cards are unchanged.
 
 End your reply with: the files you changed, anything you could not do, and any value that was missing from the data.</pre>
   </div>
