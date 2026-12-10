@@ -60,14 +60,18 @@ footer{margin:40px 0 0;text-align:center;font-size:12.5px;color:var(--ink2)}
 @media(min-width:640px){ .toc{grid-template-columns:1fr 1fr} h1{font-size:34px} }
 </style>
 <style>
+.topnote{margin:10px 0 0;font-size:14.5px;color:#FFD479;font-weight:700}
 .codecard{margin:0 0 26px}
 .codecard h2{margin:0;font-size:17px;font-weight:800;direction:ltr;text-align:left;color:#E9E4FA;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.2px}
 .codecard .ar{margin:2px 0 0;font-size:15px;color:#DCD6F2;font-weight:700}
-.pathline{margin:10px 0 6px;font-size:13px;color:var(--ink2)}
-.pathline span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;
+.pathrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 8px}
+.path{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;direction:ltr;
   unicode-bidi:isolate;color:#2CE0A5;background:rgba(44,224,165,.10);border:1px solid rgba(44,224,165,.28);
-  border-radius:8px;padding:2px 8px;display:inline-block}
+  border-radius:10px;padding:6px 12px;font-size:13.5px;user-select:all;-webkit-user-select:all}
+.copy3{border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  color:#CFE9E0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.copy3.done{background:linear-gradient(135deg,#BB7BFF,#DCC6FF);color:#1A0E2E;border-color:transparent}
 .noteline{margin:0 0 12px;font-size:14px;color:#E6DFF5}
 .codebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;
   background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.10);font-size:12.5px;color:var(--ink2)}
@@ -90,12 +94,13 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <span class="badge">غرس · ملفات الكود</span>
   <h1>ملفات جاهزة للنسخ</h1>
   <p class="sub">كل ملف في كارت لوحده، وفوق الكود مساره. زرار «نسخ» بينسخ الملف كامل زي ما هو بالبايت.</p>
+  <p class="topnote">كل بلوك كود بيحل محل الملف المكتوب مساره فوقه بالكامل.</p>
 </header>
 
 <section class="glass codecard" id="session_setup_screen.dart">
   <h2>session_setup_screen.dart</h2>
   <p class="ar">شاشة إعداد جلسة الحفظ</p>
-  <p class="pathline">المسار اللي بيتستبدل: <span>lib/screens/session_setup_screen.dart</span></p>
+  <div class="pathrow"><code class="path" dir="ltr">lib/screens/session_setup_screen.dart</code><button class="copy3" data-p="lib/screens/session_setup_screen.dart">نسخ المسار</button></div>
   <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
   <div class="codebox">
     <div class="codebar"><span class="meta">16411 bytes · 379 lines</span><button class="copy2" data-k="session_setup_screen.dart">نسخ</button></div>
@@ -105,7 +110,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 <section class="glass codecard" id="memorization_screen.dart">
   <h2>memorization_screen.dart</h2>
   <p class="ar">شاشة الحفظ والتلقين</p>
-  <p class="pathline">المسار اللي بيتستبدل: <span>lib/screens/memorization_screen.dart</span></p>
+  <div class="pathrow"><code class="path" dir="ltr">lib/screens/memorization_screen.dart</code><button class="copy3" data-p="lib/screens/memorization_screen.dart">نسخ المسار</button></div>
   <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
   <div class="codebox">
     <div class="codebar"><span class="meta">19081 bytes · 440 lines</span><button class="copy2" data-k="memorization_screen.dart">نسخ</button></div>
@@ -115,7 +120,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 <section class="glass codecard" id="recitation_screen.dart">
   <h2>recitation_screen.dart</h2>
   <p class="ar">شاشة التسميع</p>
-  <p class="pathline">المسار اللي بيتستبدل: <span>lib/screens/recitation_screen.dart</span></p>
+  <div class="pathrow"><code class="path" dir="ltr">lib/screens/recitation_screen.dart</code><button class="copy3" data-p="lib/screens/recitation_screen.dart">نسخ المسار</button></div>
   <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
   <div class="codebox">
     <div class="codebar"><span class="meta">19021 bytes · 424 lines</span><button class="copy2" data-k="recitation_screen.dart">نسخ</button></div>
@@ -125,7 +130,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 <section class="glass codecard" id="progress_screen.dart">
   <h2>progress_screen.dart</h2>
   <p class="ar">شاشة تقدّم الطفل / حديقة غرس</p>
-  <p class="pathline">المسار اللي بيتستبدل: <span>lib/screens/progress_screen.dart</span></p>
+  <div class="pathrow"><code class="path" dir="ltr">lib/screens/progress_screen.dart</code><button class="copy3" data-p="lib/screens/progress_screen.dart">نسخ المسار</button></div>
   <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
   <div class="codebox">
     <div class="codebar"><span class="meta">12022 bytes · 288 lines</span><button class="copy2" data-k="progress_screen.dart">نسخ</button></div>
@@ -162,6 +167,15 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
       document.body.removeChild(ta);
     });
   }
+  document.querySelectorAll('.copy3').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = b.getAttribute('data-p');
+      copyText(p).then(function(){
+        b.textContent = 'تم النسخ ✓'; b.classList.add('done');
+        setTimeout(function(){ b.textContent = 'نسخ المسار'; b.classList.remove('done'); }, 1600);
+      }).catch(function(){ b.textContent = 'حدّد وانقل'; });
+    });
+  });
   document.querySelectorAll('.copy2').forEach(function(b){
     b.addEventListener('click', function(){
       var name = b.getAttribute('data-k');
