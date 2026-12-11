@@ -115,6 +115,23 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 .adhlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px}
 .adhlinks a{font-size:12px;font-weight:700;color:#8AF0D2;text-decoration:none;border-bottom:1px dotted rgba(138,240,210,.5)}
 .adhlinks a:active{color:#BB7BFF}
+.updbox{margin:14px 0 6px;padding:14px 18px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(44,224,165,.16),rgba(187,123,255,.14));
+  border:1px solid rgba(44,224,165,.45)}
+.updlabel{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:#8AF0D2;margin-bottom:4px}
+.updval{font-size:19px;font-weight:900;color:#FFFFFF;line-height:1.35}
+.updmeta{margin-top:6px;font-size:13.5px;color:#DCD6F2;font-weight:700}
+.updmeta code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;
+  color:#2CE0A5;background:rgba(44,224,165,.12);border:1px solid rgba(44,224,165,.3);border-radius:8px;padding:2px 8px;font-size:13px}
+.newbox,.replbox{margin:12px 0;padding:12px 15px;border-radius:16px;font-size:13.5px;line-height:1.75}
+.newbox{background:rgba(44,224,165,.10);border:1px solid rgba(44,224,165,.38);border-right:5px solid #2CE0A5}
+.replbox{background:rgba(187,123,255,.10);border:1px solid rgba(187,123,255,.35);border-right:5px solid #BB7BFF}
+.nbtitle{font-size:14px;font-weight:900;margin-bottom:5px}
+.newbox .nbtitle{color:#2CE0A5}
+.replbox .nbtitle{color:#DCC6FF}
+.nbbody{color:#E6DFF5}
+.nbbody code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;
+  color:#8AF0D2;background:rgba(255,255,255,.07);border-radius:6px;padding:1px 6px;font-size:12.8px}
 .badge-new{display:inline-block;margin-left:10px;background:linear-gradient(135deg,#2CE0A5,#8AF0D2);
   color:#0F2A20;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:800;
   font-family:inherit;letter-spacing:0;vertical-align:middle}
@@ -125,11 +142,14 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 <header>
   <span class="badge">غرس · ملفات الكود</span>
   <h1>ملفات جاهزة للنسخ</h1>
+  <div class="updbox">
+    <div class="updlabel">آخر رفعة</div>
+    <div class="updval">آخر تحديث: 12 ديسمبر 2026، 1:01 ص</div>
+    <div class="updmeta">كوميت <code dir="ltr">7153724f5811</code> · 11 ملف في الرفعة دي · 20 ملف في الصفحة</div>
+  </div>
   <p class="sub">كل ملف في كارت لوحده، وفوق الكود مساره. زرار «نسخ» بينسخ الملف كامل زي ما هو بالبايت.</p>
-  <p class="lastupd">آخر تحديث: 12 ديسمبر 2026، 1:00 ص · كوميت <code dir="ltr">7153724f5811</code></p>
-  <p class="topnote">كل بلوك كود بيحل محل الملف المكتوب مساره فوقه بالكامل — دي النسخ الحالية، والصفحة فيها 20 ملف.</p>
-  <p class="topnote">الملفات اللي عليها شارة «جديد في آخر تحديث» هي اللي اتغيّرت في آخر كوميت — انسخها كلها حتى لو كنت نسخت نسخة قديمة منها قبل كده، وهي فوق باقي الملفات.</p>
-  <p class="topnote">ملاحظة: main.dart بيستورد شاشة الأذكار، فملفات الأذكار (adhkar_data و adhkar_screen) مش اختيارية حتى لو اترفعت قبل كده.</p>
+  <p class="topnote">كل الملفات اللي في صندوق النسخ فوق عليها شارة «جديد في آخر تحديث» — دي رفعة واحدة، انسخها كلها من الأول للآخر، حتى لو كنت نسخت نسخة قديمة من واحد منها قبل كده.</p>
+  <p class="topnote">كل بلوك كود بيحل محل الملف المكتوب مساره فوقه بالكامل (أو بيعمل الملف لو كان جديد) — دي النسخ الحالية، والصفحة فيها 20 ملف.</p>
 </header>
 
 <section class="glass copybox" id="latest">
@@ -137,18 +157,19 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <p class="ar">11 ملف بالترتيب من الأصغر للأكبر: انسخ كل واحد كامل وحطه في مساره. اللي مش في الليستة دي مش محتاج يتنسخ تاني.</p>
   <ol class="copylist">
     <li><a href="#about_screen.dart"><code dir="ltr">about_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/about_screen.dart</span> <span class="newtag">ملف جديد</span></li>
-    <li><a href="#progress_screen.dart"><code dir="ltr">progress_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/progress_screen.dart</span></li>
-    <li><a href="#hadith_screen.dart"><code dir="ltr">hadith_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/hadith_screen.dart</span></li>
-    <li><a href="#session_setup_screen.dart"><code dir="ltr">session_setup_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/session_setup_screen.dart</span></li>
-    <li><a href="#adhkar_screen.dart"><code dir="ltr">adhkar_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/adhkar_screen.dart</span></li>
-    <li><a href="#recitation_screen.dart"><code dir="ltr">recitation_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/recitation_screen.dart</span></li>
-    <li><a href="#memorization_screen.dart"><code dir="ltr">memorization_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/memorization_screen.dart</span></li>
-    <li><a href="#misbaha_screen.dart"><code dir="ltr">misbaha_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/misbaha_screen.dart</span></li>
-    <li><a href="#settings_screen.dart"><code dir="ltr">settings_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/settings_screen.dart</span></li>
-    <li><a href="#main.dart"><code dir="ltr">main.dart</code></a> <span class="dest" dir="ltr">lib/main.dart</span></li>
-    <li><a href="#prayer_times_screen.dart"><code dir="ltr">prayer_times_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/prayer_times_screen.dart</span></li>
+    <li><a href="#progress_screen.dart"><code dir="ltr">progress_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/progress_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#hadith_screen.dart"><code dir="ltr">hadith_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/hadith_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#session_setup_screen.dart"><code dir="ltr">session_setup_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/session_setup_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#adhkar_screen.dart"><code dir="ltr">adhkar_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/adhkar_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#recitation_screen.dart"><code dir="ltr">recitation_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/recitation_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#memorization_screen.dart"><code dir="ltr">memorization_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/memorization_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#misbaha_screen.dart"><code dir="ltr">misbaha_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/misbaha_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#settings_screen.dart"><code dir="ltr">settings_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/settings_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#main.dart"><code dir="ltr">main.dart</code></a> <span class="dest" dir="ltr">lib/main.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
+    <li><a href="#prayer_times_screen.dart"><code dir="ltr">prayer_times_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/prayer_times_screen.dart</span> <span class="newtag">جديد في الرفعة دي</span></li>
   </ol>
-  <p class="noteline">الشارة «جديد في آخر تحديث» على نفس الملفات دي تحت في الصفحة.</p>
+  <p class="noteline">الملفات دي كلها عليها شارة «جديد في آخر تحديث» تحت في الصفحة — رفعة واحدة، فكلها جديدة.</p>
+  <p class="noteline">light_palette.dart مش في الليستة دي لأنه من الرفعة اللي فاتت — لو لسه ما نزّلتهوش، نزّله من كارته تحت (ملف جديد).</p>
 </section>
 <section class="glass codecard" id="adhan-files">
   <h2>ملفات الأذان (صوت)</h2>
@@ -168,7 +189,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>light_palette.dart</h2>
   <p class="ar">خلفية الشاشات: الوضع الفاتح الهادي (ملف جديد)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/theme/light_palette.dart</code><button class="copy3" data-p="lib/theme/light_palette.dart">نسخ المسار</button></div>
-  <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
+  <div class="newbox"><div class="nbtitle">ملف جديد — لسه مش موجود في مشروعك</div><div class="nbbody">إيه هو: خلفية الشاشات: الوضع الفاتح الهادي (ملف جديد).<br>بيتحط فين: <code dir="ltr">lib/theme/light_palette.dart</code> — اعمل ملف جديد بالاسم ده جوه فولدر <code dir="ltr">lib/theme/</code>.<br>بتعمل إيه: تفتح الملف الجديد وتلصق الكود اللي تحت كله، من أول سطر لآخر سطر — مفيش حاجة قديمة بتتمسح.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">933 bytes · 25 lines</span><button class="copy2" data-k="light_palette.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-light_palette.dart" dir="ltr"></pre></div>
@@ -178,7 +199,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>main.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">الشاشة الرئيسية وكروت الأذكار والمسبحة ومواقيت الصلاة والأحاديث</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/main.dart</code><button class="copy3" data-p="lib/main.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: الشاشة الرئيسية وكروت الأذكار والمسبحة ومواقيت الصلاة والأحاديث.<br>مكانه: <code dir="ltr">lib/main.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">35333 bytes · 800 lines</span><button class="copy2" data-k="main.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-main.dart" dir="ltr"></pre></div>
@@ -188,7 +209,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>qibla_screen.dart</h2>
   <p class="ar">شاشة القبلة المستقلة (بوصلة واتجاه الكعبة بس)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/qibla_screen.dart</code><button class="copy3" data-p="lib/screens/qibla_screen.dart">نسخ المسار</button></div>
-  <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
+  <div class="newbox"><div class="nbtitle">ملف جديد — لسه مش موجود في مشروعك</div><div class="nbbody">إيه هو: شاشة القبلة المستقلة (بوصلة واتجاه الكعبة بس).<br>بيتحط فين: <code dir="ltr">lib/screens/qibla_screen.dart</code> — اعمل ملف جديد بالاسم ده جوه فولدر <code dir="ltr">lib/screens/</code>.<br>بتعمل إيه: تفتح الملف الجديد وتلصق الكود اللي تحت كله، من أول سطر لآخر سطر — مفيش حاجة قديمة بتتمسح.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">20460 bytes · 509 lines</span><button class="copy2" data-k="qibla_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-qibla_screen.dart" dir="ltr"></pre></div>
@@ -198,7 +219,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>prayer_times_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة مواقيت الصلاة والقبلة (بوصلة حيّة)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/prayer_times_screen.dart</code><button class="copy3" data-p="lib/screens/prayer_times_screen.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: شاشة مواقيت الصلاة والقبلة (بوصلة حيّة).<br>مكانه: <code dir="ltr">lib/screens/prayer_times_screen.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">35399 bytes · 1058 lines</span><button class="copy2" data-k="prayer_times_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-prayer_times_screen.dart" dir="ltr"></pre></div>
@@ -208,7 +229,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>adhan_scheduler.dart</h2>
   <p class="ar">جدولة أذان الصلوات (صوت الأذان من ملفات الـraw)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/adhan_scheduler.dart</code><button class="copy3" data-p="lib/adhan_scheduler.dart">نسخ المسار</button></div>
-  <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
+  <div class="newbox"><div class="nbtitle">ملف جديد — لسه مش موجود في مشروعك</div><div class="nbbody">إيه هو: جدولة أذان الصلوات (صوت الأذان من ملفات الـraw).<br>بيتحط فين: <code dir="ltr">lib/adhan_scheduler.dart</code> — اعمل ملف جديد بالاسم ده جوه فولدر <code dir="ltr">lib/</code>.<br>بتعمل إيه: تفتح الملف الجديد وتلصق الكود اللي تحت كله، من أول سطر لآخر سطر — مفيش حاجة قديمة بتتمسح.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">18311 bytes · 391 lines</span><button class="copy2" data-k="adhan_scheduler.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-adhan_scheduler.dart" dir="ltr"></pre></div>
@@ -218,7 +239,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>settings_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة الإعدادات (التذكير اليومي على الساعة اللي تختارها)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/settings_screen.dart</code><button class="copy3" data-p="lib/screens/settings_screen.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: شاشة الإعدادات (التذكير اليومي على الساعة اللي تختارها).<br>مكانه: <code dir="ltr">lib/screens/settings_screen.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">31191 bytes · 676 lines</span><button class="copy2" data-k="settings_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-settings_screen.dart" dir="ltr"></pre></div>
@@ -228,7 +249,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>about_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة «حول التطبيق»: سياسة الخصوصية · مشاركة · تقييم</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/about_screen.dart</code><button class="copy3" data-p="lib/screens/about_screen.dart">نسخ المسار</button></div>
-  <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
+  <div class="newbox"><div class="nbtitle">ملف جديد — لسه مش موجود في مشروعك</div><div class="nbbody">إيه هو: شاشة «حول التطبيق»: سياسة الخصوصية · مشاركة · تقييم.<br>بيتحط فين: <code dir="ltr">lib/screens/about_screen.dart</code> — اعمل ملف جديد بالاسم ده جوه فولدر <code dir="ltr">lib/screens/</code>.<br>بتعمل إيه: تفتح الملف الجديد وتلصق الكود اللي تحت كله، من أول سطر لآخر سطر — مفيش حاجة قديمة بتتمسح.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">9671 bytes · 238 lines</span><button class="copy2" data-k="about_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-about_screen.dart" dir="ltr"></pre></div>
@@ -238,7 +259,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>ic_stat_ghars.xml</h2>
   <p class="ar">أيقونة الإشعار الصغيرة (أحادية اللون)</p>
   <div class="pathrow"><code class="path" dir="ltr">android/app/src/main/res/drawable/ic_stat_ghars.xml</code><button class="copy3" data-p="android/app/src/main/res/drawable/ic_stat_ghars.xml">نسخ المسار</button></div>
-  <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
+  <div class="newbox"><div class="nbtitle">ملف جديد — لسه مش موجود في مشروعك</div><div class="nbbody">إيه هو: أيقونة الإشعار الصغيرة (أحادية اللون).<br>بيتحط فين: <code dir="ltr">android/app/src/main/res/drawable/ic_stat_ghars.xml</code> — اعمل ملف جديد بالاسم ده جوه فولدر <code dir="ltr">android/app/src/main/res/drawable/</code>.<br>بتعمل إيه: تفتح الملف الجديد وتلصق الكود اللي تحت كله، من أول سطر لآخر سطر — مفيش حاجة قديمة بتتمسح.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">1384 bytes · 29 lines</span><button class="copy2" data-k="ic_stat_ghars.xml">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-ic_stat_ghars.xml" dir="ltr"></pre></div>
@@ -248,7 +269,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>pubspec.yaml</h2>
   <p class="ar">pubspec الكامل بتاع غرس — استبدله بالكامل</p>
   <div class="pathrow"><code class="path" dir="ltr">pubspec.yaml</code><button class="copy3" data-p="pubspec.yaml">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: pubspec الكامل بتاع غرس — استبدله بالكامل.<br>مكانه: <code dir="ltr">pubspec.yaml</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">1343 bytes · 59 lines</span><button class="copy2" data-k="pubspec.yaml">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-pubspec.yaml" dir="ltr"></pre></div>
@@ -258,7 +279,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>AndroidManifest.xml</h2>
   <p class="ar">المانيفست الكامل (فيه صلاحية التذكير والـreceiverين)</p>
   <div class="pathrow"><code class="path" dir="ltr">android/app/src/main/AndroidManifest.xml</code><button class="copy3" data-p="android/app/src/main/AndroidManifest.xml">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: المانيفست الكامل (فيه صلاحية التذكير والـreceiverين).<br>مكانه: <code dir="ltr">android/app/src/main/AndroidManifest.xml</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">4139 bytes · 61 lines</span><button class="copy2" data-k="AndroidManifest.xml">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-AndroidManifest.xml" dir="ltr"></pre></div>
@@ -268,7 +289,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>ghars_header.dart</h2>
   <p class="ar">هيدر غرس</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/widgets/ghars_header.dart</code><button class="copy3" data-p="lib/widgets/ghars_header.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: هيدر غرس.<br>مكانه: <code dir="ltr">lib/widgets/ghars_header.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">4496 bytes · 139 lines</span><button class="copy2" data-k="ghars_header.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-ghars_header.dart" dir="ltr"></pre></div>
@@ -278,7 +299,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>misbaha_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة المسبحة</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/misbaha_screen.dart</code><button class="copy3" data-p="lib/screens/misbaha_screen.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: شاشة المسبحة.<br>مكانه: <code dir="ltr">lib/screens/misbaha_screen.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">22094 bytes · 566 lines</span><button class="copy2" data-k="misbaha_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-misbaha_screen.dart" dir="ltr"></pre></div>
@@ -288,7 +309,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>hadith_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة الأحاديث</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/hadith_screen.dart</code><button class="copy3" data-p="lib/screens/hadith_screen.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: شاشة الأحاديث.<br>مكانه: <code dir="ltr">lib/screens/hadith_screen.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">16048 bytes · 445 lines</span><button class="copy2" data-k="hadith_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-hadith_screen.dart" dir="ltr"></pre></div>
@@ -298,7 +319,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>adhkar_data.dart</h2>
   <p class="ar">بيانات الأذكار (ملف مستقل)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/data/adhkar_data.dart</code><button class="copy3" data-p="lib/data/adhkar_data.dart">نسخ المسار</button></div>
-  <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
+  <div class="newbox"><div class="nbtitle">ملف جديد — لسه مش موجود في مشروعك</div><div class="nbbody">إيه هو: بيانات الأذكار (ملف مستقل).<br>بيتحط فين: <code dir="ltr">lib/data/adhkar_data.dart</code> — اعمل ملف جديد بالاسم ده جوه فولدر <code dir="ltr">lib/data/</code>.<br>بتعمل إيه: تفتح الملف الجديد وتلصق الكود اللي تحت كله، من أول سطر لآخر سطر — مفيش حاجة قديمة بتتمسح.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">38904 bytes · 164 lines</span><button class="copy2" data-k="adhkar_data.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-adhkar_data.dart" dir="ltr"></pre></div>
@@ -308,7 +329,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>adhkar_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة الأذكار (ملف مستقل)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/adhkar_screen.dart</code><button class="copy3" data-p="lib/screens/adhkar_screen.dart">نسخ المسار</button></div>
-  <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
+  <div class="newbox"><div class="nbtitle">ملف جديد — لسه مش موجود في مشروعك</div><div class="nbbody">إيه هو: شاشة الأذكار (ملف مستقل).<br>بيتحط فين: <code dir="ltr">lib/screens/adhkar_screen.dart</code> — اعمل ملف جديد بالاسم ده جوه فولدر <code dir="ltr">lib/screens/</code>.<br>بتعمل إيه: تفتح الملف الجديد وتلصق الكود اللي تحت كله، من أول سطر لآخر سطر — مفيش حاجة قديمة بتتمسح.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">18622 bytes · 518 lines</span><button class="copy2" data-k="adhkar_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-adhkar_screen.dart" dir="ltr"></pre></div>
@@ -318,7 +339,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>hadith_data.dart</h2>
   <p class="ar">بيانات الأحاديث (ملف مستقل)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/data/hadith_data.dart</code><button class="copy3" data-p="lib/data/hadith_data.dart">نسخ المسار</button></div>
-  <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
+  <div class="newbox"><div class="nbtitle">ملف جديد — لسه مش موجود في مشروعك</div><div class="nbbody">إيه هو: بيانات الأحاديث (ملف مستقل).<br>بيتحط فين: <code dir="ltr">lib/data/hadith_data.dart</code> — اعمل ملف جديد بالاسم ده جوه فولدر <code dir="ltr">lib/data/</code>.<br>بتعمل إيه: تفتح الملف الجديد وتلصق الكود اللي تحت كله، من أول سطر لآخر سطر — مفيش حاجة قديمة بتتمسح.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">24081 bytes · 401 lines</span><button class="copy2" data-k="hadith_data.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-hadith_data.dart" dir="ltr"></pre></div>
@@ -328,7 +349,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>session_setup_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة إعداد جلسة الحفظ</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/session_setup_screen.dart</code><button class="copy3" data-p="lib/screens/session_setup_screen.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: شاشة إعداد جلسة الحفظ.<br>مكانه: <code dir="ltr">lib/screens/session_setup_screen.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">16696 bytes · 383 lines</span><button class="copy2" data-k="session_setup_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-session_setup_screen.dart" dir="ltr"></pre></div>
@@ -338,7 +359,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>memorization_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة الحفظ والتلقين</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/memorization_screen.dart</code><button class="copy3" data-p="lib/screens/memorization_screen.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: شاشة الحفظ والتلقين.<br>مكانه: <code dir="ltr">lib/screens/memorization_screen.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">19366 bytes · 444 lines</span><button class="copy2" data-k="memorization_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-memorization_screen.dart" dir="ltr"></pre></div>
@@ -348,7 +369,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>recitation_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة التسميع</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/recitation_screen.dart</code><button class="copy3" data-p="lib/screens/recitation_screen.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: شاشة التسميع.<br>مكانه: <code dir="ltr">lib/screens/recitation_screen.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">19306 bytes · 428 lines</span><button class="copy2" data-k="recitation_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-recitation_screen.dart" dir="ltr"></pre></div>
@@ -358,7 +379,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h2>progress_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة تقدّم الطفل / حديقة غرس</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/progress_screen.dart</code><button class="copy3" data-p="lib/screens/progress_screen.dart">نسخ المسار</button></div>
-  <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — الملف موجود عندك أصلاً</div><div class="nbbody">إيه هو: شاشة تقدّم الطفل / حديقة غرس.<br>مكانه: <code dir="ltr">lib/screens/progress_screen.dart</code> — افتح الملف، امسح اللي فيه كله، والصق الكود اللي تحت.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">12307 bytes · 292 lines</span><button class="copy2" data-k="progress_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-progress_screen.dart" dir="ltr"></pre></div>
