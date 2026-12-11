@@ -88,6 +88,18 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   color:#0F2A20;background:linear-gradient(135deg,#2CE0A5,#8AF0D2)}
 .copy2.done{background:linear-gradient(135deg,#BB7BFF,#DCC6FF);color:#1A0E2E}
 .copy2.err{background:#FF8FA3;color:#2A0A12}
+.copybox{margin:0 0 22px;padding:16px 18px;border-radius:22px}
+.copybox h2{margin:0;font-size:17px;font-weight:800;color:#2CE0A5}
+.copybox .ar{margin:4px 0 10px;font-size:13.5px;color:#E6DFF5}
+.copylist{margin:0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:9px}
+.copylist li{font-size:14px;color:#E9E4FA}
+.copylist a{color:#8AF0D2;text-decoration:none;font-weight:700}
+.copylist code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+.copylist .dest{display:inline-block;margin-right:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;color:#C9C1E4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;padding:2px 8px}
+.lastupd{margin:6px 0 0;font-size:12.5px;color:#B9B0D6}
+.lastupd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8AF0D2}
 .adhlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:6px}
 .adhl{display:block;text-decoration:none;border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.16)}
@@ -112,11 +124,22 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <span class="badge">غرس · ملفات الكود</span>
   <h1>ملفات جاهزة للنسخ</h1>
   <p class="sub">كل ملف في كارت لوحده، وفوق الكود مساره. زرار «نسخ» بينسخ الملف كامل زي ما هو بالبايت.</p>
+  <p class="lastupd">آخر تحديث: 11 ديسمبر 2026، 9:16 م · كوميت <code dir="ltr">a52a9472e4e1</code></p>
   <p class="topnote">كل بلوك كود بيحل محل الملف المكتوب مساره فوقه بالكامل — دي النسخ الحالية، والصفحة فيها 18 ملف.</p>
-  <p class="topnote">الملفات اللي عليها شارة «جديد» هي اللي لسه ما اتنقلتش عندك في المشروع، وهي فوق باقي الملفات. الملفات اللي من غير شارة اتنسخت خلاص.</p>
+  <p class="topnote">الملفات اللي عليها شارة «جديد في آخر تحديث» هي اللي اتغيّرت في آخر كوميت — انسخها كلها حتى لو كنت نسخت نسخة قديمة منها قبل كده، وهي فوق باقي الملفات.</p>
   <p class="topnote">ملاحظة: main.dart بيستورد شاشة الأذكار، فملفات الأذكار (adhkar_data و adhkar_screen) مش اختيارية حتى لو اترفعت قبل كده.</p>
 </header>
 
+<section class="glass copybox" id="latest">
+  <h2>انسخ الملفات دي بس في الرفعة دي</h2>
+  <p class="ar">3 ملف بالترتيب — كل واحد انسخه كامل وحطه في المسار اللي جنبه. اللي مش في الليستة دي مش محتاج يتنسخ تاني.</p>
+  <ol class="copylist">
+    <li><a href="#main.dart"><code dir="ltr">main.dart</code></a> <span class="dest" dir="ltr">lib/main.dart</span></li>
+    <li><a href="#adhan_scheduler.dart"><code dir="ltr">adhan_scheduler.dart</code></a> <span class="dest" dir="ltr">lib/adhan_scheduler.dart</span></li>
+    <li><a href="#settings_screen.dart"><code dir="ltr">settings_screen.dart</code></a> <span class="dest" dir="ltr">lib/screens/settings_screen.dart</span></li>
+  </ol>
+  <p class="noteline">الشارة «جديد في آخر تحديث» على نفس الملفات دي تحت في الصفحة.</p>
+</section>
 <section class="glass codecard" id="adhan-files">
   <h2>ملفات الأذان (صوت)</h2>
   <p class="ar">أربع ملفات mp3 — نزّل كل واحد وحطه في فولدر الـraw بنفس الاسم بالحرف</p>
@@ -132,7 +155,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <p class="noteline">لو الفولدر raw مش موجود عندك: اعمل فولدر جديد اسمه raw جوه android/app/src/main/res/، وحط فيه الملفات الأربعة.</p>
 </section>
 <section class="glass codecard" id="main.dart">
-  <h2>main.dart <span class="badge-new">جديد</span></h2>
+  <h2>main.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">الشاشة الرئيسية وكروت الأذكار والمسبحة ومواقيت الصلاة والأحاديث</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/main.dart</code><button class="copy3" data-p="lib/main.dart">نسخ المسار</button></div>
   <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
@@ -142,7 +165,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="qibla_screen.dart">
-  <h2>qibla_screen.dart <span class="badge-new">جديد</span></h2>
+  <h2>qibla_screen.dart</h2>
   <p class="ar">شاشة القبلة المستقلة (بوصلة واتجاه الكعبة بس)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/qibla_screen.dart</code><button class="copy3" data-p="lib/screens/qibla_screen.dart">نسخ المسار</button></div>
   <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
@@ -152,7 +175,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="prayer_times_screen.dart">
-  <h2>prayer_times_screen.dart <span class="badge-new">جديد</span></h2>
+  <h2>prayer_times_screen.dart</h2>
   <p class="ar">شاشة مواقيت الصلاة والقبلة (بوصلة حيّة)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/prayer_times_screen.dart</code><button class="copy3" data-p="lib/screens/prayer_times_screen.dart">نسخ المسار</button></div>
   <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
@@ -162,7 +185,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="adhan_scheduler.dart">
-  <h2>adhan_scheduler.dart <span class="badge-new">جديد</span></h2>
+  <h2>adhan_scheduler.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">جدولة أذان الصلوات (صوت الأذان من ملفات الـraw)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/adhan_scheduler.dart</code><button class="copy3" data-p="lib/adhan_scheduler.dart">نسخ المسار</button></div>
   <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
@@ -172,7 +195,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="settings_screen.dart">
-  <h2>settings_screen.dart <span class="badge-new">جديد</span></h2>
+  <h2>settings_screen.dart <span class="badge-new">جديد في آخر تحديث</span></h2>
   <p class="ar">شاشة الإعدادات (التذكير اليومي على الساعة اللي تختارها)</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/settings_screen.dart</code><button class="copy3" data-p="lib/screens/settings_screen.dart">نسخ المسار</button></div>
   <p class="noteline">نسخة كاملة تحل محل الملف بالكامل — انسخ الكود كله وحطه مكانه.</p>
@@ -182,7 +205,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="ic_stat_ghars.xml">
-  <h2>ic_stat_ghars.xml <span class="badge-new">جديد</span></h2>
+  <h2>ic_stat_ghars.xml</h2>
   <p class="ar">أيقونة الإشعار الصغيرة (أحادية اللون)</p>
   <div class="pathrow"><code class="path" dir="ltr">android/app/src/main/res/drawable/ic_stat_ghars.xml</code><button class="copy3" data-p="android/app/src/main/res/drawable/ic_stat_ghars.xml">نسخ المسار</button></div>
   <p class="noteline new">ملف مستقل — ضيفه في المسار ده، مفيش ملف قديم بيتستبدل.</p>
