@@ -1,7 +1,11 @@
-# Flutter: The Android embedding looks up this method by name.
--keep class io.flutter.plugins.GeneratedPluginRegistrant {
-    public static void registerWith(io.flutter.embedding.engine.FlutterEngine);
-}
+# حماية Flutter
+-keep class io.flutter.app.** { *; }
+-keep class io.flutter.plugin.** { *; }
+-keep class io.flutter.util.** { *; }
+-keep class io.flutter.view.** { *; }
+-keep class io.flutter.** { *; }
+-keep class io.flutter.plugins.** { *; }
+-dontwarn io.flutter.embedding.**
 
 # WorkManager / Room: guard the two classes involved in the release startup crash.
 -keep class androidx.work.impl.WorkDatabase { *; }

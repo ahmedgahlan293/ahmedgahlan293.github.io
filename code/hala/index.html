@@ -17,7 +17,7 @@
 <main class="wrap">
 <header class="hero"><span class="kicker">تحديث Android Release</span><h1>حالة ورسالة</h1><p>ملفّين كاملين لتعديل إعدادات R8. انسخ كل واحد مكان الملف الموجود بنفس الاسم.</p></header>
 <div class="cards"><article id="gradle" aria-labelledby="gradle-name">
-  <div class="meta"><b>جديد</b><time datetime="2026-12-12T20:46+02:00"><bdi>20:46</bdi> بتوقيت القاهرة</time></div>
+  <div class="meta"><b>جديد</b><time datetime="2026-12-12T20:47+02:00"><bdi>20:47</bdi> بتوقيت القاهرة</time></div>
   <h2 id="gradle-name"><bdi>build.gradle.kts</bdi></h2>
   <code class="path" dir="ltr">android/app/build.gradle.kts</code>
   <p>فعّلنا حذف موارد أندرويد غير المستخدمة في Release، وسيبنا إعدادات R8 والتوقيع زي ما هي.</p>
@@ -92,15 +92,19 @@ flutter {
 </code></pre></details>
 </article>
 <article id="r8" aria-labelledby="r8-name">
-  <div class="meta"><b>جديد</b><time datetime="2026-12-12T20:46+02:00"><bdi>20:46</bdi> بتوقيت القاهرة</time></div>
+  <div class="meta"><b>جديد</b><time datetime="2026-12-12T20:47+02:00"><bdi>20:47</bdi> بتوقيت القاهرة</time></div>
   <h2 id="r8-name"><bdi>proguard-rules.pro</bdi></h2>
   <code class="path" dir="ltr">android/app/proguard-rules.pro</code>
-  <p>شِلنا الحماية الشاملة لحزم Flutter وGoogle وFirebase وAndroidX، وسيبنا قواعد محددة للأجزاء اللي بتعتمد على الاستدعاء بالاسم.</p>
+  <p>قلّلنا قواعد الحماية العامة لـ Google وFirebase وAndroidX، وسيبنا قواعد Flutter الأصلية وحماية WorkManager وFirestore عند الحاجة.</p>
   <div class="actions"><button type="button" data-copy="src-r8">نسخ الملف كامل</button><a href="proguard-rules.pro" download>تحميل الملف</a><span class="status" role="status"></span></div>
-  <details><summary>عرض الكود الكامل</summary><pre dir="ltr" tabindex="0"><code id="src-r8"># Flutter: The Android embedding looks up this method by name.
--keep class io.flutter.plugins.GeneratedPluginRegistrant {
-    public static void registerWith(io.flutter.embedding.engine.FlutterEngine);
-}
+  <details><summary>عرض الكود الكامل</summary><pre dir="ltr" tabindex="0"><code id="src-r8"># حماية Flutter
+-keep class io.flutter.app.** { *; }
+-keep class io.flutter.plugin.** { *; }
+-keep class io.flutter.util.** { *; }
+-keep class io.flutter.view.** { *; }
+-keep class io.flutter.** { *; }
+-keep class io.flutter.plugins.** { *; }
+-dontwarn io.flutter.embedding.**
 
 # WorkManager / Room: guard the two classes involved in the release startup crash.
 -keep class androidx.work.impl.WorkDatabase { *; }
