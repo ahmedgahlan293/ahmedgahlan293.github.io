@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1020">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/hala/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>حالة ورسالة | ملفات R8</title>
+<style>
+:root{color-scheme:dark;--base:#0a1020;--paper:#151d34;--border:#2a3656;--text:#f1f5ff;--muted:#b7c4dd;--accent:#93f1dc}*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse 700px 460px at 85% 0,#1e2149,var(--base));font:16px/1.7 system-ui,Tahoma,Arial,sans-serif}a{color:var(--accent)}.wrap{max-width:860px;margin:auto;padding:0 20px}.top{border-bottom:1px solid var(--border)}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:54px;gap:10px}.brand{color:var(--text);font-weight:800;text-decoration:none}.brand span{color:var(--accent)}.top nav{font-size:14px}.hero{padding:26px 0 16px}.kicker{color:var(--accent);font-size:14px;font-weight:700}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.2;margin:4px 0 6px}.hero p{margin:0;color:var(--muted)}.cards{display:grid;gap:12px}article,.checks{background:var(--paper);border:1px solid var(--border);border-radius:19px;padding:17px 20px}article h2{font-size:20px;margin:5px 0 3px}article p{color:var(--muted);margin:7px 0 12px}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}.meta b{background:#123c3f;border:1px solid #397971;color:#b7ffe7;border-radius:99px;padding:1px 11px}.path{font-size:13px;border:1px solid var(--border);color:#cbd6f5;border-radius:8px;padding:3px 8px;display:inline-block;max-width:100%;overflow-wrap:anywhere}.actions{display:flex;align-items:center;gap:9px 11px;flex-wrap:wrap}.actions button,.actions a{border:1px solid var(--border);border-radius:11px;padding:8px 13px;font:700 14px/1.5 system-ui,Tahoma,Arial,sans-serif;min-height:42px;text-decoration:none;cursor:pointer}.actions button{background:var(--accent);color:#082c2e;border-color:var(--accent)}.actions a{background:#10182b;color:var(--text)}.status{color:var(--accent);font-size:13px}.status:empty{display:none}details{margin:10px 0 0}summary{cursor:pointer;color:var(--muted);font-size:14px}summary:hover,.actions a:hover{color:var(--accent)}pre{margin:8px 0 0;background:#080f1e;border:1px solid var(--border);border-radius:11px;padding:13px;overflow:auto;max-height:400px;text-align:left;line-height:1.6}pre code{font:13px ui-monospace,monospace}.checks{margin-top:16px}.checks h2{margin:0;font-size:20px}.checks ol{margin:7px 0;padding-inline-start:25px}.checks li{padding-top:5px}.checks p{margin:9px 0 0;color:var(--muted)}code[dir=ltr]{unicode-bidi:isolate}footer{margin:21px 0;color:var(--muted);font-size:13px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:520px){.wrap{padding:0 14px}article,.checks{padding:13px 14px}.hero{padding:21px 0 14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">ت<span>طبيقاتي</span></a><nav><a href="/code/">صفحات الكود</a></nav></div></header>
+<main class="wrap">
+<header class="hero"><span class="kicker">تحديث Android Release</span><h1>حالة ورسالة</h1><p>ملفّين كاملين لتعديل إعدادات R8. انسخ كل واحد مكان الملف الموجود بنفس الاسم.</p></header>
+<div class="cards"><article id="gradle" aria-labelledby="gradle-name">
+  <div class="meta"><b>جديد</b><time datetime="2026-12-12T20:46+02:00"><bdi>20:46</bdi> بتوقيت القاهرة</time></div>
+  <h2 id="gradle-name"><bdi>build.gradle.kts</bdi></h2>
+  <code class="path" dir="ltr">android/app/build.gradle.kts</code>
+  <p>فعّلنا حذف موارد أندرويد غير المستخدمة في Release، وسيبنا إعدادات R8 والتوقيع زي ما هي.</p>
+  <div class="actions"><button type="button" data-copy="src-gradle">نسخ الملف كامل</button><a href="build.gradle.kts" download>تحميل الملف</a><span class="status" role="status"></span></div>
+  <details><summary>عرض الكود الكامل</summary><pre dir="ltr" tabindex="0"><code id="src-gradle">import java.util.Properties
+import java.io.FileInputStream
+
+plugins {
+    id(&quot;com.android.application&quot;)
+    // START: FlutterFire Configuration
+    id(&quot;com.google.gms.google-services&quot;)
+    // END: FlutterFire Configuration
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id(&quot;dev.flutter.flutter-gradle-plugin&quot;)
+}
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file(&quot;key.properties&quot;)
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace = &quot;com.hala.resala.hala_resala&quot;
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        applicationId = &quot;com.hala.resala.hala_resala&quot;
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    signingConfigs {
+        create(&quot;release&quot;) {
+            keyAlias = keystoreProperties.getProperty(&quot;keyAlias&quot;)
+            keyPassword = keystoreProperties.getProperty(&quot;keyPassword&quot;)
+            storeFile = keystoreProperties.getProperty(&quot;storeFile&quot;)?.let { file(it) }
+            storePassword = keystoreProperties.getProperty(&quot;storePassword&quot;)
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName(&quot;release&quot;)
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile(&quot;proguard-android-optimize.txt&quot;),
+                &quot;proguard-rules.pro&quot;
+            )
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = &quot;../..&quot;
+}
+</code></pre></details>
+</article>
+<article id="r8" aria-labelledby="r8-name">
+  <div class="meta"><b>جديد</b><time datetime="2026-12-12T20:46+02:00"><bdi>20:46</bdi> بتوقيت القاهرة</time></div>
+  <h2 id="r8-name"><bdi>proguard-rules.pro</bdi></h2>
+  <code class="path" dir="ltr">android/app/proguard-rules.pro</code>
+  <p>شِلنا الحماية الشاملة لحزم Flutter وGoogle وFirebase وAndroidX، وسيبنا قواعد محددة للأجزاء اللي بتعتمد على الاستدعاء بالاسم.</p>
+  <div class="actions"><button type="button" data-copy="src-r8">نسخ الملف كامل</button><a href="proguard-rules.pro" download>تحميل الملف</a><span class="status" role="status"></span></div>
+  <details><summary>عرض الكود الكامل</summary><pre dir="ltr" tabindex="0"><code id="src-r8"># Flutter: The Android embedding looks up this method by name.
+-keep class io.flutter.plugins.GeneratedPluginRegistrant {
+    public static void registerWith(io.flutter.embedding.engine.FlutterEngine);
+}
+
+# WorkManager / Room: guard the two classes involved in the release startup crash.
+-keep class androidx.work.impl.WorkDatabase { *; }
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+
+# WorkManager: workers and input mergers can be instantiated by class name.
+-keep class * extends androidx.work.Worker
+-keep class * extends androidx.work.ListenableWorker
+-keep class * extends androidx.work.InputMerger
+-keepclassmembers class * extends androidx.work.ListenableWorker {
+    public &lt;init&gt;(android.content.Context,androidx.work.WorkerParameters);
+}
+-keepclassmembers class * extends androidx.work.InputMerger {
+    public &lt;init&gt;();
+}
+
+# Firestore: keep runtime annotations and explicitly mapped members.
+# Firebase and Google Mobile Ads also apply their own SDK consumer rules.
+-keepattributes *Annotation*
+-keepclassmembers class * {
+    @com.google.firebase.firestore.PropertyName &lt;fields&gt;;
+    @com.google.firebase.firestore.PropertyName &lt;methods&gt;;
+}
+</code></pre></details>
+</article></div>
+<section class="checks" aria-labelledby="test"><h2 id="test">التجربة قبل الرفع</h2>
+<ol>
+<li>ابنِ نسخة محلية بـ <code dir="ltr">flutter build appbundle --release</code>. ده مش بيرفعها على Play.</li>
+<li>جرّب نسخة Release على الموبايل بـ <code dir="ltr">flutter run --release</code>: فتح التطبيق من جديد، تسجيل الدخول، تحميل الحالات من Firestore، إضافة حالة للمفضلة، حفظ بطاقة من الاستوديو، وإضافة الملصقات لواتساب. جرّب عرض الإعلانات بإعلانات اختبار ومن غير ما تضغط على إعلانات حقيقية.</li>
+<li>لو Android CLI موجود عندك، قِس النسب من الـ AAB محليًا بـ <code dir="ltr">android analyze build/app/outputs/bundle/release/app-release.aab</code>. غير كده، نقدر نراجع الـ AAB نفسه أو نشوف الأرقام بعد رفع النسخة لاحقًا.</li>
+</ol>
+<p>حذف موارد Android غير تقليص كود DEX. النسب الجديدة ما اتقاستش لسه. سيب النسخة اللي في المراجعة زي ما هي لحد ما تخلص التجربة.</p>
+</section>
+<footer><a href="https://developer.android.com/google/play/vitals/code-optimization">مرجع Google لقياس تحسين DEX</a></footer>
+</main>
+<script>
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const code = document.getElementById(button.dataset.copy);
+    const status = button.parentElement.querySelector('.status');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'تم نسخ الملف';
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = code.textContent;
+      area.setAttribute('readonly', '');
+      area.style.cssText = 'position:fixed;opacity:0;inset:0 auto auto 0';
+      document.body.append(area);
+      area.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      area.remove();
+      button.focus();
+      status.textContent = copied ? 'تم نسخ الملف' : 'النسخ ما تمش. استخدم زر التحميل.';
+    }
+  });
+}
+</script>
+</body></html>
