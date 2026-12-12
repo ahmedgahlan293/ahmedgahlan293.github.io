@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0a1020">
 <link rel="canonical" href="https://ahmedgahlan293.github.io/code/hala/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<title>حالة ورسالة | ملفات R8</title>
+<title>حالة ورسالة | ملفات الكود</title>
 <style>
 :root{color-scheme:dark;--base:#0a1020;--paper:#151d34;--border:#2a3656;--text:#f1f5ff;--muted:#b7c4dd;--accent:#93f1dc}*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse 700px 460px at 85% 0,#1e2149,var(--base));font:16px/1.7 system-ui,Tahoma,Arial,sans-serif}a{color:var(--accent)}.wrap{max-width:860px;margin:auto;padding:0 20px}.top{border-bottom:1px solid var(--border)}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:54px;gap:10px}.brand{color:var(--text);font-weight:800;text-decoration:none}.brand span{color:var(--accent)}.top nav{font-size:14px}.hero{padding:26px 0 16px}.kicker{color:var(--accent);font-size:14px;font-weight:700}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.2;margin:4px 0 6px}.hero p{margin:0;color:var(--muted)}.cards{display:grid;gap:12px}article,.checks{background:var(--paper);border:1px solid var(--border);border-radius:19px;padding:17px 20px}article h2{font-size:20px;margin:5px 0 3px}article p{color:var(--muted);margin:7px 0 12px}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}.meta b{background:#123c3f;border:1px solid #397971;color:#b7ffe7;border-radius:99px;padding:1px 11px}.path{font-size:13px;border:1px solid var(--border);color:#cbd6f5;border-radius:8px;padding:3px 8px;display:inline-block;max-width:100%;overflow-wrap:anywhere}.actions{display:flex;align-items:center;gap:9px 11px;flex-wrap:wrap}.actions button,.actions a{border:1px solid var(--border);border-radius:11px;padding:8px 13px;font:700 14px/1.5 system-ui,Tahoma,Arial,sans-serif;min-height:42px;text-decoration:none;cursor:pointer}.actions button{background:var(--accent);color:#082c2e;border-color:var(--accent)}.actions a{background:#10182b;color:var(--text)}.status{color:var(--accent);font-size:13px}.status:empty{display:none}details{margin:10px 0 0}summary{cursor:pointer;color:var(--muted);font-size:14px}summary:hover,.actions a:hover{color:var(--accent)}pre{margin:8px 0 0;background:#080f1e;border:1px solid var(--border);border-radius:11px;padding:13px;overflow:auto;max-height:400px;text-align:left;line-height:1.6}pre code{font:13px ui-monospace,monospace}.checks{margin-top:16px}.checks h2{margin:0;font-size:20px}.checks ol{margin:7px 0;padding-inline-start:25px}.checks li{padding-top:5px}.checks p{margin:9px 0 0;color:var(--muted)}code[dir=ltr]{unicode-bidi:isolate}footer{margin:21px 0;color:var(--muted);font-size:13px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:520px){.wrap{padding:0 14px}article,.checks{padding:13px 14px}.hero{padding:21px 0 14px}}
 </style>
@@ -15,9 +15,264 @@
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/">ت<span>طبيقاتي</span></a><nav><a href="/code/">صفحات الكود</a></nav></div></header>
 <main class="wrap">
-<header class="hero"><span class="kicker">تحديث Android Release</span><h1>حالة ورسالة</h1><p>ملفّين كاملين لتعديل إعدادات R8. انسخ كل واحد مكان الملف الموجود بنفس الاسم.</p></header>
-<div class="cards"><article id="gradle" aria-labelledby="gradle-name">
-  <div class="meta"><b>جديد</b><time datetime="2026-12-12T20:47+02:00"><bdi>20:47</bdi> بتوقيت القاهرة</time></div>
+<header class="hero"><span class="kicker">ملفات الكود</span><h1>حالة ورسالة</h1><p>انسخ الملف اللي عليه علامة «جديد» مكان الملف الموجود بنفس الاسم. تلاقي ملفات R8 السابقة تحته.</p></header>
+<div class="cards"><article id="about" aria-labelledby="about-name">
+  <div class="meta"><b>جديد</b><time datetime="2026-12-12T21:14+02:00"><bdi>21:14</bdi> بتوقيت القاهرة</time></div>
+  <h2 id="about-name"><bdi>about_screen.dart</bdi></h2>
+  <code class="path" dir="ltr">about_screen.dart</code>
+  <p>صلّحنا رابط التقييم والمشاركة على Google Play، وضفنا رسالة لو صفحة التقييم ما اتفتحتش.</p>
+  <div class="actions"><button type="button" data-copy="src-about">نسخ الملف كامل</button><a href="about_screen.dart" download>تحميل الملف</a><span class="status" role="status"></span></div>
+  <details><summary>عرض الكود الكامل</summary><pre dir="ltr" tabindex="0"><code id="src-about">import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:package_info_plus/package_info_plus.dart&#x27;;
+import &#x27;package:share_plus/share_plus.dart&#x27;;
+import &#x27;package:url_launcher/url_launcher.dart&#x27;;
+
+class AboutScreen extends StatefulWidget {
+  const AboutScreen({super.key});
+
+  @override
+  State&lt;AboutScreen&gt; createState() =&gt; _AboutScreenState();
+}
+
+class _AboutScreenState extends State&lt;AboutScreen&gt; {
+  String _version = &#x27;1.0.0&#x27;;
+  final String _privacyUrl = &#x27;https://halaresala.blogspot.com/p/blog-page.html&#x27;;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAppInfo();
+  }
+
+  Future&lt;void&gt; _loadAppInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    if (mounted) {
+      setState(() {
+        _version = info.version;
+      });
+    }
+  }
+
+  Future&lt;void&gt; _openPrivacyPolicy() async {
+    final url = Uri.parse(_privacyUrl);
+    try {
+      await launchUrl(url, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text(&#x27;تعذر فتح المتصفح، تأكد من اتصالك بالإنترنت&#x27;)),
+        );
+      }
+    }
+  }
+
+  Future&lt;void&gt; _rateApp() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      final url = Uri.https(
+        &#x27;play.google.com&#x27;,
+        &#x27;/store/apps/details&#x27;,
+        {&#x27;id&#x27;: info.packageName},
+      );
+      if (await launchUrl(url, mode: LaunchMode.externalApplication)) {
+        return;
+      }
+    } catch (_) {
+      // Show the same message if launching throws or returns false.
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text(&#x27;تعذّر فتح صفحة التطبيق على Google Play&#x27;)),
+    );
+  }
+
+  Future&lt;void&gt; _shareApp() async {
+    final info = await PackageInfo.fromPlatform();
+    final url = Uri.https(
+      &#x27;play.google.com&#x27;,
+      &#x27;/store/apps/details&#x27;,
+      {&#x27;id&#x27;: info.packageName},
+    );
+    await SharePlus.instance.share(
+      ShareParams(
+        text: &#x27;حمّل تطبيق &quot;حالة ورسالة&quot; لأجمل الحالات والاقتباسات وتصميم البطاقات:\n$url&#x27;,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cardColor = isDark ? const Color(0xFF1E222D) : Colors.white;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          &#x27;حول التطبيق&#x27;,
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: cardColor,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: Image.asset(
+                      &#x27;assets/icon.png&#x27;,
+                      width: 95,
+                      height: 95,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  const Text(
+                    &#x27;حالة ورسالة&#x27;,
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE91E63).withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      &#x27;الإصدار $_version&#x27;,
+                      style: const TextStyle(
+                        color: Color(0xFFE91E63),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    &#x27;تطبيقك اليومي لأجمل الحالات، الرسائل، والأدعية الجاهزة للنسخ والمشاركة، مع استوديو متكامل لتحويل النصوص إلى بطاقات مصورة بتصميم عصري.&#x27;,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 14.5, height: 1.6),
+                  ),
+                  const Divider(height: 28),
+                  const Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      &#x27;أبرز مميزات التطبيق:&#x27;,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  _buildFeatureRow(Icons.auto_awesome_rounded, &#x27;أقسام متنوعة ومحدثة باستمرار&#x27;),
+                  _buildFeatureRow(Icons.palette_rounded, &#x27;تحويل أي حالة إلى صورة جذابة بلمسة واحدة&#x27;),
+                  _buildFeatureRow(Icons.favorite_rounded, &#x27;حفظ الحالات في المفضلة للعمل بدون إنترنت&#x27;),
+                  _buildFeatureRow(Icons.copy_rounded, &#x27;نسخ ومشاركة سريعة مباشرة لتطبيقات التواصل&#x27;),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Container(
+              decoration: BoxDecoration(
+                color: cardColor,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.privacy_tip_rounded, color: Color(0xFF3F51B5)),
+                    title: const Text(&#x27;سياسة الخصوصية&#x27;, style: TextStyle(fontWeight: FontWeight.w600)),
+                    trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+                    onTap: _openPrivacyPolicy,
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.star_rounded, color: Color(0xFFFF9800)),
+                    title: const Text(&#x27;تقييم التطبيق&#x27;, style: TextStyle(fontWeight: FontWeight.w600)),
+                    trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                    onTap: _rateApp,
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.share_rounded, color: Color(0xFF009688)),
+                    title: const Text(&#x27;مشاركة التطبيق&#x27;, style: TextStyle(fontWeight: FontWeight.w600)),
+                    trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                    onTap: _shareApp,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 28),
+            const Text(
+              &#x27;جميع الحقوق محفوظة © 2026 تطبيق حالة ورسالة&#x27;,
+              style: TextStyle(fontSize: 13, color: Colors.grey),
+            ),
+            const SizedBox(height: 6),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  &#x27;صُنع بـ &#x27;,
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                ),
+                Icon(Icons.favorite_rounded, color: Color(0xFFE91E63), size: 16),
+                Text(
+                  &#x27; للمستخدمين&#x27;,
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFeatureRow(IconData icon, String text) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: const Color(0xFF009688)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(fontSize: 14),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre></details>
+</article>
+<article id="gradle" aria-labelledby="gradle-name">
+  <div class="meta"><time datetime="2026-12-12T20:47+02:00"><bdi>20:47</bdi> بتوقيت القاهرة</time></div>
   <h2 id="gradle-name"><bdi>build.gradle.kts</bdi></h2>
   <code class="path" dir="ltr">android/app/build.gradle.kts</code>
   <p>فعّلنا حذف موارد أندرويد غير المستخدمة في Release، وسيبنا إعدادات R8 والتوقيع زي ما هي.</p>
@@ -92,7 +347,7 @@ flutter {
 </code></pre></details>
 </article>
 <article id="r8" aria-labelledby="r8-name">
-  <div class="meta"><b>جديد</b><time datetime="2026-12-12T20:47+02:00"><bdi>20:47</bdi> بتوقيت القاهرة</time></div>
+  <div class="meta"><time datetime="2026-12-12T20:47+02:00"><bdi>20:47</bdi> بتوقيت القاهرة</time></div>
   <h2 id="r8-name"><bdi>proguard-rules.pro</bdi></h2>
   <code class="path" dir="ltr">android/app/proguard-rules.pro</code>
   <p>قلّلنا قواعد الحماية العامة لـ Google وFirebase وAndroidX، وسيبنا قواعد Flutter الأصلية وحماية WorkManager وFirestore عند الحاجة.</p>
@@ -130,7 +385,7 @@ flutter {
 }
 </code></pre></details>
 </article></div>
-<section class="checks" aria-labelledby="test"><h2 id="test">التجربة قبل الرفع</h2>
+<section class="checks" aria-labelledby="test"><h2 id="test">تجربة تحديث R8 قبل الرفع</h2>
 <ol>
 <li>ابنِ نسخة محلية بـ <code dir="ltr">flutter build appbundle --release</code>. ده مش بيرفعها على Play.</li>
 <li>جرّب نسخة Release على الموبايل بـ <code dir="ltr">flutter run --release</code>: فتح التطبيق من جديد، تسجيل الدخول، تحميل الحالات من Firestore، إضافة حالة للمفضلة، حفظ بطاقة من الاستوديو، وإضافة الملصقات لواتساب. جرّب عرض الإعلانات بإعلانات اختبار ومن غير ما تضغط على إعلانات حقيقية.</li>
