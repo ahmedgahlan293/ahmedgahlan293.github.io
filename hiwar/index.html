@@ -37,9 +37,16 @@ footer{margin-top:32px;color:#475569;font-size:.9rem}
 <p>تستخدم مكتبات Google ML Kit في التطبيق، وقد تجمع هذه المكتبات تلقائياً معلومات عن الجهاز والتطبيق، مثل طراز الجهاز وإصدار نظام أندرويد وإصدار التطبيق، وذلك لأغراض التحليلات وتشخيص الأعطال وتحسين الخدمة. هذه المعلومات لا تُستخدم للتعرف على هويتك. تفاصيل ما تجمعه جوجل موجودة في توثيق جوجل: <a href="https://developers.google.com/ml-kit/android-data-disclosure"><bdi>إفصاح بيانات ML Kit</bdi></a>.</p>
 
 <h2>الإعلانات (Google AdMob)</h2>
-<p>يستخدم التطبيق خدمة Google AdMob لعرض الإعلانات. هذه الخدمة تابعة لـ Google وقد تجمع تلقائياً بعض البيانات من جهازك، مثل معرّف الإعلانات والموقع التقريبي ومعلومات الجهاز والتفاعل مع الإعلانات، وذلك لعرض إعلانات ملائمة وقياس أدائها. هذه البيانات تخضع لسياسة خصوصية Google، ولا يصلنا منها شيء يعرف هويتك.</p>
+<p>يستخدم التطبيق خدمة Google AdMob لعرض الإعلانات. هذه الخدمة تابعة لـ Google، وقد تجمع تلقائياً وتشارك البيانات التالية لأغراض الإعلانات والتحليلات ومنع الاحتيال:</p>
+<ul>
+<li>عنوان IP الخاص بجهازك، ويُستخدم لتقدير موقعك التقريبي (على مستوى المدينة أو المنطقة تقريباً، وليس موقعك الدقيق).</li>
+<li>تفاعلاتك مع التطبيق والإعلانات، مثل فتح التطبيق والضغطات ومشاهدة مقاطع الفيديو.</li>
+<li>معلومات التشخيص والأداء، مثل سجلات الأعطال ووقت فتح التطبيق ومعدل التهنيج واستهلاك الطاقة.</li>
+<li>معرّف الإعلانات ومعرّفات الجهاز أو التطبيق.</li>
+</ul>
+<p>هذه البيانات تُنقل مشفّرة وتخضع لسياسة خصوصية Google، ولا يصلنا منها شيء يعرّف هويتك شخصياً.</p>
 <p>يمكنك التحكم في الإعلانات المخصصة أو إيقافها من إعدادات جهازك: الإعدادات ← Google ← الإعلانات ← إيقاف تخصيص الإعلانات.</p>
-<p>للمزيد: <a href="https://policies.google.com/privacy"><bdi>سياسة خصوصية Google</bdi></a> و <a href="https://support.google.com/admob/answer/6128543"><bdi>كيف تستخدم Google البيانات</bdi></a>.</p>
+<p>للمزيد: <a href="https://policies.google.com/privacy"><bdi>سياسة خصوصية Google</bdi></a>، و <a href="https://support.google.com/admob/answer/6128543"><bdi>كيف تستخدم Google البيانات</bdi></a>، و <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure"><bdi>بيانات يجمعها إعلان Google</bdi></a>.</p>
 
 <h2>مشاركة البيانات</h2>
 <p>نحن لا نبيع ولا نتاجر ولا نؤجر أي بيانات لأي طرف ثالث. الصوت يُرسل إلى خدمة التعرف على الكلام في جوجل لتحويله إلى نص كما هو موضح أعلاه، وباقي بياناتك تبقى على جهازك. لا نشارك شيئاً مع أي جهة أخرى إلا إذا ألزمنا القانون بذلك.</p>
@@ -67,7 +74,8 @@ footer{margin-top:32px;color:#475569;font-size:.9rem}
 <h2>Device information and analytics (Google ML Kit)</h2>
 <p>Google ML Kit libraries in the app may automatically collect device and app information, such as device model, Android version and app version, for analytics, crash diagnostics and service improvement. This information is not used to identify you. Details are in Google's documentation: <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.</p>
 <h2>Ads</h2>
-<p>Ads are served by Google AdMob, which may automatically collect data such as your advertising ID, approximate location, device information and ad interactions to personalize and measure ads, under Google's own privacy policy. You can turn off ad personalization in your device settings (Settings, Google, Ads). Learn more: <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://support.google.com/admob/answer/6128543">How Google uses data</a>.</p>
+<p>Ads are served by Google AdMob. The SDK may automatically collect and share the following data for advertising, analytics and fraud prevention: your IP address (used to estimate your approximate location, at city or region level, not your precise location); your product interactions such as app launches, taps and video views; diagnostic information such as crash logs, app launch time, hang rate and energy usage; and your advertising ID and device or app identifiers. This data is encrypted in transit and handled under Google's own privacy policy. We do not receive anything from it that identifies you personally.</p>
+<p>You can turn off ad personalization in your device settings (Settings, Google, Ads). Learn more: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://support.google.com/admob/answer/6128543">How Google uses data</a>, and <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">data collected by the Google Mobile Ads SDK</a>.</p>
 <h2>Data sharing</h2>
 <p>We do not sell, trade, or rent any data to third parties. Audio is sent to Google's speech recognition service as described above; all other data stays on your device. We share nothing else unless the law requires it. The app is not directed at children under 13. Changes to this policy will appear on this page with an updated date. Contact: <a href="mailto:phahmed842@gmail.com">phahmed842@gmail.com</a></p>
 </section>
