@@ -148,12 +148,12 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <h1>الأذان — النسخة الجديدة</h1>
   <div class="updbox">
     <div class="updlabel">الرفعة</div>
-    <div class="updval">١٤ ديسمبر ٢٠٢٦ · ٦ ملفات كود + ٧ أصوات جديدة</div>
-    <div class="updmeta">إذن الإشعارات أول شرط · قايمة الأصوات بقت تمانية: مدينه · حرك · صباح فخري · المنشاوي · عبد الباسط · الحصري · البنا · الشعيشع</div>
+    <div class="updval">١٤ ديسمبر ٢٠٢٦ · ملفين كود + ٧ أصوات جديدة</div>
+    <div class="updmeta">قايمة الأصوات بقت تمانية: مدينه · حرك · صباح فخري · المنشاوي · عبد الباسط · الحصري · البنا · الشعيشع · وإذن الإشعارات لسه أول شرط</div>
   </div>
   <p class="sub">كل ملف في كارت لوحده، وفوق الكود مساره. زرار «نسخ» بينسخ الملف كامل زي ما هو بالبايت.</p>
-  <p class="topnote">سبب الفشل: <b>إذن الإشعارات</b> كان مقفول — من غيره النظام بيقفل خدمة الصوت فمفيش أذان، حتى لو المواعيد متحجزة صح. الرفعة دي بتخلي الإذن أول شرط قبل أي جدولة.</p>
-  <p class="topnote">الرفعة دي فيها <b>٦ ملفات جديدة</b> عليهم شارة «جديد في الرفعة دي» — انسخهم بس. الملفين التانيين (pubspec.yaml و AdhanScheduler.kt) زي ما هما من المرة اللي فاتت، مش محتاجين نسخ تاني.</p>
+  <p class="topnote">الرفعة دي أساساً عن <b>الأصوات</b>: التمانية اللي اخترتهم بقوا جوه التطبيق. ملفين كود بس اتغيروا وعليهم شارة «جديد في الرفعة دي»: <span dir="ltr">adhan_scheduler.dart</span> و <span dir="ltr">settings_screen.dart</span>. الباقي زي ما هو من الرفعة اللي فاتت.</p>
+  <p class="topnote">ولو لسه منسختش الرفعة اللي فاتت (إذن الإشعارات)، انسخ الملفات التانية كمان — كلهم موجودين تحت بالكامل.</p>
   <p class="topnote">كل بلوك كود نسخة كاملة — انسخه كله والصقه مكان الملف، مفيش حاجة تتعدل بإيدك.</p>
   <p class="topnote">إيه اللي اتغير: الأصوات بقت في <span dir="ltr">assets/adhan</span> مش <span dir="ltr">res/raw</span> — يعني مش متأثرة بمشكلة أسماء الريسورس اللي كانت بتضيّع الملفات من الـAPK. والتطبيق بقى هو اللي بيشغّل الأذان بنفسه، مش إشعار.</p>
 </header>
@@ -164,12 +164,12 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   <ol class="copylist">
     <li><b>١</b> اعمل فولدر جديد بالمسار ده بالظبط: <code dir="ltr">D:\FlutterProjects\ghars\assets\adhan</code></li>
     <li><b>٢</b> نزّل الملفات السبعة الجديدة من الكروت اللي تحت وحطهم في <code dir="ltr">D:\FlutterProjects\ghars\assets\adhan</code> بنفس الأسماء بالحرف، وسيب <code dir="ltr">adhan_madinah.mp3</code> زي ما هو. وامسح <code dir="ltr">adhan_makkah.mp3</code> و<code dir="ltr">adhan_studio_1.mp3</code> و<code dir="ltr">adhan_studio_2.mp3</code> — مش مستخدمين خلاص. <a href="#mp3">افتح الملف</a></li>
-    <li><b>٣</b> استبدل ملف <code dir="ltr">D:\FlutterProjects\ghars\pubspec.yaml</code> بالملف الكامل اللي تحت — سطر <code dir="ltr">- assets/adhan/</code> مضاف جواه خلاص. <a href="#pubspec.yaml">افتح الملف</a></li>
+    <li><b>٣</b> استبدل ملف <code dir="ltr">D:\FlutterProjects\ghars\pubspec.yaml</code> بالملف الكامل اللي تحت — سطر <code dir="ltr">- assets/adhan/</code> مضاف جواه خلاص (لو نسخته في الرفعة اللي فاتت، مش محتاج تعيد). <a href="#pubspec.yaml">افتح الملف</a></li>
     <li><b>٤</b> استبدل ملف <code dir="ltr">adhan_scheduler.dart</code> بالكود اللي تحت. <a href="#adhan_scheduler.dart">افتح الملف</a></li>
     <li><b>٥</b> استبدل ملف <code dir="ltr">settings_screen.dart</code> بالكود اللي تحت. <a href="#settings_screen.dart">افتح الملف</a></li>
-    <li><b>٦</b> استبدل ملف <code dir="ltr">MainActivity.kt</code> بالكود اللي تحت. <a href="#MainActivity.kt">افتح الملف</a></li>
-    <li><b>٧</b> ضيف الملفات التلاتة الجديدة <code dir="ltr">AdhanScheduler.kt</code> و <code dir="ltr">AdhanService.kt</code> و <code dir="ltr">AdhanAlarmReceiver.kt</code> في نفس فولدر الكوتلن بتاع MainActivity. <a href="#AdhanScheduler.kt">افتح الملف</a></li>
-    <li><b>٨</b> استبدل ملف <code dir="ltr">AndroidManifest.xml</code> بالملف الكامل اللي تحت. <a href="#AndroidManifest.xml">افتح الملف</a></li>
+    <li><b>٦</b> استبدل ملف <code dir="ltr">MainActivity.kt</code> بالكود اللي تحت (لو نسخته في الرفعة اللي فاتت، مش محتاج تعيد). <a href="#MainActivity.kt">افتح الملف</a></li>
+    <li><b>٧</b> الملفات التلاتة <code dir="ltr">AdhanScheduler.kt</code> و <code dir="ltr">AdhanService.kt</code> و <code dir="ltr">AdhanAlarmReceiver.kt</code> في نفس فولدر الكوتلن بتاع MainActivity (لو ضفتهم في الرفعة اللي فاتت، مش محتاج تعيد). <a href="#AdhanScheduler.kt">افتح الملف</a></li>
+    <li><b>٨</b> استبدل ملف <code dir="ltr">AndroidManifest.xml</code> بالملف الكامل اللي تحت (لو نسخته في الرفعة اللي فاتت، مش محتاج تعيد). <a href="#AndroidManifest.xml">افتح الملف</a></li>
     <li><b>٩</b> في VS Code: File ← Save All، وبعدين دوس Run (مش Hot Reload — الملفات الجديدة محتاجة بناء جديد).</li>
     <li><b>١٠</b> من الإعدادات: شغّل الأذان — هيطلب منك <b>إذن الإشعارات</b>، لازم توافق (من غيره الأذان مش هيشتغل). وبعدها دوس على أي صوت — لازم تسمع الأذان نفسه بصوت عالي.</li>
     <li><b>١١</b> بعد كده اعمل اختبار «والتطبيق مقفول» اللي تحت — ده أهم خطوة. <a href="#test">افتح الملف</a></li>
@@ -179,6 +179,8 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 <section class="glass copybox" id="whatsnew">
   <h2>إيه الجديد في الرفعة دي</h2>
   <ol class="copylist">
+    <li><b>تمانين أصوات:</b> مدينه · حرك · صباح فخري · المنشاوي · عبد الباسط · الحصري · البنا · الشعيشع — بالترتيب ده في الإعدادات، وكل صوت جنبه مين صاحبه.</li>
+    <li><b>حقوق مكتوبة:</b> تحت كل صوت سطر بيقول التسجيل ده إيه، وتحت القايمة قسم «المصادر» فيه لينك كل تسجيل. المسجد النبوي وصباح فخري ملكية عامة، والباقي تسجيلات أرشيفية غير رسمية ومكتوب كده صريح.</li>
     <li><b>إذن الإشعارات بقى أول شرط:</b> لما تشغّل الأذان، التطبيق بيطلب الإذن. لو مرفوض، مش بيحجز ولا موعد، وبيقولك بالعربي: «الأذان محتاج إذن الإشعارات — من غيره النظام بيقفل الصوت». ده كان سبب إن الفجر ما ضربش.</li>
     <li><b>تسجيل آخر محاولة:</b> تحت «الأذان عند وقت الصلاة» هيظهر سطر «آخر محاولة أذان: الفجر ٥:١٢ — اشتغل / النظام منع التشغيل / المعاد وصل بس الصوت مطلعش».</li>
     <li><b>خطة احتياطية:</b> لو الموبايل رفض تشغيل الأذان كخدمة في الخلفية، التطبيق بيشغّل الصوت على طول من غير الخدمة بدل ما يكتفي بإشعار ساكت.</li>
@@ -199,7 +201,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 </section>
 
 <section class="glass codecard" id="AndroidManifest.xml">
-  <h2>AndroidManifest.xml <span class="newtag">جديد في الرفعة دي</span></h2>
+  <h2>AndroidManifest.xml <span class="why">— زي ما هو من الرفعة اللي فاتت</span></h2>
   <p class="ar">الملف كامل — صلاحيات الأذان + الخدمة + المستقبلين</p>
   <div class="pathrow"><code class="path" dir="ltr">android/app/src/main/AndroidManifest.xml</code><button class="copy3" data-p="android/app/src/main/AndroidManifest.xml">نسخ المسار</button></div>
   <div class="replbox"><div class="nbtitle">استبدال كامل — D:\FlutterProjects\ghars\android\app\src\main\AndroidManifest.xml</div><div class="nbbody">فيه الصلاحيات الناقصة، والخدمة والمستقبلين بتوع الأذان، والبلوكين المكررين بتوع queries اندمجوا في واحد. مستقبلات التذكير اليومي زي ما هي.</div></div>
@@ -209,7 +211,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="pubspec.yaml">
-  <h2>pubspec.yaml <span class="why">— مش محتاج تنسخه تاني</span></h2>
+  <h2>pubspec.yaml <span class="why">— زي ما هو من الرفعة اللي فاتت</span></h2>
   <p class="ar">الملف كامل — سطر assets/adhan اتضاف جواه</p>
   <div class="pathrow"><code class="path" dir="ltr">pubspec.yaml</code><button class="copy3" data-p="pubspec.yaml">نسخ المسار</button></div>
   <div class="replbox"><div class="nbtitle">استبدال كامل — D:\FlutterProjects\ghars\pubspec.yaml</div><div class="nbbody">ملفك بالحرف، والتغيير الوحيد سطر واحد: <span dir="ltr">- assets/adhan/</span> بعد <span dir="ltr">- assets/icons/</span>. مفيش أي مكتبة جديدة — audioplayers و flutter_local_notifications موجودين عندك أصلاً.</div></div>
@@ -220,9 +222,9 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 </section>
 <section class="glass codecard" id="adhan_scheduler.dart">
   <h2>adhan_scheduler.dart <span class="newtag">جديد في الرفعة دي</span></h2>
-  <p class="ar">ربط الأذان بكود أندرويد</p>
+  <p class="ar">قايمة الأصوات بقت تمانية</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/adhan_scheduler.dart</code><button class="copy3" data-p="lib/adhan_scheduler.dart">نسخ المسار</button></div>
-  <div class="replbox"><div class="nbtitle">استبدال كامل — D:\FlutterProjects\ghars\lib\adhan_scheduler.dart</div><div class="nbbody">نفس أسماء الدوال والمفاتيح القديمة، فشاشة الإعدادات مش محتاجة أي تعديل.</div></div>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — D:\FlutterProjects\ghars\lib\adhan_scheduler.dart</div><div class="nbbody">قايمة <span dir="ltr">adhanSounds</span> بقت تمانية بالترتيب: مدينه · حرك · صباح فخري · المنشاوي · عبد الباسط · الحصري · البنا · الشعيشع. كل صوت جنبه سطر حقوقه ومصدره. المفاتيح زي ما هي: <span dir="ltr">ghars_adhan_on</span> و <span dir="ltr">ghars_adhan_sound</span>، فاختيارك المحفوظ مش هيضيع.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">18793 bytes · 431 lines</span><button class="copy2" data-k="adhan_scheduler.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-adhan_scheduler.dart" dir="ltr"></pre></div>
@@ -230,16 +232,16 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
 </section>
 <section class="glass codecard" id="settings_screen.dart">
   <h2>settings_screen.dart <span class="newtag">جديد في الرفعة دي</span></h2>
-  <p class="ar">سطرين نص بس اتغيروا</p>
+  <p class="ar">سطر الحقوق + زر الرخصة</p>
   <div class="pathrow"><code class="path" dir="ltr">lib/screens/settings_screen.dart</code><button class="copy3" data-p="lib/screens/settings_screen.dart">نسخ المسار</button></div>
-  <div class="replbox"><div class="nbtitle">استبدال كامل — D:\FlutterProjects\ghars\lib\screens\settings_screen.dart</div><div class="nbbody">نفس ملفك بالحرف، والتغيير فيه سطرين نص: سطر 513 بقى <span dir="ltr">assets/adhan</span> بدل res/raw، وسطر 208 رسالة تجربة الصوت بقت «بصوت ... شغال دلوقتي» بدل «الإشعار اللي ظهر» — لأن التطبيق بقى بيشغّل الصوت بنفسه.</div></div>
+  <div class="replbox"><div class="nbtitle">استبدال كامل — D:\FlutterProjects\ghars\lib\screens\settings_screen.dart</div><div class="nbbody">نفس ملفك بالحرف، والتغيير: سطر الحقوق تحت كل صوت بقى «• «اسم الصوت» — التسجيل — الرخصة»، وزرار «صفحة الرخصة» مش بيظهر غير للأصوات اللي رخصتها كرييتيف كومنز. ومسحنا الفقرة القديمة اللي كانت بتقول إن التسجيل CC BY-SA.</div></div>
   <div class="codebox">
     <div class="codebar"><span class="meta">31913 bytes · 678 lines</span><button class="copy2" data-k="settings_screen.dart">نسخ</button></div>
     <div class="scroll"><pre class="code" id="pre-settings_screen.dart" dir="ltr"></pre></div>
   </div>
 </section>
 <section class="glass codecard" id="MainActivity.kt">
-  <h2>MainActivity.kt <span class="newtag">جديد في الرفعة دي</span></h2>
+  <h2>MainActivity.kt <span class="why">— زي ما هو من الرفعة اللي فاتت</span></h2>
   <p class="ar">قناة الأذان بين Dart وأندرويد</p>
   <div class="pathrow"><code class="path" dir="ltr">android/app/src/main/kotlin/com/example/ghars/MainActivity.kt</code><button class="copy3" data-p="android/app/src/main/kotlin/com/example/ghars/MainActivity.kt">نسخ المسار</button></div>
   <div class="replbox"><div class="nbtitle">استبدال كامل — D:\FlutterProjects\ghars\android\app\src\main\kotlin\com\example\ghars\MainActivity.kt</div><div class="nbbody">ملفك القديم كان سطر واحد بس، وده نسخته الكاملة بنفس الاسم والمسار مع قناة الأذان جواها.</div></div>
@@ -249,7 +251,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="AdhanScheduler.kt">
-  <h2>AdhanScheduler.kt <span class="why">— مش محتاج تنسخه تاني</span></h2>
+  <h2>AdhanScheduler.kt <span class="why">— زي ما هو من الرفعة اللي فاتت</span></h2>
   <p class="ar">حجز مواعيد الصلوات</p>
   <div class="pathrow"><code class="path" dir="ltr">android/app/src/main/kotlin/com/example/ghars/AdhanScheduler.kt</code><button class="copy3" data-p="android/app/src/main/kotlin/com/example/ghars/AdhanScheduler.kt">نسخ المسار</button></div>
   <div class="newbox"><div class="nbtitle">ملف جديد — D:\FlutterProjects\ghars\android\app\src\main\kotlin\com\example\ghars\AdhanScheduler.kt</div><div class="nbbody">بيحجز الخمس صلوات على منبه أندرويد، وبيرجّع يحجزها لوحده بعد ما الموبايل يتقفل ويتفتح.</div></div>
@@ -259,7 +261,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="AdhanService.kt">
-  <h2>AdhanService.kt <span class="newtag">جديد في الرفعة دي</span></h2>
+  <h2>AdhanService.kt <span class="why">— زي ما هو من الرفعة اللي فاتت</span></h2>
   <p class="ar">تشغيل صوت الأذان</p>
   <div class="pathrow"><code class="path" dir="ltr">android/app/src/main/kotlin/com/example/ghars/AdhanService.kt</code><button class="copy3" data-p="android/app/src/main/kotlin/com/example/ghars/AdhanService.kt">نسخ المسار</button></div>
   <div class="newbox"><div class="nbtitle">ملف جديد — D:\FlutterProjects\ghars\android\app\src\main\kotlin\com\example\ghars\AdhanService.kt</div><div class="nbbody">بيشغّل ملف الصوت من <span dir="ltr">assets/adhan</span> جوه التطبيق، وفيه إشعار ثابت فيه زر «إيقاف الأذان».</div></div>
@@ -269,7 +271,7 @@ pre.code{margin:0;padding:14px 16px;white-space:pre;tab-size:2;
   </div>
 </section>
 <section class="glass codecard" id="AdhanAlarmReceiver.kt">
-  <h2>AdhanAlarmReceiver.kt <span class="newtag">جديد في الرفعة دي</span></h2>
+  <h2>AdhanAlarmReceiver.kt <span class="why">— زي ما هو من الرفعة اللي فاتت</span></h2>
   <p class="ar">استقبال معاد الصلاة</p>
   <div class="pathrow"><code class="path" dir="ltr">android/app/src/main/kotlin/com/example/ghars/AdhanAlarmReceiver.kt</code><button class="copy3" data-p="android/app/src/main/kotlin/com/example/ghars/AdhanAlarmReceiver.kt">نسخ المسار</button></div>
   <div class="newbox"><div class="nbtitle">ملف جديد — D:\FlutterProjects\ghars\android\app\src\main\kotlin\com\example\ghars\AdhanAlarmReceiver.kt</div><div class="nbbody">لما معاد الصلاة يجي، بينادي على الخدمة اللي بتشغّل الصوت، وبيعيد الحجز بعد ريستارت الموبايل.</div></div>
