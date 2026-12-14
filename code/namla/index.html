@@ -5518,9 +5518,9 @@ flutter_launcher_icons:
       var text = DATA[key];
       if (typeof text !== 'string'){ flash(btn, false); return; }
       var settled = false;
-      function ok(){ if (settled) return; settled = true; flash(btn, true); toast('تم نسخ الكود كامل ✓'); }
+      var isCmd = key.indexOf('cmd_') === 0; function ok(){ if (settled) return; settled = true; flash(btn, true); toast(isCmd ? 'تم نسخ الأمر ✓' : 'تم نسخ الكود كامل ✓'); }
       function no(){ if (settled) return; settled = true;
-        if (legacyCopy(text)) { flash(btn, true); toast('تم نسخ الكود كامل ✓'); }
+        if (legacyCopy(text)) { flash(btn, true); toast(isCmd ? 'تم نسخ الأمر ✓' : 'تم نسخ الكود كامل ✓'); }
         else { flash(btn, false); toast('مقدرناش ننسخ — حدّد الكود وانسخه يدويًا'); } }
       if (navigator.clipboard && navigator.clipboard.writeText){
         try { navigator.clipboard.writeText(text).then(ok).catch(no); } catch(e){ no(); }
