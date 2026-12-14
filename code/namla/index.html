@@ -70,7 +70,7 @@
   <div class="qwrap">
   <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">رحلة نملة — كود المشروع كامل</h1>
   <p class="qintro">٤٠ ملف في أربع دفعات: كل ملف في بلوك لوحده، المسار فوقه بالظبط زي ما لازم يتحط في المشروع، وزرار «نسخ» بينسخ الكود كامل بالحرف من غير أي زيادة. الملفات اللي عليها شارة «بديل لـ #رقم» بتحل محل ملف من الدفعة الأولى — استبدلها كلها.</p>
-  <p class="qstamp">آخر تحديث: ١٤ ديسمبر ٢٠٢٦ · ٩:٠٢ م (القاهرة) · كوميت <code dir="ltr">d008d63</code></p>
+  <p class="qstamp">آخر تحديث: ١٤ ديسمبر ٢٠٢٦ · ٩:٠٢ م (القاهرة)</p>
 
   <div class="qbox">
     <h2>محتوى الصفحة — بالترتيب</h2>
@@ -112,14 +112,16 @@
 
   <div class="qbox" id="buildfix">
     <h2>لو ظهر خطأ AGP أو Gradle في البناء</h2>
-    <p class="qnote">لو البناء وقف وبيقول إن نسخة AGP أو Gradle مش مدعومة مع نسخة Flutter اللي عندك (Flutter 3.50 مثلًا)، اتعمل الخطوات دي بالترتيب. لو بعدهم ظهر خطأ Kotlin، ساعتها بس الزق #٤٠.</p>
+    <p class="qnote">لو البناء وقف وبيقول إن نسخة AGP أو Gradle مش مدعومة مع نسخة Flutter اللي عندك (Flutter 3.50 مثلًا)، اعمل الخطوات دي بالترتيب. ولو بعدهم ظهر خطأ Kotlin، ساعتها بس الزق #٤٠.</p>
     <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">١</span><span class="cmdtitle">الصق #٣٨ و#٣٩</span></div>
-      <p class="qnote">#٣٨ ملف <span dir="ltr">android/settings.gradle.kts</span> و#٣٩ ملف <span dir="ltr">android/gradle/wrapper/gradle-wrapper.properties</span> — استبدل الاتنين كاملين.<a class="jump" href="#f38">كارت #٣٨</a><a class="jump" href="#f39">كارت #٣٩</a></p></div>
+      <p class="qnote">استبدل الملفين دول كاملين باللي في الكارتين:</p>
+      <ul class="steps"><li>ملف #٣٨: <span dir="ltr">android/settings.gradle.kts</span><a class="jump" href="#f38">كارت #٣٨</a></li>
+      <li>ملف #٣٩: <span dir="ltr">android/gradle/wrapper/gradle-wrapper.properties</span><a class="jump" href="#f39">كارت #٣٩</a></li></ul></div>
     <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٢</span><span class="cmdtitle">امسح مخرجات البناء القديمة</span><button class="qbtn" type="button" data-k="cmd_clean" data-label="نسخ الأمر">نسخ الأمر</button></div>
       <pre class="qcode" dir="ltr"><code>flutter clean</code></pre></div>
     <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٣</span><span class="cmdtitle">ابنِ من جديد</span><button class="qbtn" type="button" data-k="cmd_apk" data-label="نسخ الأمر">نسخ الأمر</button></div>
       <pre class="qcode" dir="ltr"><code>flutter build apk --release</code></pre>
-      <p class="qnote">لو ظهر بعد كده خطأ Kotlin، الزق #٤٠ كمان، وبعدها كرّر <span dir="ltr">flutter clean</span> و<span dir="ltr">flutter build apk --release</span>.</p></div>
+      <p class="qnote">لو ظهر بعد كده خطأ Kotlin، الزق #٤٠ كمان، وبعدها كرّر خطوتين ٢ و٣ تاني.</p></div>
   </div>
 
 <section class="qblock" id="f1">
