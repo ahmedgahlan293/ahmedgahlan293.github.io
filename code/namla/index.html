@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة نملة — كود المشروع كامل (١٤ ملف) | تطبيقاتي</title>
+<meta name="description" content="كود مشروع تطبيق رحلة نملة كامل — ١٤ ملف جاهزين للنسخ مع مسار كل ملف وخطوات التشغيل وملاحظات البناء.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/namla/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.qwrap{max-width:900px;margin:0 auto}
+.qintro{color:var(--muted);font-size:15px;line-height:1.9;margin:0 0 10px}
+.qstamp{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.qstamp code{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
+.qbox h2{margin:0 0 12px;font-size:18px;font-weight:800}
+.flist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.flist li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.inum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px}
+.ipath{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9fd3ff;direction:ltr;text-align:left;word-break:break-all}
+.ititle{flex:1 1 160px;font-size:13px;color:var(--muted)}
+.ibadge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.45);color:#6ee7b7}
+.steps{margin:0;padding-inline-start:20px;line-height:2.1;font-size:14.5px}
+.steps li{margin:0 0 4px}
+.qblock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin:0 0 18px}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.qnum{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.qtitles{flex:1 1 200px;min-width:0}
+.qtitles h2{margin:0;font-size:17px;font-weight:800;line-height:1.4}
+.qpath{margin:4px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9fd3ff;word-break:break-all}
+.qnote{margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.qbtn{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:800;font-size:14px;background:var(--g);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.qbtn.done{background:#34d399;color:#06281c}
+.qbtn.err{background:#f87171;color:#2a0a0a}
+.qcode{margin:0;padding:14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);overflow-x:auto;max-height:520px;overflow-y:auto}
+.qcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;color:#dbe7f5;white-space:pre;direction:ltr;text-align:left;display:block}
+.qmeta{margin:8px 0 0;font-size:11px;color:var(--muted);opacity:.7;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left}
+#qtoast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#0f172a;border:1px solid var(--line);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;z-index:99}
+#qtoast.on{opacity:1;transform:translateY(0)}
+@media(max-width:520px){
+  .qblock{padding:13px 12px 12px;border-radius:16px}
+  .qtitles h2{font-size:15.5px}
+  .qbtn{padding:10px 18px;font-size:13.5px;flex:1 1 auto}
+  .qcode code{font-size:11.5px}
+  .qmeta{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/">ت<b>طبيقاتي</b></a>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <div class="qwrap">
+  <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">رحلة نملة — كود المشروع كامل</h1>
+  <p class="qintro">١٤ ملف، كل ملف في بلوك لوحده: المسار فوقه بالظبط زي ما لازم يتحط في المشروع، وزرار «نسخ» بينسخ الكود كامل بالحرف من غير أي زيادة. الملفات كلها جديدة، فمفيش حاجة هتتلغي إلا اللي مكتوب في ملاحظته إنها بديلة.</p>
+  <p class="qstamp">آخر تحديث: ١٤ ديسمبر ٢٠٢٦ · ٨:٣٠ م (القاهرة)</p>
+
+  <div class="qbox">
+    <h2>محتوى الصفحة — بالترتيب</h2>
+    <ul class="flist"><li><span class="inum">١</span><span class="ipath" dir="ltr">pubspec.yaml</span><span class="ititle">الباكدجات: الحالة، الخط، الإشعارات</span><span class="ibadge">جديد</span></li><li><span class="inum">٢</span><span class="ipath" dir="ltr">lib/main.dart</span><span class="ititle">نقطة التشغيل وربط الحالة</span><span class="ibadge">جديد</span></li><li><span class="inum">٣</span><span class="ipath" dir="ltr">lib/theme/app_theme.dart</span><span class="ititle">الألوان والخطوط والأرقام العربية</span><span class="ibadge">جديد</span></li><li><span class="inum">٤</span><span class="ipath" dir="ltr">lib/data/cities.dart</span><span class="ititle">المدن الثمانية والمسافات</span><span class="ibadge">جديد</span></li><li><span class="inum">٥</span><span class="ipath" dir="ltr">lib/data/journey_map.dart</span><span class="ititle">خريطة مصر والنيل ومسار الرحلة</span><span class="ibadge">جديد</span></li><li><span class="inum">٦</span><span class="ipath" dir="ltr">lib/services/journey_controller.dart</span><span class="ititle">المؤقت والكيلومترات والكروت والأيام</span><span class="ibadge">جديد</span></li><li><span class="inum">٧</span><span class="ipath" dir="ltr">lib/services/session_notifier.dart</span><span class="ititle">إشعار نهاية الجلسة</span><span class="ibadge">جديد</span></li><li><span class="inum">٨</span><span class="ipath" dir="ltr">lib/screens/home_shell.dart</span><span class="ititle">الشريط اللي تحت (الرحلة / كروتي)</span><span class="ibadge">جديد</span></li><li><span class="inum">٩</span><span class="ipath" dir="ltr">lib/screens/journey_screen.dart</span><span class="ititle">شاشة الرحلة</span><span class="ibadge">جديد</span></li><li><span class="inum">١٠</span><span class="ipath" dir="ltr">lib/screens/cards_screen.dart</span><span class="ititle">شاشة كروتي</span><span class="ibadge">جديد</span></li><li><span class="inum">١١</span><span class="ipath" dir="ltr">lib/widgets/egypt_map.dart</span><span class="ititle">الخريطة بالزوم والنملة والمسار</span><span class="ibadge">جديد</span></li><li><span class="inum">١٢</span><span class="ipath" dir="ltr">lib/widgets/ant_painter.dart</span><span class="ititle">رسمة النملة الكرتونية</span><span class="ibadge">جديد</span></li><li><span class="inum">١٣</span><span class="ipath" dir="ltr">android/app/src/main/AndroidManifest.xml</span><span class="ititle">صلاحية الإنترنت والإشعارات واسم التطبيق</span><span class="ibadge">جديد</span></li><li><span class="inum">١٤</span><span class="ipath" dir="ltr">android/app/build.gradle.kts</span><span class="ititle">الباكدج + إعداد الإشعارات</span><span class="ibadge">جديد</span></li></ul>
+  </div>
+
+  <div class="qbox">
+    <h2>خطوات التشغيل</h2>
+    <ol class="steps"><li dir="auto">تيرمنال جديد في VS Code: cd D:\FlutterProjects</li><li dir="auto">بعدها: flutter create --org com.ahmed --project-name rehlet_namla rehlet_namla</li><li dir="auto">بعدها: cd rehlet_namla</li><li dir="auto">انسخ كل ملف من الصفحة دي وحطه في مساره بالظبط (المسار مكتوب فوق كل كود).</li><li dir="auto">بعدها: flutter pub get</li><li dir="auto">وبعدها: flutter run</li></ol>
+  </div>
+
+  <div class="qbox">
+    <h2>ملاحظات مهمة</h2>
+    <ul class="steps"><li dir="auto">النسخة الأولى: فردية، من غير سيرفر ومن غير «الطابور».</li><li dir="auto">كل دقيقة تركيز = كيلومتر واحد على الخريطة، والرحلة ١٢٠٠ كم (٢٠ ساعة تركيز). الرقم في lib/data/cities.dart عند kKmPerFocusMinute.</li><li dir="auto">المؤقت بيكمل والتطبيق مقفول، وبيتعيّن إشعار في وقت نهاية الجلسة بيوصل حتى لو التطبيق مقفول (أول مرة هيطلب صلاحية الإشعارات — لازم توافق).</li><li dir="auto">الإعلان بعد الجلسة لسه مش متضاف (محتاج الـ AdMob ID بتاعك).</li><li dir="auto">الزوم: pinch بإيدك أو أزرار + و −، والنملة والخط بيكبروا مع الخريطة والحركة مش بتقف، وأسماء المدن بحجم ثابت وبتظهر كلها مع الزوم.</li><li dir="auto">تصفير الرحلة للتجربة: اضغط مطوّل على عدّاد «٢ / ٨» في شاشة كروتي.</li><li dir="auto">build.gradle.kts لازم يتحط زي ما هو — سطر isCoreLibraryDesugaringEnabled و coreLibraryDesugaring مطلوبين لـ flutter_local_notifications، ومن غيرهم البناء بيفشل.</li></ul>
+  </div>
+
+<section class="qblock" id="f1">
+  <div class="qhead">
+    <div class="qnum">١</div>
+    <div class="qtitles"><h2>الباكدجات: الحالة، الخط، الإشعارات</h2><p class="qpath" dir="ltr">pubspec.yaml</p></div>
+    <button class="qbtn" type="button" data-k="f1" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — بيحل محل pubspec اللي `flutter create` بيعمله.</p>
+  <pre class="qcode" dir="ltr"><code>name: rehlet_namla
+description: &quot;رحلة نملة — مؤقت تركيز والنملة بتمشي على خريطة مصر.&quot;
+publish_to: &#x27;none&#x27;
+version: 1.0.0+1
+
+environment:
+  sdk: &#x27;&gt;=3.4.0 &lt;4.0.0&#x27;
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  google_fonts: ^6.2.1
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.9.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+</code></pre>
+  <div class="qmeta" dir="ltr">512 bytes · 25 lines · sha256 26c107061695c8b7</div>
+</section>
+<section class="qblock" id="f2">
+  <div class="qhead">
+    <div class="qnum">٢</div>
+    <div class="qtitles"><h2>نقطة التشغيل وربط الحالة</h2><p class="qpath" dir="ltr">lib/main.dart</p></div>
+    <button class="qbtn" type="button" data-k="f2" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — بيحل محل lib/main.dart القديم.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:flutter_localizations/flutter_localizations.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;screens/home_shell.dart&#x27;;
+import &#x27;services/journey_controller.dart&#x27;;
+import &#x27;services/session_notifier.dart&#x27;;
+import &#x27;theme/app_theme.dart&#x27;;
+
+Future&lt;void&gt; main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SessionNotifier.init();
+  final prefs = await SharedPreferences.getInstance();
+  final controller = JourneyController(prefs);
+  runApp(NamlaApp(controller: controller));
+}
+
+class NamlaApp extends StatelessWidget {
+  const NamlaApp({super.key, required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return JourneyScope(
+      controller: controller,
+      child: MaterialApp(
+        title: &#x27;رحلة نملة&#x27;,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.build(),
+        locale: const Locale(&#x27;ar&#x27;),
+        supportedLocales: const [Locale(&#x27;ar&#x27;), Locale(&#x27;en&#x27;)],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        builder: (context, child) =&gt; Directionality(
+          textDirection: TextDirection.rtl,
+          child: child ?? const SizedBox.shrink(),
+        ),
+        home: const HomeShell(),
+      ),
+    );
+  }
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">1462 bytes · 46 lines · sha256 f09eb16d4043e64b</div>
+</section>
+<section class="qblock" id="f3">
+  <div class="qhead">
+    <div class="qnum">٣</div>
+    <div class="qtitles"><h2>الألوان والخطوط والأرقام العربية</h2><p class="qpath" dir="ltr">lib/theme/app_theme.dart</p></div>
+    <button class="qbtn" type="button" data-k="f3" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — اعمل فولدر lib/theme.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+/// ألوان «رحلة نملة» — أبيض/لبني فاتح، تيل غامق، نعناعي.
+class AppColors {
+  static const bg = Color(0xFFFBFAF6);
+  static const card = Color(0xFFFFFFFF);
+  static const ink = Color(0xFF0B3B36);
+  static const inkSoft = Color(0xFF3D6459);
+  static const muted = Color(0xFF7C958E);
+  static const mint = Color(0xFF0FA97F);
+  static const mintDark = Color(0xFF0C8F6B);
+  static const mintPale = Color(0xFFE3F4EC);
+  static const mintBorder = Color(0xFFD3EDE2);
+
+  // الخريطة
+  static const mapSand = Color(0xFFF0DFC3);
+  static const mapSandDeep = Color(0xFFE7D1AC);
+  static const mapSea = Color(0xFFCDEDE1);
+  static const mapNile = Color(0xFF86C9E9);
+  static const mapBorder = Color(0xFF2C6B60);
+  static const mapOasis = Color(0xFF7FC3A6);
+  static const mapTrailDone = Color(0xFF0FA97F);
+  static const mapTrailLeft = Color(0xFF9CC6B7);
+
+  // النملة
+  static const antBody = Color(0xFFB4552A);
+  static const antBodyLight = Color(0xFFD06A34);
+  static const antBelly = Color(0xFF8E3F1E);
+}
+
+class AppTheme {
+  static ThemeData build() {
+    final base = ThemeData(
+      useMaterial3: true,
+      scaffoldBackgroundColor: AppColors.bg,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.mint,
+        primary: AppColors.mint,
+        surface: AppColors.card,
+      ),
+      fontFamily: GoogleFonts.cairo().fontFamily,
+    );
+    final text = GoogleFonts.cairoTextTheme(base.textTheme).apply(
+      bodyColor: AppColors.ink,
+      displayColor: AppColors.ink,
+    );
+    return base.copyWith(
+      textTheme: text,
+      splashFactory: InkSparkle.splashFactory,
+    );
+  }
+
+  static TextStyle title() =&gt; GoogleFonts.cairo(
+        fontSize: 26,
+        fontWeight: FontWeight.w800,
+        color: AppColors.ink,
+        height: 1.2,
+      );
+
+  static TextStyle label() =&gt; GoogleFonts.cairo(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: AppColors.muted,
+      );
+
+  static TextStyle body() =&gt; GoogleFonts.cairo(
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+        color: AppColors.inkSoft,
+        height: 1.55,
+      );
+
+  static TextStyle timer() =&gt; GoogleFonts.cairo(
+        fontSize: 54,
+        fontWeight: FontWeight.w800,
+        color: AppColors.ink,
+        height: 1.0,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
+}
+
+/// أرقام عربية-هندية (٣٠:٠٠ بدل 30:00).
+const _arabicDigits = [&#x27;٠&#x27;, &#x27;١&#x27;, &#x27;٢&#x27;, &#x27;٣&#x27;, &#x27;٤&#x27;, &#x27;٥&#x27;, &#x27;٦&#x27;, &#x27;٧&#x27;, &#x27;٨&#x27;, &#x27;٩&#x27;];
+
+String arDigits(Object value) {
+  final s = value.toString();
+  final buffer = StringBuffer();
+  for (final ch in s.split(&#x27;&#x27;)) {
+    final code = ch.codeUnitAt(0);
+    if (code &gt;= 48 &amp;&amp; code &lt;= 57) {
+      buffer.write(_arabicDigits[code - 48]);
+    } else {
+      buffer.write(ch);
+    }
+  }
+  return buffer.toString();
+}
+
+String arCount(int n) =&gt; arDigits(n);
+
+String mmss(int totalSeconds) {
+  final m = totalSeconds ~/ 60;
+  final s = totalSeconds % 60;
+  return arDigits(
+      &#x27;${m.toString().padLeft(2, &#x27;0&#x27;)}:${s.toString().padLeft(2, &#x27;0&#x27;)}&#x27;);
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">3169 bytes · 107 lines · sha256 c6805243ab689675</div>
+</section>
+<section class="qblock" id="f4">
+  <div class="qhead">
+    <div class="qnum">٤</div>
+    <div class="qtitles"><h2>المدن الثمانية والمسافات</h2><p class="qpath" dir="ltr">lib/data/cities.dart</p></div>
+    <button class="qbtn" type="button" data-k="f4" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/data.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;package:flutter/material.dart&#x27;;
+
+import &#x27;../theme/app_theme.dart&#x27;;
+
+/// محطة على خريطة الرحلة.
+class City {
+  const City({
+    required this.number,
+    required this.name,
+    required this.km,
+    required this.lon,
+    required this.lat,
+    required this.story,
+    required this.icon,
+    required this.accent,
+  });
+
+  /// رقم الكارت: ١..٨
+  final int number;
+  final String name;
+
+  /// المسافة من إسكندرية بالكيلومتر.
+  final int km;
+
+  final double lon;
+  final double lat;
+
+  /// جملة القصة اللي بتظهر تحت الخريطة لما توصلها.
+  final String story;
+
+  final IconData icon;
+  final Color accent;
+
+  String get numberLabel =&gt; arDigits(number.toString().padLeft(2, &#x27;0&#x27;));
+}
+
+/// المسافة الكاملة: من إسكندرية لأسوان.
+const int kTotalKm = 1200;
+
+/// كل دقيقة تركيز = كيلومتر واحد على الخريطة.
+const double kKmPerFocusMinute = 1.0;
+
+const List&lt;City&gt; kCities = [
+  City(
+    number: 1,
+    name: &#x27;إسكندرية&#x27;,
+    km: 0,
+    lon: 29.95,
+    lat: 31.22,
+    story: &#x27;من هنا بدأت الحكاية. نملة على البحر، وطريق طويل قدامها.&#x27;,
+    icon: Icons.sailing_rounded,
+    accent: Color(0xFF0FA97F),
+  ),
+  City(
+    number: 2,
+    name: &#x27;القاهرة&#x27;,
+    km: 220,
+    lon: 31.24,
+    lat: 30.04,
+    story: &#x27;العاصمة والزحمة. أول محطة على الخريطة، وأول كارت في جيبك.&#x27;,
+    icon: Icons.change_history_rounded,
+    accent: Color(0xFF2C6B60),
+  ),
+  City(
+    number: 3,
+    name: &#x27;المنيا&#x27;,
+    km: 470,
+    lon: 30.75,
+    lat: 28.10,
+    story: &#x27;الصعيد بدأ، والنيل بقى ماشي معاك على طول الطريق.&#x27;,
+    icon: Icons.agriculture_rounded,
+    accent: Color(0xFF3E9E6B),
+  ),
+  City(
+    number: 4,
+    name: &#x27;أسيوط&#x27;,
+    km: 620,
+    lon: 31.18,
+    lat: 27.18,
+    story: &#x27;خطوة ورا خطوة. النملة مش بتستعجل، وبتوصل.&#x27;,
+    icon: Icons.water_rounded,
+    accent: Color(0xFF2F8FA6),
+  ),
+  City(
+    number: 5,
+    name: &#x27;سوهاج&#x27;,
+    km: 720,
+    lon: 31.70,
+    lat: 26.56,
+    story: &#x27;نص الرحلة عدّى. اللي فاضل أقل من اللي مشيته.&#x27;,
+    icon: Icons.account_balance_rounded,
+    accent: Color(0xFF6BAF3C),
+  ),
+  City(
+    number: 6,
+    name: &#x27;قنا&#x27;,
+    km: 840,
+    lon: 32.72,
+    lat: 26.16,
+    story: &#x27;الدنيا بقت دافية، والطريق لسه طويل شوية.&#x27;,
+    icon: Icons.terrain_rounded,
+    accent: Color(0xFFC98A2E),
+  ),
+  City(
+    number: 7,
+    name: &#x27;الأقصر&#x27;,
+    km: 920,
+    lon: 32.64,
+    lat: 25.69,
+    story: &#x27;محطة الفراعنة. فاضل مشوار صغير على أسوان.&#x27;,
+    icon: Icons.temple_buddhist_rounded,
+    accent: Color(0xFF8E6BB5),
+  ),
+  City(
+    number: 8,
+    name: &#x27;أسوان&#x27;,
+    km: 1200,
+    lon: 32.90,
+    lat: 24.09,
+    story: &#x27;آخر المحطات. الشمس والنيل، والنملة وصلت.&#x27;,
+    icon: Icons.wb_sunny_rounded,
+    accent: Color(0xFFE0A020),
+  ),
+];
+</code></pre>
+  <div class="qmeta" dir="ltr">3136 bytes · 124 lines · sha256 7952e90b9954a516</div>
+</section>
+<section class="qblock" id="f5">
+  <div class="qhead">
+    <div class="qnum">٥</div>
+    <div class="qtitles"><h2>خريطة مصر والنيل ومسار الرحلة</h2><p class="qpath" dir="ltr">lib/data/journey_map.dart</p></div>
+    <button class="qbtn" type="button" data-k="f5" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/data.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;dart:math&#x27; as math;
+import &#x27;dart:ui&#x27;;
+
+import &#x27;cities.dart&#x27;;
+
+/// إسقاط بسيط (خطوط الطول/العرض) على مساحة ٠..١.
+const double kLonMin = 24.4;
+const double kLonMax = 36.4;
+const double kLatMin = 21.6;
+const double kLatMax = 32.0;
+
+Offset project(double lon, double lat) {
+  final x = (lon - kLonMin) / (kLonMax - kLonMin);
+  final y = (kLatMax - lat) / (kLatMax - kLatMin);
+  return Offset(x, y);
+}
+
+/// حدود مصر (مبسّطة) — تيل غامق.
+const List&lt;List&lt;double&gt;&gt; kEgyptOutline = [
+  [25.15, 31.57],
+  [26.00, 31.45],
+  [27.25, 31.35],
+  [28.50, 30.95],
+  [29.95, 31.22],
+  [30.45, 31.47],
+  [31.20, 31.45],
+  [31.85, 31.52],
+  [32.30, 31.27],
+  [32.90, 31.13],
+  [33.75, 31.13],
+  [34.25, 31.22],
+  [34.55, 30.50],
+  [34.65, 29.05],
+  [34.40, 28.20],
+  [34.33, 27.85],
+  [34.25, 27.72],
+  [33.90, 28.00],
+  [33.40, 28.35],
+  [32.90, 29.05],
+  [32.55, 29.95],
+  [32.62, 29.30],
+  [33.20, 28.60],
+  [33.80, 27.25],
+  [33.95, 26.75],
+  [34.25, 26.10],
+  [34.90, 25.05],
+  [35.40, 24.30],
+  [35.78, 23.90],
+  [35.60, 23.00],
+  [34.00, 22.00],
+  [30.00, 22.00],
+  [25.00, 22.00],
+  [25.00, 24.00],
+  [25.00, 26.00],
+  [25.00, 28.00],
+  [25.10, 30.00],
+];
+
+/// النيل من أسوان للقاهرة.
+const List&lt;List&lt;double&gt;&gt; kNileMain = [
+  [32.90, 24.09],
+  [32.75, 24.70],
+  [32.64, 25.69],
+  [32.72, 26.16],
+  [31.70, 26.56],
+  [31.18, 27.18],
+  [30.75, 28.10],
+  [30.95, 29.10],
+  [31.23, 30.05],
+];
+
+/// فرع رشيد وفرع دمياط.
+const List&lt;List&lt;double&gt;&gt; kNileDelta = [
+  [31.23, 30.05],
+  [30.90, 30.60],
+  [30.45, 31.45],
+];
+
+const List&lt;List&lt;double&gt;&gt; kNileDeltaEast = [
+  [31.23, 30.05],
+  [31.60, 30.70],
+  [31.85, 31.52],
+];
+
+/// واحات على الخريطة (نقط نعناعية).
+const List&lt;List&lt;double&gt;&gt; kOases = [
+  [25.52, 29.20],
+  [28.92, 28.35],
+  [27.90, 27.05],
+  [28.95, 25.50],
+  [30.55, 25.45],
+  [30.80, 29.30],
+];
+
+/// الأهرامات جنب القاهرة.
+const List&lt;double&gt; kPyramids = [31.13, 29.98];
+
+/// مسار الرحلة بين المدن (خط الطول/العرض).
+List&lt;Offset&gt; get trailPoints =&gt;
+    [for (final c in kCities) project(c.lon, c.lat)];
+
+/// يحوّل نقطة في مساحة ٠..١ لمكان فعلي على الشاشة.
+Offset toPixels(Offset normalized, Size size) =&gt;
+    Offset(normalized.dx * size.width, normalized.dy * size.height);
+
+/// مكان النملة على المسار حسب الكيلومترات المقطوعة.
+///
+/// كل جزء بين مدينتين بيتحسب لوحده، فالنملة بتوصل كل مدينة بالظبط
+/// عند الكيلومتر بتاعها.
+Offset pointAtKm(double km, Size size) {
+  final pts = [for (final p in trailPoints) toPixels(p, size)];
+  if (km &lt;= 0) return pts.first;
+  for (var i = 0; i &lt; kCities.length - 1; i++) {
+    final from = kCities[i].km.toDouble();
+    final to = kCities[i + 1].km.toDouble();
+    if (km &lt;= to) {
+      final t = ((km - from) / (to - from)).clamp(0.0, 1.0);
+      return Offset.lerp(pts[i], pts[i + 1], t)!;
+    }
+  }
+  return pts.last;
+}
+
+/// اتجاه المشي عند نقطة معينة (بالراديان).
+double headingAtKm(double km, Size size) {
+  const d = 4.0;
+  final a = pointAtKm(math.max(0, km - d), size);
+  final b = pointAtKm(math.min(kTotalKm.toDouble(), km + d), size);
+  return math.atan2(b.dy - a.dy, b.dx - a.dx);
+}
+
+/// الأثر اللي ورا النملة: نقط كل [stepKm] كيلومتر، آخر [count] نقطة.
+List&lt;Offset&gt; footprintsAtKm(double km, Size size,
+    {double stepKm = 4, int count = 6}) {
+  final result = &lt;Offset&gt;[];
+  for (var i = 1; i &lt;= count; i++) {
+    final k = km - i * stepKm;
+    if (k &lt;= 0) break;
+    result.add(pointAtKm(k, size));
+  }
+  return result;
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">3754 bytes · 142 lines · sha256 4fbd5da649525a93</div>
+</section>
+<section class="qblock" id="f6">
+  <div class="qhead">
+    <div class="qnum">٦</div>
+    <div class="qtitles"><h2>المؤقت والكيلومترات والكروت والأيام</h2><p class="qpath" dir="ltr">lib/services/journey_controller.dart</p></div>
+    <button class="qbtn" type="button" data-k="f6" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/services.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;dart:async&#x27;;
+
+import &#x27;package:flutter/widgets.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;session_notifier.dart&#x27;;
+
+/// نتيجة جلسة خلصت (كاملة أو مقطوعة) — الشاشة بتعرضها للمستخدم.
+class SessionResult {
+  const SessionResult({
+    required this.minutes,
+    required this.kmGained,
+    required this.unlocked,
+    required this.completed,
+  });
+
+  final int minutes;
+  final double kmGained;
+  final List&lt;City&gt; unlocked;
+
+  /// true لو الجلسة كملت لآخرها، false لو اتقطعت.
+  final bool completed;
+}
+
+class JourneyController extends ChangeNotifier {
+  JourneyController(this._prefs) {
+    _restore();
+  }
+
+  static const _kKm = &#x27;namla.km&#x27;;
+  static const _kStreak = &#x27;namla.streak&#x27;;
+  static const _kLastDay = &#x27;namla.lastDay&#x27;;
+  static const _kSelected = &#x27;namla.selectedMinutes&#x27;;
+  static const _kSessions = &#x27;namla.sessions&#x27;;
+  static const _kUnlock = &#x27;namla.unlockDates&#x27;;
+  static const _kStart = &#x27;namla.sessionStartMs&#x27;;
+  static const _kSessionMinutes = &#x27;namla.sessionMinutes&#x27;;
+  static const _kCredited = &#x27;namla.creditedMinutes&#x27;;
+
+  static const List&lt;int&gt; durations = [15, 30, 60, 90];
+
+  final SharedPreferences _prefs;
+  Timer? _ticker;
+
+  double _km = 0;
+  int _streak = 0;
+  String? _lastDay;
+  int _selectedMinutes = 30;
+  int _sessions = 0;
+  final Map&lt;String, String&gt; _unlockDates = {};
+
+  int? _startMs;
+  int _sessionMinutes = 0;
+  int _credited = 0;
+
+  SessionResult? _lastResult;
+
+  // ---- قراءة ----
+
+  double get km =&gt; _km;
+  int get streak =&gt; _streak;
+  int get selectedMinutes =&gt; _selectedMinutes;
+  int get sessions =&gt; _sessions;
+  Map&lt;String, String&gt; get unlockDates =&gt; Map.unmodifiable(_unlockDates);
+  SessionResult? get lastResult =&gt; _lastResult;
+  bool get isRunning =&gt; _startMs != null;
+
+  int get totalSeconds =&gt; _sessionMinutes * 60;
+
+  int get elapsedSeconds {
+    if (_startMs == null) return 0;
+    final diff = (DateTime.now().millisecondsSinceEpoch - _startMs!) ~/ 1000;
+    return diff.clamp(0, totalSeconds);
+  }
+
+  int get remainingSeconds =&gt;
+      isRunning ? (totalSeconds - elapsedSeconds) : _selectedMinutes * 60;
+
+  double get progress =&gt; (_km / kTotalKm).clamp(0.0, 1.0);
+
+  int get unlockedCount =&gt;
+      kCities.where((c) =&gt; _unlockDates.containsKey(c.name)).length;
+
+  City get currentCity {
+    var city = kCities.first;
+    for (final c in kCities) {
+      if (_km &gt;= c.km) city = c;
+    }
+    return city;
+  }
+
+  City? get nextCity {
+    for (final c in kCities) {
+      if (_km &lt; c.km) return c;
+    }
+    return null;
+  }
+
+  bool isUnlocked(City c) =&gt; _unlockDates.containsKey(c.name);
+
+  String? unlockDate(City c) =&gt; _unlockDates[c.name];
+
+  /// «باقي ٩٨٠ كم لأسوان»
+  int get kmToGo {
+    final next = nextCity;
+    if (next == null) return 0;
+    return (next.km - _km).ceil();
+  }
+
+  // ---- تشغيل الجلسة ----
+
+  void selectMinutes(int minutes) {
+    if (isRunning) return;
+    _selectedMinutes = minutes;
+    _prefs.setInt(_kSelected, minutes);
+    notifyListeners();
+  }
+
+  void start() {
+    if (isRunning) return;
+    _startMs = DateTime.now().millisecondsSinceEpoch;
+    _sessionMinutes = _selectedMinutes;
+    _credited = 0;
+    _lastResult = null;
+    _persistSession();
+    _startTicker();
+    SessionNotifier.scheduleEnd(
+      DateTime.now().add(Duration(minutes: _sessionMinutes)),
+      _sessionMinutes,
+    );
+    notifyListeners();
+  }
+
+  /// يوقف الجلسة بدري ويحسب الدقايق الكاملة اللي عدّت.
+  void stopEarly() {
+    if (!isRunning) return;
+    _creditElapsed(completed: false);
+    _clearSession();
+    notifyListeners();
+  }
+
+  void clearResult() {
+    _lastResult = null;
+    notifyListeners();
+  }
+
+  void _startTicker() {
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!isRunning) {
+        _ticker?.cancel();
+        return;
+      }
+      if (elapsedSeconds &gt;= totalSeconds) {
+        _creditElapsed(completed: true);
+        _clearSession();
+      } else {
+        _creditElapsed(completed: false, silent: true);
+      }
+      notifyListeners();
+    });
+  }
+
+  /// بيضيف كيلومترات الدقايق اللي عدّت من آخر مرة.
+  void _creditElapsed({required bool completed, bool silent = false}) {
+    if (_startMs == null) return;
+    final elapsedMin = (elapsedSeconds ~/ 60).clamp(0, _sessionMinutes);
+    if (elapsedMin &lt;= _credited) {
+      if (completed) _finish(result: _buildResult(_credited, true));
+      return;
+    }
+    final delta = elapsedMin - _credited;
+    _credited = elapsedMin;
+    _km += delta * kKmPerFocusMinute;
+    final unlocked = _unlockNewCities();
+    _persistSession();
+    _saveProgress();
+    if (completed) {
+      _finish(result: _buildResult(delta, true, unlocked: unlocked));
+    } else if (!silent) {
+      _lastResult = _buildResult(delta, false, unlocked: unlocked);
+    }
+  }
+
+  SessionResult _buildResult(int minutes, bool completed,
+      {List&lt;City&gt; unlocked = const []}) {
+    return SessionResult(
+      minutes: minutes,
+      kmGained: minutes * kKmPerFocusMinute,
+      unlocked: unlocked,
+      completed: completed,
+    );
+  }
+
+  void _finish({required SessionResult result}) {
+    _sessions += 1;
+    _updateStreak();
+    _prefs.setInt(_kSessions, _sessions);
+    _lastResult = result;
+    _saveProgress();
+  }
+
+  void _updateStreak() {
+    final today = _dayKey(DateTime.now());
+    if (_lastDay == today) return;
+    final yesterday = _dayKey(DateTime.now().subtract(const Duration(days: 1)));
+    if (_lastDay == yesterday) {
+      _streak += 1;
+    } else {
+      _streak = 1;
+    }
+    _lastDay = today;
+    _prefs.setInt(_kStreak, _streak);
+    _prefs.setString(_kLastDay, today);
+  }
+
+  List&lt;City&gt; _unlockNewCities() {
+    final unlocked = &lt;City&gt;[];
+    final today = _dayKey(DateTime.now());
+    for (final c in kCities) {
+      if (_km &gt;= c.km &amp;&amp; !_unlockDates.containsKey(c.name)) {
+        _unlockDates[c.name] = today;
+        unlocked.add(c);
+      }
+    }
+    if (unlocked.isNotEmpty) _saveUnlocks();
+    return unlocked;
+  }
+
+  void _clearSession() {
+    SessionNotifier.cancel();
+    _ticker?.cancel();
+    _ticker = null;
+    _startMs = null;
+    _sessionMinutes = 0;
+    _credited = 0;
+    _persistSession();
+  }
+
+  // ---- تخزين ----
+
+  void _restore() {
+    _km = _prefs.getDouble(_kKm) ?? 0;
+    _streak = _prefs.getInt(_kStreak) ?? 0;
+    _lastDay = _prefs.getString(_kLastDay);
+    _selectedMinutes = _prefs.getInt(_kSelected) ?? 30;
+    _sessions = _prefs.getInt(_kSessions) ?? 0;
+
+    final rawUnlocks = _prefs.getStringList(_kUnlock);
+    if (rawUnlocks != null) {
+      for (final entry in rawUnlocks) {
+        final i = entry.indexOf(&#x27;|&#x27;);
+        if (i &gt; 0) {
+          _unlockDates[entry.substring(0, i)] = entry.substring(i + 1);
+        }
+      }
+    }
+    // إسكندرية مفتوحة من أول يوم.
+    if (_unlockDates.isEmpty) {
+      _unlockDates[kCities.first.name] = _dayKey(DateTime.now());
+      _saveUnlocks();
+    }
+    // لو الكيلومترات سبقت الكروت، نفتح اللي وصله.
+    _unlockNewCities();
+
+    final start = _prefs.getInt(_kStart);
+    final sessionMinutes = _prefs.getInt(_kSessionMinutes) ?? 0;
+    final credited = _prefs.getInt(_kCredited) ?? 0;
+    if (start != null &amp;&amp; sessionMinutes &gt; 0) {
+      _startMs = start;
+      _sessionMinutes = sessionMinutes;
+      _credited = credited;
+      // المؤقت كان شغال والتطبيق مقفول — نحسب اللي فات.
+      if (elapsedSeconds &gt;= totalSeconds) {
+        _creditElapsed(completed: true);
+        _clearSession();
+      } else {
+        _creditElapsed(completed: false, silent: true);
+        _startTicker();
+      }
+    }
+  }
+
+  void _persistSession() {
+    if (_startMs == null) {
+      _prefs.remove(_kStart);
+      _prefs.remove(_kSessionMinutes);
+      _prefs.remove(_kCredited);
+    } else {
+      _prefs.setInt(_kStart, _startMs!);
+      _prefs.setInt(_kSessionMinutes, _sessionMinutes);
+      _prefs.setInt(_kCredited, _credited);
+    }
+  }
+
+  void _saveProgress() {
+    _prefs.setDouble(_kKm, _km);
+    _prefs.setInt(_kStreak, _streak);
+    _prefs.setInt(_kSessions, _sessions);
+    if (_lastDay != null) _prefs.setString(_kLastDay, _lastDay!);
+  }
+
+  void _saveUnlocks() {
+    _prefs.setStringList(
+      _kUnlock,
+      [for (final e in _unlockDates.entries) &#x27;${e.key}|${e.value}&#x27;],
+    );
+  }
+
+  /// تصفير الرحلة (للتجربة).
+  Future&lt;void&gt; resetJourney() async {
+    _ticker?.cancel();
+    _ticker = null;
+    _km = 0;
+    _streak = 0;
+    _lastDay = null;
+    _sessions = 0;
+    _startMs = null;
+    _sessionMinutes = 0;
+    _credited = 0;
+    _lastResult = null;
+    _unlockDates
+      ..clear()
+      ..[kCities.first.name] = _dayKey(DateTime.now());
+    await _prefs.clear();
+    _saveProgress();
+    _saveUnlocks();
+    _persistSession();
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  static String _dayKey(DateTime d) =&gt;
+      &#x27;${d.year}-${d.month.toString().padLeft(2, &#x27;0&#x27;)}-${d.day.toString().padLeft(2, &#x27;0&#x27;)}&#x27;;
+}
+
+/// بيمرّر المتحكم لكل الشاشات.
+class JourneyScope extends InheritedNotifier&lt;JourneyController&gt; {
+  const JourneyScope({
+    super.key,
+    required JourneyController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static JourneyController of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;JourneyScope&gt;();
+    assert(scope != null, &#x27;JourneyScope مش موجود فوق الشجرة&#x27;);
+    return scope!.notifier!;
+  }
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">9722 bytes · 356 lines · sha256 31a69ad686fd3534</div>
+</section>
+<section class="qblock" id="f7">
+  <div class="qhead">
+    <div class="qnum">٧</div>
+    <div class="qtitles"><h2>إشعار نهاية الجلسة</h2><p class="qpath" dir="ltr">lib/services/session_notifier.dart</p></div>
+    <button class="qbtn" type="button" data-k="f7" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/services.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
+import &#x27;package:timezone/data/latest.dart&#x27; as tzdata;
+import &#x27;package:timezone/timezone.dart&#x27; as tz;
+
+/// إشعار نهاية الجلسة — بيشتغل حتى لو التطبيق مقفول.
+class SessionNotifier {
+  SessionNotifier._();
+
+  static const int _id = 7;
+  static final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
+
+  static const AndroidNotificationDetails _android = AndroidNotificationDetails(
+    &#x27;namla_sessions&#x27;,
+    &#x27;جلسات رحلة نملة&#x27;,
+    channelDescription: &#x27;إشعار لما جلسة التركيز تخلص&#x27;,
+    importance: Importance.max,
+    priority: Priority.high,
+  );
+
+  static Future&lt;void&gt; init() async {
+    try {
+      tzdata.initializeTimeZones();
+      await _plugin.initialize(
+        const InitializationSettings(
+          android: AndroidInitializationSettings(&#x27;@mipmap/ic_launcher&#x27;),
+        ),
+      );
+      await _plugin
+          .resolvePlatformSpecificImplementation&lt;
+              AndroidFlutterLocalNotificationsPlugin&gt;()
+          ?.requestNotificationsPermission();
+    } catch (_) {
+      // لو الإشعارات مش متاحة، التطبيق بيكمل عادي.
+    }
+  }
+
+  /// بيعيّن إشعار في وقت نهاية الجلسة.
+  static Future&lt;void&gt; scheduleEnd(DateTime end, int minutes) async {
+    try {
+      await _plugin.cancel(_id);
+      await _plugin.zonedSchedule(
+        _id,
+        &#x27;خلصت الجلسة 👏&#x27;,
+        &#x27;ركزت $minutes دقيقة — النملة مشيت $minutes كم.&#x27;,
+        tz.TZDateTime.from(end, tz.UTC),
+        const NotificationDetails(android: _android),
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+    } catch (_) {}
+  }
+
+  static Future&lt;void&gt; cancel() async {
+    try {
+      await _plugin.cancel(_id);
+    } catch (_) {}
+  }
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">2031 bytes · 60 lines · sha256 8736ee7498a58e18</div>
+</section>
+<section class="qblock" id="f8">
+  <div class="qhead">
+    <div class="qnum">٨</div>
+    <div class="qtitles"><h2>الشريط اللي تحت (الرحلة / كروتي)</h2><p class="qpath" dir="ltr">lib/screens/home_shell.dart</p></div>
+    <button class="qbtn" type="button" data-k="f8" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/screens.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;cards_screen.dart&#x27;;
+import &#x27;journey_screen.dart&#x27;;
+
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+
+  @override
+  State&lt;HomeShell&gt; createState() =&gt; _HomeShellState();
+}
+
+class _HomeShellState extends State&lt;HomeShell&gt; {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(
+        index: _index,
+        children: const [JourneyScreen(), CardsScreen()],
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Container(
+          margin: const EdgeInsets.fromLTRB(18, 0, 18, 10),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          decoration: BoxDecoration(
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: AppColors.mintBorder),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.ink.withValues(alpha: 0.05),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              _NavItem(
+                icon: Icons.map_rounded,
+                label: &#x27;الرحلة&#x27;,
+                selected: _index == 0,
+                onTap: () =&gt; setState(() =&gt; _index = 0),
+              ),
+              _NavItem(
+                icon: Icons.style_rounded,
+                label: &#x27;كروتي&#x27;,
+                selected: _index == 1,
+                onTap: () =&gt; setState(() =&gt; _index = 1),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? AppColors.mintDark : AppColors.muted;
+    return Expanded(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(vertical: 9),
+          decoration: BoxDecoration(
+            color: selected ? AppColors.mintPale : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 21, color: color),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                style: GoogleFonts.cairo(
+                  fontSize: 12.5,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">3091 bytes · 110 lines · sha256 c39f659755c8859a</div>
+</section>
+<section class="qblock" id="f9">
+  <div class="qhead">
+    <div class="qnum">٩</div>
+    <div class="qtitles"><h2>شاشة الرحلة</h2><p class="qpath" dir="ltr">lib/screens/journey_screen.dart</p></div>
+    <button class="qbtn" type="button" data-k="f9" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/screens.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../services/journey_controller.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;../widgets/egypt_map.dart&#x27;;
+
+class JourneyScreen extends StatefulWidget {
+  const JourneyScreen({super.key});
+
+  @override
+  State&lt;JourneyScreen&gt; createState() =&gt; _JourneyScreenState();
+}
+
+class _JourneyScreenState extends State&lt;JourneyScreen&gt; {
+  JourneyController? _controller;
+  bool _sheetOpen = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final c = JourneyScope.of(context);
+    if (!identical(c, _controller)) {
+      _controller?.removeListener(_onChange);
+      _controller = c..addListener(_onChange);
+    }
+  }
+
+  void _onChange() {
+    final result = _controller?.lastResult;
+    if (result == null || _sheetOpen) return;
+    _sheetOpen = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await _showResult(result);
+      if (mounted) {
+        _sheetOpen = false;
+        _controller?.clearResult();
+      }
+    });
+  }
+
+  Future&lt;void&gt; _showResult(SessionResult result) {
+    return showModalBottomSheet&lt;void&gt;(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) {
+        final km = result.kmGained.round();
+        return Container(
+          margin: const EdgeInsets.all(12),
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
+          decoration: BoxDecoration(
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 46,
+                  height: 46,
+                  decoration: const BoxDecoration(
+                    color: AppColors.mintPale,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    result.completed
+                        ? Icons.emoji_events_rounded
+                        : Icons.timer_off_rounded,
+                    color: AppColors.mint,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                result.completed ? &#x27;خلصت الجلسة 👏&#x27; : &#x27;وقفت بدري&#x27;,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.cairo(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.ink,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                result.completed
+                    ? &#x27;ركزت ${arDigits(result.minutes)} دقيقة، والنملة مشيت ${arDigits(km)} كم.&#x27;
+                    : &#x27;حسبتلك ${arDigits(result.minutes)} دقيقة كاملة، والنملة مشيت ${arDigits(km)} كم.&#x27;,
+                textAlign: TextAlign.center,
+                style: AppTheme.body(),
+              ),
+              if (result.unlocked.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.mintPale,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.style_rounded, color: AppColors.mint),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          result.unlocked.length == 1
+                              ? &#x27;كارت جديد: ${result.unlocked.first.name}&#x27;
+                              : &#x27;${arDigits(result.unlocked.length)} كروت جديدة: ${result.unlocked.map((c) =&gt; c.name).join(&#x27;، &#x27;)}&#x27;,
+                          style: GoogleFonts.cairo(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 20),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.mint,
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                onPressed: () =&gt; Navigator.of(context).pop(),
+                child: Text(
+                  &#x27;تمام&#x27;,
+                  style: GoogleFonts.cairo(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller?.removeListener(_onChange);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = JourneyScope.of(context);
+    final city = c.currentCity;
+    final next = c.nextCity;
+
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Header(streak: c.streak),
+            const SizedBox(height: 8),
+            Expanded(
+              child: Center(
+                child: AspectRatio(
+                  aspectRatio: 1.02,
+                  child: JourneyMapView(km: c.km, walking: c.isRunning),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            _ProgressCard(
+              city: city,
+              next: next,
+              km: c.km,
+              kmToGo: c.kmToGo,
+              progress: c.progress,
+            ),
+            const SizedBox(height: 8),
+            _TimerCard(controller: c),
+            const SizedBox(height: 8),
+            _DurationRow(controller: c),
+            const SizedBox(height: 8),
+            _CtaButton(controller: c),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.streak});
+
+  final int streak;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(&#x27;رحلة نملة&#x27;, style: AppTheme.title()),
+            ],
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: AppColors.mintPale,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.star_rounded, size: 18, color: AppColors.mint),
+              const SizedBox(width: 6),
+              Text(
+                streak &lt;= 0
+                    ? &#x27;ابدأ&#x27;
+                    : &#x27;${arDigits(streak)} ${streak == 1 ? &#x27;يوم&#x27; : streak == 2 ? &#x27;يومين&#x27; : &#x27;أيام&#x27;}&#x27;,
+                style: GoogleFonts.cairo(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ProgressCard extends StatelessWidget {
+  const _ProgressCard({
+    required this.city,
+    required this.next,
+    required this.km,
+    required this.kmToGo,
+    required this.progress,
+  });
+
+  final City city;
+  final City? next;
+  final double km;
+  final int kmToGo;
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.mintBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: const BoxDecoration(
+                  color: AppColors.mintPale,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(city.icon, size: 15, color: AppColors.mint),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  &#x27;النملة في ${city.name}&#x27;,
+                  style: GoogleFonts.cairo(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.ink,
+                    height: 1.3,
+                  ),
+                ),
+              ),
+              Text(
+                &#x27;${arDigits(km.round())} / ${arDigits(kTotalKm)} كم&#x27;,
+                style: GoogleFonts.cairo(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.mintDark,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 6,
+              backgroundColor: AppColors.mintPale,
+              valueColor: const AlwaysStoppedAnimation(AppColors.mint),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            next == null
+                ? &#x27;وصلت آخر المحطات — مبروك!&#x27;
+                : &#x27;باقي ${arDigits(kmToGo)} كم ل${next!.name}&#x27;,
+            style: GoogleFonts.cairo(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.muted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TimerCard extends StatelessWidget {
+  const _TimerCard({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final running = controller.isRunning;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 16),
+      decoration: BoxDecoration(
+        color: running ? AppColors.mintPale : AppColors.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: running ? AppColors.mint : AppColors.mintBorder,
+          width: running ? 1.8 : 1,
+        ),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    mmss(controller.remainingSeconds),
+                    style: GoogleFonts.cairo(
+                      fontSize: 40,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.ink,
+                      height: 1.05,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  running ? &#x27;ماسك تركيزك&#x27; : &#x27;وقت التركيز&#x27;,
+                  style: GoogleFonts.cairo(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            running
+                ? &#x27;النملة بتمشي كل دقيقة — العداد شغال حتى لو قفلت التطبيق.&#x27;
+                : controller.currentCity.story,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.cairo(
+              fontSize: 11.5,
+              height: 1.45,
+              fontWeight: FontWeight.w500,
+              color: AppColors.muted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DurationRow extends StatelessWidget {
+  const _DurationRow({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final running = controller.isRunning;
+    return Opacity(
+      opacity: running ? 0.55 : 1,
+      child: Row(
+        children: [
+          for (final m in JourneyController.durations) ...[
+            Expanded(
+              child: GestureDetector(
+                onTap: running ? null : () =&gt; controller.selectMinutes(m),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  padding: const EdgeInsets.symmetric(vertical: 9),
+                  decoration: BoxDecoration(
+                    color: controller.selectedMinutes == m
+                        ? AppColors.mint
+                        : AppColors.card,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: controller.selectedMinutes == m
+                          ? AppColors.mintDark
+                          : AppColors.mintBorder,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        arDigits(m),
+                        style: GoogleFonts.cairo(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                          color: controller.selectedMinutes == m
+                              ? Colors.white
+                              : AppColors.ink,
+                          height: 1.1,
+                        ),
+                      ),
+                      const SizedBox(width: 3),
+                      Text(
+                        &#x27;د&#x27;,
+                        style: GoogleFonts.cairo(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: controller.selectedMinutes == m
+                              ? Colors.white.withValues(alpha: 0.9)
+                              : AppColors.muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            if (m != JourneyController.durations.last) const SizedBox(width: 8),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _CtaButton extends StatelessWidget {
+  const _CtaButton({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final running = controller.isRunning;
+    return SizedBox(
+      height: 54,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: running ? AppColors.card : AppColors.mint,
+          foregroundColor: running ? AppColors.ink : Colors.white,
+          side: BorderSide(
+            color: running ? AppColors.mintBorder : AppColors.mintDark,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+        ),
+        onPressed: () {
+          if (running) {
+            controller.stopEarly();
+          } else {
+            controller.start();
+          }
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              running ? Icons.pause_rounded : Icons.directions_walk_rounded,
+              size: 22,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              running ? &#x27;وقّف&#x27; : &#x27;يلا بينا&#x27;,
+              style: GoogleFonts.cairo(
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">16787 bytes · 523 lines · sha256 c435c728a22e1ae0</div>
+</section>
+<section class="qblock" id="f10">
+  <div class="qhead">
+    <div class="qnum">١٠</div>
+    <div class="qtitles"><h2>شاشة كروتي</h2><p class="qpath" dir="ltr">lib/screens/cards_screen.dart</p></div>
+    <button class="qbtn" type="button" data-k="f10" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/screens.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../services/journey_controller.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+
+const _months = [
+  &#x27;يناير&#x27;,
+  &#x27;فبراير&#x27;,
+  &#x27;مارس&#x27;,
+  &#x27;أبريل&#x27;,
+  &#x27;مايو&#x27;,
+  &#x27;يونيو&#x27;,
+  &#x27;يوليو&#x27;,
+  &#x27;أغسطس&#x27;,
+  &#x27;سبتمبر&#x27;,
+  &#x27;أكتوبر&#x27;,
+  &#x27;نوفمبر&#x27;,
+  &#x27;ديسمبر&#x27;,
+];
+
+String _prettyDate(String? iso) {
+  if (iso == null) return &#x27;&#x27;;
+  final parts = iso.split(&#x27;-&#x27;);
+  if (parts.length != 3) return &#x27;&#x27;;
+  final d = int.tryParse(parts[2]) ?? 1;
+  final m = int.tryParse(parts[1]) ?? 1;
+  return &#x27;${arDigits(d)} ${_months[(m - 1).clamp(0, 11)]}&#x27;;
+}
+
+class CardsScreen extends StatelessWidget {
+  const CardsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = JourneyScope.of(context);
+    final unlocked = c.unlockedCount;
+
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(18, 10, 18, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(&#x27;كروتي&#x27;, style: AppTheme.title()),
+            const SizedBox(height: 2),
+            Text(&#x27;كل مدينة بتفتح كارت. مشيت، خدت.&#x27;, style: AppTheme.label()),
+            const SizedBox(height: 14),
+            GestureDetector(
+              onLongPress: () =&gt; _confirmReset(context, c),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: AppColors.mintBorder),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          &#x27;${arDigits(unlocked)} / ${arDigits(kCities.length)}&#x27;,
+                          style: GoogleFonts.cairo(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.ink,
+                            height: 1.1,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 5),
+                          child: Text(
+                            unlocked &gt;= kCities.length
+                                ? &#x27;جمعت كل الكروت&#x27;
+                                : &#x27;باقي ${arDigits(kCities.length - unlocked)} مدن&#x27;,
+                            style: AppTheme.label(),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: LinearProgressIndicator(
+                        value: unlocked / kCities.length,
+                        minHeight: 8,
+                        backgroundColor: AppColors.mintPale,
+                        valueColor:
+                            const AlwaysStoppedAnimation(AppColors.mint),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: kCities.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.86,
+              ),
+              itemBuilder: (context, i) {
+                final city = kCities[i];
+                return _CityCard(
+                  city: city,
+                  unlocked: c.isUnlocked(city),
+                  date: _prettyDate(c.unlockDate(city)),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future&lt;void&gt; _confirmReset(BuildContext context, JourneyController c) async {
+    final ok = await showDialog&lt;bool&gt;(
+      context: context,
+      builder: (context) =&gt; AlertDialog(
+        backgroundColor: AppColors.card,
+        title: Text(
+          &#x27;تصفير الرحلة؟&#x27;,
+          style: GoogleFonts.cairo(
+            fontWeight: FontWeight.w800,
+            color: AppColors.ink,
+          ),
+        ),
+        content: Text(
+          &#x27;الكيلومترات والكروت والأيام هترجع من الأول. مش هينفع نرجّعها.&#x27;,
+          style: AppTheme.body(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () =&gt; Navigator.of(context).pop(false),
+            child: const Text(&#x27;لا&#x27;),
+          ),
+          TextButton(
+            onPressed: () =&gt; Navigator.of(context).pop(true),
+            child: Text(
+              &#x27;أيوه، صفّر&#x27;,
+              style: GoogleFonts.cairo(
+                fontWeight: FontWeight.w700,
+                color: AppColors.ink,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) await c.resetJourney();
+  }
+}
+
+class _CityCard extends StatelessWidget {
+  const _CityCard({
+    required this.city,
+    required this.unlocked,
+    required this.date,
+  });
+
+  final City city;
+  final bool unlocked;
+  final String date;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: unlocked ? AppColors.card : const Color(0xFFF6F5F1),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: unlocked ? AppColors.mintBorder : const Color(0xFFE3E0D6),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color:
+                      unlocked ? AppColors.mintPale : const Color(0xFFEDEAE1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  &#x27;#${city.numberLabel}&#x27;,
+                  textDirection: TextDirection.ltr,
+                  style: GoogleFonts.cairo(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: unlocked ? AppColors.mintDark : AppColors.muted,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              if (unlocked)
+                const Icon(Icons.check_circle_rounded,
+                    size: 18, color: AppColors.mint)
+              else
+                const Icon(Icons.lock_rounded,
+                    size: 16, color: AppColors.muted),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                color: unlocked
+                    ? city.accent.withValues(alpha: 0.12)
+                    : const Color(0xFFEDEAE1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                city.icon,
+                size: 26,
+                color: unlocked ? city.accent : AppColors.muted,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            city.name,
+            style: GoogleFonts.cairo(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: unlocked ? AppColors.ink : AppColors.muted,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            unlocked ? date : &#x27;عند ${arDigits(city.km)} كم&#x27;,
+            style: GoogleFonts.cairo(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: AppColors.muted,
+            ),
+          ),
+          const Spacer(),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            decoration: BoxDecoration(
+              color: unlocked ? AppColors.mintPale : Colors.transparent,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: unlocked ? AppColors.mintPale : const Color(0xFFE3E0D6),
+              ),
+            ),
+            child: Text(
+              unlocked ? &#x27;اتفتحت&#x27; : &#x27;مقفولة&#x27;,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.cairo(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: unlocked ? AppColors.mintDark : AppColors.muted,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">9291 bytes · 280 lines · sha256 f0ff5d40e4b7a780</div>
+</section>
+<section class="qblock" id="f11">
+  <div class="qhead">
+    <div class="qnum">١١</div>
+    <div class="qtitles"><h2>الخريطة بالزوم والنملة والمسار</h2><p class="qpath" dir="ltr">lib/widgets/egypt_map.dart</p></div>
+    <button class="qbtn" type="button" data-k="f11" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/widgets.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;dart:math&#x27; as math;
+
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../data/journey_map.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;ant_painter.dart&#x27;;
+
+/// خريطة الرحلة كاملة: خريطة مصر + المسار + النملة، جوّه InteractiveViewer.
+class JourneyMapView extends StatefulWidget {
+  const JourneyMapView({
+    super.key,
+    required this.km,
+    required this.walking,
+  });
+
+  final double km;
+  final bool walking;
+
+  @override
+  State&lt;JourneyMapView&gt; createState() =&gt; _JourneyMapViewState();
+}
+
+class _JourneyMapViewState extends State&lt;JourneyMapView&gt;
+    with TickerProviderStateMixin {
+  final TransformationController _tc = TransformationController();
+  late final AnimationController _move;
+  late final AnimationController _legs;
+  late double _fromKm;
+  double _shownKm = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _shownKm = widget.km;
+    _fromKm = widget.km;
+    _move = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 700),
+    )..addListener(() {
+        setState(() {
+          _shownKm = _fromKm + (widget.km - _fromKm) * _move.value;
+        });
+      });
+    _legs = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    );
+    if (widget.walking) _legs.repeat();
+  }
+
+  @override
+  void didUpdateWidget(covariant JourneyMapView old) {
+    super.didUpdateWidget(old);
+    if (widget.walking &amp;&amp; !_legs.isAnimating) {
+      _legs.repeat();
+    } else if (!widget.walking &amp;&amp; _legs.isAnimating) {
+      _legs.stop();
+    }
+    if (widget.km != old.km) {
+      _fromKm = _shownKm;
+      _move.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _move.dispose();
+    _legs.dispose();
+    _tc.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(26),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.mapSea,
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: AppColors.mintBorder, width: 1.4),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final size = Size(constraints.maxWidth, constraints.maxHeight);
+            final antPos = pointAtKm(_shownKm, size);
+            final heading = headingAtKm(_shownKm, size);
+            return Stack(
+              children: [
+                InteractiveViewer(
+                  transformationController: _tc,
+                  minScale: 1,
+                  maxScale: 4,
+                  panEnabled: true,
+                  scaleEnabled: true,
+                  clipBehavior: Clip.hardEdge,
+                  child: SizedBox(
+                    width: size.width,
+                    height: size.height,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: _MapPainter(km: _shownKm),
+                          ),
+                        ),
+                        // أسماء المدن — بتفضل بحجم ثابت مع الزوم
+                        AnimatedBuilder(
+                          animation: _tc,
+                          builder: (context, _) {
+                            final s = _tc.value.getMaxScaleOnAxis();
+                            return Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                for (var i = 0; i &lt; kCities.length; i++)
+                                  if (_showLabel(i, s))
+                                    _cityLabel(kCities[i], i, size, s),
+                              ],
+                            );
+                          },
+                        ),
+                        // النملة
+                        Positioned(
+                          left: antPos.dx - 28,
+                          top: antPos.dy - 34,
+                          child: IgnorePointer(
+                            child: Transform.rotate(
+                              angle:
+                                  (math.sin(heading) * 0.22).clamp(-0.3, 0.3),
+                              child: Transform.scale(
+                                scaleX: math.cos(heading) &lt; 0 ? -1 : 1,
+                                child: SizedBox(
+                                  width: 56,
+                                  height: 48,
+                                  child: AnimatedBuilder(
+                                    animation: _legs,
+                                    builder: (context, _) =&gt; CustomPaint(
+                                      painter: AntPainter(
+                                        walkPhase: _legs.value,
+                                        walking: widget.walking,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                // أزرار الزوم
+                Positioned(
+                  left: 10,
+                  top: 10,
+                  child: _ZoomButtons(controller: _tc),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  /// على الزوم بنكتب كل الأسماء. من غير زوم الشاشة صغيرة، فبنكتب
+  /// المحطة الجاية وآخر المحطة بس عشان الأسماء متتزاحمش.
+  bool _showLabel(int index, double scale) {
+    if (scale &gt; 1.25) return true;
+    final next = kCities.indexWhere((c) =&gt; c.km &gt; _shownKm);
+    if (index == kCities.length - 1) return true;
+    return index == next;
+  }
+
+  Widget _cityLabel(City c, int index, Size size, double scale) {
+    final p = toPixels(project(c.lon, c.lat), size);
+    final done = _shownKm &gt;= c.km;
+    // اسم المدينة اللي النملة واقفة فيها مش بنكتبه — النملة بتغطيه،
+    // والاسم ظاهر في الكارت اللي تحت الخريطة.
+    var currentName = kCities.first.name;
+    for (final city in kCities) {
+      if (_shownKm &gt;= city.km) currentName = city.name;
+    }
+    if (c.name == currentName) {
+      return const Positioned(
+        left: 0,
+        top: 0,
+        child: SizedBox.shrink(),
+      );
+    }
+    // الأسماء بالتبادل يمين وشمال عشان متتزاحمش على خط واحد.
+    final toRight = index.isEven;
+    const width = 76.0;
+    return Positioned(
+      left: toRight ? p.dx + 8 : p.dx - 8 - width,
+      top: p.dy - 9,
+      child: SizedBox(
+        width: width,
+        child: Transform.scale(
+          scale: 1 / scale,
+          alignment: toRight ? Alignment.centerLeft : Alignment.centerRight,
+          child: Align(
+            alignment: toRight ? Alignment.centerLeft : Alignment.centerRight,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+              decoration: BoxDecoration(
+                color: AppColors.card.withValues(alpha: 0.86),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: Text(
+                c.name,
+                maxLines: 1,
+                overflow: TextOverflow.visible,
+                softWrap: false,
+                style: GoogleFonts.cairo(
+                  fontSize: 9.5,
+                  height: 1.25,
+                  fontWeight: done ? FontWeight.w700 : FontWeight.w500,
+                  color: done ? AppColors.ink : AppColors.inkSoft,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ZoomButtons extends StatelessWidget {
+  const _ZoomButtons({required this.controller});
+
+  final TransformationController controller;
+
+  void _zoom(double factor) {
+    final m = controller.value.clone();
+    final current = m.getMaxScaleOnAxis();
+    final target = (current * factor).clamp(1.0, 4.0);
+    final scale = target / current;
+    controller.value = m * Matrix4.diagonal3Values(scale, scale, 1);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        _btn(Icons.add_rounded, () =&gt; _zoom(1.35)),
+        const SizedBox(height: 6),
+        _btn(Icons.remove_rounded, () =&gt; _zoom(1 / 1.35)),
+      ],
+    );
+  }
+
+  Widget _btn(IconData icon, VoidCallback onTap) {
+    return Material(
+      color: AppColors.card.withValues(alpha: 0.92),
+      shape: const CircleBorder(),
+      elevation: 1,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 30,
+          height: 30,
+          child: Icon(icon, size: 18, color: AppColors.ink),
+        ),
+      ),
+    );
+  }
+}
+
+class _MapPainter extends CustomPainter {
+  _MapPainter({required this.km});
+
+  final double km;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // البحر
+    canvas.drawRect(
+      Offset.zero &amp; size,
+      Paint()..color = AppColors.mapSea,
+    );
+
+    // أرض مصر
+    final land = Path();
+    for (var i = 0; i &lt; kEgyptOutline.length; i++) {
+      final raw = kEgyptOutline[i];
+      final wobble = math.sin(i * 2.1) * 0.004;
+      final p = toPixels(
+        project(raw[0] + wobble, raw[1] + wobble * 0.6),
+        size,
+      );
+      if (i == 0) {
+        land.moveTo(p.dx, p.dy);
+      } else {
+        land.lineTo(p.dx, p.dy);
+      }
+    }
+    land.close();
+    canvas.drawPath(land, Paint()..color = AppColors.mapSand);
+    canvas.drawPath(
+      land,
+      Paint()
+        ..color = AppColors.mapBorder
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..strokeJoin = StrokeJoin.round,
+    );
+
+    // النيل
+    _polyline(
+        canvas,
+        size,
+        kNileMain,
+        Paint()
+          ..color = AppColors.mapNile
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4.2
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round);
+    for (final branch in [kNileDelta, kNileDeltaEast]) {
+      _polyline(
+          canvas,
+          size,
+          branch,
+          Paint()
+            ..color = AppColors.mapNile
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.6
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round);
+    }
+
+    // واحات
+    final oasis = Paint()..color = AppColors.mapOasis.withValues(alpha: 0.85);
+    for (final o in kOases) {
+      final p = toPixels(project(o[0], o[1]), size);
+      canvas.drawCircle(p, 3.2, oasis);
+    }
+
+    // أهرامات
+    final pyr = toPixels(project(kPyramids[0], kPyramids[1]), size);
+    final pyrPaint = Paint()
+      ..color = AppColors.mapBorder.withValues(alpha: 0.75);
+    for (var i = 0; i &lt; 3; i++) {
+      final dx = pyr.dx - 10 + i * 7;
+      final h = 9.0 - i * 2;
+      canvas.drawPath(
+        Path()
+          ..moveTo(dx, pyr.dy - h)
+          ..lineTo(dx + 4, pyr.dy)
+          ..lineTo(dx - 4, pyr.dy)
+          ..close(),
+        pyrPaint,
+      );
+    }
+
+    // نخيل في الدلتا
+    final palmPaint = Paint()
+      ..color = AppColors.mapBorder.withValues(alpha: 0.45)
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+    for (final pt in const [
+      [30.6, 30.9],
+      [31.1, 30.7],
+      [31.5, 30.95],
+      [30.2, 31.15],
+    ]) {
+      final p = toPixels(project(pt[0], pt[1]), size);
+      canvas.drawLine(p, p.translate(0, -5), palmPaint);
+      canvas.drawLine(p.translate(0, -5), p.translate(-3, -7), palmPaint);
+      canvas.drawLine(p.translate(0, -5), p.translate(3, -7), palmPaint);
+    }
+
+    // المسار الباقي (متقطع)
+    final remaining = Path();
+    final start = pointAtKm(km, size);
+    remaining.moveTo(start.dx, start.dy);
+    for (final c in kCities) {
+      if (c.km &gt; km) {
+        final p = toPixels(project(c.lon, c.lat), size);
+        remaining.lineTo(p.dx, p.dy);
+      }
+    }
+    canvas.drawPath(
+      _dash(remaining, dash: 6, gap: 5),
+      Paint()
+        ..color = AppColors.mapTrailLeft
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round,
+    );
+
+    // المسار المقطوع (أخضر متصل)
+    final done = Path();
+    final alex = toPixels(project(kCities.first.lon, kCities.first.lat), size);
+    done.moveTo(alex.dx, alex.dy);
+    for (final c in kCities) {
+      if (c.km &gt; 0 &amp;&amp; c.km &lt;= km) {
+        final p = toPixels(project(c.lon, c.lat), size);
+        done.lineTo(p.dx, p.dy);
+      }
+    }
+    done.lineTo(start.dx, start.dy);
+    canvas.drawPath(
+      done,
+      Paint()
+        ..color = AppColors.mapTrailDone
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4.2
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+
+    // آثار أقدام ورا النملة
+    final steps = footprintsAtKm(km, size);
+    for (var i = 0; i &lt; steps.length; i++) {
+      final alpha = (0.30 - i * 0.045).clamp(0.06, 0.30);
+      canvas.drawCircle(
+        steps[i],
+        2.0,
+        Paint()..color = AppColors.mapTrailDone.withValues(alpha: alpha),
+      );
+    }
+
+    // نقط المدن
+    for (final c in kCities) {
+      final p = toPixels(project(c.lon, c.lat), size);
+      final reached = km &gt;= c.km;
+      canvas.drawCircle(p, 6, Paint()..color = AppColors.card);
+      canvas.drawCircle(
+        p,
+        reached ? 3.6 : 3.0,
+        Paint()
+          ..color = reached ? AppColors.mint : AppColors.mapBorder
+          ..style = reached ? PaintingStyle.fill : PaintingStyle.stroke
+          ..strokeWidth = 1.6,
+      );
+    }
+  }
+
+  void _polyline(Canvas canvas, Size size, List&lt;List&lt;double&gt;&gt; pts, Paint p) {
+    final path = Path();
+    for (var i = 0; i &lt; pts.length; i++) {
+      final q = toPixels(project(pts[i][0], pts[i][1]), size);
+      if (i == 0) {
+        path.moveTo(q.dx, q.dy);
+      } else {
+        path.lineTo(q.dx, q.dy);
+      }
+    }
+    canvas.drawPath(path, p);
+  }
+
+  Path _dash(Path source, {double dash = 6, double gap = 5}) {
+    final result = Path();
+    for (final metric in source.computeMetrics()) {
+      var distance = 0.0;
+      while (distance &lt; metric.length) {
+        final end = math.min(distance + dash, metric.length);
+        result.addPath(metric.extractPath(distance, end), Offset.zero);
+        distance = end + gap;
+      }
+    }
+    return result;
+  }
+
+  @override
+  bool shouldRepaint(covariant _MapPainter old) =&gt; old.km != km;
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">14878 bytes · 475 lines · sha256 3b96b93712f01a6b</div>
+</section>
+<section class="qblock" id="f12">
+  <div class="qhead">
+    <div class="qnum">١٢</div>
+    <div class="qtitles"><h2>رسمة النملة الكرتونية</h2><p class="qpath" dir="ltr">lib/widgets/ant_painter.dart</p></div>
+    <button class="qbtn" type="button" data-k="f12" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">ملف جديد — فولدر lib/widgets.</p>
+  <pre class="qcode" dir="ltr"><code>import &#x27;dart:math&#x27; as math;
+
+import &#x27;package:flutter/material.dart&#x27;;
+
+import &#x27;../theme/app_theme.dart&#x27;;
+
+/// النملة الكرتونية: بني محمّر، بندانة نعناعي، شنطة تيل.
+class AntPainter extends CustomPainter {
+  AntPainter({required this.walkPhase, required this.walking});
+
+  /// ٠..١ دورة المشي (بتتغير كل ما المؤقت شغال).
+  final double walkPhase;
+
+  /// لو false الرجلين بتنزل وتقف.
+  final bool walking;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width / 56.0;
+    canvas.save();
+    canvas.translate(size.width * 0.5, size.height * 0.62);
+    canvas.scale(s);
+
+    final bob = walking ? math.sin(walkPhase * math.pi * 2) * 1.4 : 0.0;
+    canvas.translate(0, bob);
+
+    final body = Paint()..color = AppColors.antBody;
+    final bodyLight = Paint()..color = AppColors.antBodyLight;
+    final belly = Paint()..color = AppColors.antBelly;
+    final legPaint = Paint()
+      ..color = const Color(0xFF7A3517)
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+
+    // ---- الرجلين ----
+    final swing = walking ? math.sin(walkPhase * math.pi * 2) : 0.0;
+    final swing2 = walking ? math.sin(walkPhase * math.pi * 2 + math.pi) : 0.0;
+    for (var i = 0; i &lt; 3; i++) {
+      final baseX = -6.0 + i * 6.0;
+      final dir = i.isEven ? 1.0 : -1.0;
+      final lift = dir * swing * 3.0;
+      final lift2 = dir * swing2 * 3.0;
+      // رجل ورا (بعيدة) بلون أغمق
+      canvas.drawPath(
+        Path()
+          ..moveTo(baseX, 0)
+          ..lineTo(baseX - 3 + lift2, 7)
+          ..lineTo(baseX - 6 + lift2 * 1.6, 12 - lift2.abs()),
+        legPaint..color = const Color(0xFF6B2E13),
+      );
+      // رجل قدام
+      canvas.drawPath(
+        Path()
+          ..moveTo(baseX, 0)
+          ..lineTo(baseX + 2 + lift, 7)
+          ..lineTo(baseX + 5 + lift * 1.6, 12 - lift.abs()),
+        legPaint..color = const Color(0xFF7A3517),
+      );
+    }
+
+    // ---- البطن (آخر جزء) ----
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(-15, -1), width: 21, height: 17),
+      body,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(-17, -2.5), width: 11, height: 8),
+      bodyLight,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(-12, 2.5), width: 9, height: 5),
+      belly..color = const Color(0xFF8E3F1E).withValues(alpha: 0.45),
+    );
+
+    // ---- الشنطة ----
+    final bag = Paint()..color = const Color(0xFF0B3B36);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: const Offset(-3, -6), width: 11, height: 9),
+        const Radius.circular(3),
+      ),
+      bag,
+    );
+    canvas.drawArc(
+      Rect.fromCenter(center: const Offset(-3, -11), width: 9, height: 8),
+      math.pi,
+      math.pi,
+      false,
+      Paint()
+        ..color = const Color(0xFF0B3B36)
+        ..strokeWidth = 1.8
+        ..style = PaintingStyle.stroke,
+    );
+
+    // ---- الصدر ----
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(-1, 0), width: 13, height: 12),
+      body,
+    );
+
+    // ---- الراس ----
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(10, -2), width: 16, height: 15),
+      body,
+    );
+    // خدود
+    final cheek = Paint()
+      ..color = const Color(0xFFE8896A).withValues(alpha: 0.55);
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(6, 2.5), width: 5, height: 3.6),
+      cheek,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: const Offset(15, 2.5), width: 5, height: 3.6),
+      cheek,
+    );
+    // عين
+    canvas.drawCircle(
+        const Offset(12.5, -4), 3.6, Paint()..color = Colors.white);
+    canvas.drawCircle(
+        const Offset(13.2, -4), 2.1, Paint()..color = AppColors.ink);
+    canvas.drawCircle(
+        const Offset(14.0, -4.8), 0.7, Paint()..color = Colors.white);
+    // بسمة
+    canvas.drawArc(
+      Rect.fromCenter(center: const Offset(12.5, 0.6), width: 6, height: 4.5),
+      0.15,
+      math.pi - 0.3,
+      false,
+      Paint()
+        ..color = AppColors.ink
+        ..strokeWidth = 1.2
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round,
+    );
+
+    // ---- قرون الاستشعار ----
+    final antenna = Paint()
+      ..color = const Color(0xFF7A3517)
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    canvas.drawPath(
+      Path()
+        ..moveTo(12, -8)
+        ..quadraticBezierTo(15, -15, 20, -16),
+      antenna,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(8, -8)
+        ..quadraticBezierTo(9, -16, 14, -18),
+      antenna,
+    );
+    canvas.drawCircle(
+        const Offset(20, -16), 1.8, Paint()..color = AppColors.mint);
+    canvas.drawCircle(
+        const Offset(14, -18), 1.8, Paint()..color = AppColors.mint);
+
+    // ---- البندانة ----
+    final bandana = Paint()..color = AppColors.mint;
+    canvas.drawPath(
+      Path()
+        ..moveTo(2, -8)
+        ..quadraticBezierTo(10, -13, 18, -7)
+        ..quadraticBezierTo(10, -6, 2, -8)
+        ..close(),
+      bandana,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(2, -8)
+        ..lineTo(-3, -5)
+        ..lineTo(0, -3)
+        ..close(),
+      bandana,
+    );
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant AntPainter old) =&gt;
+      old.walkPhase != walkPhase || old.walking != walking;
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">5524 bytes · 186 lines · sha256 62cee04415bc2a2a</div>
+</section>
+<section class="qblock" id="f13">
+  <div class="qhead">
+    <div class="qnum">١٣</div>
+    <div class="qtitles"><h2>صلاحية الإنترنت والإشعارات واسم التطبيق</h2><p class="qpath" dir="ltr">android/app/src/main/AndroidManifest.xml</p></div>
+    <button class="qbtn" type="button" data-k="f13" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">بيحل محل الملف اللي `flutter create` بيعمله.</p>
+  <pre class="qcode" dir="ltr"><code>&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.SCHEDULE_EXACT_ALARM&quot;/&gt;
+    &lt;application
+        android:label=&quot;رحلة نملة&quot;
+        android:name=&quot;${applicationName}&quot;
+        android:icon=&quot;@mipmap/ic_launcher&quot;&gt;
+        &lt;activity
+            android:name=&quot;.MainActivity&quot;
+            android:exported=&quot;true&quot;
+            android:launchMode=&quot;singleTop&quot;
+            android:taskAffinity=&quot;&quot;
+            android:theme=&quot;@style/LaunchTheme&quot;
+            android:configChanges=&quot;orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode&quot;
+            android:hardwareAccelerated=&quot;true&quot;
+            android:windowSoftInputMode=&quot;adjustResize&quot;&gt;
+            &lt;!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. --&gt;
+            &lt;meta-data
+              android:name=&quot;io.flutter.embedding.android.NormalTheme&quot;
+              android:resource=&quot;@style/NormalTheme&quot;
+              /&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+                &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+        &lt;!-- Don&#x27;t delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java --&gt;
+        &lt;meta-data
+            android:name=&quot;flutterEmbedding&quot;
+            android:value=&quot;2&quot; /&gt;
+    &lt;/application&gt;
+    &lt;!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. --&gt;
+    &lt;queries&gt;
+        &lt;intent&gt;
+            &lt;action android:name=&quot;android.intent.action.PROCESS_TEXT&quot;/&gt;
+            &lt;data android:mimeType=&quot;text/plain&quot;/&gt;
+        &lt;/intent&gt;
+    &lt;/queries&gt;
+&lt;/manifest&gt;
+</code></pre>
+  <div class="qmeta" dir="ltr">2425 bytes · 48 lines · sha256 3b6f38fda3ab5460</div>
+</section>
+<section class="qblock" id="f14">
+  <div class="qhead">
+    <div class="qnum">١٤</div>
+    <div class="qtitles"><h2>الباكدج + إعداد الإشعارات</h2><p class="qpath" dir="ltr">android/app/build.gradle.kts</p></div>
+    <button class="qbtn" type="button" data-k="f14" data-label="نسخ">نسخ</button>
+  </div>
+  <p class="qnote">مهم — فيه isCoreLibraryDesugaringEnabled المطلوبة للإشعارات.</p>
+  <pre class="qcode" dir="ltr"><code>plugins {
+    id(&quot;com.android.application&quot;)
+    id(&quot;kotlin-android&quot;)
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id(&quot;dev.flutter.flutter-gradle-plugin&quot;)
+}
+
+android {
+    namespace = &quot;com.ahmed.rehlet_namla&quot;
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        // مطلوبة عشان flutter_local_notifications
+        isCoreLibraryDesugaringEnabled = true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17.toString()
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = &quot;com.ahmed.rehlet_namla&quot;
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.getByName(&quot;debug&quot;)
+        }
+    }
+}
+
+flutter {
+    source = &quot;../..&quot;
+}
+
+dependencies {
+    coreLibraryDesugaring(&quot;com.android.tools:desugar_jdk_libs:2.1.4&quot;)
+}
+</code></pre>
+  <div class="qmeta" dir="ltr">1587 bytes · 50 lines · sha256 47b0536cde282598</div>
+</section>
+  </div>
+</main>
+<div id="qtoast"></div>
+<script type="application/json" id="qdata">{"f1": "name: rehlet_namla\ndescription: \"رحلة نملة — مؤقت تركيز والنملة بتمشي على خريطة مصر.\"\npublish_to: 'none'\nversion: 1.0.0+1\n\nenvironment:\n  sdk: '>=3.4.0 <4.0.0'\n\ndependencies:\n  flutter:\n    sdk: flutter\n  flutter_localizations:\n    sdk: flutter\n  shared_preferences: ^2.3.0\n  google_fonts: ^6.2.1\n  flutter_local_notifications: ^18.0.1\n  timezone: ^0.9.4\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  flutter_lints: ^4.0.0\n\nflutter:\n  uses-material-design: true\n", "f2": "import 'package:flutter/material.dart';\nimport 'package:flutter_localizations/flutter_localizations.dart';\nimport 'package:shared_preferences/shared_preferences.dart';\n\nimport 'screens/home_shell.dart';\nimport 'services/journey_controller.dart';\nimport 'services/session_notifier.dart';\nimport 'theme/app_theme.dart';\n\nFuture<void> main() async {\n  WidgetsFlutterBinding.ensureInitialized();\n  await SessionNotifier.init();\n  final prefs = await SharedPreferences.getInstance();\n  final controller = JourneyController(prefs);\n  runApp(NamlaApp(controller: controller));\n}\n\nclass NamlaApp extends StatelessWidget {\n  const NamlaApp({super.key, required this.controller});\n\n  final JourneyController controller;\n\n  @override\n  Widget build(BuildContext context) {\n    return JourneyScope(\n      controller: controller,\n      child: MaterialApp(\n        title: 'رحلة نملة',\n        debugShowCheckedModeBanner: false,\n        theme: AppTheme.build(),\n        locale: const Locale('ar'),\n        supportedLocales: const [Locale('ar'), Locale('en')],\n        localizationsDelegates: const [\n          GlobalMaterialLocalizations.delegate,\n          GlobalWidgetsLocalizations.delegate,\n          GlobalCupertinoLocalizations.delegate,\n        ],\n        builder: (context, child) => Directionality(\n          textDirection: TextDirection.rtl,\n          child: child ?? const SizedBox.shrink(),\n        ),\n        home: const HomeShell(),\n      ),\n    );\n  }\n}\n", "f3": "import 'package:flutter/material.dart';\nimport 'package:google_fonts/google_fonts.dart';\n\n/// ألوان «رحلة نملة» — أبيض/لبني فاتح، تيل غامق، نعناعي.\nclass AppColors {\n  static const bg = Color(0xFFFBFAF6);\n  static const card = Color(0xFFFFFFFF);\n  static const ink = Color(0xFF0B3B36);\n  static const inkSoft = Color(0xFF3D6459);\n  static const muted = Color(0xFF7C958E);\n  static const mint = Color(0xFF0FA97F);\n  static const mintDark = Color(0xFF0C8F6B);\n  static const mintPale = Color(0xFFE3F4EC);\n  static const mintBorder = Color(0xFFD3EDE2);\n\n  // الخريطة\n  static const mapSand = Color(0xFFF0DFC3);\n  static const mapSandDeep = Color(0xFFE7D1AC);\n  static const mapSea = Color(0xFFCDEDE1);\n  static const mapNile = Color(0xFF86C9E9);\n  static const mapBorder = Color(0xFF2C6B60);\n  static const mapOasis = Color(0xFF7FC3A6);\n  static const mapTrailDone = Color(0xFF0FA97F);\n  static const mapTrailLeft = Color(0xFF9CC6B7);\n\n  // النملة\n  static const antBody = Color(0xFFB4552A);\n  static const antBodyLight = Color(0xFFD06A34);\n  static const antBelly = Color(0xFF8E3F1E);\n}\n\nclass AppTheme {\n  static ThemeData build() {\n    final base = ThemeData(\n      useMaterial3: true,\n      scaffoldBackgroundColor: AppColors.bg,\n      colorScheme: ColorScheme.fromSeed(\n        seedColor: AppColors.mint,\n        primary: AppColors.mint,\n        surface: AppColors.card,\n      ),\n      fontFamily: GoogleFonts.cairo().fontFamily,\n    );\n    final text = GoogleFonts.cairoTextTheme(base.textTheme).apply(\n      bodyColor: AppColors.ink,\n      displayColor: AppColors.ink,\n    );\n    return base.copyWith(\n      textTheme: text,\n      splashFactory: InkSparkle.splashFactory,\n    );\n  }\n\n  static TextStyle title() => GoogleFonts.cairo(\n        fontSize: 26,\n        fontWeight: FontWeight.w800,\n        color: AppColors.ink,\n        height: 1.2,\n      );\n\n  static TextStyle label() => GoogleFonts.cairo(\n        fontSize: 14,\n        fontWeight: FontWeight.w600,\n        color: AppColors.muted,\n      );\n\n  static TextStyle body() => GoogleFonts.cairo(\n        fontSize: 15,\n        fontWeight: FontWeight.w500,\n        color: AppColors.inkSoft,\n        height: 1.55,\n      );\n\n  static TextStyle timer() => GoogleFonts.cairo(\n        fontSize: 54,\n        fontWeight: FontWeight.w800,\n        color: AppColors.ink,\n        height: 1.0,\n        fontFeatures: const [FontFeature.tabularFigures()],\n      );\n}\n\n/// أرقام عربية-هندية (٣٠:٠٠ بدل 30:00).\nconst _arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];\n\nString arDigits(Object value) {\n  final s = value.toString();\n  final buffer = StringBuffer();\n  for (final ch in s.split('')) {\n    final code = ch.codeUnitAt(0);\n    if (code >= 48 && code <= 57) {\n      buffer.write(_arabicDigits[code - 48]);\n    } else {\n      buffer.write(ch);\n    }\n  }\n  return buffer.toString();\n}\n\nString arCount(int n) => arDigits(n);\n\nString mmss(int totalSeconds) {\n  final m = totalSeconds ~/ 60;\n  final s = totalSeconds % 60;\n  return arDigits(\n      '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}');\n}\n", "f4": "import 'package:flutter/material.dart';\n\nimport '../theme/app_theme.dart';\n\n/// محطة على خريطة الرحلة.\nclass City {\n  const City({\n    required this.number,\n    required this.name,\n    required this.km,\n    required this.lon,\n    required this.lat,\n    required this.story,\n    required this.icon,\n    required this.accent,\n  });\n\n  /// رقم الكارت: ١..٨\n  final int number;\n  final String name;\n\n  /// المسافة من إسكندرية بالكيلومتر.\n  final int km;\n\n  final double lon;\n  final double lat;\n\n  /// جملة القصة اللي بتظهر تحت الخريطة لما توصلها.\n  final String story;\n\n  final IconData icon;\n  final Color accent;\n\n  String get numberLabel => arDigits(number.toString().padLeft(2, '0'));\n}\n\n/// المسافة الكاملة: من إسكندرية لأسوان.\nconst int kTotalKm = 1200;\n\n/// كل دقيقة تركيز = كيلومتر واحد على الخريطة.\nconst double kKmPerFocusMinute = 1.0;\n\nconst List<City> kCities = [\n  City(\n    number: 1,\n    name: 'إسكندرية',\n    km: 0,\n    lon: 29.95,\n    lat: 31.22,\n    story: 'من هنا بدأت الحكاية. نملة على البحر، وطريق طويل قدامها.',\n    icon: Icons.sailing_rounded,\n    accent: Color(0xFF0FA97F),\n  ),\n  City(\n    number: 2,\n    name: 'القاهرة',\n    km: 220,\n    lon: 31.24,\n    lat: 30.04,\n    story: 'العاصمة والزحمة. أول محطة على الخريطة، وأول كارت في جيبك.',\n    icon: Icons.change_history_rounded,\n    accent: Color(0xFF2C6B60),\n  ),\n  City(\n    number: 3,\n    name: 'المنيا',\n    km: 470,\n    lon: 30.75,\n    lat: 28.10,\n    story: 'الصعيد بدأ، والنيل بقى ماشي معاك على طول الطريق.',\n    icon: Icons.agriculture_rounded,\n    accent: Color(0xFF3E9E6B),\n  ),\n  City(\n    number: 4,\n    name: 'أسيوط',\n    km: 620,\n    lon: 31.18,\n    lat: 27.18,\n    story: 'خطوة ورا خطوة. النملة مش بتستعجل، وبتوصل.',\n    icon: Icons.water_rounded,\n    accent: Color(0xFF2F8FA6),\n  ),\n  City(\n    number: 5,\n    name: 'سوهاج',\n    km: 720,\n    lon: 31.70,\n    lat: 26.56,\n    story: 'نص الرحلة عدّى. اللي فاضل أقل من اللي مشيته.',\n    icon: Icons.account_balance_rounded,\n    accent: Color(0xFF6BAF3C),\n  ),\n  City(\n    number: 6,\n    name: 'قنا',\n    km: 840,\n    lon: 32.72,\n    lat: 26.16,\n    story: 'الدنيا بقت دافية، والطريق لسه طويل شوية.',\n    icon: Icons.terrain_rounded,\n    accent: Color(0xFFC98A2E),\n  ),\n  City(\n    number: 7,\n    name: 'الأقصر',\n    km: 920,\n    lon: 32.64,\n    lat: 25.69,\n    story: 'محطة الفراعنة. فاضل مشوار صغير على أسوان.',\n    icon: Icons.temple_buddhist_rounded,\n    accent: Color(0xFF8E6BB5),\n  ),\n  City(\n    number: 8,\n    name: 'أسوان',\n    km: 1200,\n    lon: 32.90,\n    lat: 24.09,\n    story: 'آخر المحطات. الشمس والنيل، والنملة وصلت.',\n    icon: Icons.wb_sunny_rounded,\n    accent: Color(0xFFE0A020),\n  ),\n];\n", "f5": "import 'dart:math' as math;\nimport 'dart:ui';\n\nimport 'cities.dart';\n\n/// إسقاط بسيط (خطوط الطول/العرض) على مساحة ٠..١.\nconst double kLonMin = 24.4;\nconst double kLonMax = 36.4;\nconst double kLatMin = 21.6;\nconst double kLatMax = 32.0;\n\nOffset project(double lon, double lat) {\n  final x = (lon - kLonMin) / (kLonMax - kLonMin);\n  final y = (kLatMax - lat) / (kLatMax - kLatMin);\n  return Offset(x, y);\n}\n\n/// حدود مصر (مبسّطة) — تيل غامق.\nconst List<List<double>> kEgyptOutline = [\n  [25.15, 31.57],\n  [26.00, 31.45],\n  [27.25, 31.35],\n  [28.50, 30.95],\n  [29.95, 31.22],\n  [30.45, 31.47],\n  [31.20, 31.45],\n  [31.85, 31.52],\n  [32.30, 31.27],\n  [32.90, 31.13],\n  [33.75, 31.13],\n  [34.25, 31.22],\n  [34.55, 30.50],\n  [34.65, 29.05],\n  [34.40, 28.20],\n  [34.33, 27.85],\n  [34.25, 27.72],\n  [33.90, 28.00],\n  [33.40, 28.35],\n  [32.90, 29.05],\n  [32.55, 29.95],\n  [32.62, 29.30],\n  [33.20, 28.60],\n  [33.80, 27.25],\n  [33.95, 26.75],\n  [34.25, 26.10],\n  [34.90, 25.05],\n  [35.40, 24.30],\n  [35.78, 23.90],\n  [35.60, 23.00],\n  [34.00, 22.00],\n  [30.00, 22.00],\n  [25.00, 22.00],\n  [25.00, 24.00],\n  [25.00, 26.00],\n  [25.00, 28.00],\n  [25.10, 30.00],\n];\n\n/// النيل من أسوان للقاهرة.\nconst List<List<double>> kNileMain = [\n  [32.90, 24.09],\n  [32.75, 24.70],\n  [32.64, 25.69],\n  [32.72, 26.16],\n  [31.70, 26.56],\n  [31.18, 27.18],\n  [30.75, 28.10],\n  [30.95, 29.10],\n  [31.23, 30.05],\n];\n\n/// فرع رشيد وفرع دمياط.\nconst List<List<double>> kNileDelta = [\n  [31.23, 30.05],\n  [30.90, 30.60],\n  [30.45, 31.45],\n];\n\nconst List<List<double>> kNileDeltaEast = [\n  [31.23, 30.05],\n  [31.60, 30.70],\n  [31.85, 31.52],\n];\n\n/// واحات على الخريطة (نقط نعناعية).\nconst List<List<double>> kOases = [\n  [25.52, 29.20],\n  [28.92, 28.35],\n  [27.90, 27.05],\n  [28.95, 25.50],\n  [30.55, 25.45],\n  [30.80, 29.30],\n];\n\n/// الأهرامات جنب القاهرة.\nconst List<double> kPyramids = [31.13, 29.98];\n\n/// مسار الرحلة بين المدن (خط الطول/العرض).\nList<Offset> get trailPoints =>\n    [for (final c in kCities) project(c.lon, c.lat)];\n\n/// يحوّل نقطة في مساحة ٠..١ لمكان فعلي على الشاشة.\nOffset toPixels(Offset normalized, Size size) =>\n    Offset(normalized.dx * size.width, normalized.dy * size.height);\n\n/// مكان النملة على المسار حسب الكيلومترات المقطوعة.\n///\n/// كل جزء بين مدينتين بيتحسب لوحده، فالنملة بتوصل كل مدينة بالظبط\n/// عند الكيلومتر بتاعها.\nOffset pointAtKm(double km, Size size) {\n  final pts = [for (final p in trailPoints) toPixels(p, size)];\n  if (km <= 0) return pts.first;\n  for (var i = 0; i < kCities.length - 1; i++) {\n    final from = kCities[i].km.toDouble();\n    final to = kCities[i + 1].km.toDouble();\n    if (km <= to) {\n      final t = ((km - from) / (to - from)).clamp(0.0, 1.0);\n      return Offset.lerp(pts[i], pts[i + 1], t)!;\n    }\n  }\n  return pts.last;\n}\n\n/// اتجاه المشي عند نقطة معينة (بالراديان).\ndouble headingAtKm(double km, Size size) {\n  const d = 4.0;\n  final a = pointAtKm(math.max(0, km - d), size);\n  final b = pointAtKm(math.min(kTotalKm.toDouble(), km + d), size);\n  return math.atan2(b.dy - a.dy, b.dx - a.dx);\n}\n\n/// الأثر اللي ورا النملة: نقط كل [stepKm] كيلومتر، آخر [count] نقطة.\nList<Offset> footprintsAtKm(double km, Size size,\n    {double stepKm = 4, int count = 6}) {\n  final result = <Offset>[];\n  for (var i = 1; i <= count; i++) {\n    final k = km - i * stepKm;\n    if (k <= 0) break;\n    result.add(pointAtKm(k, size));\n  }\n  return result;\n}\n", "f6": "import 'dart:async';\n\nimport 'package:flutter/widgets.dart';\nimport 'package:shared_preferences/shared_preferences.dart';\n\nimport '../data/cities.dart';\nimport 'session_notifier.dart';\n\n/// نتيجة جلسة خلصت (كاملة أو مقطوعة) — الشاشة بتعرضها للمستخدم.\nclass SessionResult {\n  const SessionResult({\n    required this.minutes,\n    required this.kmGained,\n    required this.unlocked,\n    required this.completed,\n  });\n\n  final int minutes;\n  final double kmGained;\n  final List<City> unlocked;\n\n  /// true لو الجلسة كملت لآخرها، false لو اتقطعت.\n  final bool completed;\n}\n\nclass JourneyController extends ChangeNotifier {\n  JourneyController(this._prefs) {\n    _restore();\n  }\n\n  static const _kKm = 'namla.km';\n  static const _kStreak = 'namla.streak';\n  static const _kLastDay = 'namla.lastDay';\n  static const _kSelected = 'namla.selectedMinutes';\n  static const _kSessions = 'namla.sessions';\n  static const _kUnlock = 'namla.unlockDates';\n  static const _kStart = 'namla.sessionStartMs';\n  static const _kSessionMinutes = 'namla.sessionMinutes';\n  static const _kCredited = 'namla.creditedMinutes';\n\n  static const List<int> durations = [15, 30, 60, 90];\n\n  final SharedPreferences _prefs;\n  Timer? _ticker;\n\n  double _km = 0;\n  int _streak = 0;\n  String? _lastDay;\n  int _selectedMinutes = 30;\n  int _sessions = 0;\n  final Map<String, String> _unlockDates = {};\n\n  int? _startMs;\n  int _sessionMinutes = 0;\n  int _credited = 0;\n\n  SessionResult? _lastResult;\n\n  // ---- قراءة ----\n\n  double get km => _km;\n  int get streak => _streak;\n  int get selectedMinutes => _selectedMinutes;\n  int get sessions => _sessions;\n  Map<String, String> get unlockDates => Map.unmodifiable(_unlockDates);\n  SessionResult? get lastResult => _lastResult;\n  bool get isRunning => _startMs != null;\n\n  int get totalSeconds => _sessionMinutes * 60;\n\n  int get elapsedSeconds {\n    if (_startMs == null) return 0;\n    final diff = (DateTime.now().millisecondsSinceEpoch - _startMs!) ~/ 1000;\n    return diff.clamp(0, totalSeconds);\n  }\n\n  int get remainingSeconds =>\n      isRunning ? (totalSeconds - elapsedSeconds) : _selectedMinutes * 60;\n\n  double get progress => (_km / kTotalKm).clamp(0.0, 1.0);\n\n  int get unlockedCount =>\n      kCities.where((c) => _unlockDates.containsKey(c.name)).length;\n\n  City get currentCity {\n    var city = kCities.first;\n    for (final c in kCities) {\n      if (_km >= c.km) city = c;\n    }\n    return city;\n  }\n\n  City? get nextCity {\n    for (final c in kCities) {\n      if (_km < c.km) return c;\n    }\n    return null;\n  }\n\n  bool isUnlocked(City c) => _unlockDates.containsKey(c.name);\n\n  String? unlockDate(City c) => _unlockDates[c.name];\n\n  /// «باقي ٩٨٠ كم لأسوان»\n  int get kmToGo {\n    final next = nextCity;\n    if (next == null) return 0;\n    return (next.km - _km).ceil();\n  }\n\n  // ---- تشغيل الجلسة ----\n\n  void selectMinutes(int minutes) {\n    if (isRunning) return;\n    _selectedMinutes = minutes;\n    _prefs.setInt(_kSelected, minutes);\n    notifyListeners();\n  }\n\n  void start() {\n    if (isRunning) return;\n    _startMs = DateTime.now().millisecondsSinceEpoch;\n    _sessionMinutes = _selectedMinutes;\n    _credited = 0;\n    _lastResult = null;\n    _persistSession();\n    _startTicker();\n    SessionNotifier.scheduleEnd(\n      DateTime.now().add(Duration(minutes: _sessionMinutes)),\n      _sessionMinutes,\n    );\n    notifyListeners();\n  }\n\n  /// يوقف الجلسة بدري ويحسب الدقايق الكاملة اللي عدّت.\n  void stopEarly() {\n    if (!isRunning) return;\n    _creditElapsed(completed: false);\n    _clearSession();\n    notifyListeners();\n  }\n\n  void clearResult() {\n    _lastResult = null;\n    notifyListeners();\n  }\n\n  void _startTicker() {\n    _ticker?.cancel();\n    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {\n      if (!isRunning) {\n        _ticker?.cancel();\n        return;\n      }\n      if (elapsedSeconds >= totalSeconds) {\n        _creditElapsed(completed: true);\n        _clearSession();\n      } else {\n        _creditElapsed(completed: false, silent: true);\n      }\n      notifyListeners();\n    });\n  }\n\n  /// بيضيف كيلومترات الدقايق اللي عدّت من آخر مرة.\n  void _creditElapsed({required bool completed, bool silent = false}) {\n    if (_startMs == null) return;\n    final elapsedMin = (elapsedSeconds ~/ 60).clamp(0, _sessionMinutes);\n    if (elapsedMin <= _credited) {\n      if (completed) _finish(result: _buildResult(_credited, true));\n      return;\n    }\n    final delta = elapsedMin - _credited;\n    _credited = elapsedMin;\n    _km += delta * kKmPerFocusMinute;\n    final unlocked = _unlockNewCities();\n    _persistSession();\n    _saveProgress();\n    if (completed) {\n      _finish(result: _buildResult(delta, true, unlocked: unlocked));\n    } else if (!silent) {\n      _lastResult = _buildResult(delta, false, unlocked: unlocked);\n    }\n  }\n\n  SessionResult _buildResult(int minutes, bool completed,\n      {List<City> unlocked = const []}) {\n    return SessionResult(\n      minutes: minutes,\n      kmGained: minutes * kKmPerFocusMinute,\n      unlocked: unlocked,\n      completed: completed,\n    );\n  }\n\n  void _finish({required SessionResult result}) {\n    _sessions += 1;\n    _updateStreak();\n    _prefs.setInt(_kSessions, _sessions);\n    _lastResult = result;\n    _saveProgress();\n  }\n\n  void _updateStreak() {\n    final today = _dayKey(DateTime.now());\n    if (_lastDay == today) return;\n    final yesterday = _dayKey(DateTime.now().subtract(const Duration(days: 1)));\n    if (_lastDay == yesterday) {\n      _streak += 1;\n    } else {\n      _streak = 1;\n    }\n    _lastDay = today;\n    _prefs.setInt(_kStreak, _streak);\n    _prefs.setString(_kLastDay, today);\n  }\n\n  List<City> _unlockNewCities() {\n    final unlocked = <City>[];\n    final today = _dayKey(DateTime.now());\n    for (final c in kCities) {\n      if (_km >= c.km && !_unlockDates.containsKey(c.name)) {\n        _unlockDates[c.name] = today;\n        unlocked.add(c);\n      }\n    }\n    if (unlocked.isNotEmpty) _saveUnlocks();\n    return unlocked;\n  }\n\n  void _clearSession() {\n    SessionNotifier.cancel();\n    _ticker?.cancel();\n    _ticker = null;\n    _startMs = null;\n    _sessionMinutes = 0;\n    _credited = 0;\n    _persistSession();\n  }\n\n  // ---- تخزين ----\n\n  void _restore() {\n    _km = _prefs.getDouble(_kKm) ?? 0;\n    _streak = _prefs.getInt(_kStreak) ?? 0;\n    _lastDay = _prefs.getString(_kLastDay);\n    _selectedMinutes = _prefs.getInt(_kSelected) ?? 30;\n    _sessions = _prefs.getInt(_kSessions) ?? 0;\n\n    final rawUnlocks = _prefs.getStringList(_kUnlock);\n    if (rawUnlocks != null) {\n      for (final entry in rawUnlocks) {\n        final i = entry.indexOf('|');\n        if (i > 0) {\n          _unlockDates[entry.substring(0, i)] = entry.substring(i + 1);\n        }\n      }\n    }\n    // إسكندرية مفتوحة من أول يوم.\n    if (_unlockDates.isEmpty) {\n      _unlockDates[kCities.first.name] = _dayKey(DateTime.now());\n      _saveUnlocks();\n    }\n    // لو الكيلومترات سبقت الكروت، نفتح اللي وصله.\n    _unlockNewCities();\n\n    final start = _prefs.getInt(_kStart);\n    final sessionMinutes = _prefs.getInt(_kSessionMinutes) ?? 0;\n    final credited = _prefs.getInt(_kCredited) ?? 0;\n    if (start != null && sessionMinutes > 0) {\n      _startMs = start;\n      _sessionMinutes = sessionMinutes;\n      _credited = credited;\n      // المؤقت كان شغال والتطبيق مقفول — نحسب اللي فات.\n      if (elapsedSeconds >= totalSeconds) {\n        _creditElapsed(completed: true);\n        _clearSession();\n      } else {\n        _creditElapsed(completed: false, silent: true);\n        _startTicker();\n      }\n    }\n  }\n\n  void _persistSession() {\n    if (_startMs == null) {\n      _prefs.remove(_kStart);\n      _prefs.remove(_kSessionMinutes);\n      _prefs.remove(_kCredited);\n    } else {\n      _prefs.setInt(_kStart, _startMs!);\n      _prefs.setInt(_kSessionMinutes, _sessionMinutes);\n      _prefs.setInt(_kCredited, _credited);\n    }\n  }\n\n  void _saveProgress() {\n    _prefs.setDouble(_kKm, _km);\n    _prefs.setInt(_kStreak, _streak);\n    _prefs.setInt(_kSessions, _sessions);\n    if (_lastDay != null) _prefs.setString(_kLastDay, _lastDay!);\n  }\n\n  void _saveUnlocks() {\n    _prefs.setStringList(\n      _kUnlock,\n      [for (final e in _unlockDates.entries) '${e.key}|${e.value}'],\n    );\n  }\n\n  /// تصفير الرحلة (للتجربة).\n  Future<void> resetJourney() async {\n    _ticker?.cancel();\n    _ticker = null;\n    _km = 0;\n    _streak = 0;\n    _lastDay = null;\n    _sessions = 0;\n    _startMs = null;\n    _sessionMinutes = 0;\n    _credited = 0;\n    _lastResult = null;\n    _unlockDates\n      ..clear()\n      ..[kCities.first.name] = _dayKey(DateTime.now());\n    await _prefs.clear();\n    _saveProgress();\n    _saveUnlocks();\n    _persistSession();\n    notifyListeners();\n  }\n\n  @override\n  void dispose() {\n    _ticker?.cancel();\n    super.dispose();\n  }\n\n  static String _dayKey(DateTime d) =>\n      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';\n}\n\n/// بيمرّر المتحكم لكل الشاشات.\nclass JourneyScope extends InheritedNotifier<JourneyController> {\n  const JourneyScope({\n    super.key,\n    required JourneyController controller,\n    required super.child,\n  }) : super(notifier: controller);\n\n  static JourneyController of(BuildContext context) {\n    final scope = context.dependOnInheritedWidgetOfExactType<JourneyScope>();\n    assert(scope != null, 'JourneyScope مش موجود فوق الشجرة');\n    return scope!.notifier!;\n  }\n}\n", "f7": "import 'package:flutter_local_notifications/flutter_local_notifications.dart';\nimport 'package:timezone/data/latest.dart' as tzdata;\nimport 'package:timezone/timezone.dart' as tz;\n\n/// إشعار نهاية الجلسة — بيشتغل حتى لو التطبيق مقفول.\nclass SessionNotifier {\n  SessionNotifier._();\n\n  static const int _id = 7;\n  static final FlutterLocalNotificationsPlugin _plugin =\n      FlutterLocalNotificationsPlugin();\n\n  static const AndroidNotificationDetails _android = AndroidNotificationDetails(\n    'namla_sessions',\n    'جلسات رحلة نملة',\n    channelDescription: 'إشعار لما جلسة التركيز تخلص',\n    importance: Importance.max,\n    priority: Priority.high,\n  );\n\n  static Future<void> init() async {\n    try {\n      tzdata.initializeTimeZones();\n      await _plugin.initialize(\n        const InitializationSettings(\n          android: AndroidInitializationSettings('@mipmap/ic_launcher'),\n        ),\n      );\n      await _plugin\n          .resolvePlatformSpecificImplementation<\n              AndroidFlutterLocalNotificationsPlugin>()\n          ?.requestNotificationsPermission();\n    } catch (_) {\n      // لو الإشعارات مش متاحة، التطبيق بيكمل عادي.\n    }\n  }\n\n  /// بيعيّن إشعار في وقت نهاية الجلسة.\n  static Future<void> scheduleEnd(DateTime end, int minutes) async {\n    try {\n      await _plugin.cancel(_id);\n      await _plugin.zonedSchedule(\n        _id,\n        'خلصت الجلسة 👏',\n        'ركزت $minutes دقيقة — النملة مشيت $minutes كم.',\n        tz.TZDateTime.from(end, tz.UTC),\n        const NotificationDetails(android: _android),\n        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,\n        uiLocalNotificationDateInterpretation:\n            UILocalNotificationDateInterpretation.absoluteTime,\n      );\n    } catch (_) {}\n  }\n\n  static Future<void> cancel() async {\n    try {\n      await _plugin.cancel(_id);\n    } catch (_) {}\n  }\n}\n", "f8": "import 'package:flutter/material.dart';\nimport 'package:google_fonts/google_fonts.dart';\n\nimport '../theme/app_theme.dart';\nimport 'cards_screen.dart';\nimport 'journey_screen.dart';\n\nclass HomeShell extends StatefulWidget {\n  const HomeShell({super.key});\n\n  @override\n  State<HomeShell> createState() => _HomeShellState();\n}\n\nclass _HomeShellState extends State<HomeShell> {\n  int _index = 0;\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      body: IndexedStack(\n        index: _index,\n        children: const [JourneyScreen(), CardsScreen()],\n      ),\n      bottomNavigationBar: SafeArea(\n        top: false,\n        child: Container(\n          margin: const EdgeInsets.fromLTRB(18, 0, 18, 10),\n          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),\n          decoration: BoxDecoration(\n            color: AppColors.card,\n            borderRadius: BorderRadius.circular(22),\n            border: Border.all(color: AppColors.mintBorder),\n            boxShadow: [\n              BoxShadow(\n                color: AppColors.ink.withValues(alpha: 0.05),\n                blurRadius: 18,\n                offset: const Offset(0, 6),\n              ),\n            ],\n          ),\n          child: Row(\n            children: [\n              _NavItem(\n                icon: Icons.map_rounded,\n                label: 'الرحلة',\n                selected: _index == 0,\n                onTap: () => setState(() => _index = 0),\n              ),\n              _NavItem(\n                icon: Icons.style_rounded,\n                label: 'كروتي',\n                selected: _index == 1,\n                onTap: () => setState(() => _index = 1),\n              ),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n\nclass _NavItem extends StatelessWidget {\n  const _NavItem({\n    required this.icon,\n    required this.label,\n    required this.selected,\n    required this.onTap,\n  });\n\n  final IconData icon;\n  final String label;\n  final bool selected;\n  final VoidCallback onTap;\n\n  @override\n  Widget build(BuildContext context) {\n    final color = selected ? AppColors.mintDark : AppColors.muted;\n    return Expanded(\n      child: InkWell(\n        borderRadius: BorderRadius.circular(16),\n        onTap: onTap,\n        child: AnimatedContainer(\n          duration: const Duration(milliseconds: 160),\n          padding: const EdgeInsets.symmetric(vertical: 9),\n          decoration: BoxDecoration(\n            color: selected ? AppColors.mintPale : Colors.transparent,\n            borderRadius: BorderRadius.circular(16),\n          ),\n          child: Column(\n            mainAxisSize: MainAxisSize.min,\n            children: [\n              Icon(icon, size: 21, color: color),\n              const SizedBox(height: 2),\n              Text(\n                label,\n                style: GoogleFonts.cairo(\n                  fontSize: 12.5,\n                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,\n                  color: color,\n                ),\n              ),\n            ],\n          ),\n        ),\n      ),\n    );\n  }\n}\n", "f9": "import 'package:flutter/material.dart';\nimport 'package:google_fonts/google_fonts.dart';\n\nimport '../data/cities.dart';\nimport '../services/journey_controller.dart';\nimport '../theme/app_theme.dart';\nimport '../widgets/egypt_map.dart';\n\nclass JourneyScreen extends StatefulWidget {\n  const JourneyScreen({super.key});\n\n  @override\n  State<JourneyScreen> createState() => _JourneyScreenState();\n}\n\nclass _JourneyScreenState extends State<JourneyScreen> {\n  JourneyController? _controller;\n  bool _sheetOpen = false;\n\n  @override\n  void didChangeDependencies() {\n    super.didChangeDependencies();\n    final c = JourneyScope.of(context);\n    if (!identical(c, _controller)) {\n      _controller?.removeListener(_onChange);\n      _controller = c..addListener(_onChange);\n    }\n  }\n\n  void _onChange() {\n    final result = _controller?.lastResult;\n    if (result == null || _sheetOpen) return;\n    _sheetOpen = true;\n    WidgetsBinding.instance.addPostFrameCallback((_) async {\n      if (!mounted) return;\n      await _showResult(result);\n      if (mounted) {\n        _sheetOpen = false;\n        _controller?.clearResult();\n      }\n    });\n  }\n\n  Future<void> _showResult(SessionResult result) {\n    return showModalBottomSheet<void>(\n      context: context,\n      backgroundColor: Colors.transparent,\n      isScrollControlled: true,\n      builder: (context) {\n        final km = result.kmGained.round();\n        return Container(\n          margin: const EdgeInsets.all(12),\n          padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),\n          decoration: BoxDecoration(\n            color: AppColors.card,\n            borderRadius: BorderRadius.circular(28),\n          ),\n          child: Column(\n            mainAxisSize: MainAxisSize.min,\n            crossAxisAlignment: CrossAxisAlignment.stretch,\n            children: [\n              Center(\n                child: Container(\n                  width: 46,\n                  height: 46,\n                  decoration: const BoxDecoration(\n                    color: AppColors.mintPale,\n                    shape: BoxShape.circle,\n                  ),\n                  child: Icon(\n                    result.completed\n                        ? Icons.emoji_events_rounded\n                        : Icons.timer_off_rounded,\n                    color: AppColors.mint,\n                  ),\n                ),\n              ),\n              const SizedBox(height: 14),\n              Text(\n                result.completed ? 'خلصت الجلسة 👏' : 'وقفت بدري',\n                textAlign: TextAlign.center,\n                style: GoogleFonts.cairo(\n                  fontSize: 22,\n                  fontWeight: FontWeight.w800,\n                  color: AppColors.ink,\n                ),\n              ),\n              const SizedBox(height: 8),\n              Text(\n                result.completed\n                    ? 'ركزت ${arDigits(result.minutes)} دقيقة، والنملة مشيت ${arDigits(km)} كم.'\n                    : 'حسبتلك ${arDigits(result.minutes)} دقيقة كاملة، والنملة مشيت ${arDigits(km)} كم.',\n                textAlign: TextAlign.center,\n                style: AppTheme.body(),\n              ),\n              if (result.unlocked.isNotEmpty) ...[\n                const SizedBox(height: 16),\n                Container(\n                  padding: const EdgeInsets.all(14),\n                  decoration: BoxDecoration(\n                    color: AppColors.mintPale,\n                    borderRadius: BorderRadius.circular(18),\n                  ),\n                  child: Row(\n                    children: [\n                      const Icon(Icons.style_rounded, color: AppColors.mint),\n                      const SizedBox(width: 10),\n                      Expanded(\n                        child: Text(\n                          result.unlocked.length == 1\n                              ? 'كارت جديد: ${result.unlocked.first.name}'\n                              : '${arDigits(result.unlocked.length)} كروت جديدة: ${result.unlocked.map((c) => c.name).join('، ')}',\n                          style: GoogleFonts.cairo(\n                            fontSize: 15,\n                            fontWeight: FontWeight.w700,\n                            color: AppColors.ink,\n                          ),\n                        ),\n                      ),\n                    ],\n                  ),\n                ),\n              ],\n              const SizedBox(height: 20),\n              FilledButton(\n                style: FilledButton.styleFrom(\n                  backgroundColor: AppColors.mint,\n                  padding: const EdgeInsets.symmetric(vertical: 15),\n                  shape: RoundedRectangleBorder(\n                    borderRadius: BorderRadius.circular(18),\n                  ),\n                ),\n                onPressed: () => Navigator.of(context).pop(),\n                child: Text(\n                  'تمام',\n                  style: GoogleFonts.cairo(\n                    fontSize: 16,\n                    fontWeight: FontWeight.w700,\n                    color: Colors.white,\n                  ),\n                ),\n              ),\n            ],\n          ),\n        );\n      },\n    );\n  }\n\n  @override\n  void dispose() {\n    _controller?.removeListener(_onChange);\n    super.dispose();\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    final c = JourneyScope.of(context);\n    final city = c.currentCity;\n    final next = c.nextCity;\n\n    return SafeArea(\n      bottom: false,\n      child: Padding(\n        padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),\n        child: Column(\n          crossAxisAlignment: CrossAxisAlignment.stretch,\n          children: [\n            _Header(streak: c.streak),\n            const SizedBox(height: 8),\n            Expanded(\n              child: Center(\n                child: AspectRatio(\n                  aspectRatio: 1.02,\n                  child: JourneyMapView(km: c.km, walking: c.isRunning),\n                ),\n              ),\n            ),\n            const SizedBox(height: 8),\n            _ProgressCard(\n              city: city,\n              next: next,\n              km: c.km,\n              kmToGo: c.kmToGo,\n              progress: c.progress,\n            ),\n            const SizedBox(height: 8),\n            _TimerCard(controller: c),\n            const SizedBox(height: 8),\n            _DurationRow(controller: c),\n            const SizedBox(height: 8),\n            _CtaButton(controller: c),\n          ],\n        ),\n      ),\n    );\n  }\n}\n\nclass _Header extends StatelessWidget {\n  const _Header({required this.streak});\n\n  final int streak;\n\n  @override\n  Widget build(BuildContext context) {\n    return Row(\n      children: [\n        Expanded(\n          child: Column(\n            crossAxisAlignment: CrossAxisAlignment.start,\n            children: [\n              Text('رحلة نملة', style: AppTheme.title()),\n            ],\n          ),\n        ),\n        Container(\n          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),\n          decoration: BoxDecoration(\n            color: AppColors.mintPale,\n            borderRadius: BorderRadius.circular(16),\n          ),\n          child: Row(\n            children: [\n              const Icon(Icons.star_rounded, size: 18, color: AppColors.mint),\n              const SizedBox(width: 6),\n              Text(\n                streak <= 0\n                    ? 'ابدأ'\n                    : '${arDigits(streak)} ${streak == 1 ? 'يوم' : streak == 2 ? 'يومين' : 'أيام'}',\n                style: GoogleFonts.cairo(\n                  fontSize: 13.5,\n                  fontWeight: FontWeight.w700,\n                  color: AppColors.ink,\n                ),\n              ),\n            ],\n          ),\n        ),\n      ],\n    );\n  }\n}\n\nclass _ProgressCard extends StatelessWidget {\n  const _ProgressCard({\n    required this.city,\n    required this.next,\n    required this.km,\n    required this.kmToGo,\n    required this.progress,\n  });\n\n  final City city;\n  final City? next;\n  final double km;\n  final int kmToGo;\n  final double progress;\n\n  @override\n  Widget build(BuildContext context) {\n    return Container(\n      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),\n      decoration: BoxDecoration(\n        color: AppColors.card,\n        borderRadius: BorderRadius.circular(20),\n        border: Border.all(color: AppColors.mintBorder),\n      ),\n      child: Column(\n        crossAxisAlignment: CrossAxisAlignment.start,\n        children: [\n          Row(\n            children: [\n              Container(\n                width: 28,\n                height: 28,\n                decoration: const BoxDecoration(\n                  color: AppColors.mintPale,\n                  shape: BoxShape.circle,\n                ),\n                child: Icon(city.icon, size: 15, color: AppColors.mint),\n              ),\n              const SizedBox(width: 8),\n              Expanded(\n                child: Text(\n                  'النملة في ${city.name}',\n                  style: GoogleFonts.cairo(\n                    fontSize: 14.5,\n                    fontWeight: FontWeight.w800,\n                    color: AppColors.ink,\n                    height: 1.3,\n                  ),\n                ),\n              ),\n              Text(\n                '${arDigits(km.round())} / ${arDigits(kTotalKm)} كم',\n                style: GoogleFonts.cairo(\n                  fontSize: 11.5,\n                  fontWeight: FontWeight.w700,\n                  color: AppColors.mintDark,\n                ),\n              ),\n            ],\n          ),\n          const SizedBox(height: 8),\n          ClipRRect(\n            borderRadius: BorderRadius.circular(8),\n            child: LinearProgressIndicator(\n              value: progress,\n              minHeight: 6,\n              backgroundColor: AppColors.mintPale,\n              valueColor: const AlwaysStoppedAnimation(AppColors.mint),\n            ),\n          ),\n          const SizedBox(height: 6),\n          Text(\n            next == null\n                ? 'وصلت آخر المحطات — مبروك!'\n                : 'باقي ${arDigits(kmToGo)} كم ل${next!.name}',\n            style: GoogleFonts.cairo(\n              fontSize: 12,\n              fontWeight: FontWeight.w600,\n              color: AppColors.muted,\n            ),\n          ),\n        ],\n      ),\n    );\n  }\n}\n\nclass _TimerCard extends StatelessWidget {\n  const _TimerCard({required this.controller});\n\n  final JourneyController controller;\n\n  @override\n  Widget build(BuildContext context) {\n    final running = controller.isRunning;\n    return Container(\n      padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 16),\n      decoration: BoxDecoration(\n        color: running ? AppColors.mintPale : AppColors.card,\n        borderRadius: BorderRadius.circular(22),\n        border: Border.all(\n          color: running ? AppColors.mint : AppColors.mintBorder,\n          width: running ? 1.8 : 1,\n        ),\n      ),\n      child: Column(\n        children: [\n          Row(\n            mainAxisAlignment: MainAxisAlignment.center,\n            mainAxisSize: MainAxisSize.min,\n            crossAxisAlignment: CrossAxisAlignment.center,\n            children: [\n              Flexible(\n                child: FittedBox(\n                  fit: BoxFit.scaleDown,\n                  child: Text(\n                    mmss(controller.remainingSeconds),\n                    style: GoogleFonts.cairo(\n                      fontSize: 40,\n                      fontWeight: FontWeight.w800,\n                      color: AppColors.ink,\n                      height: 1.05,\n                      fontFeatures: const [FontFeature.tabularFigures()],\n                    ),\n                  ),\n                ),\n              ),\n              const SizedBox(width: 10),\n              Padding(\n                padding: const EdgeInsets.only(top: 8),\n                child: Text(\n                  running ? 'ماسك تركيزك' : 'وقت التركيز',\n                  style: GoogleFonts.cairo(\n                    fontSize: 12.5,\n                    fontWeight: FontWeight.w600,\n                    color: AppColors.muted,\n                  ),\n                ),\n              ),\n            ],\n          ),\n          const SizedBox(height: 2),\n          Text(\n            running\n                ? 'النملة بتمشي كل دقيقة — العداد شغال حتى لو قفلت التطبيق.'\n                : controller.currentCity.story,\n            textAlign: TextAlign.center,\n            maxLines: 2,\n            overflow: TextOverflow.ellipsis,\n            style: GoogleFonts.cairo(\n              fontSize: 11.5,\n              height: 1.45,\n              fontWeight: FontWeight.w500,\n              color: AppColors.muted,\n            ),\n          ),\n        ],\n      ),\n    );\n  }\n}\n\nclass _DurationRow extends StatelessWidget {\n  const _DurationRow({required this.controller});\n\n  final JourneyController controller;\n\n  @override\n  Widget build(BuildContext context) {\n    final running = controller.isRunning;\n    return Opacity(\n      opacity: running ? 0.55 : 1,\n      child: Row(\n        children: [\n          for (final m in JourneyController.durations) ...[\n            Expanded(\n              child: GestureDetector(\n                onTap: running ? null : () => controller.selectMinutes(m),\n                child: AnimatedContainer(\n                  duration: const Duration(milliseconds: 180),\n                  padding: const EdgeInsets.symmetric(vertical: 9),\n                  decoration: BoxDecoration(\n                    color: controller.selectedMinutes == m\n                        ? AppColors.mint\n                        : AppColors.card,\n                    borderRadius: BorderRadius.circular(14),\n                    border: Border.all(\n                      color: controller.selectedMinutes == m\n                          ? AppColors.mintDark\n                          : AppColors.mintBorder,\n                    ),\n                  ),\n                  child: Row(\n                    mainAxisAlignment: MainAxisAlignment.center,\n                    children: [\n                      Text(\n                        arDigits(m),\n                        style: GoogleFonts.cairo(\n                          fontSize: 17,\n                          fontWeight: FontWeight.w800,\n                          color: controller.selectedMinutes == m\n                              ? Colors.white\n                              : AppColors.ink,\n                          height: 1.1,\n                        ),\n                      ),\n                      const SizedBox(width: 3),\n                      Text(\n                        'د',\n                        style: GoogleFonts.cairo(\n                          fontSize: 11,\n                          fontWeight: FontWeight.w600,\n                          color: controller.selectedMinutes == m\n                              ? Colors.white.withValues(alpha: 0.9)\n                              : AppColors.muted,\n                        ),\n                      ),\n                    ],\n                  ),\n                ),\n              ),\n            ),\n            if (m != JourneyController.durations.last) const SizedBox(width: 8),\n          ],\n        ],\n      ),\n    );\n  }\n}\n\nclass _CtaButton extends StatelessWidget {\n  const _CtaButton({required this.controller});\n\n  final JourneyController controller;\n\n  @override\n  Widget build(BuildContext context) {\n    final running = controller.isRunning;\n    return SizedBox(\n      height: 54,\n      child: FilledButton(\n        style: FilledButton.styleFrom(\n          backgroundColor: running ? AppColors.card : AppColors.mint,\n          foregroundColor: running ? AppColors.ink : Colors.white,\n          side: BorderSide(\n            color: running ? AppColors.mintBorder : AppColors.mintDark,\n          ),\n          shape: RoundedRectangleBorder(\n            borderRadius: BorderRadius.circular(20),\n          ),\n        ),\n        onPressed: () {\n          if (running) {\n            controller.stopEarly();\n          } else {\n            controller.start();\n          }\n        },\n        child: Row(\n          mainAxisAlignment: MainAxisAlignment.center,\n          children: [\n            Icon(\n              running ? Icons.pause_rounded : Icons.directions_walk_rounded,\n              size: 22,\n            ),\n            const SizedBox(width: 8),\n            Text(\n              running ? 'وقّف' : 'يلا بينا',\n              style: GoogleFonts.cairo(\n                fontSize: 19,\n                fontWeight: FontWeight.w800,\n              ),\n            ),\n          ],\n        ),\n      ),\n    );\n  }\n}\n", "f10": "import 'package:flutter/material.dart';\nimport 'package:google_fonts/google_fonts.dart';\n\nimport '../data/cities.dart';\nimport '../services/journey_controller.dart';\nimport '../theme/app_theme.dart';\n\nconst _months = [\n  'يناير',\n  'فبراير',\n  'مارس',\n  'أبريل',\n  'مايو',\n  'يونيو',\n  'يوليو',\n  'أغسطس',\n  'سبتمبر',\n  'أكتوبر',\n  'نوفمبر',\n  'ديسمبر',\n];\n\nString _prettyDate(String? iso) {\n  if (iso == null) return '';\n  final parts = iso.split('-');\n  if (parts.length != 3) return '';\n  final d = int.tryParse(parts[2]) ?? 1;\n  final m = int.tryParse(parts[1]) ?? 1;\n  return '${arDigits(d)} ${_months[(m - 1).clamp(0, 11)]}';\n}\n\nclass CardsScreen extends StatelessWidget {\n  const CardsScreen({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    final c = JourneyScope.of(context);\n    final unlocked = c.unlockedCount;\n\n    return SafeArea(\n      bottom: false,\n      child: SingleChildScrollView(\n        padding: const EdgeInsets.fromLTRB(18, 10, 18, 20),\n        child: Column(\n          crossAxisAlignment: CrossAxisAlignment.stretch,\n          children: [\n            Text('كروتي', style: AppTheme.title()),\n            const SizedBox(height: 2),\n            Text('كل مدينة بتفتح كارت. مشيت، خدت.', style: AppTheme.label()),\n            const SizedBox(height: 14),\n            GestureDetector(\n              onLongPress: () => _confirmReset(context, c),\n              child: Container(\n                padding: const EdgeInsets.all(16),\n                decoration: BoxDecoration(\n                  color: AppColors.card,\n                  borderRadius: BorderRadius.circular(22),\n                  border: Border.all(color: AppColors.mintBorder),\n                ),\n                child: Column(\n                  crossAxisAlignment: CrossAxisAlignment.start,\n                  children: [\n                    Row(\n                      crossAxisAlignment: CrossAxisAlignment.end,\n                      children: [\n                        Text(\n                          '${arDigits(unlocked)} / ${arDigits(kCities.length)}',\n                          style: GoogleFonts.cairo(\n                            fontSize: 30,\n                            fontWeight: FontWeight.w800,\n                            color: AppColors.ink,\n                            height: 1.1,\n                          ),\n                        ),\n                        const SizedBox(width: 10),\n                        Padding(\n                          padding: const EdgeInsets.only(bottom: 5),\n                          child: Text(\n                            unlocked >= kCities.length\n                                ? 'جمعت كل الكروت'\n                                : 'باقي ${arDigits(kCities.length - unlocked)} مدن',\n                            style: AppTheme.label(),\n                          ),\n                        ),\n                      ],\n                    ),\n                    const SizedBox(height: 12),\n                    ClipRRect(\n                      borderRadius: BorderRadius.circular(10),\n                      child: LinearProgressIndicator(\n                        value: unlocked / kCities.length,\n                        minHeight: 8,\n                        backgroundColor: AppColors.mintPale,\n                        valueColor:\n                            const AlwaysStoppedAnimation(AppColors.mint),\n                      ),\n                    ),\n                  ],\n                ),\n              ),\n            ),\n            const SizedBox(height: 14),\n            GridView.builder(\n              shrinkWrap: true,\n              physics: const NeverScrollableScrollPhysics(),\n              itemCount: kCities.length,\n              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(\n                crossAxisCount: 2,\n                crossAxisSpacing: 12,\n                mainAxisSpacing: 12,\n                childAspectRatio: 0.86,\n              ),\n              itemBuilder: (context, i) {\n                final city = kCities[i];\n                return _CityCard(\n                  city: city,\n                  unlocked: c.isUnlocked(city),\n                  date: _prettyDate(c.unlockDate(city)),\n                );\n              },\n            ),\n          ],\n        ),\n      ),\n    );\n  }\n\n  Future<void> _confirmReset(BuildContext context, JourneyController c) async {\n    final ok = await showDialog<bool>(\n      context: context,\n      builder: (context) => AlertDialog(\n        backgroundColor: AppColors.card,\n        title: Text(\n          'تصفير الرحلة؟',\n          style: GoogleFonts.cairo(\n            fontWeight: FontWeight.w800,\n            color: AppColors.ink,\n          ),\n        ),\n        content: Text(\n          'الكيلومترات والكروت والأيام هترجع من الأول. مش هينفع نرجّعها.',\n          style: AppTheme.body(),\n        ),\n        actions: [\n          TextButton(\n            onPressed: () => Navigator.of(context).pop(false),\n            child: const Text('لا'),\n          ),\n          TextButton(\n            onPressed: () => Navigator.of(context).pop(true),\n            child: Text(\n              'أيوه، صفّر',\n              style: GoogleFonts.cairo(\n                fontWeight: FontWeight.w700,\n                color: AppColors.ink,\n              ),\n            ),\n          ),\n        ],\n      ),\n    );\n    if (ok == true) await c.resetJourney();\n  }\n}\n\nclass _CityCard extends StatelessWidget {\n  const _CityCard({\n    required this.city,\n    required this.unlocked,\n    required this.date,\n  });\n\n  final City city;\n  final bool unlocked;\n  final String date;\n\n  @override\n  Widget build(BuildContext context) {\n    return Container(\n      padding: const EdgeInsets.all(14),\n      decoration: BoxDecoration(\n        color: unlocked ? AppColors.card : const Color(0xFFF6F5F1),\n        borderRadius: BorderRadius.circular(22),\n        border: Border.all(\n          color: unlocked ? AppColors.mintBorder : const Color(0xFFE3E0D6),\n        ),\n      ),\n      child: Column(\n        crossAxisAlignment: CrossAxisAlignment.start,\n        children: [\n          Row(\n            children: [\n              Container(\n                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),\n                decoration: BoxDecoration(\n                  color:\n                      unlocked ? AppColors.mintPale : const Color(0xFFEDEAE1),\n                  borderRadius: BorderRadius.circular(8),\n                ),\n                child: Text(\n                  '#${city.numberLabel}',\n                  textDirection: TextDirection.ltr,\n                  style: GoogleFonts.cairo(\n                    fontSize: 11,\n                    fontWeight: FontWeight.w800,\n                    color: unlocked ? AppColors.mintDark : AppColors.muted,\n                  ),\n                ),\n              ),\n              const Spacer(),\n              if (unlocked)\n                const Icon(Icons.check_circle_rounded,\n                    size: 18, color: AppColors.mint)\n              else\n                const Icon(Icons.lock_rounded,\n                    size: 16, color: AppColors.muted),\n            ],\n          ),\n          const SizedBox(height: 12),\n          Center(\n            child: Container(\n              width: 56,\n              height: 56,\n              decoration: BoxDecoration(\n                color: unlocked\n                    ? city.accent.withValues(alpha: 0.12)\n                    : const Color(0xFFEDEAE1),\n                shape: BoxShape.circle,\n              ),\n              child: Icon(\n                city.icon,\n                size: 26,\n                color: unlocked ? city.accent : AppColors.muted,\n              ),\n            ),\n          ),\n          const SizedBox(height: 12),\n          Text(\n            city.name,\n            style: GoogleFonts.cairo(\n              fontSize: 17,\n              fontWeight: FontWeight.w800,\n              color: unlocked ? AppColors.ink : AppColors.muted,\n            ),\n          ),\n          const SizedBox(height: 2),\n          Text(\n            unlocked ? date : 'عند ${arDigits(city.km)} كم',\n            style: GoogleFonts.cairo(\n              fontSize: 12,\n              fontWeight: FontWeight.w500,\n              color: AppColors.muted,\n            ),\n          ),\n          const Spacer(),\n          Container(\n            width: double.infinity,\n            padding: const EdgeInsets.symmetric(vertical: 6),\n            decoration: BoxDecoration(\n              color: unlocked ? AppColors.mintPale : Colors.transparent,\n              borderRadius: BorderRadius.circular(10),\n              border: Border.all(\n                color: unlocked ? AppColors.mintPale : const Color(0xFFE3E0D6),\n              ),\n            ),\n            child: Text(\n              unlocked ? 'اتفتحت' : 'مقفولة',\n              textAlign: TextAlign.center,\n              style: GoogleFonts.cairo(\n                fontSize: 12.5,\n                fontWeight: FontWeight.w700,\n                color: unlocked ? AppColors.mintDark : AppColors.muted,\n              ),\n            ),\n          ),\n        ],\n      ),\n    );\n  }\n}\n", "f11": "import 'dart:math' as math;\n\nimport 'package:flutter/material.dart';\nimport 'package:google_fonts/google_fonts.dart';\n\nimport '../data/cities.dart';\nimport '../data/journey_map.dart';\nimport '../theme/app_theme.dart';\nimport 'ant_painter.dart';\n\n/// خريطة الرحلة كاملة: خريطة مصر + المسار + النملة، جوّه InteractiveViewer.\nclass JourneyMapView extends StatefulWidget {\n  const JourneyMapView({\n    super.key,\n    required this.km,\n    required this.walking,\n  });\n\n  final double km;\n  final bool walking;\n\n  @override\n  State<JourneyMapView> createState() => _JourneyMapViewState();\n}\n\nclass _JourneyMapViewState extends State<JourneyMapView>\n    with TickerProviderStateMixin {\n  final TransformationController _tc = TransformationController();\n  late final AnimationController _move;\n  late final AnimationController _legs;\n  late double _fromKm;\n  double _shownKm = 0;\n\n  @override\n  void initState() {\n    super.initState();\n    _shownKm = widget.km;\n    _fromKm = widget.km;\n    _move = AnimationController(\n      vsync: this,\n      duration: const Duration(milliseconds: 700),\n    )..addListener(() {\n        setState(() {\n          _shownKm = _fromKm + (widget.km - _fromKm) * _move.value;\n        });\n      });\n    _legs = AnimationController(\n      vsync: this,\n      duration: const Duration(milliseconds: 600),\n    );\n    if (widget.walking) _legs.repeat();\n  }\n\n  @override\n  void didUpdateWidget(covariant JourneyMapView old) {\n    super.didUpdateWidget(old);\n    if (widget.walking && !_legs.isAnimating) {\n      _legs.repeat();\n    } else if (!widget.walking && _legs.isAnimating) {\n      _legs.stop();\n    }\n    if (widget.km != old.km) {\n      _fromKm = _shownKm;\n      _move.forward(from: 0);\n    }\n  }\n\n  @override\n  void dispose() {\n    _move.dispose();\n    _legs.dispose();\n    _tc.dispose();\n    super.dispose();\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return ClipRRect(\n      borderRadius: BorderRadius.circular(26),\n      child: Container(\n        decoration: BoxDecoration(\n          color: AppColors.mapSea,\n          borderRadius: BorderRadius.circular(26),\n          border: Border.all(color: AppColors.mintBorder, width: 1.4),\n        ),\n        child: LayoutBuilder(\n          builder: (context, constraints) {\n            final size = Size(constraints.maxWidth, constraints.maxHeight);\n            final antPos = pointAtKm(_shownKm, size);\n            final heading = headingAtKm(_shownKm, size);\n            return Stack(\n              children: [\n                InteractiveViewer(\n                  transformationController: _tc,\n                  minScale: 1,\n                  maxScale: 4,\n                  panEnabled: true,\n                  scaleEnabled: true,\n                  clipBehavior: Clip.hardEdge,\n                  child: SizedBox(\n                    width: size.width,\n                    height: size.height,\n                    child: Stack(\n                      children: [\n                        Positioned.fill(\n                          child: CustomPaint(\n                            painter: _MapPainter(km: _shownKm),\n                          ),\n                        ),\n                        // أسماء المدن — بتفضل بحجم ثابت مع الزوم\n                        AnimatedBuilder(\n                          animation: _tc,\n                          builder: (context, _) {\n                            final s = _tc.value.getMaxScaleOnAxis();\n                            return Stack(\n                              fit: StackFit.expand,\n                              children: [\n                                for (var i = 0; i < kCities.length; i++)\n                                  if (_showLabel(i, s))\n                                    _cityLabel(kCities[i], i, size, s),\n                              ],\n                            );\n                          },\n                        ),\n                        // النملة\n                        Positioned(\n                          left: antPos.dx - 28,\n                          top: antPos.dy - 34,\n                          child: IgnorePointer(\n                            child: Transform.rotate(\n                              angle:\n                                  (math.sin(heading) * 0.22).clamp(-0.3, 0.3),\n                              child: Transform.scale(\n                                scaleX: math.cos(heading) < 0 ? -1 : 1,\n                                child: SizedBox(\n                                  width: 56,\n                                  height: 48,\n                                  child: AnimatedBuilder(\n                                    animation: _legs,\n                                    builder: (context, _) => CustomPaint(\n                                      painter: AntPainter(\n                                        walkPhase: _legs.value,\n                                        walking: widget.walking,\n                                      ),\n                                    ),\n                                  ),\n                                ),\n                              ),\n                            ),\n                          ),\n                        ),\n                      ],\n                    ),\n                  ),\n                ),\n                // أزرار الزوم\n                Positioned(\n                  left: 10,\n                  top: 10,\n                  child: _ZoomButtons(controller: _tc),\n                ),\n              ],\n            );\n          },\n        ),\n      ),\n    );\n  }\n\n  /// على الزوم بنكتب كل الأسماء. من غير زوم الشاشة صغيرة، فبنكتب\n  /// المحطة الجاية وآخر المحطة بس عشان الأسماء متتزاحمش.\n  bool _showLabel(int index, double scale) {\n    if (scale > 1.25) return true;\n    final next = kCities.indexWhere((c) => c.km > _shownKm);\n    if (index == kCities.length - 1) return true;\n    return index == next;\n  }\n\n  Widget _cityLabel(City c, int index, Size size, double scale) {\n    final p = toPixels(project(c.lon, c.lat), size);\n    final done = _shownKm >= c.km;\n    // اسم المدينة اللي النملة واقفة فيها مش بنكتبه — النملة بتغطيه،\n    // والاسم ظاهر في الكارت اللي تحت الخريطة.\n    var currentName = kCities.first.name;\n    for (final city in kCities) {\n      if (_shownKm >= city.km) currentName = city.name;\n    }\n    if (c.name == currentName) {\n      return const Positioned(\n        left: 0,\n        top: 0,\n        child: SizedBox.shrink(),\n      );\n    }\n    // الأسماء بالتبادل يمين وشمال عشان متتزاحمش على خط واحد.\n    final toRight = index.isEven;\n    const width = 76.0;\n    return Positioned(\n      left: toRight ? p.dx + 8 : p.dx - 8 - width,\n      top: p.dy - 9,\n      child: SizedBox(\n        width: width,\n        child: Transform.scale(\n          scale: 1 / scale,\n          alignment: toRight ? Alignment.centerLeft : Alignment.centerRight,\n          child: Align(\n            alignment: toRight ? Alignment.centerLeft : Alignment.centerRight,\n            child: Container(\n              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),\n              decoration: BoxDecoration(\n                color: AppColors.card.withValues(alpha: 0.86),\n                borderRadius: BorderRadius.circular(5),\n              ),\n              child: Text(\n                c.name,\n                maxLines: 1,\n                overflow: TextOverflow.visible,\n                softWrap: false,\n                style: GoogleFonts.cairo(\n                  fontSize: 9.5,\n                  height: 1.25,\n                  fontWeight: done ? FontWeight.w700 : FontWeight.w500,\n                  color: done ? AppColors.ink : AppColors.inkSoft,\n                ),\n              ),\n            ),\n          ),\n        ),\n      ),\n    );\n  }\n}\n\nclass _ZoomButtons extends StatelessWidget {\n  const _ZoomButtons({required this.controller});\n\n  final TransformationController controller;\n\n  void _zoom(double factor) {\n    final m = controller.value.clone();\n    final current = m.getMaxScaleOnAxis();\n    final target = (current * factor).clamp(1.0, 4.0);\n    final scale = target / current;\n    controller.value = m * Matrix4.diagonal3Values(scale, scale, 1);\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Column(\n      children: [\n        _btn(Icons.add_rounded, () => _zoom(1.35)),\n        const SizedBox(height: 6),\n        _btn(Icons.remove_rounded, () => _zoom(1 / 1.35)),\n      ],\n    );\n  }\n\n  Widget _btn(IconData icon, VoidCallback onTap) {\n    return Material(\n      color: AppColors.card.withValues(alpha: 0.92),\n      shape: const CircleBorder(),\n      elevation: 1,\n      child: InkWell(\n        customBorder: const CircleBorder(),\n        onTap: onTap,\n        child: SizedBox(\n          width: 30,\n          height: 30,\n          child: Icon(icon, size: 18, color: AppColors.ink),\n        ),\n      ),\n    );\n  }\n}\n\nclass _MapPainter extends CustomPainter {\n  _MapPainter({required this.km});\n\n  final double km;\n\n  @override\n  void paint(Canvas canvas, Size size) {\n    // البحر\n    canvas.drawRect(\n      Offset.zero & size,\n      Paint()..color = AppColors.mapSea,\n    );\n\n    // أرض مصر\n    final land = Path();\n    for (var i = 0; i < kEgyptOutline.length; i++) {\n      final raw = kEgyptOutline[i];\n      final wobble = math.sin(i * 2.1) * 0.004;\n      final p = toPixels(\n        project(raw[0] + wobble, raw[1] + wobble * 0.6),\n        size,\n      );\n      if (i == 0) {\n        land.moveTo(p.dx, p.dy);\n      } else {\n        land.lineTo(p.dx, p.dy);\n      }\n    }\n    land.close();\n    canvas.drawPath(land, Paint()..color = AppColors.mapSand);\n    canvas.drawPath(\n      land,\n      Paint()\n        ..color = AppColors.mapBorder\n        ..style = PaintingStyle.stroke\n        ..strokeWidth = 2.4\n        ..strokeJoin = StrokeJoin.round,\n    );\n\n    // النيل\n    _polyline(\n        canvas,\n        size,\n        kNileMain,\n        Paint()\n          ..color = AppColors.mapNile\n          ..style = PaintingStyle.stroke\n          ..strokeWidth = 4.2\n          ..strokeCap = StrokeCap.round\n          ..strokeJoin = StrokeJoin.round);\n    for (final branch in [kNileDelta, kNileDeltaEast]) {\n      _polyline(\n          canvas,\n          size,\n          branch,\n          Paint()\n            ..color = AppColors.mapNile\n            ..style = PaintingStyle.stroke\n            ..strokeWidth = 2.6\n            ..strokeCap = StrokeCap.round\n            ..strokeJoin = StrokeJoin.round);\n    }\n\n    // واحات\n    final oasis = Paint()..color = AppColors.mapOasis.withValues(alpha: 0.85);\n    for (final o in kOases) {\n      final p = toPixels(project(o[0], o[1]), size);\n      canvas.drawCircle(p, 3.2, oasis);\n    }\n\n    // أهرامات\n    final pyr = toPixels(project(kPyramids[0], kPyramids[1]), size);\n    final pyrPaint = Paint()\n      ..color = AppColors.mapBorder.withValues(alpha: 0.75);\n    for (var i = 0; i < 3; i++) {\n      final dx = pyr.dx - 10 + i * 7;\n      final h = 9.0 - i * 2;\n      canvas.drawPath(\n        Path()\n          ..moveTo(dx, pyr.dy - h)\n          ..lineTo(dx + 4, pyr.dy)\n          ..lineTo(dx - 4, pyr.dy)\n          ..close(),\n        pyrPaint,\n      );\n    }\n\n    // نخيل في الدلتا\n    final palmPaint = Paint()\n      ..color = AppColors.mapBorder.withValues(alpha: 0.45)\n      ..strokeWidth = 1.2\n      ..strokeCap = StrokeCap.round;\n    for (final pt in const [\n      [30.6, 30.9],\n      [31.1, 30.7],\n      [31.5, 30.95],\n      [30.2, 31.15],\n    ]) {\n      final p = toPixels(project(pt[0], pt[1]), size);\n      canvas.drawLine(p, p.translate(0, -5), palmPaint);\n      canvas.drawLine(p.translate(0, -5), p.translate(-3, -7), palmPaint);\n      canvas.drawLine(p.translate(0, -5), p.translate(3, -7), palmPaint);\n    }\n\n    // المسار الباقي (متقطع)\n    final remaining = Path();\n    final start = pointAtKm(km, size);\n    remaining.moveTo(start.dx, start.dy);\n    for (final c in kCities) {\n      if (c.km > km) {\n        final p = toPixels(project(c.lon, c.lat), size);\n        remaining.lineTo(p.dx, p.dy);\n      }\n    }\n    canvas.drawPath(\n      _dash(remaining, dash: 6, gap: 5),\n      Paint()\n        ..color = AppColors.mapTrailLeft\n        ..style = PaintingStyle.stroke\n        ..strokeWidth = 3\n        ..strokeCap = StrokeCap.round,\n    );\n\n    // المسار المقطوع (أخضر متصل)\n    final done = Path();\n    final alex = toPixels(project(kCities.first.lon, kCities.first.lat), size);\n    done.moveTo(alex.dx, alex.dy);\n    for (final c in kCities) {\n      if (c.km > 0 && c.km <= km) {\n        final p = toPixels(project(c.lon, c.lat), size);\n        done.lineTo(p.dx, p.dy);\n      }\n    }\n    done.lineTo(start.dx, start.dy);\n    canvas.drawPath(\n      done,\n      Paint()\n        ..color = AppColors.mapTrailDone\n        ..style = PaintingStyle.stroke\n        ..strokeWidth = 4.2\n        ..strokeCap = StrokeCap.round\n        ..strokeJoin = StrokeJoin.round,\n    );\n\n    // آثار أقدام ورا النملة\n    final steps = footprintsAtKm(km, size);\n    for (var i = 0; i < steps.length; i++) {\n      final alpha = (0.30 - i * 0.045).clamp(0.06, 0.30);\n      canvas.drawCircle(\n        steps[i],\n        2.0,\n        Paint()..color = AppColors.mapTrailDone.withValues(alpha: alpha),\n      );\n    }\n\n    // نقط المدن\n    for (final c in kCities) {\n      final p = toPixels(project(c.lon, c.lat), size);\n      final reached = km >= c.km;\n      canvas.drawCircle(p, 6, Paint()..color = AppColors.card);\n      canvas.drawCircle(\n        p,\n        reached ? 3.6 : 3.0,\n        Paint()\n          ..color = reached ? AppColors.mint : AppColors.mapBorder\n          ..style = reached ? PaintingStyle.fill : PaintingStyle.stroke\n          ..strokeWidth = 1.6,\n      );\n    }\n  }\n\n  void _polyline(Canvas canvas, Size size, List<List<double>> pts, Paint p) {\n    final path = Path();\n    for (var i = 0; i < pts.length; i++) {\n      final q = toPixels(project(pts[i][0], pts[i][1]), size);\n      if (i == 0) {\n        path.moveTo(q.dx, q.dy);\n      } else {\n        path.lineTo(q.dx, q.dy);\n      }\n    }\n    canvas.drawPath(path, p);\n  }\n\n  Path _dash(Path source, {double dash = 6, double gap = 5}) {\n    final result = Path();\n    for (final metric in source.computeMetrics()) {\n      var distance = 0.0;\n      while (distance < metric.length) {\n        final end = math.min(distance + dash, metric.length);\n        result.addPath(metric.extractPath(distance, end), Offset.zero);\n        distance = end + gap;\n      }\n    }\n    return result;\n  }\n\n  @override\n  bool shouldRepaint(covariant _MapPainter old) => old.km != km;\n}\n", "f12": "import 'dart:math' as math;\n\nimport 'package:flutter/material.dart';\n\nimport '../theme/app_theme.dart';\n\n/// النملة الكرتونية: بني محمّر، بندانة نعناعي، شنطة تيل.\nclass AntPainter extends CustomPainter {\n  AntPainter({required this.walkPhase, required this.walking});\n\n  /// ٠..١ دورة المشي (بتتغير كل ما المؤقت شغال).\n  final double walkPhase;\n\n  /// لو false الرجلين بتنزل وتقف.\n  final bool walking;\n\n  @override\n  void paint(Canvas canvas, Size size) {\n    final s = size.width / 56.0;\n    canvas.save();\n    canvas.translate(size.width * 0.5, size.height * 0.62);\n    canvas.scale(s);\n\n    final bob = walking ? math.sin(walkPhase * math.pi * 2) * 1.4 : 0.0;\n    canvas.translate(0, bob);\n\n    final body = Paint()..color = AppColors.antBody;\n    final bodyLight = Paint()..color = AppColors.antBodyLight;\n    final belly = Paint()..color = AppColors.antBelly;\n    final legPaint = Paint()\n      ..color = const Color(0xFF7A3517)\n      ..strokeWidth = 2.2\n      ..strokeCap = StrokeCap.round\n      ..style = PaintingStyle.stroke;\n\n    // ---- الرجلين ----\n    final swing = walking ? math.sin(walkPhase * math.pi * 2) : 0.0;\n    final swing2 = walking ? math.sin(walkPhase * math.pi * 2 + math.pi) : 0.0;\n    for (var i = 0; i < 3; i++) {\n      final baseX = -6.0 + i * 6.0;\n      final dir = i.isEven ? 1.0 : -1.0;\n      final lift = dir * swing * 3.0;\n      final lift2 = dir * swing2 * 3.0;\n      // رجل ورا (بعيدة) بلون أغمق\n      canvas.drawPath(\n        Path()\n          ..moveTo(baseX, 0)\n          ..lineTo(baseX - 3 + lift2, 7)\n          ..lineTo(baseX - 6 + lift2 * 1.6, 12 - lift2.abs()),\n        legPaint..color = const Color(0xFF6B2E13),\n      );\n      // رجل قدام\n      canvas.drawPath(\n        Path()\n          ..moveTo(baseX, 0)\n          ..lineTo(baseX + 2 + lift, 7)\n          ..lineTo(baseX + 5 + lift * 1.6, 12 - lift.abs()),\n        legPaint..color = const Color(0xFF7A3517),\n      );\n    }\n\n    // ---- البطن (آخر جزء) ----\n    canvas.drawOval(\n      Rect.fromCenter(center: const Offset(-15, -1), width: 21, height: 17),\n      body,\n    );\n    canvas.drawOval(\n      Rect.fromCenter(center: const Offset(-17, -2.5), width: 11, height: 8),\n      bodyLight,\n    );\n    canvas.drawOval(\n      Rect.fromCenter(center: const Offset(-12, 2.5), width: 9, height: 5),\n      belly..color = const Color(0xFF8E3F1E).withValues(alpha: 0.45),\n    );\n\n    // ---- الشنطة ----\n    final bag = Paint()..color = const Color(0xFF0B3B36);\n    canvas.drawRRect(\n      RRect.fromRectAndRadius(\n        Rect.fromCenter(center: const Offset(-3, -6), width: 11, height: 9),\n        const Radius.circular(3),\n      ),\n      bag,\n    );\n    canvas.drawArc(\n      Rect.fromCenter(center: const Offset(-3, -11), width: 9, height: 8),\n      math.pi,\n      math.pi,\n      false,\n      Paint()\n        ..color = const Color(0xFF0B3B36)\n        ..strokeWidth = 1.8\n        ..style = PaintingStyle.stroke,\n    );\n\n    // ---- الصدر ----\n    canvas.drawOval(\n      Rect.fromCenter(center: const Offset(-1, 0), width: 13, height: 12),\n      body,\n    );\n\n    // ---- الراس ----\n    canvas.drawOval(\n      Rect.fromCenter(center: const Offset(10, -2), width: 16, height: 15),\n      body,\n    );\n    // خدود\n    final cheek = Paint()\n      ..color = const Color(0xFFE8896A).withValues(alpha: 0.55);\n    canvas.drawOval(\n      Rect.fromCenter(center: const Offset(6, 2.5), width: 5, height: 3.6),\n      cheek,\n    );\n    canvas.drawOval(\n      Rect.fromCenter(center: const Offset(15, 2.5), width: 5, height: 3.6),\n      cheek,\n    );\n    // عين\n    canvas.drawCircle(\n        const Offset(12.5, -4), 3.6, Paint()..color = Colors.white);\n    canvas.drawCircle(\n        const Offset(13.2, -4), 2.1, Paint()..color = AppColors.ink);\n    canvas.drawCircle(\n        const Offset(14.0, -4.8), 0.7, Paint()..color = Colors.white);\n    // بسمة\n    canvas.drawArc(\n      Rect.fromCenter(center: const Offset(12.5, 0.6), width: 6, height: 4.5),\n      0.15,\n      math.pi - 0.3,\n      false,\n      Paint()\n        ..color = AppColors.ink\n        ..strokeWidth = 1.2\n        ..style = PaintingStyle.stroke\n        ..strokeCap = StrokeCap.round,\n    );\n\n    // ---- قرون الاستشعار ----\n    final antenna = Paint()\n      ..color = const Color(0xFF7A3517)\n      ..strokeWidth = 1.8\n      ..strokeCap = StrokeCap.round\n      ..style = PaintingStyle.stroke;\n    canvas.drawPath(\n      Path()\n        ..moveTo(12, -8)\n        ..quadraticBezierTo(15, -15, 20, -16),\n      antenna,\n    );\n    canvas.drawPath(\n      Path()\n        ..moveTo(8, -8)\n        ..quadraticBezierTo(9, -16, 14, -18),\n      antenna,\n    );\n    canvas.drawCircle(\n        const Offset(20, -16), 1.8, Paint()..color = AppColors.mint);\n    canvas.drawCircle(\n        const Offset(14, -18), 1.8, Paint()..color = AppColors.mint);\n\n    // ---- البندانة ----\n    final bandana = Paint()..color = AppColors.mint;\n    canvas.drawPath(\n      Path()\n        ..moveTo(2, -8)\n        ..quadraticBezierTo(10, -13, 18, -7)\n        ..quadraticBezierTo(10, -6, 2, -8)\n        ..close(),\n      bandana,\n    );\n    canvas.drawPath(\n      Path()\n        ..moveTo(2, -8)\n        ..lineTo(-3, -5)\n        ..lineTo(0, -3)\n        ..close(),\n      bandana,\n    );\n\n    canvas.restore();\n  }\n\n  @override\n  bool shouldRepaint(covariant AntPainter old) =>\n      old.walkPhase != walkPhase || old.walking != walking;\n}\n", "f13": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <uses-permission android:name=\"android.permission.INTERNET\"/>\n    <uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\"/>\n    <uses-permission android:name=\"android.permission.SCHEDULE_EXACT_ALARM\"/>\n    <application\n        android:label=\"رحلة نملة\"\n        android:name=\"${applicationName}\"\n        android:icon=\"@mipmap/ic_launcher\">\n        <activity\n            android:name=\".MainActivity\"\n            android:exported=\"true\"\n            android:launchMode=\"singleTop\"\n            android:taskAffinity=\"\"\n            android:theme=\"@style/LaunchTheme\"\n            android:configChanges=\"orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode\"\n            android:hardwareAccelerated=\"true\"\n            android:windowSoftInputMode=\"adjustResize\">\n            <!-- Specifies an Android theme to apply to this Activity as soon as\n                 the Android process has started. This theme is visible to the user\n                 while the Flutter UI initializes. After that, this theme continues\n                 to determine the Window background behind the Flutter UI. -->\n            <meta-data\n              android:name=\"io.flutter.embedding.android.NormalTheme\"\n              android:resource=\"@style/NormalTheme\"\n              />\n            <intent-filter>\n                <action android:name=\"android.intent.action.MAIN\"/>\n                <category android:name=\"android.intent.category.LAUNCHER\"/>\n            </intent-filter>\n        </activity>\n        <!-- Don't delete the meta-data below.\n             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->\n        <meta-data\n            android:name=\"flutterEmbedding\"\n            android:value=\"2\" />\n    </application>\n    <!-- Required to query activities that can process text, see:\n         https://developer.android.com/training/package-visibility and\n         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.\n\n         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->\n    <queries>\n        <intent>\n            <action android:name=\"android.intent.action.PROCESS_TEXT\"/>\n            <data android:mimeType=\"text/plain\"/>\n        </intent>\n    </queries>\n</manifest>\n", "f14": "plugins {\n    id(\"com.android.application\")\n    id(\"kotlin-android\")\n    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.\n    id(\"dev.flutter.flutter-gradle-plugin\")\n}\n\nandroid {\n    namespace = \"com.ahmed.rehlet_namla\"\n    compileSdk = flutter.compileSdkVersion\n    ndkVersion = flutter.ndkVersion\n\n    compileOptions {\n        // مطلوبة عشان flutter_local_notifications\n        isCoreLibraryDesugaringEnabled = true\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n\n    kotlinOptions {\n        jvmTarget = JavaVersion.VERSION_17.toString()\n    }\n\n    defaultConfig {\n        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).\n        applicationId = \"com.ahmed.rehlet_namla\"\n        // You can update the following values to match your application needs.\n        // For more information, see: https://flutter.dev/to/review-gradle-config.\n        minSdk = flutter.minSdkVersion\n        targetSdk = flutter.targetSdkVersion\n        versionCode = flutter.versionCode\n        versionName = flutter.versionName\n    }\n\n    buildTypes {\n        release {\n            // TODO: Add your own signing config for the release build.\n            // Signing with the debug keys for now, so `flutter run --release` works.\n            signingConfig = signingConfigs.getByName(\"debug\")\n        }\n    }\n}\n\nflutter {\n    source = \"../..\"\n}\n\ndependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")\n}\n"}</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('qdata').textContent);
+  var toastEl = document.getElementById('qtoast'), t;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('on');
+    clearTimeout(t); t = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900); }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+    var ok=false; try { ok = document.execCommand('copy'); } catch(e) { ok=false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function flash(btn, ok){
+    var label = btn.getAttribute('data-label') || 'نسخ';
+    if (ok){ btn.textContent = 'تم النسخ ✓'; btn.classList.add('done'); btn.classList.remove('err'); }
+    else { btn.textContent = 'حدّد وانسخ يدويًا'; btn.classList.add('err'); btn.classList.remove('done'); }
+    setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); btn.classList.remove('err'); }, 2200);
+  }
+  document.querySelectorAll('.qbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-k');
+      var text = DATA[key];
+      if (typeof text !== 'string'){ flash(btn, false); return; }
+      var settled = false;
+      function ok(){ if (settled) return; settled = true; flash(btn, true); toast('تم نسخ الكود كامل ✓'); }
+      function no(){ if (settled) return; settled = true;
+        if (legacyCopy(text)) { flash(btn, true); toast('تم نسخ الكود كامل ✓'); }
+        else { flash(btn, false); toast('مقدرناش ننسخ — حدّد الكود وانسخه يدويًا'); } }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        try { navigator.clipboard.writeText(text).then(ok).catch(no); } catch(e){ no(); }
+        setTimeout(function(){ if (!settled) no(); }, 1200);
+      } else { no(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
