@@ -6,10 +6,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/style.css">
 <style>
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.chip .n{opacity:.6;font-size:12px}
-.chip.on{background:var(--g);color:#fff;border-color:transparent}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.fchip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.fchip .n{opacity:.6;font-size:12px}
+.fchip.on{background:var(--g);color:#fff;border-color:transparent}
 .gi{position:relative}
 .gc{position:absolute;inset-inline:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:22px 10px 8px;background:linear-gradient(180deg,rgba(4,10,22,0),rgba(4,10,22,.88));color:#fff;font-size:12px;line-height:1.2}
 .gc b{font-weight:800}
@@ -20,7 +20,7 @@
 <main><div class="wrap">
   <div class="crumbs" style="margin:14px 0 0"><a href="/">الرئيسية</a> / <a href="/gallery/">معرض الخلفيات</a> / خلفيات غامقة</div>
   <div class="hero"><h1>خلفيات <em>غامقة</em></h1><p class="lead">٢٩ خلفية غامقة بأشكال ٣دي لامعة وإضاءة درامية، من تطبيق خلفياتي. اضغط أي خلفية تفتحها بالحجم الكامل 941×1672.</p></div>
-  <div class="chips" id="chips"><button class="chip on" data-cat="الكل">الكل <span class="n">29</span></button><button class="chip" data-cat="تجريدي">تجريدي <span class="n">22</span></button><button class="chip" data-cat="ألوان">ألوان <span class="n">3</span></button><button class="chip" data-cat="نيون">نيون <span class="n">3</span></button><button class="chip" data-cat="فضاء">فضاء <span class="n">1</span></button></div>
+  <div class="fchips" id="fchips"><button class="fchip on" data-cat="الكل">الكل <span class="n">29</span></button><button class="fchip" data-cat="تجريدي">تجريدي <span class="n">22</span></button><button class="fchip" data-cat="ألوان">ألوان <span class="n">3</span></button><button class="fchip" data-cat="نيون">نيون <span class="n">3</span></button><button class="fchip" data-cat="فضاء">فضاء <span class="n">1</span></button></div>
   <div class="gal" style="--ar:9/16" id="gal">
 <a class="gal-i gi" data-cat="تجريدي" href="/gallery/dark/img/d02.jpg" target="_blank" rel="noopener"><img src="/gallery/dark/img/d02-t.jpg" alt="شبكة فضية" width="480" height="853" loading="lazy" decoding="async"><span class="gc"><b>شبكة فضية</b><i>تجريدي</i></span></a>
 <a class="gal-i gi" data-cat="تجريدي" href="/gallery/dark/img/d03.jpg" target="_blank" rel="noopener"><img src="/gallery/dark/img/d03-t.jpg" alt="ذهب متشابك" width="480" height="853" loading="lazy" decoding="async"><span class="gc"><b>ذهب متشابك</b><i>تجريدي</i></span></a>
@@ -60,10 +60,10 @@
 <div class="wrap copy">© 2026 تطبيقاتي. جميع الحقوق محفوظة. Google Play وشعاره علامتان تجاريتان لشركة Google LLC.</div></footer>
 <script src="/assets/app.js"></script>
 <script>
-(function(){var g=document.getElementById('gal'),cs=document.getElementById('chips');
-cs.addEventListener('click',function(e){var b=e.target.closest('.chip'); if(!b)return;
+(function(){var g=document.getElementById('gal'),cs=document.getElementById('fchips');
+cs.addEventListener('click',function(e){var b=e.target.closest('.fchip'); if(!b)return;
  var c=b.getAttribute('data-cat');
- cs.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});
+ cs.querySelectorAll('.fchip').forEach(function(x){x.classList.toggle('on',x===b);});
  g.querySelectorAll('.gi').forEach(function(a){var m=(c==='الكل'||a.getAttribute('data-cat')===c); a.classList.toggle('hid',!m);});
 });})();
 </script>
