@@ -58,6 +58,16 @@
 .steps li{margin:0 0 3px}
 .warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.85;color:#fcd34d;margin:0 0 14px}
 .vid{background:rgba(0,0,0,.28);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9}
+.vidwrap{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.vframe{flex:0 0 300px;width:300px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vframe iframe{display:block;width:100%;height:100%;border:0}
+.vinfo{flex:1 1 260px;min-width:240px}
+.vinfo .vtitle{margin:0 0 6px;font-weight:800;font-size:15px;line-height:1.8}
+.vinfo .vmeta{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.9}
+.vlink{display:inline-block;border:1px solid var(--c2);border-radius:12px;padding:9px 18px;font-size:13px;font-weight:800;color:var(--text);text-decoration:none}
+.vchecks{list-style:none;margin:12px 0 0;padding:0;font-size:13px;line-height:2.05;color:var(--muted)}
+.vchecks li{padding:1px 0}
+.vchecks .warnli{color:#fcd34d;font-weight:800}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .nav a{font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
 .nav a:hover{color:var(--text);border-color:var(--c2)}
@@ -142,9 +152,30 @@
 </section>
 
 <section class="qblock" id="video">
-  <div class="qhead"><div class="qtitles"><h2>فيديو المعاينة (Preview video)</h2><p class="qnote">لينك يوتيوب — هيتحط هنا أول ما الفيديو يجهز</p></div></div>
-  <div class="vid">مكان لينك اليوتيوب محفوظ.<br>الفيديو لسه بيتجهز، وأول ما يخلص هتحط اللينك هنا في الحقل ده وتلزقه في خانة «فيديو المعاينة» في Play Console.</div>
-  <p class="qnote" style="margin:12px 0 0">شرط Play: لينك يوتيوب عادي (مش Shorts)، والفيديو يكون عام أو غير مدرج — مش خاص. بيتعرض كصورة الغلاف جنب الرسم المميّز.</p>
+  <div class="qhead"><div class="qtitles"><h2>فيديو المعاينة (Preview video)</h2><p class="qnote">٢٨.٨ ثانية · 1080×1920 · بدون صوت · عام على يوتيوب</p></div></div>
+  <div class="vidwrap">
+    <div class="vframe"><iframe src="https://www.youtube.com/embed/SatNAXiPGbY?rel=0" title="فيديو معاينة رحلة نملة" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+    <div class="vinfo">
+      <p class="vtitle">رحلة نملة | ركّز، والنملة تمشي مصر كلها | Rehlet Namla</p>
+      <p class="vmeta">قناة «من الصفر للمتجر» · الفيديو شغال وبيفتح من يوتيوب ومن هنا.</p>
+      <a class="vlink" href="https://www.youtube.com/watch?v=SatNAXiPGbY" target="_blank" rel="noopener">افتح الفيديو على يوتيوب</a>
+    </div>
+  </div>
+
+  <div class="tcard"><h3>اللينك اللي بيتحط في Play Console <span class="tag">خانة Preview video</span></h3>
+  <p class="hint">ده اللينك الكامل بصيغة watch — ده اللي بيتلزق في خانة «فيديو المعاينة» جوه بيانات المتجر الرئيسية.</p>
+  <div class="txt" id="video-url">https://www.youtube.com/watch?v=SatNAXiPGbY</div>
+  <div class="tfoot"><span class="cnt">لينك واحد</span><button class="qbtn copy" data-target="video-url" type="button">انسخ النص</button></div>
+  </div>
+
+  <ul class="vchecks">
+    <li><span class="ok">✓</span> الفيديو عام (Public) ومش خاص — ده شرط Play.</li>
+    <li><span class="ok">✓</span> الفيديو بيشتغل مدمج (embed) — متأكد منه، فبيظهر في Play عادي.</li>
+    <li><span class="ok">✓</span> عمودي 1080×1920 من غير أشرطة سودا على الجناب.</li>
+    <li><span class="ok">✓</span> ٢٨.٨ ثانية — أقل من ٣٠ ثانية، يعني بيتشغل كامل تلقائيًا وبدون صوت على Play.</li>
+    <li><span class="warnli">!</span> اللينك اللي بيتحط هو اللي فوق بصيغة watch. متستخدمش اللينك اللي بيبدأ بـ youtube.com/shorts — Play بيرفضه.</li>
+    <li><span class="warnli">!</span> اتأكد إن الإعلانات (Monetization) مقفولة على الفيديو من يوتيوب استوديو — لو الفيديو عليه إعلانات Play بيرفضه.</li>
+  </ul>
 </section>
 
 <section class="qblock" id="texts">
