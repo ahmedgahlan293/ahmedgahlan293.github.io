@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ملفات رحلة نملة قبل الرفع | تطبيقاتي</title>
-<meta name="description" content="٣ ملفات جاهزة لتطبيق رحلة نملة قبل الرفع: key.properties و proguard-rules.pro و build.gradle.kts — بزرار نسخ لكل ملف.">
+<meta name="description" content="الملفات الجاهزة لتطبيق رحلة نملة قبل الرفع: key.properties و proguard-rules.pro و keep.xml و build.gradle.kts كامل — بزرار نسخ لكل ملف.">
 <link rel="canonical" href="https://ahmedgahlan293.github.io/code/namla-release-files/">
 <meta property="og:title" content="ملفات رحلة نملة قبل الرفع | تطبيقاتي"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/namla-release-files/"><meta name="theme-color" content="#0a1020">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@ h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
 footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.on{opacity:1}
-@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}.below{color:#c8d6ef;font-size:14.5px;margin:10px 0 22px}.below span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee}</style><style>.chg{margin:18px 0 0;padding:14px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#101a2e}.chg h3{margin:0 0 8px;font-size:15px;color:#22d3ee}.chg ul{margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14.5px;line-height:1.9}.chg li{margin:0 0 4px}</style></head>
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}.below{color:#c8d6ef;font-size:14.5px;margin:10px 0 22px}.below span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee}.note{background:#0d1526;border:1px solid #1d2c4a;border-radius:14px;padding:13px 16px;margin:26px 0 6px;color:#c8d6ef;font-size:14.5px}.note b{color:#facc15}</style><style>.chg{margin:18px 0 0;padding:14px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#101a2e}.chg h3{margin:0 0 8px;font-size:15px;color:#22d3ee}.chg ul{margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14.5px;line-height:1.9}.chg li{margin:0 0 4px}</style></head>
 </head><body>
 <header class="top"><div class="wrap bar">
   <div class="brand">ت<b>طبيقاتي</b></div>
@@ -44,7 +44,7 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
   <section class="hero">
     <h1>ملفات رحلة نملة قبل الرفع</h1>
-    <p class="place">ثلاث ملفات جاهزة، كل واحد بمساره في المشروع وبزرار «نسخ الملف كامل».</p>
+    <p class="place">أربع ملفات، كل مسار فيه ملف واحد بس — مفيش نسختين تختار بينهم. كل ملف بمساره في المشروع وبزرار «نسخ الملف كامل».</p>
   </section>
 
 <h2><span dir="ltr">android/key.properties</span></h2>
@@ -59,6 +59,7 @@ keyAlias=upload
 storeFile=C:/Users/YOUR-NAME/upload-keystore.jks
 </pre></div></div>
 <p class="below">بدّل <span dir="ltr">PUT_YOUR_PASSWORD_HERE</span> بكلمة السر اللي كتبتها في keytool، وبدّل <span dir="ltr">YOUR-NAME</span> باسم اليوزر بتاع ويندوز.</p>
+<div class="note"><b>الملفات دي مخصصة لرحلة نملة — دي الصح.</b> متستخدمش النسخ العامة اللي في <a href="/code/release-encryption/" style="color:#22d3ee;font-weight:800">صفحة التشفير</a>؛ النسختين اللي تحت (proguard و keep.xml) مكتوبين على مقاس التطبيق ده.</div>
 <h2><span dir="ltr">android/app/proguard-rules.pro</span></h2>
 <div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
@@ -97,57 +98,60 @@ storeFile=C:/Users/YOUR-NAME/upload-keystore.jks
 34
 35
 36
-37
-38
-39
-40
-41
-42
-43</pre><pre class="code" id="code2"># ============================================================
-# proguard-rules.pro — قواعد آمنة لتطبيق Flutter
+37</pre><pre class="code" id="code2"># قواعد R8 للبناء النهائي (release). Flutter بيفعّل minify + shrinkResources
+# في الـrelease وبيمرر الملف ده تلقائيًا (FlutterPlugin.kt).
 #
-# القاعدة الذهبية: مفيش -keep على باكدج كامل.
-# محرّك Flutter و Google Play Services و AdMob و AndroidX كلهم
-# بيشحنوا قواعدهم جوه المكتبة نفسها، فمش محتاجين نكتبها هنا.
-# أي -keep واسع بيقفل شغل R8 وبيكبّر حجم التطبيق من غير فايدة.
-# ============================================================
+# flutter_local_notifications 18.0.1 مش بتشحن قواعد Gson، وبدونها الإشعارات
+# المجدولة ممكن تتفشل بعد ريستارت الموبايل أو بعد تحديث التطبيق.
+# القواعد دي منقولة من README الباكدج (نسخة Gson 2.10.1+).
 
-# أسماء الملفات وأرقام السطور تفضل موجودة في تقارير الأعطال
--keepattributes SourceFile,LineNumberTable
--keep public class * extends java.lang.Exception
+# ---- Gson (flutter_local_notifications) ----
+-keepattributes Signature
 
-# خصائص الكود اللي بعض المكتبات بتقراها بالـ reflection
--keepattributes Signature,*Annotation*,EnclosingMethod,InnerClasses
+# For using GSON @Expose annotation
+-keepattributes *Annotation*
 
-# الدوال الـ native لازم تفضل بأسمائها
--keepclasseswithmembernames,includedescriptorclasses class * {
-    native &lt;methods&gt;;
+# Gson specific classes
+-dontwarn sun.misc.**
+
+# Prevent proguard from stripping interface information from TypeAdapter,
+# TypeAdapterFactory, JsonSerializer, JsonDeserializer instances
+-keep class * extends com.google.gson.TypeAdapter
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+
+# Prevent R8 from leaving Data object members always null
+-keepclassmembers,allowobfuscation class * {
+  @com.google.gson.annotations.SerializedName &lt;fields&gt;;
 }
 
-# ============================================================
-# بلوك الطوارئ — مش شغال دلوقتي.
-# شغّله بس لو التطبيق كراش أول ما بيفتح بعد تفعيل minify:
-# شيل علامة # من السطور اللي تحت، وابنِ تاني.
-# ============================================================
-# -keep class io.flutter.app.** { *; }
-# -keep class io.flutter.embedding.** { *; }
-# -keep class io.flutter.plugin.** { *; }
-# -keep class io.flutter.view.** { *; }
-# -keep class io.flutter.** { *; }
-# -keep class io.flutter.plugins.** { *; }
-# -dontwarn io.flutter.**
+# Retain generic signatures of TypeToken and its subclasses
+-keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
 
-# ولو الكراش في الإعلانات تحديدًا، شغّل دول كمان:
-# -keep class com.google.android.gms.ads.** { *; }
-# -keep class com.google.ads.** { *; }
-# -dontwarn com.google.android.gms.**
-
-# ولو الإشعارات المجدولة بقت بتفشل:
-# -keep class com.google.gson.** { *; }
-# -keep class com.dexterous.** { *; }
+# ---- إشعارات مجدولة ----
+# الريسيفرز مذكورين في المانيفست فبيتحفظوا، لكن الموديل اللي بيتقرا من
+# التخزين بيتفك بـ Gson فمحتاج يفضل زي ما هو.
+-keep class com.dexterous.flutterlocalnotifications.** { *; }
 </pre></div></div>
-<h2><span dir="ltr">android/app/build.gradle.kts</span> — النسخة الكاملة الجاهزة</h2>
+<p class="below">قواعد R8/Gson مطلوبة عشان الإشعارات المجدولة (flutter_local_notifications) تفضل شغالة بعد التحديث والريستارت.</p>
+<h2><span dir="ltr">android/app/src/main/res/raw/keep.xml</span></h2>
 <div class="copybar"><button class="copy small" id="copy3" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="code" id="code3">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;!-- أيقونة الإشعار بيتشار ليها بالاسم من الكود، وshrinkResources مش شايفها
+     فممكن يشيلها في الـrelease. السطر ده بيمنع ده. --&gt;
+&lt;resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_namla" /&gt;
+</pre></div></div>
+<p class="below">بيمنع <span dir="ltr">shrinkResources</span> من إنه يشيل أيقونة الإشعار <span dir="ltr">ic_stat_namla</span>.</p>
+<h2><span dir="ltr">android/app/build.gradle.kts</span> — النسخة الكاملة الجاهزة</h2>
+<div class="copybar"><button class="copy small" id="copy4" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
@@ -225,7 +229,7 @@ storeFile=C:/Users/YOUR-NAME/upload-keystore.jks
 75
 76
 77
-78</pre><pre class="code" id="code3">import java.util.Properties
+78</pre><pre class="code" id="code4">import java.util.Properties
 import java.io.FileInputStream
 
 plugins {
@@ -313,6 +317,7 @@ function legacyCopy(text){var ta=document.createElement('textarea');ta.value=tex
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
 function wire(btnId,data){var btn=document.getElementById(btnId); if(!btn) return;var label=btn.getAttribute('data-label');function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}btn.addEventListener('click',function(){var settled=false;function ok(){if(settled)return;settled=true;done();}function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}setTimeout(function(){if(!settled){no();}},1200);} else { no(); }});}
 wire("copy1","storePassword=PUT_YOUR_PASSWORD_HERE\nkeyPassword=PUT_YOUR_PASSWORD_HERE\nkeyAlias=upload\nstoreFile=C:/Users/YOUR-NAME/upload-keystore.jks\n");
-wire("copy2","# ============================================================\n# proguard-rules.pro — قواعد آمنة لتطبيق Flutter\n#\n# القاعدة الذهبية: مفيش -keep على باكدج كامل.\n# محرّك Flutter و Google Play Services و AdMob و AndroidX كلهم\n# بيشحنوا قواعدهم جوه المكتبة نفسها، فمش محتاجين نكتبها هنا.\n# أي -keep واسع بيقفل شغل R8 وبيكبّر حجم التطبيق من غير فايدة.\n# ============================================================\n\n# أسماء الملفات وأرقام السطور تفضل موجودة في تقارير الأعطال\n-keepattributes SourceFile,LineNumberTable\n-keep public class * extends java.lang.Exception\n\n# خصائص الكود اللي بعض المكتبات بتقراها بالـ reflection\n-keepattributes Signature,*Annotation*,EnclosingMethod,InnerClasses\n\n# الدوال الـ native لازم تفضل بأسمائها\n-keepclasseswithmembernames,includedescriptorclasses class * {\n    native <methods>;\n}\n\n# ============================================================\n# بلوك الطوارئ — مش شغال دلوقتي.\n# شغّله بس لو التطبيق كراش أول ما بيفتح بعد تفعيل minify:\n# شيل علامة # من السطور اللي تحت، وابنِ تاني.\n# ============================================================\n# -keep class io.flutter.app.** { *; }\n# -keep class io.flutter.embedding.** { *; }\n# -keep class io.flutter.plugin.** { *; }\n# -keep class io.flutter.view.** { *; }\n# -keep class io.flutter.** { *; }\n# -keep class io.flutter.plugins.** { *; }\n# -dontwarn io.flutter.**\n\n# ولو الكراش في الإعلانات تحديدًا، شغّل دول كمان:\n# -keep class com.google.android.gms.ads.** { *; }\n# -keep class com.google.ads.** { *; }\n# -dontwarn com.google.android.gms.**\n\n# ولو الإشعارات المجدولة بقت بتفشل:\n# -keep class com.google.gson.** { *; }\n# -keep class com.dexterous.** { *; }\n");
-wire("copy3","import java.util.Properties\nimport java.io.FileInputStream\n\nplugins {\n    id(\"com.android.application\")\n    // The Flutter Gradle Plugin must be applied after the Android Gradle plugin.\n    id(\"dev.flutter.flutter-gradle-plugin\")\n}\n\n// بيانات مفتاح التوقيع — بتتقرا من android/key.properties\nval keystoreProperties = Properties()\nval keystorePropertiesFile = rootProject.file(\"key.properties\")\nif (keystorePropertiesFile.exists()) {\n    keystoreProperties.load(FileInputStream(keystorePropertiesFile))\n}\n\nandroid {\n    namespace = \"com.ahmed.rehlet_namla\"\n    compileSdk = flutter.compileSdkVersion\n    ndkVersion = flutter.ndkVersion\n\n    compileOptions {\n        // مطلوبة عشان flutter_local_notifications\n        isCoreLibraryDesugaringEnabled = true\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n\n    defaultConfig {\n        applicationId = \"com.ahmed.rehlet_namla\"\n        // 24 مطلوبة لـ google_mobile_ads 9.x\n        minSdk = 24\n        targetSdk = flutter.targetSdkVersion\n        versionCode = flutter.versionCode\n        versionName = flutter.versionName\n    }\n\n    signingConfigs {\n        create(\"release\") {\n            keyAlias = keystoreProperties.getProperty(\"keyAlias\")\n            keyPassword = keystoreProperties.getProperty(\"keyPassword\")\n            storeFile = keystoreProperties.getProperty(\"storeFile\")?.let { file(it) }\n            storePassword = keystoreProperties.getProperty(\"storePassword\")\n        }\n    }\n\n    buildTypes {\n        release {\n            signingConfig = signingConfigs.getByName(\"release\")\n\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\n                \"proguard-rules.pro\"\n            )\n        }\n    }\n}\n\nkotlin {\n    compilerOptions {\n        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17\n    }\n}\n\nflutter {\n    source = \"../..\"\n}\n\ndependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")\n    // إعلانات Google (Next-Gen) بتجرّ معاها WorkManager قديم 2.7.0،\n    // والنسخة دي مش متوافقة مع AGP 9 وبتحاول تبني WorkDatabase وقت الفتح فبتكرش.\n    // الترقية دي بتخلي Gradle يختار النسخة الجديدة بدل القديمة.\n    implementation(\"androidx.work:work-runtime:2.12.0\")\n}\n");
+wire("copy2","# قواعد R8 للبناء النهائي (release). Flutter بيفعّل minify + shrinkResources\n# في الـrelease وبيمرر الملف ده تلقائيًا (FlutterPlugin.kt).\n#\n# flutter_local_notifications 18.0.1 مش بتشحن قواعد Gson، وبدونها الإشعارات\n# المجدولة ممكن تتفشل بعد ريستارت الموبايل أو بعد تحديث التطبيق.\n# القواعد دي منقولة من README الباكدج (نسخة Gson 2.10.1+).\n\n# ---- Gson (flutter_local_notifications) ----\n-keepattributes Signature\n\n# For using GSON @Expose annotation\n-keepattributes *Annotation*\n\n# Gson specific classes\n-dontwarn sun.misc.**\n\n# Prevent proguard from stripping interface information from TypeAdapter,\n# TypeAdapterFactory, JsonSerializer, JsonDeserializer instances\n-keep class * extends com.google.gson.TypeAdapter\n-keep class * implements com.google.gson.TypeAdapterFactory\n-keep class * implements com.google.gson.JsonSerializer\n-keep class * implements com.google.gson.JsonDeserializer\n\n# Prevent R8 from leaving Data object members always null\n-keepclassmembers,allowobfuscation class * {\n  @com.google.gson.annotations.SerializedName <fields>;\n}\n\n# Retain generic signatures of TypeToken and its subclasses\n-keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken\n-keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken\n\n# ---- إشعارات مجدولة ----\n# الريسيفرز مذكورين في المانيفست فبيتحفظوا، لكن الموديل اللي بيتقرا من\n# التخزين بيتفك بـ Gson فمحتاج يفضل زي ما هو.\n-keep class com.dexterous.flutterlocalnotifications.** { *; }\n");
+wire("copy3","<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!-- أيقونة الإشعار بيتشار ليها بالاسم من الكود، وshrinkResources مش شايفها\n     فممكن يشيلها في الـrelease. السطر ده بيمنع ده. -->\n<resources xmlns:tools=\"http://schemas.android.com/tools\"\n    tools:keep=\"@drawable/ic_stat_namla\" />\n");
+wire("copy4","import java.util.Properties\nimport java.io.FileInputStream\n\nplugins {\n    id(\"com.android.application\")\n    // The Flutter Gradle Plugin must be applied after the Android Gradle plugin.\n    id(\"dev.flutter.flutter-gradle-plugin\")\n}\n\n// بيانات مفتاح التوقيع — بتتقرا من android/key.properties\nval keystoreProperties = Properties()\nval keystorePropertiesFile = rootProject.file(\"key.properties\")\nif (keystorePropertiesFile.exists()) {\n    keystoreProperties.load(FileInputStream(keystorePropertiesFile))\n}\n\nandroid {\n    namespace = \"com.ahmed.rehlet_namla\"\n    compileSdk = flutter.compileSdkVersion\n    ndkVersion = flutter.ndkVersion\n\n    compileOptions {\n        // مطلوبة عشان flutter_local_notifications\n        isCoreLibraryDesugaringEnabled = true\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n\n    defaultConfig {\n        applicationId = \"com.ahmed.rehlet_namla\"\n        // 24 مطلوبة لـ google_mobile_ads 9.x\n        minSdk = 24\n        targetSdk = flutter.targetSdkVersion\n        versionCode = flutter.versionCode\n        versionName = flutter.versionName\n    }\n\n    signingConfigs {\n        create(\"release\") {\n            keyAlias = keystoreProperties.getProperty(\"keyAlias\")\n            keyPassword = keystoreProperties.getProperty(\"keyPassword\")\n            storeFile = keystoreProperties.getProperty(\"storeFile\")?.let { file(it) }\n            storePassword = keystoreProperties.getProperty(\"storePassword\")\n        }\n    }\n\n    buildTypes {\n        release {\n            signingConfig = signingConfigs.getByName(\"release\")\n\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\n                \"proguard-rules.pro\"\n            )\n        }\n    }\n}\n\nkotlin {\n    compilerOptions {\n        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17\n    }\n}\n\nflutter {\n    source = \"../..\"\n}\n\ndependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")\n    // إعلانات Google (Next-Gen) بتجرّ معاها WorkManager قديم 2.7.0،\n    // والنسخة دي مش متوافقة مع AGP 9 وبتحاول تبني WorkDatabase وقت الفتح فبتكرش.\n    // الترقية دي بتخلي Gradle يختار النسخة الجديدة بدل القديمة.\n    implementation(\"androidx.work:work-runtime:2.12.0\")\n}\n");
 </script>
