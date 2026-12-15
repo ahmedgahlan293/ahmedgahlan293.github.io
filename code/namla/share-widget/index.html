@@ -1,0 +1,3378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>رحلة نملة — مشاركة الكروت + ويدجت · batch 34</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F;
+    --mint-dark:#0B7A5C; --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height:1.7; padding:18px 14px 60px;
+  }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:800; margin:0 0 6px; }
+  .sub { color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; }
+  .card {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .cmd { background:var(--ink); color:#EAF7F2; border:0; }
+  .cmd h2 { font-size:14px; margin:0 0 8px; color:#9FE3C9; font-weight:700; }
+  .cmd pre { margin:0; direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .cmd code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:#EAF7F2; }
+  .cmd .copy { background:var(--mint); color:#fff; border:0; }
+  .note { font-size:13.5px; color:var(--ink-soft); }
+  .note b { color:var(--ink); }
+  .note ul { margin:8px 0 0; padding-inline-start:18px; }
+  .note li { margin-bottom:4px; }
+  .file { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:12px 14px; margin-bottom:14px; }
+  .fhead { display:flex; gap:10px; align-items:flex-start; }
+  .num {
+    flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--mint);
+    color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .ftitle { flex:1 1 auto; min-width:0; }
+  .path {
+    display:block; direction:ltr; text-align:left; font-size:12px; color:var(--mint-dark);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-weight:700;
+  }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; }
+  .tag { padding:2px 8px; border-radius:99px; font-weight:700; }
+  .tag.new { background:#FFF3D6; color:#8A6100; }
+  .tag.rep { background:var(--mint-pale); color:var(--mint-dark); }
+  .blk, .lines { color:var(--ink-soft); align-self:center; }
+  .desc { margin:6px 0 0; font-size:13px; color:var(--ink-soft); }
+  .copy {
+    flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border);
+    border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .copy:active { transform:scale(.97); }
+  .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  pre {
+    margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto;
+    max-height:60vh; direction:ltr; text-align:left;
+  }
+  pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+  .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رحلة نملة — مشاركة الكروت + ويدجت الشاشة الرئيسية</h1>
+  <p class="sub">كارت المحطة بيتولّد صورة على الجهاز ويتشارك من أي تطبيق، وويدجت ٤×٢ على الشاشة الرئيسية. ١٧ ملف، بالترتيب.</p>
+
+  <div class="card cmd">
+    <h2>الأوامر (PowerShell) — بعد ما تلزق الملفات</h2>
+    <pre><code id="cmdcode">cd D:\FlutterProjects\rehlet_namla; flutter run</code></pre>
+    <div style="margin-top:10px"><button class="copy" data-copy="cmdcode">نسخ الأوامر</button></div>
+  </div>
+
+  <div class="card note">
+    <b>قبل ما تبدأ:</b>
+    <ul>      <li>١٧ بلوك: ١٣٤ ← ١٥٠. صفحة واحدة فيها المشاركة والويدجت.</li>      <li>مفيش أي حزمة جديدة — share_plus كان في pubspec من قبل، فمفيش pub get محتاج.</li>      <li>بعد اللزق: flutter run (مش hot reload) — فيه كود أندرويد جديد (Kotlin + مانيفست + layouts) لازم build كامل.</li>      <li>بعد التثبيت: اضغط مطوّل على الشاشة الرئيسية ← Widgets ← «رحلة نملة»، واسحب الويدجت ٤×٢.</li>      <li>زرار «ابدأ» في الويدجت بيفتح التطبيق ويبدأ الجلسة بالمدة المختارة.</li>      <li>الصورة بتتولّد على الجهاز والملف المؤقت بيتمسح بعد المشاركة — حتى لو المستخدم قفل من غير ما يشارك.</li>    </ul>
+  </div>
+  <section class="file" id="f134">
+    <div class="fhead">
+      <span class="num">134</span>
+      <div class="ftitle">
+        <code class="path">lib/share/share_card.dart</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #134</span> <span class="lines">309 سطر</span></div>
+        <p class="desc">رسم كارت المشاركة على Canvas — ١٠٨٠×١٩٢٠ و١٠٨٠×١٠٨٠</p>
+      </div>
+      <button class="copy" data-copy="c134">نسخ</button>
+    </div>
+    <pre><code id="c134">import &#x27;dart:math&#x27; as math;
+import &#x27;dart:ui&#x27; as ui;
+
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;../widgets/ant_painter.dart&#x27;;
+
+/// ألوان الكارت — نفس ألوان التطبيق بس بالثابت عشان الرسمة متعتمدش على الثيم.
+const Color _ink = Color(0xFF0B3B36);
+const Color _mint = Color(0xFF0FA97F);
+const Color _mintPale = Color(0xFFE8F5F0);
+
+/// بيانات كارت المشاركة — كل النصوص جاهزة ومتنسّقة (أرقام حسب اختيار المستخدم).
+class ShareCardData {
+  const ShareCardData({
+    required this.photo,
+    required this.name,
+    required this.landmark,
+    required this.distance,
+    required this.streak,
+    required this.appName,
+  });
+
+  /// مسار صورة المحطة في assets.
+  final String photo;
+
+  /// اسم المحطة.
+  final String name;
+
+  /// المعلم تحت الاسم.
+  final String landmark;
+
+  /// «٢٢٠ كم من إسكندرية»
+  final String distance;
+
+  /// «٦ أيام سلسلة»
+  final String streak;
+
+  /// «رحلة نملة»
+  final String appName;
+}
+
+/// بترسم كارت المشاركة كصورة PNG جاهزة للمشاركة.
+///
+/// [story] بترجّع ١٠٨٠×١٩٢٠ (ستوري)، وغير كده ١٠٨٠×١٠٨٠ (مربع).
+/// كل الرسم بالـCanvas — يعني نفس الدالة دي هي اللي بتشتغل في التطبيق
+/// وفي الاختبارات، فالصورة اللي بتتشارك هي بالظبط اللي بنشوفها.
+Future&lt;Uint8List&gt; buildShareCardPng(
+  ShareCardData data, {
+  required bool story,
+}) async {
+  const double w = 1080;
+  final double h = story ? 1920 : 1080;
+  final Size size = Size(w, h);
+  final double pad = story ? 72 : 56;
+
+  final ui.PictureRecorder recorder = ui.PictureRecorder();
+  final Canvas canvas = Canvas(recorder);
+  final Rect full = Offset.zero &amp; size;
+
+  // ---- صورة المحطة ----
+  final ui.Image? photo = await _loadPhoto(data.photo);
+  if (photo != null) {
+    paintImage(
+      canvas: canvas,
+      rect: full,
+      image: photo,
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.medium,
+    );
+  } else {
+    canvas.drawRect(full, Paint()..color = _ink);
+  }
+
+  // ---- التدرّج اللي بيخلّي الكلام يبان ----
+  canvas.drawRect(
+    full,
+    Paint()
+      ..shader = ui.Gradient.linear(
+        const Offset(w / 2, 0),
+        Offset(w / 2, h),
+        &lt;Color&gt;[
+          _ink.withValues(alpha: 0.10),
+          _ink.withValues(alpha: 0.72),
+          _ink.withValues(alpha: 0.96),
+        ],
+        &lt;double&gt;[0.28, 0.58, 0.92],
+      ),
+  );
+
+  // ---- اسم التطبيق + النملة (فوق يمين) ----
+  final double badge = story ? 64 : 54;
+  final double antSize = story ? 46 : 38;
+  final double badgeTop = pad * 0.7;
+  final Rect badgeRect = Rect.fromLTWH(w - pad - badge, badgeTop, badge, badge);
+  canvas.drawRRect(
+    RRect.fromRectAndRadius(badgeRect, Radius.circular(story ? 22 : 18)),
+    Paint()..color = _mintPale,
+  );
+  canvas.save();
+  canvas.translate(
+    badgeRect.center.dx - antSize / 2,
+    badgeRect.center.dy - antSize / 2,
+  );
+  AntPainter(
+    walkPhase: 0,
+    walking: false,
+    palette: Palette.light,
+  ).paint(canvas, Size(antSize, antSize));
+  canvas.restore();
+
+  final TextPainter appTp = _tp(
+    data.appName,
+    story ? 42 : 36,
+    FontWeight.w800,
+    Colors.white,
+  );
+  appTp.paint(
+    canvas,
+    Offset(
+      badgeRect.left - 18 - appTp.width,
+      badgeTop + (badge - appTp.height) / 2,
+    ),
+  );
+
+  // ---- الكتلة السفلية: الاسم، المعلم، البيلّين، الخط النعناعي ----
+  final TextPainter nameTp = _tp(
+    data.name,
+    story ? 104 : 86,
+    FontWeight.w800,
+    Colors.white,
+    height: 1.05,
+  );
+  final TextPainter landTp = _tp(
+    data.landmark,
+    story ? 34 : 28,
+    FontWeight.w600,
+    Colors.white.withValues(alpha: 0.82),
+  );
+  final double pillScale = story ? 1 : 0.86;
+  final _PillSpec distancePill = _PillSpec(
+    icon: Icons.place_rounded,
+    label: data.distance,
+    filled: true,
+    scale: pillScale,
+  );
+  final _PillSpec streakPill = _PillSpec(
+    icon: Icons.local_fire_department_rounded,
+    label: data.streak,
+    filled: false,
+    scale: pillScale,
+  );
+  final double pillsH = math.max(distancePill.height, streakPill.height);
+  const double gapNameLand = 10;
+  final double gapLandPills = story ? 44 : 30;
+  final double accentW = story ? 150 : 120;
+  const double accentH = 7;
+  final double gapPillsAccent = story ? 40 : 26;
+
+  final double blockH = nameTp.height +
+      gapNameLand +
+      landTp.height +
+      gapLandPills +
+      pillsH +
+      gapPillsAccent +
+      accentH;
+
+  double y = h - pad - blockH;
+  final double rightX = w - pad;
+
+  nameTp.paint(canvas, Offset(rightX - nameTp.width, y));
+  y += nameTp.height + gapNameLand;
+  landTp.paint(canvas, Offset(rightX - landTp.width, y));
+  y += landTp.height + gapLandPills;
+
+  // البيلّين من اليمين للشمال.
+  double x = rightX;
+  distancePill.paint(canvas, Offset(x, y));
+  x -= distancePill.width + 16;
+  streakPill.paint(canvas, Offset(x, y));
+  y += pillsH + gapPillsAccent;
+
+  canvas.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(rightX - accentW, y, accentW, accentH),
+      const Radius.circular(accentH / 2),
+    ),
+    Paint()..color = _mint,
+  );
+
+  final ui.Image image = await recorder
+      .endRecording()
+      .toImage(w.round(), h.round());
+  final ByteData? bytes =
+      await image.toByteData(format: ui.ImageByteFormat.png);
+  image.dispose();
+  return bytes!.buffer.asUint8List();
+}
+
+TextPainter _tp(
+  String text,
+  double size,
+  FontWeight weight,
+  Color color, {
+  double height = 1.15,
+}) {
+  return TextPainter(
+    text: TextSpan(
+      text: text,
+      style: GoogleFonts.cairo(
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+        height: height,
+        decoration: TextDecoration.none,
+      ),
+    ),
+    textDirection: TextDirection.rtl,
+    textAlign: TextAlign.right,
+  )..layout();
+}
+
+TextPainter _iconTp(IconData icon, double size, Color color) {
+  return TextPainter(
+    text: TextSpan(
+      text: String.fromCharCode(icon.codePoint),
+      style: TextStyle(
+        fontFamily: icon.fontFamily,
+        package: icon.fontPackage,
+        fontSize: size,
+        color: color,
+        height: 1,
+      ),
+    ),
+    textDirection: TextDirection.rtl,
+  )..layout();
+}
+
+/// بيل جاهز (أيقونة + نص) — بيقيس نفسه الأول عشان الترتيب يبقى مظبوط.
+class _PillSpec {
+  _PillSpec({
+    required this.icon,
+    required this.label,
+    required this.filled,
+    required this.scale,
+  })  : text = _tp(label, 32 * scale, FontWeight.w800, Colors.white),
+        iconTp = _iconTp(icon, 32 * scale * 1.05, Colors.white);
+
+  final IconData icon;
+  final String label;
+  final bool filled;
+  final double scale;
+  final TextPainter text;
+  final TextPainter iconTp;
+
+  double get _padH =&gt; 24 * scale;
+  double get _padV =&gt; 14 * scale;
+  double get _gap =&gt; 10 * scale;
+
+  double get height =&gt; math.max(text.height, iconTp.height) + _padV * 2;
+  double get width =&gt; _padH * 2 + iconTp.width + _gap + text.width;
+
+  /// [topRight] أعلى يمين البيل.
+  void paint(Canvas canvas, Offset topRight) {
+    final Rect rect =
+        Rect.fromLTWH(topRight.dx - width, topRight.dy, width, height);
+    final RRect rr = RRect.fromRectAndRadius(rect, const Radius.circular(40));
+    if (filled) {
+      canvas.drawRRect(rr, Paint()..color = _mint);
+    } else {
+      canvas.drawRRect(
+        rr,
+        Paint()..color = Colors.white.withValues(alpha: 0.16),
+      );
+      canvas.drawRRect(
+        rr,
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.25)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1,
+      );
+    }
+    final double contentH = math.max(text.height, iconTp.height);
+    final double cy = rect.top + (height - contentH) / 2;
+    iconTp.paint(canvas, Offset(rect.right - _padH - iconTp.width, cy));
+    text.paint(
+      canvas,
+      Offset(
+        rect.right - _padH - iconTp.width - _gap - text.width,
+        rect.top + (height - text.height) / 2,
+      ),
+    );
+  }
+}
+
+Future&lt;ui.Image?&gt; _loadPhoto(String asset) async {
+  try {
+    final ByteData data = await rootBundle.load(asset);
+    final ui.Codec codec =
+        await ui.instantiateImageCodec(data.buffer.asUint8List());
+    final ui.FrameInfo frame = await codec.getNextFrame();
+    return frame.image;
+  } catch (_) {
+    return null;
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f135">
+    <div class="fhead">
+      <span class="num">135</span>
+      <div class="ftitle">
+        <code class="path">lib/share/share_sheet.dart</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #135</span> <span class="lines">187 سطر</span></div>
+        <p class="desc">زرار المشاركة: اختيار المقاس، توليد الصورة، شيت المشاركة، مسح الملف</p>
+      </div>
+      <button class="copy" data-copy="c135">نسخ</button>
+    </div>
+    <pre><code id="c135">import &#x27;dart:io&#x27;;
+import &#x27;dart:typed_data&#x27;;
+
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+import &#x27;package:share_plus/share_plus.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../i18n/strings.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;share_card.dart&#x27;;
+
+/// زرار «شارك» في كارت المحطة وفي شاشة نتيجة الجلسة.
+///
+/// بيسأل المقاس الأول (ستوري / مربع)، وبعدها بيولّد الصورة على الجهاز
+/// ويفتح شيت المشاركة. الصورة المؤقتة بتتمسح بعد ما الشيت يقفل —
+/// حتى لو المستخدم قفل من غير ما يشارك، فمفيش ملفات بتتراكم.
+Future&lt;void&gt; shareStationCard(
+  BuildContext context, {
+  required City city,
+  required int streak,
+}) async {
+  final S s = S.of(context);
+  final Palette p = Palette.of(context);
+  final bool? story = await showModalBottomSheet&lt;bool&gt;(
+    context: context,
+    backgroundColor: Colors.transparent,
+    builder: (BuildContext context) {
+      return Container(
+        margin: const EdgeInsets.all(12),
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+        decoration: BoxDecoration(
+          color: p.card,
+          borderRadius: BorderRadius.circular(26),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: &lt;Widget&gt;[
+            Text(
+              s.t(&#x27;shareCard&#x27;),
+              style: GoogleFonts.cairo(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                color: p.ink,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(s.t(&#x27;shareHint&#x27;), style: AppTheme.label(p)),
+            const SizedBox(height: 16),
+            Row(
+              children: &lt;Widget&gt;[
+                Expanded(
+                  child: _SizeButton(
+                    icon: Icons.crop_portrait_rounded,
+                    label: s.t(&#x27;shareStory&#x27;),
+                    onTap: () =&gt; Navigator.of(context).pop(true),
+                    palette: p,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _SizeButton(
+                    icon: Icons.crop_square_rounded,
+                    label: s.t(&#x27;shareSquare&#x27;),
+                    onTap: () =&gt; Navigator.of(context).pop(false),
+                    palette: p,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },
+  );
+  if (story == null || !context.mounted) return;
+  await _generateAndShare(context,
+      city: city, streak: streak, story: story);
+}
+
+Future&lt;void&gt; _generateAndShare(
+  BuildContext context, {
+  required City city,
+  required int streak,
+  required bool story,
+}) async {
+  final S s = S.of(context);
+  File? file;
+  try {
+    final ShareCardData data = ShareCardData(
+      photo: city.photo,
+      name: s.cityName(city),
+      landmark: (s.ar ? city.landmark : city.landmarkEn).replaceAll(&#x27;—&#x27;, &#x27;،&#x27;),
+      distance: s.f(&#x27;fromAlex&#x27;, &lt;String, String&gt;{&#x27;km&#x27;: s.n(city.km)}),
+      streak: s.streakChip(streak),
+      appName: s.t(&#x27;appName&#x27;),
+    );
+    final Uint8List bytes = await buildShareCardPng(data, story: story);
+    XFile xfile;
+    try {
+      file = await _writeTemp(bytes);
+      xfile = XFile(file.path, mimeType: &#x27;image/png&#x27;);
+    } catch (_) {
+      // لو الكتابة في المجلد المؤقت فشلت، share_plus بيكتب الملف بنفسه.
+      xfile = XFile.fromData(bytes,
+          mimeType: &#x27;image/png&#x27;, name: &#x27;namla_card.png&#x27;);
+    }
+    await Share.shareXFiles(&lt;XFile&gt;[xfile]);
+  } catch (_) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t(&#x27;shareFailed&#x27;))),
+      );
+    }
+  } finally {
+    try {
+      if (file != null &amp;&amp; file.existsSync()) file.deleteSync();
+    } catch (_) {
+      // مفيش حاجة نعملها لو المسح فشل — الملف في الكاش ومش بيتجمع.
+    }
+  }
+}
+
+/// بيكتب الصورة في مجلد مؤقت (كاش التطبيق) وينضف بقايا أي مشاركة قديمة.
+Future&lt;File&gt; _writeTemp(Uint8List bytes) async {
+  final Directory dir = Directory.systemTemp;
+  try {
+    for (final FileSystemEntity e in dir.listSync()) {
+      final String name = e.path.split(Platform.pathSeparator).last;
+      if (e is File &amp;&amp; name.startsWith(&#x27;namla_share_&#x27;)) {
+        try {
+          e.deleteSync();
+        } catch (_) {}
+      }
+    }
+  } catch (_) {}
+  final File f = File(
+    &#x27;${dir.path}/namla_share_${DateTime.now().microsecondsSinceEpoch}.png&#x27;,
+  );
+  await f.writeAsBytes(bytes, flush: true);
+  return f;
+}
+
+class _SizeButton extends StatelessWidget {
+  const _SizeButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    required this.palette,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final Palette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: palette.mintPale,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: &lt;Widget&gt;[
+              Icon(icon, color: palette.mint, size: 26),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                style: GoogleFonts.cairo(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w800,
+                  color: palette.ink,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f136">
+    <div class="fhead">
+      <span class="num">136</span>
+      <div class="ftitle">
+        <code class="path">lib/i18n/strings.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #136</span> <span class="blk">بلوك #136</span> <span class="lines">273 سطر</span></div>
+        <p class="desc">نصوص المشاركة والويدجت + streakChip</p>
+      </div>
+      <button class="copy" data-copy="c136">نسخ</button>
+    </div>
+    <pre><code id="c136">import &#x27;package:flutter/widgets.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+
+/// نمط الأرقام المعروضة — مستقل عن لغة الواجهة.
+enum NumStyle { arabic, western }
+
+/// بيتظبط من الإعدادات، وكل S.n() و S.mmss() بيقروا منه، فالأرقام
+/// بتتغير في كل شاشة مرة واحدة.
+class Digits {
+  Digits._();
+
+  static NumStyle style = NumStyle.arabic;
+
+  /// [override]: &#x27;ar&#x27; أو &#x27;en&#x27;، أو null معناها «يتبع لغة الواجهة».
+  static void apply(String? override, {required bool isArabic}) {
+    style = switch (override) {
+      &#x27;ar&#x27; =&gt; NumStyle.arabic,
+      &#x27;en&#x27; =&gt; NumStyle.western,
+      _ =&gt; isArabic ? NumStyle.arabic : NumStyle.western,
+    };
+  }
+
+  static String format(Object value) =&gt;
+      style == NumStyle.arabic ? arDigits(value) : value.toString();
+}
+
+/// نصوص التطبيق بالعربي والإنجليزي.
+class S {
+  const S(this.ar);
+
+  final bool ar;
+
+  static S of(BuildContext context) {
+    final locale = Localizations.maybeLocaleOf(context) ?? const Locale(&#x27;ar&#x27;);
+    return S(locale.languageCode != &#x27;en&#x27;);
+  }
+
+  static const Map&lt;String, List&lt;String&gt;&gt; _t = {
+    &#x27;appName&#x27;: [&#x27;رحلة نملة&#x27;, &#x27;Rehlet Namla&#x27;],
+    &#x27;tagline&#x27;: [&#x27;خطوة ورا خطوة، لحد أسوان.&#x27;, &#x27;Step by step to Aswan.&#x27;],
+    &#x27;journey&#x27;: [&#x27;الرحلة&#x27;, &#x27;Journey&#x27;],
+    &#x27;cards&#x27;: [&#x27;كروتي&#x27;, &#x27;My Cards&#x27;],
+    &#x27;settings&#x27;: [&#x27;الإعدادات&#x27;, &#x27;Settings&#x27;],
+    &#x27;focusTime&#x27;: [&#x27;وقت التركيز&#x27;, &#x27;Focus time&#x27;],
+    &#x27;holding&#x27;: [&#x27;ماسك تركيزك&#x27;, &#x27;Holding focus&#x27;],
+    &#x27;letsGo&#x27;: [&#x27;يلا بينا&#x27;, &#x27;Let’s go&#x27;],
+    &#x27;stop&#x27;: [&#x27;وقّف&#x27;, &#x27;Stop&#x27;],
+    &#x27;runningShort&#x27;: [&#x27;شغالة&#x27;, &#x27;Running&#x27;],
+    &#x27;alreadyRunning&#x27;: [
+      &#x27;فيه جلسة شغالة بالفعل — استخدم زر «وقّف» لو عايز تقطعها.&#x27;,
+      &#x27;A session is already running. Use Stop if you want to end it.&#x27;,
+    ],
+    &#x27;minute&#x27;: [&#x27;دقيقة&#x27;, &#x27;min&#x27;],
+    &#x27;minShort&#x27;: [&#x27;د&#x27;, &#x27;m&#x27;],
+    &#x27;antIn&#x27;: [&#x27;النملة في {city}&#x27;, &#x27;The ant is in {city}&#x27;],
+    &#x27;toNext&#x27;: [&#x27;باقي {km} كم ل{city}&#x27;, &#x27;{km} km to {city}&#x27;],
+    &#x27;nextStop&#x27;: [
+      &#x27;المحطة القادمة: {city}، باقي {km} كم&#x27;,
+      &#x27;Next stop: {city}, {km} km to go&#x27;,
+    ],
+    &#x27;toAswan&#x27;: [&#x27;باقي {km} كم لأسوان&#x27;, &#x27;{km} km to Aswan&#x27;],
+    &#x27;allDone&#x27;: [
+      &#x27;وصلت آخر المحطات — مبروك!&#x27;,
+      &#x27;You reached the last stop. Well done!&#x27;
+    ],
+    &#x27;kmOf&#x27;: [&#x27;{km} / {total} كم&#x27;, &#x27;{km} / {total} km&#x27;],
+    &#x27;walkHint&#x27;: [
+      &#x27;العدّاد بيمشي النملة كل دقيقة — العداد شغال حتى لو قفلت التطبيق.&#x27;,
+      &#x27;The timer moves the ant every minute. It keeps running even when the app is closed.&#x27;,
+    ],
+    &#x27;sessionDone&#x27;: [&#x27;خلصت الجلسة 👏&#x27;, &#x27;Session complete 👏&#x27;],
+    &#x27;notifBody&#x27;: [&#x27;النملة مشيت {km} كم&#x27;, &#x27;The ant walked {km} km&#x27;],
+    &#x27;notif15&#x27;: [
+      &#x27;ربع ساعة تركيز خلصوا — النملة مشيت {km} كم 👏&#x27;,
+      &#x27;A quarter of an hour of focus done. The ant walked {km} km 👏&#x27;,
+    ],
+    &#x27;notif30&#x27;: [
+      &#x27;نص ساعة كاملة — النملة مشيت {km} كم وقربت من أسوان&#x27;,
+      &#x27;A full half hour. The ant walked {km} km and got closer to Aswan.&#x27;,
+    ],
+    &#x27;notif60&#x27;: [
+      &#x27;ساعة تركيز كاملة — النملة مشيت {km} كم النهاردة 👏&#x27;,
+      &#x27;A whole hour of focus. The ant walked {km} km today 👏&#x27;,
+    ],
+    &#x27;notif90&#x27;: [
+      &#x27;ساعة ونص تركيز — النملة مشيت {km} كم، يوم جامد 👏&#x27;,
+      &#x27;An hour and a half of focus. The ant walked {km} km. Big day 👏&#x27;,
+    ],
+    &#x27;reminders&#x27;: [&#x27;التذكيرات&#x27;, &#x27;Reminders&#x27;],
+    &#x27;reminder&#x27;: [&#x27;تذكير يومي&#x27;, &#x27;Daily reminder&#x27;],
+    &#x27;reminderBody&#x27;: [
+      &#x27;النملة مستنياك — ١٥ دقيقة تركيز وتبقى أقرب لأسوان&#x27;,
+      &#x27;The ant is waiting: 15 minutes of focus&#x27;,
+    ],
+    &#x27;notifOffNotice&#x27;: [
+      &#x27;الإشعارات مقفولة من إعدادات الموبايل. افتح إعدادات الموبايل ثم التطبيقات ثم رحلة نملة ثم الإشعارات وشغّلها.&#x27;,
+      &#x27;Notifications are off in your phone settings. Open Settings, then Apps, then Rehlet Namla, then Notifications, and turn them on.&#x27;,
+    ],
+    &#x27;notifDenied&#x27;: [
+      &#x27;الإشعارات مقفولة من إعدادات الموبايل — افتحها عشان التذكير يشتغل.&#x27;,
+      &#x27;Notifications are off in your phone settings. Turn them on for the reminder to work.&#x27;,
+    ],
+    &#x27;stoppedEarly&#x27;: [&#x27;وقفت بدري&#x27;, &#x27;Stopped early&#x27;],
+    &#x27;resultDone&#x27;: [
+      &#x27;ركزت {min} دقيقة، والنملة مشيت {km} كم.&#x27;,
+      &#x27;You focused {min} min, and the ant walked {km} km.&#x27;,
+    ],
+    &#x27;resultStopped&#x27;: [
+      &#x27;حسبتلك {min} دقيقة كاملة، والنملة مشيت {km} كم.&#x27;,
+      &#x27;Counted {min} full minutes, and the ant walked {km} km.&#x27;,
+    ],
+    &#x27;newCard&#x27;: [&#x27;كارت جديد: {name}&#x27;, &#x27;New card: {name}&#x27;],
+    &#x27;newCards&#x27;: [&#x27;{n} كروت جديدة: {names}&#x27;, &#x27;{n} new cards: {names}&#x27;],
+    &#x27;ok&#x27;: [&#x27;تمام&#x27;, &#x27;OK&#x27;],
+    &#x27;cardsLeft&#x27;: [&#x27;باقي {n} مدن&#x27;, &#x27;{n} cities to go&#x27;],
+    &#x27;cardLeftOne&#x27;: [&#x27;باقي مدينة واحدة&#x27;, &#x27;1 city to go&#x27;],
+    &#x27;cardLeftTwo&#x27;: [&#x27;باقي مدينتين&#x27;, &#x27;2 cities to go&#x27;],
+    &#x27;allCards&#x27;: [&#x27;جمعت كل الكروت&#x27;, &#x27;All cards collected&#x27;],
+    &#x27;unlocked&#x27;: [&#x27;اتفتحت&#x27;, &#x27;Unlocked&#x27;],
+    &#x27;locked&#x27;: [&#x27;مقفولة&#x27;, &#x27;Locked&#x27;],
+    &#x27;atKm&#x27;: [&#x27;عند {km} كم&#x27;, &#x27;At {km} km&#x27;],
+    &#x27;cardsSubtitle&#x27;: [
+      &#x27;كل مدينة بتفتح كارت. مشيت، خدت.&#x27;,
+      &#x27;Every city unlocks a card. Walk, and collect.&#x27;
+    ],
+    &#x27;resetTitle&#x27;: [&#x27;تصفير الرحلة؟&#x27;, &#x27;Reset the journey?&#x27;],
+    &#x27;resetBody&#x27;: [
+      &#x27;الكيلومترات والكروت والأيام هترجع من الأول. مش هينفع نرجّعها.&#x27;,
+      &#x27;Kilometres, cards and streak all go back to zero. This can’t be undone.&#x27;,
+    ],
+    &#x27;no&#x27;: [&#x27;لا&#x27;, &#x27;No&#x27;],
+    &#x27;yesReset&#x27;: [&#x27;أيوه، صفّر&#x27;, &#x27;Yes, reset&#x27;],
+    &#x27;appearance&#x27;: [&#x27;الوضع&#x27;, &#x27;Appearance&#x27;],
+    &#x27;light&#x27;: [&#x27;فاتح&#x27;, &#x27;Light&#x27;],
+    &#x27;dark&#x27;: [&#x27;داكن&#x27;, &#x27;Dark&#x27;],
+    &#x27;system&#x27;: [&#x27;تلقائي&#x27;, &#x27;System&#x27;],
+    &#x27;language&#x27;: [&#x27;اللغة&#x27;, &#x27;Language&#x27;],
+    &#x27;numbers&#x27;: [&#x27;الأرقام&#x27;, &#x27;Numbers&#x27;],
+    &#x27;digitsArabic&#x27;: [&#x27;عربية&#x27;, &#x27;Arabic&#x27;],
+    &#x27;digitsWestern&#x27;: [&#x27;إنجليزية&#x27;, &#x27;Western&#x27;],
+    &#x27;arabic&#x27;: [&#x27;عربي&#x27;, &#x27;Arabic&#x27;],
+    &#x27;english&#x27;: [&#x27;إنجليزي&#x27;, &#x27;English&#x27;],
+    &#x27;privacy&#x27;: [&#x27;سياسة الخصوصية&#x27;, &#x27;Privacy policy&#x27;],
+    &#x27;photoCredits&#x27;: [&#x27;حقوق الصور&#x27;, &#x27;Photo credits&#x27;],
+    &#x27;creditsIntro&#x27;: [
+      &#x27;صور المحطات من ويكيميديا كومنز، وأصحابها مذكورين تحت.&#x27;,
+      &#x27;The station photos come from Wikimedia Commons. Their authors are listed below.&#x27;,
+    ],
+    &#x27;creditBy&#x27;: [&#x27;المصور: {name}&#x27;, &#x27;Photo: {name}&#x27;],
+    &#x27;creditLicense&#x27;: [&#x27;الرخصة: {license}&#x27;, &#x27;License: {license}&#x27;],
+    &#x27;creditSource&#x27;: [&#x27;المصدر على ويكيميديا&#x27;, &#x27;Source on Wikimedia&#x27;],
+    &#x27;fromAlex&#x27;: [&#x27;{km} كم من إسكندرية&#x27;, &#x27;{km} km from Alexandria&#x27;],
+    &#x27;journeyStart&#x27;: [&#x27;بداية الرحلة&#x27;, &#x27;Start of the journey&#x27;],
+    &#x27;shareApp&#x27;: [&#x27;مشاركة التطبيق&#x27;, &#x27;Share the app&#x27;],
+    &#x27;rateApp&#x27;: [&#x27;تقييم التطبيق&#x27;, &#x27;Rate the app&#x27;],
+    &#x27;about&#x27;: [&#x27;حول التطبيق&#x27;, &#x27;About&#x27;],
+    &#x27;aboutBody&#x27;: [
+      &#x27;رحلة نملة مؤقت تركيز: كل دقيقة تركيز بتقصّها النملة على خريطة مصر من إسكندرية لأسوان، وكل مدينة بتوصلها بتفتح كارت.&#x27;,
+      &#x27;Rehlet Namla is a focus timer: every focus minute walks the ant across Egypt from Alexandria to Aswan, and every city it reaches unlocks a card.&#x27;,
+    ],
+    &#x27;version&#x27;: [&#x27;الإصدار&#x27;, &#x27;Version&#x27;],
+    &#x27;streakStart&#x27;: [&#x27;ابدأ&#x27;, &#x27;Start&#x27;],
+    &#x27;day1&#x27;: [&#x27;يوم&#x27;, &#x27;day&#x27;],
+    &#x27;day2&#x27;: [&#x27;يومين&#x27;, &#x27;days&#x27;],
+    &#x27;days&#x27;: [&#x27;أيام&#x27;, &#x27;days&#x27;],
+    &#x27;openFailed&#x27;: [&#x27;مش قادر أفتح الرابط&#x27;, &#x27;Couldn’t open the link&#x27;],
+    // ---- كارت المشاركة ----
+    &#x27;share&#x27;: [&#x27;شارك&#x27;, &#x27;Share&#x27;],
+    &#x27;shareCard&#x27;: [&#x27;شارك كارتك&#x27;, &#x27;Share your card&#x27;],
+    &#x27;shareHint&#x27;: [
+      &#x27;هنولّد صورة كارت المحطة مع سلسلتك، وتشاركها من أي تطبيق.&#x27;,
+      &#x27;We’ll make an image of the station card with your streak, ready to share anywhere.&#x27;,
+    ],
+    &#x27;shareStory&#x27;: [&#x27;ستوري ٩:١٦&#x27;, &#x27;Story 9:16&#x27;],
+    &#x27;shareSquare&#x27;: [&#x27;مربع ١:١&#x27;, &#x27;Square 1:1&#x27;],
+    &#x27;shareFailed&#x27;: [
+      &#x27;مش قادر أجهّز الصورة، جرّب تاني.&#x27;,
+      &#x27;Couldn’t prepare the image, try again.&#x27;,
+    ],
+    &#x27;streakChip&#x27;: [&#x27;{n} أيام سلسلة&#x27;, &#x27;{n} day streak&#x27;],
+    &#x27;streakChipOne&#x27;: [&#x27;يوم واحد سلسلة&#x27;, &#x27;1 day streak&#x27;],
+    &#x27;streakNone&#x27;: [&#x27;لسه مفيش سلسلة&#x27;, &#x27;No streak yet&#x27;],
+    // ---- ويدجت الشاشة الرئيسية ----
+    &#x27;widgetNext&#x27;: [&#x27;المحطة الجاية: {city}&#x27;, &#x27;Next stop: {city}&#x27;],
+    &#x27;widgetKm&#x27;: [&#x27;باقي {km} كم&#x27;, &#x27;{km} km to go&#x27;],
+    &#x27;widgetDone&#x27;: [&#x27;وصلت أسوان&#x27;, &#x27;Reached Aswan&#x27;],
+    &#x27;widgetStart&#x27;: [&#x27;ابدأ {min} د&#x27;, &#x27;Start {min} min&#x27;],
+  };
+
+  String t(String key) =&gt; _t[key]![ar ? 0 : 1];
+
+  String f(String key, Map&lt;String, String&gt; vars) {
+    var out = t(key);
+    vars.forEach((k, v) =&gt; out = out.replaceAll(&#x27;{$k}&#x27;, v));
+    return out;
+  }
+
+  /// أرقام حسب اختيار المستخدم في الإعدادات (مش حسب اللغة).
+  String n(Object value) =&gt; Digits.format(value);
+
+  String mmss(int totalSeconds) {
+    final m = (totalSeconds ~/ 60).toString().padLeft(2, &#x27;0&#x27;);
+    final sec = (totalSeconds % 60).toString().padLeft(2, &#x27;0&#x27;);
+    return n(&#x27;$m:$sec&#x27;);
+  }
+
+  String cityName(City c) =&gt; ar ? c.name : c.nameEn;
+
+  String cityStory(City c) =&gt; ar ? c.story : c.storyEn;
+
+  /// «باقي ٩ مدن» / «باقي مدينتين» / «باقي مدينة واحدة»
+  String cardsLeft(int n) {
+    if (n &lt;= 0) return t(&#x27;allCards&#x27;);
+    if (n == 1) return t(&#x27;cardLeftOne&#x27;);
+    if (n == 2) return t(&#x27;cardLeftTwo&#x27;);
+    return f(&#x27;cardsLeft&#x27;, {&#x27;n&#x27;: this.n(n)});
+  }
+
+  String streak(int days) {
+    if (days &lt;= 0) return t(&#x27;streakStart&#x27;);
+    if (!ar) return &#x27;$days ${days == 1 ? &#x27;day&#x27; : &#x27;days&#x27;}&#x27;;
+    if (days == 1) return &#x27;${n(1)} ${t(&#x27;day1&#x27;)}&#x27;;
+    if (days == 2) return t(&#x27;day2&#x27;);
+    return &#x27;${n(days)} ${t(&#x27;days&#x27;)}&#x27;;
+  }
+
+  /// نص السلسلة على كارت المشاركة والويدجت: «٦ أيام سلسلة».
+  String streakChip(int days) {
+    if (days &lt;= 0) return t(&#x27;streakNone&#x27;);
+    if (days == 1) return t(&#x27;streakChipOne&#x27;);
+    return f(&#x27;streakChip&#x27;, {&#x27;n&#x27;: n(days)});
+  }
+
+  static const _monthsAr = [
+    &#x27;يناير&#x27;,
+    &#x27;فبراير&#x27;,
+    &#x27;مارس&#x27;,
+    &#x27;أبريل&#x27;,
+    &#x27;مايو&#x27;,
+    &#x27;يونيو&#x27;,
+    &#x27;يوليو&#x27;,
+    &#x27;أغسطس&#x27;,
+    &#x27;سبتمبر&#x27;,
+    &#x27;أكتوبر&#x27;,
+    &#x27;نوفمبر&#x27;,
+    &#x27;ديسمبر&#x27;,
+  ];
+  static const _monthsEn = [
+    &#x27;Jan&#x27;,
+    &#x27;Feb&#x27;,
+    &#x27;Mar&#x27;,
+    &#x27;Apr&#x27;,
+    &#x27;May&#x27;,
+    &#x27;Jun&#x27;,
+    &#x27;Jul&#x27;,
+    &#x27;Aug&#x27;,
+    &#x27;Sep&#x27;,
+    &#x27;Oct&#x27;,
+    &#x27;Nov&#x27;,
+    &#x27;Dec&#x27;,
+  ];
+
+  String date(String? iso) {
+    if (iso == null) return &#x27;&#x27;;
+    final parts = iso.split(&#x27;-&#x27;);
+    if (parts.length != 3) return &#x27;&#x27;;
+    final d = int.tryParse(parts[2]) ?? 1;
+    final m = (int.tryParse(parts[1]) ?? 1).clamp(1, 12);
+    return ar ? &#x27;${n(d)} ${_monthsAr[m - 1]}&#x27; : &#x27;${n(d)} ${_monthsEn[m - 1]}&#x27;;
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f137">
+    <div class="fhead">
+      <span class="num">137</span>
+      <div class="ftitle">
+        <code class="path">lib/screens/cards_screen.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #137</span> <span class="blk">بلوك #137</span> <span class="lines">348 سطر</span></div>
+        <p class="desc">زرار مشاركة على الكارت المفتوح</p>
+      </div>
+      <button class="copy" data-copy="c137">نسخ</button>
+    </div>
+    <pre><code id="c137">import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../i18n/strings.dart&#x27;;
+import &#x27;../services/journey_controller.dart&#x27;;
+import &#x27;../share/share_sheet.dart&#x27;;
+import &#x27;../widgets/banner_ad_slot.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+
+class CardsScreen extends StatelessWidget {
+  const CardsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = JourneyScope.of(context);
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final unlocked = c.unlockedCount;
+
+    return SafeArea(
+      top: false,
+      bottom: false,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          18,
+          MediaQuery.paddingOf(context).top + 16,
+          18,
+          20,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s.t(&#x27;cards&#x27;), style: AppTheme.title(p)),
+            const SizedBox(height: 2),
+            Text(s.t(&#x27;cardsSubtitle&#x27;), style: AppTheme.label(p)),
+            const SizedBox(height: 14),
+            GestureDetector(
+              onLongPress: () =&gt; _confirmReset(context, c),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: p.card,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: p.mintBorder),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          &#x27;${s.n(unlocked)} / ${s.n(kCities.length)}&#x27;,
+                          style: GoogleFonts.cairo(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                            color: p.ink,
+                            height: 1.1,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Flexible(
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 5),
+                            child: Text(
+                              s.cardsLeft(kCities.length - unlocked),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.label(p),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: LinearProgressIndicator(
+                          value: unlocked / kCities.length,
+                          minHeight: 8,
+                          backgroundColor: p.mintPale,
+                          valueColor: AlwaysStoppedAnimation(p.mint),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: kCities.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.55,
+              ),
+              itemBuilder: (context, i) {
+                final city = kCities[i];
+                return _CityCard(
+                  city: city,
+                  unlocked: c.isUnlocked(city),
+                  date: s.date(c.unlockDate(city)),
+                );
+              },
+            ),
+            const SizedBox(height: 14),
+            const Center(child: BannerAdSlot()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future&lt;void&gt; _confirmReset(BuildContext context, JourneyController c) async {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final ok = await showDialog&lt;bool&gt;(
+      context: context,
+      builder: (context) =&gt; AlertDialog(
+        backgroundColor: p.card,
+        title: Text(
+          s.t(&#x27;resetTitle&#x27;),
+          style: GoogleFonts.cairo(
+            fontWeight: FontWeight.w800,
+            color: p.ink,
+          ),
+        ),
+        content: Text(s.t(&#x27;resetBody&#x27;), style: AppTheme.body(p)),
+        actions: [
+          TextButton(
+            onPressed: () =&gt; Navigator.of(context).pop(false),
+            child: Text(s.t(&#x27;no&#x27;), style: TextStyle(color: p.muted)),
+          ),
+          TextButton(
+            onPressed: () =&gt; Navigator.of(context).pop(true),
+            child: Text(
+              s.t(&#x27;yesReset&#x27;),
+              style: GoogleFonts.cairo(
+                fontWeight: FontWeight.w700,
+                color: p.mint,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) await c.resetJourney();
+  }
+}
+
+class _CityCard extends StatelessWidget {
+  const _CityCard({
+    required this.city,
+    required this.unlocked,
+    required this.date,
+  });
+
+  final City city;
+  final bool unlocked;
+  final String date;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    // بنحدد أقصى تكبير للخط جوه الكارت عشان مفيش overflow على أي مقاس شاشة.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.15,
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: p.card,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+            color: unlocked ? p.mintBorder : p.lockedBorder,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // الصورة فوق — ٤:٥ زي ما اتقصّت بالظبط (٧٢٠×٩٠٠).
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    city.photo,
+                    fit: BoxFit.cover,
+                    filterQuality: FilterQuality.medium,
+                  ),
+                  if (!unlocked)
+                    ColoredBox(
+                      color: Colors.black.withValues(alpha: 0.32),
+                    ),
+                  // زرار المشاركة — على الكروت المفتوحة بس.
+                  if (unlocked)
+                    PositionedDirectional(
+                      top: 8,
+                      end: 8,
+                      child: GestureDetector(
+                        onTap: () =&gt; shareStationCard(
+                          context,
+                          city: city,
+                          streak: JourneyScope.of(context).streak,
+                        ),
+                        child: Container(
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.94),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.ios_share_rounded,
+                            size: 15,
+                            color: p.mintDark,
+                          ),
+                        ),
+                      ),
+                    ),
+                  PositionedDirectional(
+                    top: 8,
+                    start: 8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.92),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (!unlocked) ...[
+                            Icon(Icons.lock_rounded, size: 11, color: p.muted),
+                            const SizedBox(width: 4),
+                          ],
+                          Text(
+                            unlocked
+                                ? date
+                                : s.f(&#x27;atKm&#x27;, {&#x27;km&#x27;: s.n(city.km)}),
+                            maxLines: 1,
+                            style: GoogleFonts.cairo(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w800,
+                              color: unlocked ? p.mintDark : p.muted,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // الشريط الأبيض: الاسم + المسافة + الزرار.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 9, 12, 11),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    s.cityName(city),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.cairo(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w800,
+                      color: unlocked ? p.ink : p.muted,
+                      height: 1.25,
+                    ),
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    city.km == 0
+                        ? s.t(&#x27;journeyStart&#x27;)
+                        : s.f(&#x27;fromAlex&#x27;, {&#x27;km&#x27;: s.n(city.km)}),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.cairo(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: p.muted,
+                      height: 1.35,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    height: 27,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: unlocked ? p.mint : p.lockedFill,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: unlocked ? p.mint : p.lockedBorder,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (!unlocked) ...[
+                          Icon(Icons.lock_rounded, size: 12, color: p.muted),
+                          const SizedBox(width: 4),
+                        ],
+                        Flexible(
+                          child: Text(
+                            unlocked ? s.t(&#x27;unlocked&#x27;) : s.t(&#x27;locked&#x27;),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.cairo(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w800,
+                              color: unlocked ? Colors.white : p.muted,
+                              height: 1.3,
+                            ),
+                          ),
+                        ),
+                        if (unlocked) ...[
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.check_rounded,
+                            size: 13,
+                            color: Colors.white,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f138">
+    <div class="fhead">
+      <span class="num">138</span>
+      <div class="ftitle">
+        <code class="path">lib/screens/journey_screen.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #138</span> <span class="blk">بلوك #138</span> <span class="lines">775 سطر</span></div>
+        <p class="desc">زرار مشاركة في شاشة نتيجة الجلسة + تحديث الويدجت بعد الجلسة</p>
+      </div>
+      <button class="copy" data-copy="c138">نسخ</button>
+    </div>
+    <pre><code id="c138">import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../i18n/strings.dart&#x27;;
+import &#x27;../services/ad_service.dart&#x27;;
+import &#x27;../services/home_widget.dart&#x27;;
+import &#x27;../services/settings_controller.dart&#x27;;
+import &#x27;../share/share_sheet.dart&#x27;;
+import &#x27;../services/journey_controller.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;../widgets/ant_painter.dart&#x27;;
+import &#x27;../widgets/egypt_map.dart&#x27;;
+import &#x27;settings_screen.dart&#x27;;
+
+class JourneyScreen extends StatefulWidget {
+  const JourneyScreen({super.key});
+
+  @override
+  State&lt;JourneyScreen&gt; createState() =&gt; _JourneyScreenState();
+}
+
+class _JourneyScreenState extends State&lt;JourneyScreen&gt; {
+  JourneyController? _controller;
+  bool _sheetOpen = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final c = JourneyScope.of(context);
+    if (!identical(c, _controller)) {
+      _controller?.removeListener(_onChange);
+      _controller = c..addListener(_onChange);
+    }
+  }
+
+  void _onChange() {
+    final result = _controller?.lastResult;
+    if (result == null || _sheetOpen) return;
+    _sheetOpen = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await _showResult(result);
+      if (mounted) {
+        _sheetOpen = false;
+        _controller?.clearResult();
+        // الويدجت بيورّي المحطة الجاية والسلسلة — فبيتحدّث بعد الجلسة.
+        final c = _controller;
+        if (c != null) HomeWidget.refresh(c, SettingsScope.of(context));
+      }
+      // الإعلان البيني بعد ما الشاشة تقفل — مش وسط التركيز.
+      if (result.completed) {
+        AdService.instance.maybeShowAfterSession(_controller?.sessions ?? 0);
+      }
+    });
+  }
+
+  Future&lt;void&gt; _showResult(SessionResult result) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    return showModalBottomSheet&lt;void&gt;(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) {
+        final km = result.kmGained.round();
+        return Container(
+          margin: const EdgeInsets.all(12),
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
+          decoration: BoxDecoration(
+            color: p.card,
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: p.mintPale,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    result.completed
+                        ? Icons.emoji_events_rounded
+                        : Icons.timer_off_rounded,
+                    color: p.mint,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                result.completed ? s.t(&#x27;sessionDone&#x27;) : s.t(&#x27;stoppedEarly&#x27;),
+                textAlign: TextAlign.center,
+                style: GoogleFonts.cairo(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: p.ink,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                s.f(
+                  result.completed ? &#x27;resultDone&#x27; : &#x27;resultStopped&#x27;,
+                  {&#x27;min&#x27;: s.n(result.minutes), &#x27;km&#x27;: s.n(km)},
+                ),
+                textAlign: TextAlign.center,
+                style: AppTheme.body(p),
+              ),
+              if (result.unlocked.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: p.mintPale,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.style_rounded, color: p.mint),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          result.unlocked.length == 1
+                              ? s.f(&#x27;newCard&#x27;,
+                                  {&#x27;name&#x27;: s.cityName(result.unlocked.first)})
+                              : s.f(&#x27;newCards&#x27;, {
+                                  &#x27;n&#x27;: s.n(result.unlocked.length),
+                                  &#x27;names&#x27;: result.unlocked
+                                      .map(s.cityName)
+                                      .join(s.ar ? &#x27;، &#x27; : &#x27;, &#x27;),
+                                }),
+                          style: GoogleFonts.cairo(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 20),
+              // مشاركة كارت المحطة اللي النملة واقفة فيها دلوقتي.
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: p.mintDark,
+                  side: BorderSide(color: p.mintBorder),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                icon: const Icon(Icons.ios_share_rounded, size: 19),
+                label: Text(
+                  s.t(&#x27;share&#x27;),
+                  style: GoogleFonts.cairo(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                onPressed: () {
+                  final c = _controller;
+                  if (c == null) return;
+                  shareStationCard(context, city: c.currentCity, streak: c.streak);
+                },
+              ),
+              const SizedBox(height: 10),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: p.mint,
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                onPressed: () =&gt; Navigator.of(context).pop(),
+                child: Text(
+                  s.t(&#x27;ok&#x27;),
+                  style: GoogleFonts.cairo(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller?.removeListener(_onChange);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = JourneyScope.of(context);
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final city = c.currentCity;
+    final next = c.nextCity;
+    // الباقي لأسوان = طول الرحلة ناقص اللي اتقطع.
+    final remaining = (kTotalKm - c.km).round().clamp(0, kTotalKm);
+
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Header(streak: c.streak, running: c.isRunning, onStart: c.start),
+            const SizedBox(height: 8),
+            Expanded(
+              child: Center(
+                child: AspectRatio(
+                  aspectRatio: 1.02,
+                  child: JourneyMapView(km: c.km, walking: c.isRunning),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+              decoration: BoxDecoration(
+                color: p.card,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: p.mintBorder),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          color: p.mintPale,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(city.icon, size: 15, color: p.mint),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          s.f(&#x27;antIn&#x27;, {&#x27;city&#x27;: s.cityName(city)}),
+                          style: GoogleFonts.cairo(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w800,
+                            color: p.ink,
+                            height: 1.3,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  // رقمين مختلفين في نفس السطر: الباقي للمحطة الجاية،
+                  // والباقي لأسوان. لو مفيش مساحة بينزلوا سطرين — من غير
+                  // أي قص (مفيش ellipsis خالص).
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 10,
+                    runSpacing: 2,
+                    children: [
+                      Text(
+                        next == null
+                            ? s.t(&#x27;allDone&#x27;)
+                            : s.f(&#x27;nextStop&#x27;, {
+                                &#x27;city&#x27;: s.cityName(next),
+                                &#x27;km&#x27;: s.n(c.kmToGo),
+                              }),
+                        style: GoogleFonts.cairo(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: p.ink,
+                          height: 1.3,
+                        ),
+                      ),
+                      if (remaining &gt; 0)
+                        Text(
+                          s.f(&#x27;toAswan&#x27;, {&#x27;km&#x27;: s.n(remaining)}),
+                          style: GoogleFonts.cairo(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: p.mintDark,
+                            height: 1.3,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: LinearProgressIndicator(
+                        value: c.progress,
+                        minHeight: 6,
+                        backgroundColor: p.mintPale,
+                        valueColor: AlwaysStoppedAnimation(p.mint),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            _TimerCard(controller: c),
+            const SizedBox(height: 8),
+            _DurationRow(controller: c),
+            const SizedBox(height: 8),
+            SafeArea(top: false, child: _CtaButton(controller: c)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({
+    required this.streak,
+    required this.running,
+    required this.onStart,
+  });
+
+  final int streak;
+  final bool running;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    // الترس بنفس مسافة أيقونة التطبيق من الحرف بالظبط (تماثل):
+    // الاتنين على حشو الشاشة نفسه، فمفيش أي زحزحة زيادة.
+    return Row(
+      children: [
+        Container(
+          key: const ValueKey(&#x27;headerLogo&#x27;),
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: p.mintPale,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: p.mintBorder),
+          ),
+          child: SizedBox(
+            width: 42,
+            height: 34,
+            child: CustomPaint(
+              painter: AntPainter(
+                walkPhase: 0,
+                walking: false,
+                palette: p,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                s.t(&#x27;appName&#x27;),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.cairo(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: p.ink,
+                  height: 1.2,
+                ),
+              ),
+              Text(
+                s.t(&#x27;tagline&#x27;),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.cairo(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: p.muted,
+                  height: 1.3,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 14),
+        // زر البدء السريع: بيدوس وبيبدأ الجلسة فعلًا زي «يلا بينا».
+        // لما مفيش أيام متتالية بيبان كزرار ملوّن واضح، ولما الجلسة شغالة
+        // بيدوس ويقول إن فيه جلسة شغالة بدل ما يعمل حاجة في صمت.
+        Material(
+          color: running || streak &gt; 0 ? p.mintPale : p.mint,
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () {
+              if (running) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(s.t(&#x27;alreadyRunning&#x27;)),
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+                return;
+              }
+              onStart();
+            },
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      running
+                          ? Icons.timer_rounded
+                          : streak &gt; 0
+                              ? Icons.star_rounded
+                              : Icons.play_arrow_rounded,
+                      size: 18,
+                      color: running || streak &gt; 0 ? p.mint : Colors.white,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      streak &gt; 0
+                          ? s.streak(streak)
+                          : (running
+                              ? s.t(&#x27;runningShort&#x27;)
+                              : s.t(&#x27;streakStart&#x27;)),
+                      style: GoogleFonts.cairo(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: running || streak &gt; 0 ? p.ink : Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Material(
+          color: p.card,
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () =&gt; Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) =&gt; const SettingsScreen()),
+            ),
+            child: SizedBox(
+              width: 38,
+              height: 38,
+              child: Icon(Icons.settings_rounded, size: 20, color: p.ink),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TimerCard extends StatelessWidget {
+  const _TimerCard({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final running = controller.isRunning;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 16),
+      decoration: BoxDecoration(
+        color: running ? p.mintPale : p.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: running ? p.mint : p.mintBorder,
+          width: running ? 1.8 : 1,
+        ),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    s.mmss(controller.remainingSeconds),
+                    style: GoogleFonts.cairo(
+                      fontSize: 40,
+                      fontWeight: FontWeight.w800,
+                      color: p.ink,
+                      height: 1.05,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  running ? s.t(&#x27;holding&#x27;) : s.t(&#x27;focusTime&#x27;),
+                  style: GoogleFonts.cairo(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: p.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            running ? s.t(&#x27;walkHint&#x27;) : s.cityStory(controller.currentCity),
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.cairo(
+              fontSize: 11.5,
+              height: 1.45,
+              fontWeight: FontWeight.w500,
+              color: p.muted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DurationRow extends StatefulWidget {
+  const _DurationRow({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  State&lt;_DurationRow&gt; createState() =&gt; _DurationRowState();
+}
+
+class _DurationRowState extends State&lt;_DurationRow&gt; {
+  static const double _gap = 8;
+  static const double _height = 46;
+
+  ScrollController? _scroll;
+  double _extent = 0;
+
+  @override
+  void dispose() {
+    _scroll?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final controller = widget.controller;
+    final running = controller.isRunning;
+    const durations = JourneyController.durations;
+
+    return Opacity(
+      opacity: running ? 0.55 : 1,
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.2,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // ٤ مدد بالظبط في العرض — الباقي (١٢٠/١٥٠/١٨٠) بره الشاشة
+            // من الشمال، والسحب يمين بيكشفهم في RTL.
+            const visible = JourneyController.visibleDurations;
+            final chipWidth = (box.maxWidth - _gap * (visible - 1)) / visible;
+            final extent = chipWidth + _gap;
+            if (_scroll == null || (_extent - extent).abs() &gt; 0.5) {
+              final index = durations.indexOf(controller.selectedMinutes);
+              _scroll?.dispose();
+              _extent = extent;
+              _scroll = ScrollController(
+                initialScrollOffset:
+                    index &lt; visible ? 0 : index.clamp(0, durations.length - 1) * extent,
+              );
+            }
+            return SizedBox(
+              height: _height,
+              child: ListView.builder(
+                controller: _scroll,
+                scrollDirection: Axis.horizontal,
+                itemExtent: extent,
+                physics: _SnapPhysics(itemExtent: extent),
+                itemCount: durations.length,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, i) {
+                  final m = durations[i];
+                  final selected = controller.selectedMinutes == m;
+                  return Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      end: i == durations.length - 1 ? 0 : _gap,
+                    ),
+                    child: GestureDetector(
+                      onTap: running ? null : () =&gt; controller.selectMinutes(m),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: selected ? p.mint : p.card,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: selected ? p.mintDark : p.mintBorder,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              s.n(m),
+                              style: GoogleFonts.cairo(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w800,
+                                color: selected ? Colors.white : p.ink,
+                                height: 1.1,
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              s.t(&#x27;minShort&#x27;),
+                              style: GoogleFonts.cairo(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: selected
+                                    ? Colors.white.withValues(alpha: 0.9)
+                                    : p.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// سناب على كل مدة: الصف بيقف بالظبط على حدود الرقم.
+class _SnapPhysics extends ScrollPhysics {
+  const _SnapPhysics({required this.itemExtent, super.parent});
+
+  final double itemExtent;
+
+  @override
+  _SnapPhysics applyTo(ScrollPhysics? ancestor) =&gt; _SnapPhysics(
+        itemExtent: itemExtent,
+        parent: buildParent(ancestor),
+      );
+
+  @override
+  Simulation? createBallisticSimulation(
+      ScrollMetrics position, double velocity) {
+    final tolerance = toleranceFor(position);
+    final double page =
+        (position.pixels / itemExtent).roundToDouble() * itemExtent;
+    if (position.outOfRange) {
+      return ScrollSpringSimulation(
+        spring,
+        position.pixels,
+        position.pixels
+            .clamp(position.minScrollExtent, position.maxScrollExtent),
+        velocity,
+        tolerance: tolerance,
+      );
+    }
+    if (velocity.abs() &lt; tolerance.velocity &amp;&amp;
+        (position.pixels - page).abs() &lt; tolerance.distance) {
+      return null;
+    }
+    // سحب سريع = نروح للمدة اللي بعدها في اتجاه السحب.
+    var target = page;
+    if (velocity.abs() &gt; 350) {
+      target = ((position.pixels + velocity.sign * itemExtent * 0.6) /
+                  itemExtent)
+              .roundToDouble() *
+          itemExtent;
+    }
+    return ScrollSpringSimulation(
+      spring,
+      position.pixels,
+      target.clamp(position.minScrollExtent, position.maxScrollExtent),
+      velocity,
+      tolerance: tolerance,
+    );
+  }
+}
+
+class _CtaButton extends StatelessWidget {
+  const _CtaButton({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final running = controller.isRunning;
+    return SizedBox(
+      height: 54,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: running ? p.card : p.mint,
+          foregroundColor: running ? p.ink : Colors.white,
+          side: BorderSide(color: running ? p.mintBorder : p.mintDark),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+        ),
+        onPressed: () {
+          // أي خطأ بيظهر للمستخدم بدل ما يتبلع في صمت.
+          try {
+            if (running) {
+              controller.stopEarly();
+            } else {
+              controller.start();
+            }
+          } catch (e) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(&#x27;مشكلة: $e&#x27;)),
+            );
+          }
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              running ? Icons.pause_rounded : Icons.directions_walk_rounded,
+              size: 22,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              running ? s.t(&#x27;stop&#x27;) : s.t(&#x27;letsGo&#x27;),
+              style: GoogleFonts.cairo(
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f139">
+    <div class="fhead">
+      <span class="num">139</span>
+      <div class="ftitle">
+        <code class="path">lib/widgets/egypt_map.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #139</span> <span class="blk">بلوك #139</span> <span class="lines">543 سطر</span></div>
+        <p class="desc">renderMapThumbnail — صورة الخريطة اللي الويدجت بيعرضها</p>
+      </div>
+      <button class="copy" data-copy="c139">نسخ</button>
+    </div>
+    <pre><code id="c139">import &#x27;dart:math&#x27; as math;
+import &#x27;dart:typed_data&#x27;;
+import &#x27;dart:ui&#x27; as ui;
+
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:google_fonts/google_fonts.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../data/journey_map.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;ant_painter.dart&#x27;;
+
+/// خريطة الرحلة كاملة: خريطة مصر + المسار + النملة، جوّه InteractiveViewer.
+class JourneyMapView extends StatefulWidget {
+  const JourneyMapView({
+    super.key,
+    required this.km,
+    required this.walking,
+  });
+
+  final double km;
+  final bool walking;
+
+  @override
+  State&lt;JourneyMapView&gt; createState() =&gt; _JourneyMapViewState();
+}
+
+class _JourneyMapViewState extends State&lt;JourneyMapView&gt;
+    with TickerProviderStateMixin {
+  final TransformationController _tc = TransformationController();
+  late final AnimationController _move;
+  late final AnimationController _legs;
+  late double _fromKm;
+  double _shownKm = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _shownKm = widget.km;
+    _fromKm = widget.km;
+    _move = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 700),
+    )..addListener(() {
+        setState(() {
+          _shownKm = _fromKm + (widget.km - _fromKm) * _move.value;
+        });
+      });
+    _legs = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    );
+    if (widget.walking) _legs.repeat();
+  }
+
+  @override
+  void didUpdateWidget(covariant JourneyMapView old) {
+    super.didUpdateWidget(old);
+    if (widget.walking &amp;&amp; !_legs.isAnimating) {
+      _legs.repeat();
+    } else if (!widget.walking &amp;&amp; _legs.isAnimating) {
+      _legs.stop();
+    }
+    if (widget.km != old.km) {
+      _fromKm = _shownKm;
+      _move.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _move.dispose();
+    _legs.dispose();
+    _tc.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(26),
+      child: Container(
+        decoration: BoxDecoration(
+          color: p.mapSea,
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: p.mintBorder, width: 1.4),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final size = Size(constraints.maxWidth, constraints.maxHeight);
+            final antPos = pointAtKm(_shownKm, size);
+            // حجم النملة نسبة من عرض الخريطة (حوالي ١٨٪) عشان تبان صح على أي شاشة.
+            final antW = size.width * 0.18;
+            final antH = antW * 0.84;
+            final heading = headingAtKm(_shownKm, size);
+            // النملة كلها لازم تفضل جوه الخريطة — حشو ٦٪ من العرض على الأقل
+            // من كل ناحية، وفوق كمان مساحة جسمها اللي فوق نقطة الارتكاز.
+            final padX = math.max(size.width * 0.06, antW * 0.5 + 2);
+            final padTop = antH * 0.86 + size.height * 0.03;
+            final padBottom = antH * 0.14 + size.height * 0.03;
+            final antCenter = Offset(
+              antPos.dx.clamp(padX, size.width - padX),
+              antPos.dy.clamp(padTop, size.height - padBottom),
+            );
+            return Stack(
+              children: [
+                InteractiveViewer(
+                  transformationController: _tc,
+                  minScale: 1,
+                  maxScale: 4,
+                  panEnabled: true,
+                  scaleEnabled: true,
+                  clipBehavior: Clip.hardEdge,
+                  child: SizedBox(
+                    width: size.width,
+                    height: size.height,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: _MapPainter(km: _shownKm, palette: p),
+                          ),
+                        ),
+                        // أسماء المدن — بتفضل بحجم ثابت مع الزوم
+                        AnimatedBuilder(
+                          animation: _tc,
+                          builder: (context, _) {
+                            final s = _tc.value.getMaxScaleOnAxis();
+                            return Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                for (var i = 0; i &lt; kCities.length; i++)
+                                  if (_showLabel(i, s))
+                                    _cityLabel(kCities[i], i, size, s, antPos),
+                              ],
+                            );
+                          },
+                        ),
+                        // النملة
+                        Positioned(
+                          left: antCenter.dx - antW / 2,
+                          top: antCenter.dy - antH * 0.86,
+                          child: IgnorePointer(
+                            child: Transform.rotate(
+                              angle:
+                                  (math.sin(heading) * 0.22).clamp(-0.3, 0.3),
+                              child: Transform.scale(
+                                scaleX: math.cos(heading) &lt; 0 ? -1 : 1,
+                                child: SizedBox(
+                                  key: const ValueKey(&#x27;ant&#x27;),
+                                  width: antW,
+                                  height: antH,
+                                  child: AnimatedBuilder(
+                                    animation: _legs,
+                                    builder: (context, _) =&gt; CustomPaint(
+                                      painter: AntPainter(
+                                        walkPhase: _legs.value,
+                                        walking: widget.walking,
+                                        palette: p,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                // أزرار الزوم
+                Positioned(
+                  left: 10,
+                  top: 10,
+                  child: _ZoomButtons(controller: _tc),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  /// على الزوم بنكتب كل الأسماء. من غير زوم الشاشة صغيرة، فبنكتب
+  /// المحطة الجاية وآخر المحطة بس عشان الأسماء متتزاحمش.
+  bool _showLabel(int index, double scale) {
+    if (scale &gt; 1.25) return true;
+    final next = kCities.indexWhere((c) =&gt; c.km &gt; _shownKm);
+    if (index == kCities.length - 1) return true;
+    return index == next;
+  }
+
+  Widget _cityLabel(
+      City city, int index, Size size, double scale, Offset antPos) {
+    final p = Palette.of(context);
+    final c = city;
+    final pos = toPixels(project(c.lon, c.lat), size);
+    final done = _shownKm &gt;= c.km;
+    // اسم المدينة اللي النملة واقفة فيها مش بنكتبه — النملة بتغطيه،
+    // والاسم ظاهر في الكارت اللي تحت الخريطة.
+    var currentName = kCities.first.name;
+    for (final city in kCities) {
+      if (_shownKm &gt;= city.km) currentName = city.name;
+    }
+    if (c.name == currentName) {
+      return const Positioned(
+        left: 0,
+        top: 0,
+        child: SizedBox.shrink(),
+      );
+    }
+    // الأسماء بالتبادل يمين وشمال عشان متتزاحمش على خط واحد.
+    // واسم المحطة الجاية بنحطه في الناحية البعيدة عن النملة عشان ما يتغطاش.
+    var toRight = index.isEven;
+    final nextIndex = kCities.indexWhere((x) =&gt; x.km &gt; _shownKm);
+    if (index == nextIndex) toRight = antPos.dx &lt;= pos.dx;
+    const width = 76.0;
+    return Positioned(
+      left: toRight ? pos.dx + 8 : pos.dx - 8 - width,
+      top: pos.dy - 9,
+      child: SizedBox(
+        width: width,
+        child: Transform.scale(
+          scale: 1 / scale,
+          alignment: toRight ? Alignment.centerLeft : Alignment.centerRight,
+          child: Align(
+            alignment: toRight ? Alignment.centerLeft : Alignment.centerRight,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+              decoration: BoxDecoration(
+                color: p.card.withValues(alpha: 0.86),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: Text(
+                c.name,
+                maxLines: 1,
+                overflow: TextOverflow.visible,
+                softWrap: false,
+                style: GoogleFonts.cairo(
+                  fontSize: 9.5,
+                  height: 1.25,
+                  fontWeight: done ? FontWeight.w700 : FontWeight.w500,
+                  color: done ? p.ink : p.inkSoft,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ZoomButtons extends StatelessWidget {
+  const _ZoomButtons({required this.controller});
+
+  final TransformationController controller;
+
+  void _zoom(double factor) {
+    final m = controller.value.clone();
+    final current = m.getMaxScaleOnAxis();
+    final target = (current * factor).clamp(1.0, 4.0);
+    final scale = target / current;
+    controller.value = m * Matrix4.diagonal3Values(scale, scale, 1);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Column(
+      children: [
+        _btn(Icons.add_rounded, () =&gt; _zoom(1.35), p),
+        const SizedBox(height: 6),
+        _btn(Icons.remove_rounded, () =&gt; _zoom(1 / 1.35), p),
+      ],
+    );
+  }
+
+  Widget _btn(IconData icon, VoidCallback onTap, Palette p) {
+    return Material(
+      color: p.card.withValues(alpha: 0.92),
+      shape: const CircleBorder(),
+      elevation: 1,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 30,
+          height: 30,
+          child: Icon(icon, size: 18, color: p.ink),
+        ),
+      ),
+    );
+  }
+}
+
+class _MapPainter extends CustomPainter {
+  _MapPainter({required this.km, required this.palette});
+
+  final double km;
+  final Palette palette;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // البحر
+    canvas.drawRect(
+      Offset.zero &amp; size,
+      Paint()..color = palette.mapSea,
+    );
+
+    // أرض مصر
+    final land = Path();
+    for (var i = 0; i &lt; kEgyptOutline.length; i++) {
+      final raw = kEgyptOutline[i];
+      final wobble = math.sin(i * 2.1) * 0.004;
+      final p = toPixels(
+        project(raw[0] + wobble, raw[1] + wobble * 0.6),
+        size,
+      );
+      if (i == 0) {
+        land.moveTo(p.dx, p.dy);
+      } else {
+        land.lineTo(p.dx, p.dy);
+      }
+    }
+    land.close();
+    canvas.drawPath(land, Paint()..color = palette.mapSand);
+    canvas.drawPath(
+      land,
+      Paint()
+        ..color = palette.mapBorder
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..strokeJoin = StrokeJoin.round,
+    );
+
+    // النيل
+    _polyline(
+        canvas,
+        size,
+        kNileMain,
+        Paint()
+          ..color = palette.mapNile
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4.2
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round);
+    for (final branch in [kNileDelta, kNileDeltaEast]) {
+      _polyline(
+          canvas,
+          size,
+          branch,
+          Paint()
+            ..color = palette.mapNile
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.6
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round);
+    }
+
+    // واحات
+    final oasis = Paint()..color = palette.mapOasis.withValues(alpha: 0.85);
+    for (final o in kOases) {
+      final p = toPixels(project(o[0], o[1]), size);
+      canvas.drawCircle(p, 3.2, oasis);
+    }
+
+    // أهرامات
+    final pyr = toPixels(project(kPyramids[0], kPyramids[1]), size);
+    final pyrPaint = Paint()..color = palette.mapBorder.withValues(alpha: 0.75);
+    for (var i = 0; i &lt; 3; i++) {
+      final dx = pyr.dx - 10 + i * 7;
+      final h = 9.0 - i * 2;
+      canvas.drawPath(
+        Path()
+          ..moveTo(dx, pyr.dy - h)
+          ..lineTo(dx + 4, pyr.dy)
+          ..lineTo(dx - 4, pyr.dy)
+          ..close(),
+        pyrPaint,
+      );
+    }
+
+    // نخيل في الدلتا
+    final palmPaint = Paint()
+      ..color = palette.mapBorder.withValues(alpha: 0.45)
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+    for (final pt in const [
+      [30.6, 30.9],
+      [31.1, 30.7],
+      [31.5, 30.95],
+      [30.2, 31.15],
+    ]) {
+      final p = toPixels(project(pt[0], pt[1]), size);
+      canvas.drawLine(p, p.translate(0, -5), palmPaint);
+      canvas.drawLine(p.translate(0, -5), p.translate(-3, -7), palmPaint);
+      canvas.drawLine(p.translate(0, -5), p.translate(3, -7), palmPaint);
+    }
+
+    // المسار الباقي (متقطع)
+    final remaining = Path();
+    final start = pointAtKm(km, size);
+    remaining.moveTo(start.dx, start.dy);
+    for (final c in kCities) {
+      if (c.km &gt; km) {
+        final p = toPixels(project(c.lon, c.lat), size);
+        remaining.lineTo(p.dx, p.dy);
+      }
+    }
+    canvas.drawPath(
+      _dash(remaining, dash: 6, gap: 5),
+      Paint()
+        ..color = palette.mapTrailLeft
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round,
+    );
+
+    // المسار المقطوع (أخضر متصل)
+    final done = Path();
+    final alex = toPixels(project(kCities.first.lon, kCities.first.lat), size);
+    done.moveTo(alex.dx, alex.dy);
+    for (final c in kCities) {
+      if (c.km &gt; 0 &amp;&amp; c.km &lt;= km) {
+        final p = toPixels(project(c.lon, c.lat), size);
+        done.lineTo(p.dx, p.dy);
+      }
+    }
+    done.lineTo(start.dx, start.dy);
+    canvas.drawPath(
+      done,
+      Paint()
+        ..color = palette.mapTrailDone
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4.2
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+
+    // آثار أقدام ورا النملة
+    final steps = footprintsAtKm(km, size);
+    for (var i = 0; i &lt; steps.length; i++) {
+      final alpha = (0.30 - i * 0.045).clamp(0.06, 0.30);
+      canvas.drawCircle(
+        steps[i],
+        2.0,
+        Paint()..color = palette.mapTrailDone.withValues(alpha: alpha),
+      );
+    }
+
+    // نقط المدن
+    for (final c in kCities) {
+      final p = toPixels(project(c.lon, c.lat), size);
+      final reached = km &gt;= c.km;
+      canvas.drawCircle(p, 6, Paint()..color = palette.card);
+      canvas.drawCircle(
+        p,
+        reached ? 3.6 : 3.0,
+        Paint()
+          ..color = reached ? palette.mint : palette.mapBorder
+          ..style = reached ? PaintingStyle.fill : PaintingStyle.stroke
+          ..strokeWidth = 1.6,
+      );
+    }
+  }
+
+  void _polyline(Canvas canvas, Size size, List&lt;List&lt;double&gt;&gt; pts, Paint p) {
+    final path = Path();
+    for (var i = 0; i &lt; pts.length; i++) {
+      final q = toPixels(project(pts[i][0], pts[i][1]), size);
+      if (i == 0) {
+        path.moveTo(q.dx, q.dy);
+      } else {
+        path.lineTo(q.dx, q.dy);
+      }
+    }
+    canvas.drawPath(path, p);
+  }
+
+  Path _dash(Path source, {double dash = 6, double gap = 5}) {
+    final result = Path();
+    for (final metric in source.computeMetrics()) {
+      var distance = 0.0;
+      while (distance &lt; metric.length) {
+        final end = math.min(distance + dash, metric.length);
+        result.addPath(metric.extractPath(distance, end), Offset.zero);
+        distance = end + gap;
+      }
+    }
+    return result;
+  }
+
+  @override
+  bool shouldRepaint(covariant _MapPainter old) =&gt; old.km != km;
+}
+
+/// صورة الخريطة للويدجت: نفس خريطة الشاشة (البحر + أرض مصر + المسار + النملة)
+/// بس مرسومة على Canvas وطالعة PNG بحواف مدورة وخلفية شفافة.
+///
+/// الويدجت (RemoteViews) مش بيقدر يشغّل ودجت فلاتر حيّ، فالتطبيق بيرسم
+/// الصورة دي كل مرة الحالة بتتغير والويدجت بيعرضها زي ما هي.
+Future&lt;Uint8List&gt; renderMapThumbnail({
+  required double km,
+  required Size size,
+  required Palette palette,
+}) async {
+  final ui.PictureRecorder recorder = ui.PictureRecorder();
+  final Canvas canvas = Canvas(recorder);
+  final Rect rect = Offset.zero &amp; size;
+  final RRect clip =
+      RRect.fromRectAndRadius(rect, Radius.circular(size.width * 0.14));
+  canvas.save();
+  canvas.clipRRect(clip);
+  _MapPainter(km: km, palette: palette).paint(canvas, size);
+
+  // النملة — بنفس حساب مكانها اللي في الشاشة.
+  final double antW = size.width * 0.18;
+  final double antH = antW * 0.84;
+  final Offset antPos = pointAtKm(km, size);
+  final double padX = math.max(size.width * 0.06, antW * 0.5 + 2);
+  final double padTop = antH * 0.86 + size.height * 0.03;
+  final double padBottom = antH * 0.14 + size.height * 0.03;
+  final Offset center = Offset(
+    antPos.dx.clamp(padX, size.width - padX),
+    antPos.dy.clamp(padTop, size.height - padBottom),
+  );
+  canvas.save();
+  canvas.translate(center.dx - antW / 2, center.dy - antH * 0.86);
+  AntPainter(walkPhase: 0, walking: false, palette: palette)
+      .paint(canvas, Size(antW, antH));
+  canvas.restore();
+  canvas.restore();
+
+  final ui.Image image =
+      await recorder.endRecording().toImage(size.width.round(), size.height.round());
+  final ByteData? data = await image.toByteData(format: ui.ImageByteFormat.png);
+  image.dispose();
+  return data!.buffer.asUint8List();
+}
+</code></pre>
+  </section>
+  <section class="file" id="f140">
+    <div class="fhead">
+      <span class="num">140</span>
+      <div class="ftitle">
+        <code class="path">lib/services/home_widget.dart</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #140</span> <span class="lines">84 سطر</span></div>
+        <p class="desc">جسر الويدجت: قناة namla/widget</p>
+      </div>
+      <button class="copy" data-copy="c140">نسخ</button>
+    </div>
+    <pre><code id="c140">import &#x27;package:flutter/services.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../i18n/strings.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;../widgets/egypt_map.dart&#x27;;
+import &#x27;journey_controller.dart&#x27;;
+import &#x27;settings_controller.dart&#x27;;
+
+/// الجسر بين التطبيق وويدجت الشاشة الرئيسية (أندرويد).
+///
+/// الويدجت نفسه RemoteViews في الكوتلن، فمش بيقدر يشغّل ودجت فلاتر حيّ:
+/// التطبيق بيرسم صورة الخريطة هنا ويبعتها مع النصوص، والويدجت بيعرضها.
+class HomeWidget {
+  HomeWidget._();
+
+  static const MethodChannel _channel = MethodChannel(&#x27;namla/widget&#x27;);
+
+  /// بيحدّث الويدجت: صورة الخريطة + المحطة الجاية + السلسلة + زرار ابدأ.
+  static Future&lt;void&gt; refresh(
+    JourneyController c,
+    SettingsController st,
+  ) async {
+    try {
+      final S s = S(st.isArabic);
+      final City? next = c.nextCity;
+      final Map&lt;String, String&gt; labels = &lt;String, String&gt;{
+        &#x27;rtl&#x27;: st.isArabic ? &#x27;1&#x27; : &#x27;0&#x27;,
+        &#x27;next&#x27;: next == null
+            ? s.t(&#x27;widgetDone&#x27;)
+            : s.f(&#x27;widgetNext&#x27;, &lt;String, String&gt;{&#x27;city&#x27;: s.cityName(next)}),
+        &#x27;km&#x27;: next == null
+            ? &#x27;&#x27;
+            : s.f(&#x27;widgetKm&#x27;, &lt;String, String&gt;{&#x27;km&#x27;: s.n(c.kmToGo)}),
+        &#x27;streak&#x27;: s.streakChip(c.streak),
+        &#x27;start&#x27;: s.f(&#x27;widgetStart&#x27;, &lt;String, String&gt;{&#x27;min&#x27;: s.n(c.selectedMinutes)}),
+        &#x27;minutes&#x27;: &#x27;${c.selectedMinutes}&#x27;,
+      };
+      // ٢٦٠ بكسل كفاية لحجم الويدجت (٨٤dp) وبتخلي الصورة أصغر من حد
+      // الـbinder في RemoteViews.
+      final Uint8List png = await renderMapThumbnail(
+        km: c.km,
+        size: const Size(260, 260),
+        palette: Palette.light,
+      );
+      await _channel.invokeMethod&lt;void&gt;(
+        &#x27;update&#x27;,
+        &lt;String, Object&gt;{&#x27;labels&#x27;: labels, &#x27;map&#x27;: png},
+      );
+    } catch (_) {
+      // مفيش ويدجت (أو حصل خطأ في القناة) — التطبيق بيكمل عادي.
+    }
+  }
+
+  /// بيسمع لضغطة «ابدأ» في الويدجت والتطبيق شغال في الخلفية.
+  static void listen(JourneyController c) {
+    _channel.setMethodCallHandler((MethodCall call) async {
+      if (call.method == &#x27;start&#x27;) {
+        _start(c, _asInt(call.arguments));
+      }
+      return null;
+    });
+  }
+
+  /// أول ما التطبيق يتفتح من زرار الويدجت — بناخد الطلب المعلّق.
+  static Future&lt;void&gt; consumePendingStart(JourneyController c) async {
+    try {
+      final int? minutes = await _channel.invokeMethod&lt;int&gt;(&#x27;takeStart&#x27;);
+      _start(c, minutes);
+    } catch (_) {}
+  }
+
+  static int? _asInt(Object? value) {
+    if (value is int) return value;
+    return int.tryParse(&#x27;$value&#x27;);
+  }
+
+  static void _start(JourneyController c, int? minutes) {
+    if (minutes == null || minutes &lt;= 0) return;
+    if (c.isRunning) return;
+    c.selectMinutes(minutes);
+    c.start();
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f141">
+    <div class="fhead">
+      <span class="num">141</span>
+      <div class="ftitle">
+        <code class="path">lib/main.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #141</span> <span class="blk">بلوك #141</span> <span class="lines">183 سطر</span></div>
+        <p class="desc">تحديث الويدجت عند الفتح والرجوع + استقبال زرار ابدأ</p>
+      </div>
+      <button class="copy" data-copy="c141">نسخ</button>
+    </div>
+    <pre><code id="c141">import &#x27;dart:async&#x27;;
+
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_localizations/flutter_localizations.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;screens/home_shell.dart&#x27;;
+import &#x27;services/ad_service.dart&#x27;;
+import &#x27;services/home_widget.dart&#x27;;
+import &#x27;services/journey_controller.dart&#x27;;
+import &#x27;services/session_notifier.dart&#x27;;
+import &#x27;services/settings_controller.dart&#x27;;
+import &#x27;theme/app_theme.dart&#x27;;
+
+/// بيبدأ أول ما الـisolate يشتغل — بنقيس بيه وقت الفتح.
+final Stopwatch bootWatch = Stopwatch()..start();
+
+/// مفيش أي await قبل runApp: أول إطار بيظهر على طول بلون التطبيق،
+/// وقراءة الإعدادات بتحصل بعده. الإشعارات والإعلانات lazy خالص.
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // ملء الشاشة: شريط الحالة وشريط التنقل مخفيين، وبيرجعوا لما المستخدم
+  // يسحب من الحرف (immersiveSticky). الـSafeArea في الشاشات بتتعامل مع الباقي.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  runApp(const NamlaBootstrap());
+  // رقم وقت الفتح — بيظهر في كونسول flutter run وفي logcat.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    debugPrint(&#x27;[namla] أول فريم بعد ${bootWatch.elapsedMilliseconds} مللي&#x27;);
+  });
+}
+
+/// بتعرض شاشة تيل سادة (نفس لون شاشة البداية) لحد ما الإعدادات المحفوظة تقرا،
+/// وبعد كده بتفتح التطبيق.
+class NamlaBootstrap extends StatefulWidget {
+  const NamlaBootstrap({super.key});
+
+  @override
+  State&lt;NamlaBootstrap&gt; createState() =&gt; _NamlaBootstrapState();
+}
+
+class _NamlaBootstrapState extends State&lt;NamlaBootstrap&gt;
+    with WidgetsBindingObserver {
+  JourneyController? _journey;
+  SettingsController? _settings;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _loadPrefs();
+    // الإعلانات بس هي اللي بتتأجل — بعد ٣ ثواني عشان ما تزاحمش الفتح.
+    Timer(const Duration(seconds: 3), () =&gt; AdService.instance.init());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// لما التطبيق يرجع من الخلفية: نحدّث السلسلة (لو فاضل مفتوح ليلة كاملة)
+  /// ونجدّد التذكير اليومي.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    _journey?.syncStreak();
+    _settings?.restoreReminder();
+    final journey = _journey;
+    final settings = _settings;
+    if (journey != null &amp;&amp; settings != null) {
+      HomeWidget.refresh(journey, settings);
+    }
+  }
+
+  Future&lt;void&gt; _loadPrefs() async {
+    // لو التخزين فشل، التطبيق بيفتح بقيم افتراضية بدل ما يفضل على الشاشة التيل.
+    SharedPreferences? prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      prefs = null;
+    }
+    if (!mounted) return;
+    setState(() {
+      _journey = JourneyController(prefs);
+      _settings = SettingsController(prefs);
+    });
+    // نصوص الإشعارات بلغة التطبيق، والتذكير اليومي يتعاد جدولته لو كان شغال.
+    SessionNotifier.setLanguage(_settings!.isArabic);
+    _settings!.restoreReminder();
+    // ويدجت الشاشة الرئيسية: نسمع لزرار «ابدأ» ونحدّث الصورة والنصوص.
+    HomeWidget.listen(_journey!);
+    HomeWidget.consumePendingStart(_journey!);
+    HomeWidget.refresh(_journey!, _settings!);
+    // إذن الإشعارات: مرة واحدة في العمر، بعد ما الواجهة تظهر (مش قبل أول إطار).
+    WidgetsBinding.instance.addPostFrameCallback((_) =&gt; _askNotificationsOnce());
+    debugPrint(
+        &#x27;[namla] الشاشة كاملة بعد ${bootWatch.elapsedMilliseconds} مللي&#x27;);
+  }
+
+  /// طلب إذن الإشعارات أول مرة يفتح التطبيق — مرة واحدة بس في العمر.
+  Future&lt;void&gt; _askNotificationsOnce() async {
+    final settings = _settings;
+    if (settings == null || settings.notifAsked) return;
+    await SessionNotifier.init();
+    // مهلة صغيرة عشان الطلب ميطلعش على شاشة فاضية.
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    if (!await SessionNotifier.areEnabled()) {
+      await SessionNotifier.requestPermission();
+    }
+    if (!mounted) return;
+    await settings.markNotifAsked();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final journey = _journey;
+    final settings = _settings;
+    if (journey == null || settings == null) {
+      return const ColoredBox(color: Color(0xFF0B3B36));
+    }
+    return NamlaApp(journey: journey, settings: settings);
+  }
+}
+
+class NamlaApp extends StatelessWidget {
+  const NamlaApp({super.key, required this.journey, required this.settings});
+
+  final JourneyController journey;
+  final SettingsController settings;
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsScope(
+      controller: settings,
+      child: JourneyScope(
+        controller: journey,
+        child: AnimatedBuilder(
+          animation: settings,
+          builder: (context, _) {
+            // نصوص إشعار نهاية الجلسة تتبع لغة التطبيق.
+            SessionNotifier.setLanguage(settings.isArabic);
+            return MaterialApp(
+              title: &#x27;رحلة نملة&#x27;,
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.build(Palette.light),
+              darkTheme: AppTheme.build(Palette.darkPalette),
+              themeMode: settings.themeMode,
+              locale: settings.locale,
+              supportedLocales: const [Locale(&#x27;ar&#x27;), Locale(&#x27;en&#x27;)],
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              builder: (context, child) {
+                final platformDark =
+                    MediaQuery.platformBrightnessOf(context) == Brightness.dark;
+                final isDark = switch (settings.themeMode) {
+                  ThemeMode.dark =&gt; true,
+                  ThemeMode.light =&gt; false,
+                  ThemeMode.system =&gt; platformDark,
+                };
+                return PaletteScope(
+                  palette: isDark ? Palette.darkPalette : Palette.light,
+                  child: Directionality(
+                    textDirection: settings.isArabic
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                );
+              },
+              home: const HomeShell(),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f142">
+    <div class="fhead">
+      <span class="num">142</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/kotlin/com/ahmed/rehlet_namla/MainActivity.kt</code>
+        <div class="meta"><span class="tag rep">بديل فوق #142</span> <span class="blk">بلوك #142</span> <span class="lines">60 سطر</span></div>
+        <p class="desc">القناة + استقبال intent الويدجت</p>
+      </div>
+      <button class="copy" data-copy="c142">نسخ</button>
+    </div>
+    <pre><code id="c142">package com.ahmed.rehlet_namla
+
+import android.content.Intent
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {
+
+    private var channel: MethodChannel? = null
+    private var pendingStart: Int? = null
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        readStart(intent)
+        val ch = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, &quot;namla/widget&quot;)
+        channel = ch
+        ch.setMethodCallHandler { call, result -&gt;
+            when (call.method) {
+                &quot;update&quot; -&gt; {
+                    val raw = call.argument&lt;Map&lt;*, *&gt;&gt;(&quot;labels&quot;)
+                    val labels = HashMap&lt;String, String&gt;()
+                    raw?.forEach { (k, v) -&gt; labels[k.toString()] = v?.toString() ?: &quot;&quot; }
+                    val map = call.argument&lt;ByteArray&gt;(&quot;map&quot;)
+                    NamlaWidgetProvider.saveAndUpdate(applicationContext, labels, map)
+                    result.success(true)
+                }
+                &quot;takeStart&quot; -&gt; {
+                    val minutes = pendingStart
+                    pendingStart = null
+                    result.success(minutes)
+                }
+                else -&gt; result.notImplemented()
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        readStart(intent)
+        val minutes = pendingStart
+        if (minutes != null) {
+            pendingStart = null
+            channel?.invokeMethod(&quot;start&quot;, minutes)
+        }
+    }
+
+    /** زرار «ابدأ» في الويدجت بيبعت المدة المختارة مع الـintent. */
+    private fun readStart(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_START, false) == true) {
+            pendingStart = intent.getIntExtra(EXTRA_MINUTES, 30)
+        }
+    }
+
+    companion object {
+        const val EXTRA_START = &quot;namla_start&quot;
+        const val EXTRA_MINUTES = &quot;namla_minutes&quot;
+    }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f143">
+    <div class="fhead">
+      <span class="num">143</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/kotlin/com/ahmed/rehlet_namla/NamlaWidgetProvider.kt</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #143</span> <span class="lines">102 سطر</span></div>
+        <p class="desc">الويدجت نفسه (RemoteViews)</p>
+      </div>
+      <button class="copy" data-copy="c143">نسخ</button>
+    </div>
+    <pre><code id="c143">package com.ahmed.rehlet_namla
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.BitmapFactory
+import android.view.View
+import android.widget.RemoteViews
+import java.io.File
+
+/**
+ * ويدجت الشاشة الرئيسية (٤×٢).
+ *
+ * فلاتر مش بيقدر يشغّل ودجت حيّ جوه RemoteViews، فالتطبيق بيرسم صورة الخريطة
+ * والنملة ويبعتها هنا مع النصوص (المحطة الجاية، السلسلة، زرار ابدأ).
+ * الويدجت بيحفظ الصورة في filesDir ويعرضها مع أي تحديث من اللانشر.
+ */
+class NamlaWidgetProvider : AppWidgetProvider() {
+
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
+        for (id in appWidgetIds) render(context, appWidgetManager, id)
+    }
+
+    companion object {
+        private const val PREFS = &quot;namla_widget&quot;
+        private const val MAP_FILE = &quot;namla_widget_map.png&quot;
+
+        /** بينادى من MainActivity لما التطبيق يبعت صورة/نصوص جديدة. */
+        fun saveAndUpdate(context: Context, labels: Map&lt;String, String&gt;, map: ByteArray?) {
+            val editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            for ((key, value) in labels) editor.putString(key, value)
+            editor.apply()
+            if (map != null) {
+                try {
+                    File(context.filesDir, MAP_FILE).writeBytes(map)
+                } catch (_: Exception) {
+                }
+            }
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(
+                ComponentName(context, NamlaWidgetProvider::class.java)
+            )
+            for (id in ids) render(context, manager, id)
+        }
+
+        private fun render(context: Context, manager: AppWidgetManager, id: Int) {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val views = RemoteViews(context.packageName, R.layout.namla_widget)
+
+            views.setTextViewText(R.id.widget_next, prefs.getString(&quot;next&quot;, &quot;رحلة نملة&quot;))
+            views.setTextViewText(R.id.widget_km, prefs.getString(&quot;km&quot;, &quot;&quot;))
+            views.setTextViewText(R.id.widget_streak, prefs.getString(&quot;streak&quot;, &quot;&quot;))
+            views.setTextViewText(R.id.widget_start, prefs.getString(&quot;start&quot;, &quot;ابدأ&quot;))
+
+            val rtl = prefs.getString(&quot;rtl&quot;, &quot;1&quot;) == &quot;1&quot;
+            views.setInt(
+                R.id.widget_root,
+                &quot;setLayoutDirection&quot;,
+                if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+            )
+
+            val file = File(context.filesDir, MAP_FILE)
+            val bitmap = if (file.exists()) BitmapFactory.decodeFile(file.absolutePath) else null
+            if (bitmap != null) {
+                views.setImageViewBitmap(R.id.widget_map, bitmap)
+                views.setViewVisibility(R.id.widget_map, View.VISIBLE)
+            } else {
+                views.setViewVisibility(R.id.widget_map, View.GONE)
+            }
+
+            val minutes = prefs.getString(&quot;minutes&quot;, &quot;30&quot;)?.toIntOrNull() ?: 30
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            val startIntent = Intent(context, MainActivity::class.java).apply {
+                action = &quot;com.ahmed.rehlet_namla.START_SESSION&quot;
+                putExtra(MainActivity.EXTRA_START, true)
+                putExtra(MainActivity.EXTRA_MINUTES, minutes)
+                this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+            views.setOnClickPendingIntent(
+                R.id.widget_start,
+                PendingIntent.getActivity(context, 101, startIntent, flags)
+            )
+
+            val openIntent = Intent(context, MainActivity::class.java).apply {
+                this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+            views.setOnClickPendingIntent(
+                R.id.widget_root,
+                PendingIntent.getActivity(context, 102, openIntent, flags)
+            )
+
+            manager.updateAppWidget(id, views)
+        }
+    }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f144">
+    <div class="fhead">
+      <span class="num">144</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/layout/namla_widget.xml</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #144</span> <span class="lines">78 سطر</span></div>
+        <p class="desc">شكل الويدجت ٤×٢</p>
+      </div>
+      <button class="copy" data-copy="c144">نسخ</button>
+    </div>
+    <pre><code id="c144">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- ويدجت رحلة نملة ٤×٢: خريطة + المحطة الجاية + السلسلة + زرار ابدأ --&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:id=&quot;@+id/widget_root&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@drawable/namla_widget_card&quot;
+    android:orientation=&quot;vertical&quot;
+    android:padding=&quot;12dp&quot;&gt;
+
+    &lt;LinearLayout
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:layout_weight=&quot;1&quot;
+        android:gravity=&quot;center_vertical&quot;
+        android:orientation=&quot;horizontal&quot;&gt;
+
+        &lt;ImageView
+            android:id=&quot;@+id/widget_map&quot;
+            android:layout_width=&quot;84dp&quot;
+            android:layout_height=&quot;84dp&quot;
+            android:contentDescription=&quot;@string/namla_widget_desc&quot;
+            android:scaleType=&quot;fitXY&quot; /&gt;
+
+        &lt;LinearLayout
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginStart=&quot;10dp&quot;
+            android:layout_weight=&quot;1&quot;
+            android:orientation=&quot;vertical&quot;&gt;
+
+            &lt;TextView
+                android:id=&quot;@+id/widget_next&quot;
+                android:layout_width=&quot;match_parent&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:ellipsize=&quot;end&quot;
+                android:maxLines=&quot;1&quot;
+                android:textColor=&quot;#0B3B36&quot;
+                android:textSize=&quot;15sp&quot;
+                android:textStyle=&quot;bold&quot; /&gt;
+
+            &lt;TextView
+                android:id=&quot;@+id/widget_km&quot;
+                android:layout_width=&quot;match_parent&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:layout_marginTop=&quot;1dp&quot;
+                android:ellipsize=&quot;end&quot;
+                android:maxLines=&quot;1&quot;
+                android:textColor=&quot;#7C958E&quot;
+                android:textSize=&quot;12sp&quot; /&gt;
+        &lt;/LinearLayout&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/widget_streak&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginStart=&quot;8dp&quot;
+            android:background=&quot;@drawable/namla_widget_chip&quot;
+            android:paddingStart=&quot;10dp&quot;
+            android:paddingTop=&quot;5dp&quot;
+            android:paddingEnd=&quot;10dp&quot;
+            android:paddingBottom=&quot;5dp&quot;
+            android:textColor=&quot;#0C8F6B&quot;
+            android:textSize=&quot;11sp&quot;
+            android:textStyle=&quot;bold&quot; /&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/widget_start&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;40dp&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:background=&quot;@drawable/namla_widget_btn&quot;
+        android:gravity=&quot;center&quot;
+        android:textColor=&quot;#FFFFFF&quot;
+        android:textSize=&quot;14sp&quot;
+        android:textStyle=&quot;bold&quot; /&gt;
+&lt;/LinearLayout&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f145">
+    <div class="fhead">
+      <span class="num">145</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/xml/namla_widget_info.xml</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #145</span> <span class="lines">12 سطر</span></div>
+        <p class="desc">إعدادات الويدجت (٤×٢)</p>
+      </div>
+      <button class="copy" data-copy="c145">نسخ</button>
+    </div>
+    <pre><code id="c145">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;appwidget-provider xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:description=&quot;@string/namla_widget_desc&quot;
+    android:initialLayout=&quot;@layout/namla_widget&quot;
+    android:minHeight=&quot;110dp&quot;
+    android:minWidth=&quot;250dp&quot;
+    android:previewLayout=&quot;@layout/namla_widget&quot;
+    android:resizeMode=&quot;horizontal|vertical&quot;
+    android:targetCellHeight=&quot;2&quot;
+    android:targetCellWidth=&quot;4&quot;
+    android:updatePeriodMillis=&quot;0&quot;
+    android:widgetCategory=&quot;home_screen&quot; /&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f146">
+    <div class="fhead">
+      <span class="num">146</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/drawable/namla_widget_card.xml</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #146</span> <span class="lines">6 سطر</span></div>
+        <p class="desc">خلفية الكارت الكريمي</p>
+      </div>
+      <button class="copy" data-copy="c146">نسخ</button>
+    </div>
+    <pre><code id="c146">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:shape=&quot;rectangle&quot;&gt;
+    &lt;solid android:color=&quot;#FBFAF6&quot; /&gt;
+    &lt;corners android:radius=&quot;22dp&quot; /&gt;
+&lt;/shape&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f147">
+    <div class="fhead">
+      <span class="num">147</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/drawable/namla_widget_chip.xml</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #147</span> <span class="lines">6 سطر</span></div>
+        <p class="desc">خلفية شيب السلسلة</p>
+      </div>
+      <button class="copy" data-copy="c147">نسخ</button>
+    </div>
+    <pre><code id="c147">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:shape=&quot;rectangle&quot;&gt;
+    &lt;solid android:color=&quot;#E3F4EC&quot; /&gt;
+    &lt;corners android:radius=&quot;20dp&quot; /&gt;
+&lt;/shape&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f148">
+    <div class="fhead">
+      <span class="num">148</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/drawable/namla_widget_btn.xml</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #148</span> <span class="lines">6 سطر</span></div>
+        <p class="desc">خلفية زرار ابدأ</p>
+      </div>
+      <button class="copy" data-copy="c148">نسخ</button>
+    </div>
+    <pre><code id="c148">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;shape xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:shape=&quot;rectangle&quot;&gt;
+    &lt;solid android:color=&quot;#0FA97F&quot; /&gt;
+    &lt;corners android:radius=&quot;18dp&quot; /&gt;
+&lt;/shape&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f149">
+    <div class="fhead">
+      <span class="num">149</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/values/strings.xml</code>
+        <div class="meta"><span class="tag new">ملف جديد</span> <span class="blk">بلوك #149</span> <span class="lines">4 سطر</span></div>
+        <p class="desc">وصف الويدجت</p>
+      </div>
+      <button class="copy" data-copy="c149">نسخ</button>
+    </div>
+    <pre><code id="c149">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources&gt;
+    &lt;string name=&quot;namla_widget_desc&quot;&gt;رحلة نملة — المحطة الجاية والسلسلة&lt;/string&gt;
+&lt;/resources&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f150">
+    <div class="fhead">
+      <span class="num">150</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/AndroidManifest.xml</code>
+        <div class="meta"><span class="tag rep">بديل فوق #150</span> <span class="blk">بلوك #150</span> <span class="lines">88 سطر</span></div>
+        <p class="desc">تسجيل الويدجت في المانيفست</p>
+      </div>
+      <button class="copy" data-copy="c150">نسخ</button>
+    </div>
+    <pre><code id="c150">&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.SCHEDULE_EXACT_ALARM&quot;/&gt;
+    &lt;!-- عشان الإشعارات المجدولة ترجع بعد ريستارت الموبايل --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.RECEIVE_BOOT_COMPLETED&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_NETWORK_STATE&quot;/&gt;
+    &lt;application
+        android:label=&quot;رحلة نملة&quot;
+        android:name=&quot;${applicationName}&quot;
+        android:icon=&quot;@mipmap/ic_launcher&quot;&gt;
+        &lt;activity
+            android:name=&quot;.MainActivity&quot;
+            android:exported=&quot;true&quot;
+            android:launchMode=&quot;singleTop&quot;
+            android:taskAffinity=&quot;&quot;
+            android:theme=&quot;@style/LaunchTheme&quot;
+            android:configChanges=&quot;orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode&quot;
+            android:hardwareAccelerated=&quot;true&quot;
+            android:windowSoftInputMode=&quot;adjustResize&quot;&gt;
+            &lt;!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. --&gt;
+            &lt;meta-data
+              android:name=&quot;io.flutter.embedding.android.NormalTheme&quot;
+              android:resource=&quot;@style/NormalTheme&quot;
+              /&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+                &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+        &lt;!-- Don&#x27;t delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java --&gt;
+        &lt;meta-data
+            android:name=&quot;flutterEmbedding&quot;
+            android:value=&quot;2&quot; /&gt;
+        &lt;!-- إعلانات Google — App ID الحقيقي. الـ Unit IDs في lib/config/ad_config.dart --&gt;
+        &lt;meta-data
+            android:name=&quot;com.google.android.gms.ads.APPLICATION_ID&quot;
+            android:value=&quot;ca-app-pub-1424997979017851~6357935769&quot; /&gt;
+        &lt;!-- تخفيف شغل SDK الإعلانات وقت الفتح (موصى بيه من جوجل) --&gt;
+        &lt;meta-data
+            android:name=&quot;com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION&quot;
+            android:value=&quot;true&quot; /&gt;
+        &lt;meta-data
+            android:name=&quot;com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING&quot;
+            android:value=&quot;true&quot; /&gt;
+        &lt;!-- إشعارات مجدولة (نهاية الجلسة + التذكير اليومي): الريسيفرز دي
+             بتخليها توصل والتطبيق مقفول وبعد ريستارت الموبايل. --&gt;
+        &lt;!-- ويدجت الشاشة الرئيسية (٤×٢) --&gt;
+        &lt;receiver
+            android:name=&quot;.NamlaWidgetProvider&quot;
+            android:exported=&quot;false&quot;&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.appwidget.action.APPWIDGET_UPDATE&quot; /&gt;
+            &lt;/intent-filter&gt;
+            &lt;meta-data
+                android:name=&quot;android.appwidget.provider&quot;
+                android:resource=&quot;@xml/namla_widget_info&quot; /&gt;
+        &lt;/receiver&gt;
+        &lt;receiver
+            android:exported=&quot;false&quot;
+            android:name=&quot;com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver&quot; /&gt;
+        &lt;receiver
+            android:exported=&quot;false&quot;
+            android:name=&quot;com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver&quot;&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.intent.action.BOOT_COMPLETED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.MY_PACKAGE_REPLACED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.QUICKBOOT_POWERON&quot;/&gt;
+                &lt;action android:name=&quot;com.htc.intent.action.QUICKBOOT_POWERON&quot;/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/receiver&gt;
+    &lt;/application&gt;
+    &lt;!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. --&gt;
+    &lt;queries&gt;
+        &lt;intent&gt;
+            &lt;action android:name=&quot;android.intent.action.PROCESS_TEXT&quot;/&gt;
+            &lt;data android:mimeType=&quot;text/plain&quot;/&gt;
+        &lt;/intent&gt;
+    &lt;/queries&gt;
+&lt;/manifest&gt;
+</code></pre>
+  </section>
+  <p class="foot">رحلة نملة — بلوكات ١٣٤ ← ١٥٠</p>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var el = document.getElementById(b.dataset.copy);
+    if (!el) return;
+    var text = el.innerText;
+    var done = function () {
+      var old = b.textContent;
+      b.textContent = 'تم النسخ';
+      b.classList.add('done');
+      setTimeout(function () { b.textContent = old; b.classList.remove('done'); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+});
+</script>
+</body>
+</html>
