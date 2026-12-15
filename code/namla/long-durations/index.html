@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة نملة — مدد أطول: ١٢٠ و١٥٠ و١٨٠ (batch 28 + 29)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F;
+    --mint-dark:#0B7A5C; --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height:1.7; padding:18px 14px 60px;
+  }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:800; margin:0 0 6px; }
+  .sub { color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; }
+  .card {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .cmd { background:var(--ink); color:#EAF7F2; border:0; }
+  .cmd h2 { font-size:14px; margin:0 0 8px; color:#9FE3C9; font-weight:700; }
+  .cmd pre { margin:0; direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .cmd code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:#EAF7F2; }
+  .cmd .copy { background:var(--mint); color:#fff; border:0; }
+  .note { font-size:13.5px; color:var(--ink-soft); }
+  .note b { color:var(--ink); }
+  .file { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:12px 14px; margin-bottom:14px; }
+  .fhead { display:flex; gap:10px; align-items:flex-start; }
+  .num {
+    flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--mint);
+    color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .ftitle { flex:1 1 auto; min-width:0; }
+  .path {
+    display:block; direction:ltr; text-align:left; font-size:12px; color:var(--mint-dark);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-weight:700;
+  }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; }
+  .tag { padding:2px 8px; border-radius:99px; font-weight:700; }
+  .tag.new { background:#FFF3D6; color:#8A6100; }
+  .tag.rep { background:var(--mint-pale); color:var(--mint-dark); }
+  .blk, .lines { color:var(--ink-soft); align-self:center; }
+  .desc { margin:6px 0 0; font-size:13px; color:var(--ink-soft); }
+  .copy {
+    flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border);
+    border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .copy:active { transform:scale(.97); }
+  .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  pre {
+    margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto;
+    max-height:60vh; direction:ltr; text-align:left;
+  }
+  pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+  .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رحلة نملة — مدد أطول: ١٢٠ و١٥٠ و١٨٠</h1>
+  <p class="sub">المدد الجديدة في صف قابل للسحب: ملفين كود، بالكامل. الزقهم بالترتيب.</p>
+
+  <div class="card cmd">
+    <h2>الأوامر (PowerShell) — بعد ما تلزق الملفات</h2>
+    <pre><code id="cmdcode">cd D:\FlutterProjects\rehlet_namla; flutter run</code></pre>
+    <div style="margin-top:10px"><button class="copy" data-copy="cmdcode">نسخ الأوامر</button></div>
+  </div>
+
+  <div class="card note">
+    <b>قبل ما تبدأ:</b> الملفين بدائل — استبدل كل ملف كله بالكود اللي هنا. مفيش ملفات جديدة ولا صور.<br>
+    <b>بعد اللزق:</b> <code style="direction:ltr;display:inline-block">flutter run</code> — مش hot reload. (مفيش pub get محتاج، pubspec ما اتغيرش.)
+  </div>
+
+    
+    <section class="file" id="f1">
+    <div class="fhead">
+      <span class="num">1</span>
+      <div class="ftitle">
+        <code class="path">lib/services/journey_controller.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #122</span> <span class="blk">بلوك #130</span> <span class="lines">411 سطر</span></div>
+        <p class="desc">١٢٠/١٥٠/١٨٠ في قايمة المدد + عدد المدد الظاهرة</p>
+      </div>
+      <button class="copy" data-copy="c1">نسخ</button>
+    </div>
+    <pre><code id="c1">import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/cities.dart';
+import 'session_notifier.dart';
+
+/// نتيجة جلسة خلصت (كاملة أو مقطوعة) — الشاشة بتعرضها للمستخدم.
+class SessionResult {
+  const SessionResult({
+    required this.minutes,
+    required this.kmGained,
+    required this.unlocked,
+    required this.completed,
+  });
+
+  final int minutes;
+  final double kmGained;
+  final List&lt;City&gt; unlocked;
+
+  /// true لو الجلسة كملت لآخرها، false لو اتقطعت.
+  final bool completed;
+}
+
+class JourneyController extends ChangeNotifier {
+  /// [_prefs] ممكن تكون null لو التخزين فشل — التطبيق بيفتح بقيم افتراضية
+  /// بدل ما يفضل على الشاشة التيل.
+  JourneyController(this._prefs) {
+    _restore();
+  }
+
+  static const _kKm = 'namla.km';
+  static const _kStreak = 'namla.streak';
+  static const _kLastDay = 'namla.lastDay';
+  static const _kSelected = 'namla.selectedMinutes';
+  static const _kSessions = 'namla.sessions';
+  static const _kUnlock = 'namla.unlockDates';
+  static const _kStart = 'namla.sessionStartMs';
+  static const _kSessionMinutes = 'namla.sessionMinutes';
+  static const _kCredited = 'namla.creditedMinutes';
+
+  /// مدد الجلسة. أول ٤ ظاهرين على طول، والباقي بيتكشف بالسحب
+  /// في صف المدد (١٢٠ و١٥٠ و١٨٠).
+  static const List&lt;int&gt; durations = [15, 30, 60, 90, 120, 150, 180];
+
+  /// كام مدة ظاهرة قبل السحب.
+  static const int visibleDurations = 4;
+
+  final SharedPreferences? _prefs;
+  Timer? _ticker;
+
+  double _km = 0;
+  int _streak = 0;
+  String? _lastDay;
+  int _selectedMinutes = 30;
+  int _sessions = 0;
+  final Map&lt;String, String&gt; _unlockDates = {};
+
+  int? _startMs;
+  int _sessionMinutes = 0;
+  int _credited = 0;
+
+  SessionResult? _lastResult;
+
+  // ---- قراءة ----
+
+  double get km =&gt; _km;
+  int get streak =&gt; _streak;
+  int get selectedMinutes =&gt; _selectedMinutes;
+  int get sessions =&gt; _sessions;
+  Map&lt;String, String&gt; get unlockDates =&gt; Map.unmodifiable(_unlockDates);
+  SessionResult? get lastResult =&gt; _lastResult;
+  bool get isRunning =&gt; _startMs != null;
+
+  int get totalSeconds =&gt; _sessionMinutes * 60;
+
+  int get elapsedSeconds {
+    if (_startMs == null) return 0;
+    final diff = (DateTime.now().millisecondsSinceEpoch - _startMs!) ~/ 1000;
+    return diff.clamp(0, totalSeconds);
+  }
+
+  int get remainingSeconds =&gt;
+      isRunning ? (totalSeconds - elapsedSeconds) : _selectedMinutes * 60;
+
+  double get progress =&gt; (_km / kTotalKm).clamp(0.0, 1.0);
+
+  int get unlockedCount =&gt;
+      kCities.where((c) =&gt; _unlockDates.containsKey(c.name)).length;
+
+  City get currentCity {
+    var city = kCities.first;
+    for (final c in kCities) {
+      if (_km &gt;= c.km) city = c;
+    }
+    return city;
+  }
+
+  City? get nextCity {
+    for (final c in kCities) {
+      if (_km &lt; c.km) return c;
+    }
+    return null;
+  }
+
+  bool isUnlocked(City c) =&gt; _unlockDates.containsKey(c.name);
+
+  String? unlockDate(City c) =&gt; _unlockDates[c.name];
+
+  /// «باقي ٩٨٠ كم لأسوان» — للمحطة الجاية.
+  int get kmToGo {
+    final next = nextCity;
+    if (next == null) return 0;
+    return (next.km - _km).ceil();
+  }
+
+  /// الباقي للمحطة الأخيرة (أسوان) — ده اللي بيتكتب تحت العدّاد
+  /// عشان يتفق مع «{km} / {total} كم» فوقه.
+  int get kmToEnd =&gt; (kTotalKm - _km).ceil().clamp(0, kTotalKm);
+
+  // ---- تشغيل الجلسة ----
+
+  void selectMinutes(int minutes) {
+    if (isRunning) return;
+    _selectedMinutes = minutes;
+    _prefs?.setInt(_kSelected, minutes);
+    notifyListeners();
+  }
+
+  void start() {
+    if (isRunning) return;
+    _startMs = DateTime.now().millisecondsSinceEpoch;
+    _sessionMinutes = _selectedMinutes;
+    _credited = 0;
+    _lastResult = null;
+    _persistSession();
+    _startTicker();
+    SessionNotifier.scheduleEnd(
+      DateTime.now().add(Duration(minutes: _sessionMinutes)),
+      _sessionMinutes,
+    );
+    notifyListeners();
+  }
+
+  /// يوقف الجلسة بدري ويحسب الدقايق الكاملة اللي عدّت.
+  void stopEarly() {
+    if (!isRunning) return;
+    _creditElapsed(completed: false);
+    _clearSession();
+    notifyListeners();
+  }
+
+  void clearResult() {
+    _lastResult = null;
+    notifyListeners();
+  }
+
+  void _startTicker() {
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!isRunning) {
+        _ticker?.cancel();
+        return;
+      }
+      if (elapsedSeconds &gt;= totalSeconds) {
+        _creditElapsed(completed: true);
+        final done = _sessionMinutes;
+        // ممنوع نلغي الإشعار هنا: الإلغاء في نفس لحظة النهاية كان بيقتل
+        // الإشعار المجدول قبل ما يظهر. بنعرضه فورًا بدل ما نلغيه.
+        _clearSession(cancelNotification: false);
+        SessionNotifier.showEndNow(done);
+      } else {
+        _creditElapsed(completed: false, silent: true);
+      }
+      notifyListeners();
+    });
+  }
+
+  /// بيضيف كيلومترات الدقايق اللي عدّت من آخر مرة.
+  void _creditElapsed({required bool completed, bool silent = false}) {
+    if (_startMs == null) return;
+    final elapsedMin = (elapsedSeconds ~/ 60).clamp(0, _sessionMinutes);
+    // النتيجة بتتحسب من إجمالي الجلسة، مش من الفرق اللي اتضاف في آخر ثانية.
+    if (elapsedMin &lt;= _credited) {
+      if (completed) {
+        _finish(result: _buildResult(_credited, true));
+      } else if (!silent &amp;&amp; _credited &gt; 0) {
+        // وقف على حدود دقيقة بالظبط — لازم النتيجة تظهر برضه.
+        _lastResult = _buildResult(_credited, false);
+      }
+      return;
+    }
+    final delta = elapsedMin - _credited;
+    _credited = elapsedMin;
+    _km += delta * kKmPerFocusMinute;
+    final unlocked = _unlockNewCities();
+    _persistSession();
+    _saveProgress();
+    if (completed) {
+      _finish(result: _buildResult(_credited, true, unlocked: unlocked));
+    } else if (!silent) {
+      _lastResult = _buildResult(_credited, false, unlocked: unlocked);
+    }
+  }
+
+  SessionResult _buildResult(int minutes, bool completed,
+      {List&lt;City&gt; unlocked = const []}) {
+    return SessionResult(
+      minutes: minutes,
+      kmGained: minutes * kKmPerFocusMinute,
+      unlocked: unlocked,
+      completed: completed,
+    );
+  }
+
+  void _finish({required SessionResult result}) {
+    _sessions += 1;
+    _updateStreak();
+    _prefs?.setInt(_kSessions, _sessions);
+    _lastResult = result;
+    _saveProgress();
+  }
+
+  void _updateStreak() {
+    final today = _dayKey(DateTime.now());
+    if (_lastDay == today) return;
+    final yesterday = _dayKey(DateTime.now().subtract(const Duration(days: 1)));
+    if (_lastDay == yesterday) {
+      _streak += 1;
+    } else {
+      _streak = 1;
+    }
+    _lastDay = today;
+    _prefs?.setInt(_kStreak, _streak);
+    _prefs?.setString(_kLastDay, today);
+  }
+
+  List&lt;City&gt; _unlockNewCities() {
+    final unlocked = &lt;City&gt;[];
+    final today = _dayKey(DateTime.now());
+    for (final c in kCities) {
+      if (_km &gt;= c.km &amp;&amp; !_unlockDates.containsKey(c.name)) {
+        _unlockDates[c.name] = today;
+        unlocked.add(c);
+      }
+    }
+    if (unlocked.isNotEmpty) _saveUnlocks();
+    return unlocked;
+  }
+
+  void _clearSession({bool cancelNotification = true}) {
+    if (cancelNotification) SessionNotifier.cancel();
+    _ticker?.cancel();
+    _ticker = null;
+    _startMs = null;
+    _sessionMinutes = 0;
+    _credited = 0;
+    _persistSession();
+  }
+
+  // ---- تخزين ----
+
+  void _restore() {
+    _km = _prefs?.getDouble(_kKm) ?? 0;
+    _streak = _prefs?.getInt(_kStreak) ?? 0;
+    _lastDay = _prefs?.getString(_kLastDay);
+    _selectedMinutes = _prefs?.getInt(_kSelected) ?? 30;
+    _sessions = _prefs?.getInt(_kSessions) ?? 0;
+
+    final rawUnlocks = _prefs?.getStringList(_kUnlock);
+    if (rawUnlocks != null) {
+      for (final entry in rawUnlocks) {
+        final i = entry.indexOf('|');
+        if (i &gt; 0) {
+          _unlockDates[entry.substring(0, i)] = entry.substring(i + 1);
+        }
+      }
+    }
+    // إسكندرية مفتوحة من أول يوم.
+    if (_unlockDates.isEmpty) {
+      _unlockDates[kCities.first.name] = _dayKey(DateTime.now());
+      _saveUnlocks();
+    }
+    // لو الكيلومترات سبقت الكروت، نفتح اللي وصله.
+    _unlockNewCities();
+
+    final start = _prefs?.getInt(_kStart);
+    final sessionMinutes = _prefs?.getInt(_kSessionMinutes) ?? 0;
+    final credited = _prefs?.getInt(_kCredited) ?? 0;
+    // حماية: لو وقت البداية في المستقبل (ساعة الموبايل اتغيرت) بنلغي الجلسة.
+    if (start != null &amp;&amp; start &gt; DateTime.now().millisecondsSinceEpoch) {
+      _startMs = null;
+      _sessionMinutes = 0;
+      _credited = 0;
+      _persistSession();
+    } else if (start != null &amp;&amp; sessionMinutes &gt; 0) {
+      _startMs = start;
+      _sessionMinutes = sessionMinutes;
+      _credited = credited;
+      // المؤقت كان شغال والتطبيق مقفول — نحسب اللي فات.
+      if (elapsedSeconds &gt;= totalSeconds) {
+        _creditElapsed(completed: true);
+        // من غير إلغاء: الإشعار المجدول كان المفروض وصل خلاص، ومش بنمسحه
+        // من شريط الإشعارات لمجرد إن التطبيق اتفتح.
+        _clearSession(cancelNotification: false);
+        // جلسة خلصت والتطبيق مقفول: اتخصمت في العدادات والكروت، ومفيش
+        // نتيجة تفضل معلّقة تظهر على أول لمسة — ومفيش إعلان بيني بسببها.
+        _lastResult = null;
+      } else {
+        _creditElapsed(completed: false, silent: true);
+        _startTicker();
+        // التطبيق كان مقفول والجلسة لسه شغالة — بنعيد جدولة إشعار النهاية
+        // على نفس وقت النهاية، من غير ما نسأل عن الإذن تاني.
+        SessionNotifier.scheduleEnd(
+          DateTime.fromMillisecondsSinceEpoch(
+              _startMs! + _sessionMinutes * 60 * 1000),
+          _sessionMinutes,
+          askPermission: false,
+        );
+      }
+    }
+  }
+
+  void _persistSession() {
+    if (_startMs == null) {
+      _prefs?.remove(_kStart);
+      _prefs?.remove(_kSessionMinutes);
+      _prefs?.remove(_kCredited);
+    } else {
+      _prefs?.setInt(_kStart, _startMs!);
+      _prefs?.setInt(_kSessionMinutes, _sessionMinutes);
+      _prefs?.setInt(_kCredited, _credited);
+    }
+  }
+
+  void _saveProgress() {
+    _prefs?.setDouble(_kKm, _km);
+    _prefs?.setInt(_kStreak, _streak);
+    _prefs?.setInt(_kSessions, _sessions);
+    if (_lastDay != null) _prefs?.setString(_kLastDay, _lastDay!);
+  }
+
+  void _saveUnlocks() {
+    _prefs?.setStringList(
+      _kUnlock,
+      [for (final e in _unlockDates.entries) '${e.key}|${e.value}'],
+    );
+  }
+
+  /// تصفير الرحلة (للتجربة).
+  Future&lt;void&gt; resetJourney() async {
+    _ticker?.cancel();
+    _ticker = null;
+    _km = 0;
+    _streak = 0;
+    _lastDay = null;
+    _sessions = 0;
+    _startMs = null;
+    _sessionMinutes = 0;
+    _credited = 0;
+    _lastResult = null;
+    _unlockDates
+      ..clear()
+      ..[kCities.first.name] = _dayKey(DateTime.now());
+    // إشعار نهاية الجلسة بيتلغي لو كانت شغالة.
+    await SessionNotifier.cancel();
+    // بنمسح مفاتيح الرحلة بس — اللغة والوضع ونمط الأرقام والتذكير بيفضلوا.
+    for (final key in [
+      _kKm,
+      _kStreak,
+      _kLastDay,
+      _kSessions,
+      _kUnlock,
+      _kStart,
+      _kSessionMinutes,
+      _kCredited,
+    ]) {
+      await _prefs?.remove(key);
+    }
+    _saveProgress();
+    _saveUnlocks();
+    _persistSession();
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  static String _dayKey(DateTime d) =&gt;
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
+
+/// بيمرّر المتحكم لكل الشاشات.
+class JourneyScope extends InheritedNotifier&lt;JourneyController&gt; {
+  const JourneyScope({
+    super.key,
+    required JourneyController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static JourneyController of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;JourneyScope&gt;();
+    assert(scope != null, 'JourneyScope مش موجود فوق الشجرة');
+    return scope!.notifier!;
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f2">
+    <div class="fhead">
+      <span class="num">2</span>
+      <div class="ftitle">
+        <code class="path">lib/screens/journey_screen.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #94</span> <span class="blk">بلوك #131</span> <span class="lines">745 سطر</span></div>
+        <p class="desc">صف المدد بقى قابل للسحب أفقيًا بسناب على كل رقم</p>
+      </div>
+      <button class="copy" data-copy="c2">نسخ</button>
+    </div>
+    <pre><code id="c2">import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../data/cities.dart';
+import '../i18n/strings.dart';
+import '../services/ad_service.dart';
+import '../services/journey_controller.dart';
+import '../theme/app_theme.dart';
+import '../widgets/ant_painter.dart';
+import '../widgets/egypt_map.dart';
+import 'settings_screen.dart';
+
+class JourneyScreen extends StatefulWidget {
+  const JourneyScreen({super.key});
+
+  @override
+  State&lt;JourneyScreen&gt; createState() =&gt; _JourneyScreenState();
+}
+
+class _JourneyScreenState extends State&lt;JourneyScreen&gt; {
+  JourneyController? _controller;
+  bool _sheetOpen = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final c = JourneyScope.of(context);
+    if (!identical(c, _controller)) {
+      _controller?.removeListener(_onChange);
+      _controller = c..addListener(_onChange);
+    }
+  }
+
+  void _onChange() {
+    final result = _controller?.lastResult;
+    if (result == null || _sheetOpen) return;
+    _sheetOpen = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await _showResult(result);
+      if (mounted) {
+        _sheetOpen = false;
+        _controller?.clearResult();
+      }
+      // الإعلان البيني بعد ما الشاشة تقفل — مش وسط التركيز.
+      if (result.completed) {
+        AdService.instance.maybeShowAfterSession(_controller?.sessions ?? 0);
+      }
+    });
+  }
+
+  Future&lt;void&gt; _showResult(SessionResult result) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    return showModalBottomSheet&lt;void&gt;(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) {
+        final km = result.kmGained.round();
+        return Container(
+          margin: const EdgeInsets.all(12),
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
+          decoration: BoxDecoration(
+            color: p.card,
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: p.mintPale,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    result.completed
+                        ? Icons.emoji_events_rounded
+                        : Icons.timer_off_rounded,
+                    color: p.mint,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                result.completed ? s.t('sessionDone') : s.t('stoppedEarly'),
+                textAlign: TextAlign.center,
+                style: GoogleFonts.cairo(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: p.ink,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                s.f(
+                  result.completed ? 'resultDone' : 'resultStopped',
+                  {'min': s.n(result.minutes), 'km': s.n(km)},
+                ),
+                textAlign: TextAlign.center,
+                style: AppTheme.body(p),
+              ),
+              if (result.unlocked.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: p.mintPale,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.style_rounded, color: p.mint),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          result.unlocked.length == 1
+                              ? s.f('newCard',
+                                  {'name': s.cityName(result.unlocked.first)})
+                              : s.f('newCards', {
+                                  'n': s.n(result.unlocked.length),
+                                  'names': result.unlocked
+                                      .map(s.cityName)
+                                      .join(s.ar ? '، ' : ', '),
+                                }),
+                          style: GoogleFonts.cairo(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 20),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: p.mint,
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                ),
+                onPressed: () =&gt; Navigator.of(context).pop(),
+                child: Text(
+                  s.t('ok'),
+                  style: GoogleFonts.cairo(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller?.removeListener(_onChange);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = JourneyScope.of(context);
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final city = c.currentCity;
+    final next = c.nextCity;
+    // الباقي لأسوان = طول الرحلة ناقص اللي اتقطع.
+    final remaining = (kTotalKm - c.km).round().clamp(0, kTotalKm);
+
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Header(streak: c.streak, running: c.isRunning, onStart: c.start),
+            const SizedBox(height: 8),
+            Expanded(
+              child: Center(
+                child: AspectRatio(
+                  aspectRatio: 1.02,
+                  child: JourneyMapView(km: c.km, walking: c.isRunning),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+              decoration: BoxDecoration(
+                color: p.card,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: p.mintBorder),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          color: p.mintPale,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(city.icon, size: 15, color: p.mint),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          s.f('antIn', {'city': s.cityName(city)}),
+                          style: GoogleFonts.cairo(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w800,
+                            color: p.ink,
+                            height: 1.3,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  // رقمين مختلفين في نفس السطر: الباقي للمحطة الجاية،
+                  // والباقي لأسوان. لو مفيش مساحة بينزلوا سطرين — من غير
+                  // أي قص (مفيش ellipsis خالص).
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 10,
+                    runSpacing: 2,
+                    children: [
+                      Text(
+                        next == null
+                            ? s.t('allDone')
+                            : s.f('nextStop', {
+                                'city': s.cityName(next),
+                                'km': s.n(c.kmToGo),
+                              }),
+                        style: GoogleFonts.cairo(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: p.ink,
+                          height: 1.3,
+                        ),
+                      ),
+                      if (remaining &gt; 0)
+                        Text(
+                          s.f('toAswan', {'km': s.n(remaining)}),
+                          style: GoogleFonts.cairo(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: p.mintDark,
+                            height: 1.3,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: LinearProgressIndicator(
+                        value: c.progress,
+                        minHeight: 6,
+                        backgroundColor: p.mintPale,
+                        valueColor: AlwaysStoppedAnimation(p.mint),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            _TimerCard(controller: c),
+            const SizedBox(height: 8),
+            _DurationRow(controller: c),
+            const SizedBox(height: 8),
+            SafeArea(top: false, child: _CtaButton(controller: c)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({
+    required this.streak,
+    required this.running,
+    required this.onStart,
+  });
+
+  final int streak;
+  final bool running;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    // الترس بنفس مسافة أيقونة التطبيق من الحرف بالظبط (تماثل):
+    // الاتنين على حشو الشاشة نفسه، فمفيش أي زحزحة زيادة.
+    return Row(
+      children: [
+        Container(
+          key: const ValueKey('headerLogo'),
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: p.mintPale,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: p.mintBorder),
+          ),
+          child: SizedBox(
+            width: 42,
+            height: 34,
+            child: CustomPaint(
+              painter: AntPainter(
+                walkPhase: 0,
+                walking: false,
+                palette: p,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                s.t('appName'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.cairo(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: p.ink,
+                  height: 1.2,
+                ),
+              ),
+              Text(
+                s.t('tagline'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.cairo(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: p.muted,
+                  height: 1.3,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 14),
+        // زر البدء السريع: بيدوس وبيبدأ الجلسة فعلًا زي «يلا بينا».
+        // لما مفيش أيام متتالية بيبان كزرار ملوّن واضح، ولما الجلسة شغالة
+        // بيدوس ويقول إن فيه جلسة شغالة بدل ما يعمل حاجة في صمت.
+        Material(
+          color: running || streak &gt; 0 ? p.mintPale : p.mint,
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () {
+              if (running) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(s.t('alreadyRunning')),
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+                return;
+              }
+              onStart();
+            },
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      running
+                          ? Icons.timer_rounded
+                          : streak &gt; 0
+                              ? Icons.star_rounded
+                              : Icons.play_arrow_rounded,
+                      size: 18,
+                      color: running || streak &gt; 0 ? p.mint : Colors.white,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      streak &gt; 0
+                          ? s.streak(streak)
+                          : (running
+                              ? s.t('runningShort')
+                              : s.t('streakStart')),
+                      style: GoogleFonts.cairo(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: running || streak &gt; 0 ? p.ink : Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Material(
+          color: p.card,
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () =&gt; Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) =&gt; const SettingsScreen()),
+            ),
+            child: SizedBox(
+              width: 38,
+              height: 38,
+              child: Icon(Icons.settings_rounded, size: 20, color: p.ink),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TimerCard extends StatelessWidget {
+  const _TimerCard({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final running = controller.isRunning;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 16),
+      decoration: BoxDecoration(
+        color: running ? p.mintPale : p.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: running ? p.mint : p.mintBorder,
+          width: running ? 1.8 : 1,
+        ),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    s.mmss(controller.remainingSeconds),
+                    style: GoogleFonts.cairo(
+                      fontSize: 40,
+                      fontWeight: FontWeight.w800,
+                      color: p.ink,
+                      height: 1.05,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  running ? s.t('holding') : s.t('focusTime'),
+                  style: GoogleFonts.cairo(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: p.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            running ? s.t('walkHint') : s.cityStory(controller.currentCity),
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.cairo(
+              fontSize: 11.5,
+              height: 1.45,
+              fontWeight: FontWeight.w500,
+              color: p.muted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DurationRow extends StatefulWidget {
+  const _DurationRow({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  State&lt;_DurationRow&gt; createState() =&gt; _DurationRowState();
+}
+
+class _DurationRowState extends State&lt;_DurationRow&gt; {
+  static const double _gap = 8;
+  static const double _height = 46;
+
+  ScrollController? _scroll;
+  double _extent = 0;
+
+  @override
+  void dispose() {
+    _scroll?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final controller = widget.controller;
+    final running = controller.isRunning;
+    const durations = JourneyController.durations;
+
+    return Opacity(
+      opacity: running ? 0.55 : 1,
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.2,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // ٤ مدد بالظبط في العرض — الباقي (١٢٠/١٥٠/١٨٠) بره الشاشة
+            // من الشمال، والسحب يمين بيكشفهم في RTL.
+            const visible = JourneyController.visibleDurations;
+            final chipWidth = (box.maxWidth - _gap * (visible - 1)) / visible;
+            final extent = chipWidth + _gap;
+            if (_scroll == null || (_extent - extent).abs() &gt; 0.5) {
+              final index = durations.indexOf(controller.selectedMinutes);
+              _scroll?.dispose();
+              _extent = extent;
+              _scroll = ScrollController(
+                initialScrollOffset:
+                    index &lt; visible ? 0 : index.clamp(0, durations.length - 1) * extent,
+              );
+            }
+            return SizedBox(
+              height: _height,
+              child: ListView.builder(
+                controller: _scroll,
+                scrollDirection: Axis.horizontal,
+                itemExtent: extent,
+                physics: _SnapPhysics(itemExtent: extent),
+                itemCount: durations.length,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, i) {
+                  final m = durations[i];
+                  final selected = controller.selectedMinutes == m;
+                  return Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      end: i == durations.length - 1 ? 0 : _gap,
+                    ),
+                    child: GestureDetector(
+                      onTap: running ? null : () =&gt; controller.selectMinutes(m),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: selected ? p.mint : p.card,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: selected ? p.mintDark : p.mintBorder,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              s.n(m),
+                              style: GoogleFonts.cairo(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w800,
+                                color: selected ? Colors.white : p.ink,
+                                height: 1.1,
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              s.t('minShort'),
+                              style: GoogleFonts.cairo(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: selected
+                                    ? Colors.white.withValues(alpha: 0.9)
+                                    : p.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// سناب على كل مدة: الصف بيقف بالظبط على حدود الرقم.
+class _SnapPhysics extends ScrollPhysics {
+  const _SnapPhysics({required this.itemExtent, super.parent});
+
+  final double itemExtent;
+
+  @override
+  _SnapPhysics applyTo(ScrollPhysics? ancestor) =&gt; _SnapPhysics(
+        itemExtent: itemExtent,
+        parent: buildParent(ancestor),
+      );
+
+  @override
+  Simulation? createBallisticSimulation(
+      ScrollMetrics position, double velocity) {
+    final tolerance = toleranceFor(position);
+    final double page =
+        (position.pixels / itemExtent).roundToDouble() * itemExtent;
+    if (position.outOfRange) {
+      return ScrollSpringSimulation(
+        spring,
+        position.pixels,
+        position.pixels
+            .clamp(position.minScrollExtent, position.maxScrollExtent),
+        velocity,
+        tolerance: tolerance,
+      );
+    }
+    if (velocity.abs() &lt; tolerance.velocity &amp;&amp;
+        (position.pixels - page).abs() &lt; tolerance.distance) {
+      return null;
+    }
+    // سحب سريع = نروح للمدة اللي بعدها في اتجاه السحب.
+    var target = page;
+    if (velocity.abs() &gt; 350) {
+      target = ((position.pixels + velocity.sign * itemExtent * 0.6) /
+                  itemExtent)
+              .roundToDouble() *
+          itemExtent;
+    }
+    return ScrollSpringSimulation(
+      spring,
+      position.pixels,
+      target.clamp(position.minScrollExtent, position.maxScrollExtent),
+      velocity,
+      tolerance: tolerance,
+    );
+  }
+}
+
+class _CtaButton extends StatelessWidget {
+  const _CtaButton({required this.controller});
+
+  final JourneyController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final running = controller.isRunning;
+    return SizedBox(
+      height: 54,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: running ? p.card : p.mint,
+          foregroundColor: running ? p.ink : Colors.white,
+          side: BorderSide(color: running ? p.mintBorder : p.mintDark),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+        ),
+        onPressed: () {
+          // أي خطأ بيظهر للمستخدم بدل ما يتبلع في صمت.
+          try {
+            if (running) {
+              controller.stopEarly();
+            } else {
+              controller.start();
+            }
+          } catch (e) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('مشكلة: $e')),
+            );
+          }
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              running ? Icons.pause_rounded : Icons.directions_walk_rounded,
+              size: 22,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              running ? s.t('stop') : s.t('letsGo'),
+              style: GoogleFonts.cairo(
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <p class="foot">رحلة نملة · مدد أطول · batch 32</p>
+</div>
+<script>
+  function flash(btn, text) {
+    var old = btn.textContent;
+    btn.textContent = text;
+    btn.classList.add('done');
+    setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy');
+    if (!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    if (!el) return;
+    var text = el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn, 'اتنسخ ✓'); }, function () { fallback(text, btn); });
+    } else {
+      fallback(text, btn);
+    }
+  });
+  function fallback(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash(btn, 'اتنسخ ✓'); } catch (err) { flash(btn, 'انسخ يدوي'); }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
