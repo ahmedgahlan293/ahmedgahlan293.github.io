@@ -81,7 +81,7 @@ cd D:\FlutterProjects\rehlet_namla; flutter run</code></pre>
     <b>بعد اللزق:</b> شغّل <code style="direction:ltr;display:inline-block">flutter pub get</code> مرة، وبعدها <code style="direction:ltr;display:inline-block">flutter run</code> (مش hot reload — المانيفست والريسيفرز اتغيروا في البلوكات السابقة).
   </div>
 
-  <section class="file" id="f1">
+    <section class="file" id="f1">
     <div class="fhead">
       <span class="num">1</span>
       <div class="ftitle">
@@ -369,8 +369,8 @@ class SettingsScope extends InheritedNotifier&lt;SettingsController&gt; {
       <span class="num">5</span>
       <div class="ftitle">
         <code class="path">lib/services/journey_controller.dart</code>
-        <div class="meta"><span class="tag rep">بديل فوق #107</span> <span class="blk">بلوك #117</span> <span class="lines">403 سطر</span></div>
-        <p class="desc">النتيجة من إجمالي الجلسة + التصفير الآمن + مدة الإشعار</p>
+        <div class="meta"><span class="tag rep">بديل فوق #117</span> <span class="blk">بلوك #122</span> <span class="lines">406 سطر</span></div>
+        <p class="desc">النتيجة من إجمالي الجلسة + إشعار فوري عند النهاية + التصفير الآمن</p>
       </div>
       <button class="copy" data-copy="c5">نسخ</button>
     </div>
@@ -536,10 +536,11 @@ class JourneyController extends ChangeNotifier {
       }
       if (elapsedSeconds &gt;= totalSeconds) {
         _creditElapsed(completed: true);
-        _clearSession();
-        // جلسة خلصت والتطبيق مقفول: اتخصمت في العدادات والكروت، ومفيش
-        // نتيجة تفضل معلّقة تظهر على أول لمسة — ومفيش إعلان بيني بسببها.
-        _lastResult = null;
+        final done = _sessionMinutes;
+        // ممنوع نلغي الإشعار هنا: الإلغاء في نفس لحظة النهاية كان بيقتل
+        // الإشعار المجدول قبل ما يظهر. بنعرضه فورًا بدل ما نلغيه.
+        _clearSession(cancelNotification: false);
+        SessionNotifier.showEndNow(done);
       } else {
         _creditElapsed(completed: false, silent: true);
       }
@@ -619,8 +620,8 @@ class JourneyController extends ChangeNotifier {
     return unlocked;
   }
 
-  void _clearSession() {
-    SessionNotifier.cancel();
+  void _clearSession({bool cancelNotification = true}) {
+    if (cancelNotification) SessionNotifier.cancel();
     _ticker?.cancel();
     _ticker = null;
     _startMs = null;
@@ -671,7 +672,9 @@ class JourneyController extends ChangeNotifier {
       // المؤقت كان شغال والتطبيق مقفول — نحسب اللي فات.
       if (elapsedSeconds &gt;= totalSeconds) {
         _creditElapsed(completed: true);
-        _clearSession();
+        // من غير إلغاء: الإشعار المجدول كان المفروض وصل خلاص، ومش بنمسحه
+        // من شريط الإشعارات لمجرد إن التطبيق اتفتح.
+        _clearSession(cancelNotification: false);
         // جلسة خلصت والتطبيق مقفول: اتخصمت في العدادات والكروت، ومفيش
         // نتيجة تفضل معلّقة تظهر على أول لمسة — ومفيش إعلان بيني بسببها.
         _lastResult = null;
@@ -783,12 +786,14 @@ class JourneyScope extends InheritedNotifier&lt;JourneyController&gt; {
       <span class="num">6</span>
       <div class="ftitle">
         <code class="path">lib/services/session_notifier.dart</code>
-        <div class="meta"><span class="tag rep">بديل فوق #108</span> <span class="blk">بلوك #116</span> <span class="lines">244 سطر</span></div>
-        <p class="desc">نص لكل مدة + تذكير بتوقيت الجهاز + إذن الإشعارات</p>
+        <div class="meta"><span class="tag rep">بديل فوق #116</span> <span class="blk">بلوك #121</span> <span class="lines">298 سطر</span></div>
+        <p class="desc">لوج تشخيص + إعادة محاولة التحضير + إشعار فوري + قنوات صريحة</p>
       </div>
       <button class="copy" data-copy="c6">نسخ</button>
     </div>
     <pre><code id="c6">import 'dart:ui' show Color;
+
+import 'package:flutter/foundation.dart' show debugPrint;
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
@@ -833,7 +838,14 @@ class SessionNotifier {
   static Future&lt;void&gt;? _initFuture;
 
   /// تحضير الإشعارات — من غير طلب إذن. آمنة لو اتنادت أكتر من مرة.
-  static Future&lt;void&gt; init() =&gt; _initFuture ??= _init();
+  /// لو التحضير فشل مرة، المحاولة الجاية بتبدأ من جديد بدل ما تفضل فاشلة.
+  static Future&lt;void&gt; init() {
+    final running = _initFuture;
+    if (running != null) return running;
+    final future = _init();
+    _initFuture = future;
+    return future;
+  }
 
   static Future&lt;void&gt; _init() async {
     try {
@@ -846,15 +858,35 @@ class SessionNotifier {
         // حاجة زيادة هنا، بس بنسجل الرد عشان لو حبينا نفتح شاشة معينة بعدين.
         onDidReceiveNotificationResponse: (response) {},
       );
+      // القنوات بتتعمل صريح قبل أي جدولة (أندرويد ٨+ محتاج قناة موجودة).
+      final android = _plugin.resolvePlatformSpecificImplementation&lt;
+          AndroidFlutterLocalNotificationsPlugin&gt;();
+      await android?.createNotificationChannel(_channel);
+      await android?.createNotificationChannel(_reminderChannel);
       // قناة قديمة من غير اللون — بنشيلها عشان مايبقاش فيه قناتين.
-      await _plugin
-          .resolvePlatformSpecificImplementation&lt;
-              AndroidFlutterLocalNotificationsPlugin&gt;()
-          ?.deleteNotificationChannel(_oldChannelId);
-    } catch (_) {
-      // لو الإشعارات مش متاحة، التطبيق بيكمل عادي.
+      await android?.deleteNotificationChannel(_oldChannelId);
+      debugPrint('[namla] الإشعارات اتحضرت');
+    } catch (e) {
+      // لو التحضير فشل، بنسمح بمحاولة تانية بعدين وبنكتب السبب في اللوج.
+      _initFuture = null;
+      debugPrint('[namla] تحضير الإشعارات فشل: $e');
     }
   }
+
+  static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
+    _channelId,
+    _channelName,
+    description: _channelDesc,
+    importance: Importance.max,
+  );
+
+  static const AndroidNotificationChannel _reminderChannel =
+      AndroidNotificationChannel(
+    _reminderChannelId,
+    'تذكير يومي',
+    description: 'تذكير واحد كل يوم بجلسة تركيز',
+    importance: Importance.defaultImportance,
+  );
 
   /// طلب إذن الإشعارات — مرة واحدة أول ما يبدأ جلسة، مش وقت فتح التطبيق.
   /// لو رفض، التطبيق بيكمل عادي ومبنطلبش تاني في نفس الفتحة.
@@ -910,19 +942,44 @@ class SessionNotifier {
       final title = s.t('sessionDone');
       final km = (minutes * kKmPerFocusMinute).round();
       final body = s.f(bodyKeyFor(minutes), {'km': s.n(km)});
+      final mode = await _scheduleMode();
+      debugPrint(
+          '[namla] جدولة إشعار النهاية على $when (mode=$mode, دقايق=$minutes, '
+          'إشعارات مفتوحة=${await areEnabled()})');
       await _plugin.zonedSchedule(
         _id,
         title,
         body,
         when,
         NotificationDetails(android: _details),
-        androidScheduleMode: await _scheduleMode(),
+        androidScheduleMode: mode,
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
         payload: 'session_end',
       );
-    } catch (_) {
-      // أي فشل هنا مايوقفش الجلسة.
+    } catch (e) {
+      // أي فشل هنا مايوقفش الجلسة، بس بنكتب السبب في اللوج.
+      debugPrint('[namla] جدولة إشعار النهاية فشلت: $e');
+    }
+  }
+
+  /// بيظهر إشعار نهاية الجلسة فورًا — لما الجلسة تخلص والتطبيق مفتوح،
+  /// عشان مايبقاش فيه أي احتمال إن الجدولة تتلغي قبل ما توصل.
+  static Future&lt;void&gt; showEndNow(int minutes) async {
+    try {
+      await init();
+      final s = S(_ar);
+      final km = (minutes * kKmPerFocusMinute).round();
+      await _plugin.show(
+        _id,
+        s.t('sessionDone'),
+        s.f(bodyKeyFor(minutes), {'km': s.n(km)}),
+        NotificationDetails(android: _details),
+        payload: 'session_end',
+      );
+      debugPrint('[namla] إشعار النهاية اتعرض فورًا ($minutes دقيقة)');
+    } catch (e) {
+      debugPrint('[namla] عرض إشعار النهاية فشل: $e');
     }
   }
 
