@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تشفير الكود وبناء نسخة release | تطبيقاتي</title>
-<meta name="description" content="proguard و R8 وبناء APK و AAB مشفّر لتطبيق Flutter — الملفات كاملة بزرار نسخ وخطوات التجربة قبل الرفع.">
+<title>التوقيع والتشفير وبناء نسخة release | تطبيقاتي</title>
+<meta name="description" content="مفتاح التوقيع على Windows و key.properties و proguard و R8 وبناء APK و AAB مشفّر لتطبيق Flutter — خطوة خطوة بزرار نسخ.">
 <link rel="canonical" href="https://ahmedgahlan293.github.io/code/release-encryption/">
-<meta property="og:title" content="تشفير الكود وبناء نسخة release | تطبيقاتي"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/release-encryption/"><meta name="theme-color" content="#0a1020">
+<meta property="og:title" content="التوقيع والتشفير وبناء نسخة release | تطبيقاتي"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/release-encryption/"><meta name="theme-color" content="#0a1020">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>*{box-sizing:border-box}html,body{margin:0;padding:0}
 body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
@@ -34,7 +34,7 @@ h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
 footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.on{opacity:1}
-@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}.box{background:#0d1526;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;margin:0 0 16px}.box h2{margin:2px 0 10px;font-size:17px}.box ul{margin:0;padding-inline-start:20px}.box li{margin:7px 0;color:#c8d6ef;font-size:14.5px}</style><style>.chg{margin:18px 0 0;padding:14px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#101a2e}.chg h3{margin:0 0 8px;font-size:15px;color:#22d3ee}.chg ul{margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14.5px;line-height:1.9}.chg li{margin:0 0 4px}</style></head>
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}.box{background:#0d1526;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;margin:0 0 18px}.box h2{margin:2px 0 10px;font-size:17px}.box ul{margin:0;padding-inline-start:20px}.box li{margin:7px 0;color:#c8d6ef;font-size:14.5px}.warn{background:#2a1216;border-color:#5b2230}.warn h2{color:#fca5a5}.sec{margin:38px 0 6px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,#12203a,#0d1526);border:1px solid #22375c;font-size:clamp(18px,3vw,22px);font-weight:800}</style><style>.chg{margin:18px 0 0;padding:14px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#101a2e}.chg h3{margin:0 0 8px;font-size:15px;color:#22d3ee}.chg ul{margin:0;padding-inline-start:20px;color:#c8d6ef;font-size:14.5px;line-height:1.9}.chg li{margin:0 0 4px}</style></head>
 </head><body>
 <header class="top"><div class="wrap bar">
   <div class="brand">ت<b>طبيقاتي</b></div>
@@ -43,35 +43,245 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 <main class="wrap">
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
   <section class="hero">
-    <h1>تشفير الكود وبناء نسخة release</h1>
-    <p class="place">كل اللي محتاجه عشان تبني نسخة release بكود متشفر: قواعد proguard، إعدادات R8، أوامر البناء، ورفع رقم الإصدار — وكل ملف بزرار نسخ.</p>
+    <h1>التوقيع والتشفير وبناء نسخة release</h1>
+    <p class="place">أربع خطوات بالترتيب: مفتاح التوقيع، ملفات التشفير، البناء، والتجربة. كل ملف وكل أمر في بلوك لوحده بزرار نسخ.</p>
   </section>
 
-  <div class="box">
-    <h2>الترتيب الصح</h2>
+<div class="box">
+    <h2>الترتيب كامل في سطر واحد</h2>
     <ul>
-      <li>١) حط ملف <span dir="ltr">proguard-rules.pro</span> في <span dir="ltr">android/app/</span>.</li>
-      <li>٢) ضيف سطور R8 جوه بلوك <span dir="ltr">release</span> في ملف الـ gradle بتاعك (Groovy أو Kotlin — واحدة بس).</li>
-      <li>٣) زوّد رقم الإصدار في <span dir="ltr">pubspec.yaml</span>.</li>
-      <li>٤) ابنِ APK بالأمر المشفّر، ثبّته على التليفون، وجرّب من التشيك ليست اللي تحت.</li>
-      <li>٥) لو كل حاجة تمام، ابنِ AAB وارفعه على Play.</li>
-      <li>٦) احفظ مجلد <span dir="ltr">build/symbols</span> بره المشروع — من غيره مش هتعرف تقرا أي كراش في النسخة المشفّرة.</li>
+      <li>١) تعمل مفتاح التوقيع وملف <span dir="ltr">key.properties</span>، وتظبط الـ gradle عليه.</li>
+      <li>٢) تحط ملف <span dir="ltr">proguard-rules.pro</span> وتضيف سطور R8 في بلوك <span dir="ltr">release</span>.</li>
+      <li>٣) تزوّد رقم الإصدار، وتبني APK مشفّر للتجربة، وبعدها AAB للرفع.</li>
+      <li>٤) تجرّب من التشيك ليست، وتحفظ مجلد <span dir="ltr">build/symbols</span> بره المشروع.</li>
     </ul>
   </div>
 
-  <div class="box">
-    <h2>حاجات لازم تعرفها قبل ما تبدأ</h2>
+<div class="sec">١) مفتاح التوقيع</div>
+
+<div class="box warn">
+    <h2>قبل ما تبدأ — اقرا السطرين دول</h2>
     <ul>
-      <li>R8 (تصغير الكود) شغال أصلًا في أي نسخة release من Flutter بشكل افتراضي — مش محتاج تفعّله. اللي بتضيفه سطور الـ gradle هنا: تصغير الموارد (<span dir="ltr">shrinkResources</span>) وإظهار الإعداد بشكل صريح في الملف.</li>
-      <li>التشفير الحقيقي لكود Dart هو <span dir="ltr">--obfuscate</span>: بيغيّر أسماء الدوال والكلاسات جوه الملف التنفيذي. ومهما شفّرت، متخزّنش مفاتيح API جوه التطبيق — التشفير بيصعّب فك التطبيق، مش بيمنعه.</li>
-      <li><span dir="ltr">shrinkResources</span> بيشيل أي ملف مش مربوط بمكان ثابت في الكود. لو أيقونة إشعار أو صوت بيتنادى بالاسم وقت التشغيل، حميه بملف <span dir="ltr">keep.xml</span> اللي تحت.</li>
-      <li>مفيش قواعد <span dir="ltr">-keep</span> واسعة شغالة في ملف الـ proguard. لو التطبيق كراش بعد التفعيل، شغّل «بلوك الطوارئ» اللي في آخر الملف — ده أسرع طريق للحل، وبعدها اقرا اللوج واعرف البلجن السبب.</li>
+      <li>لو التطبيق اترفع على Google Play قبل كده، استخدم نفس ملف المفتاح القديم اللي عملته أول مرة. متعملش مفتاح جديد، لأن Play بيرفض أي رفع بمفتاح مختلف.</li>
+      <li>احفظ نسخة من ملف <span dir="ltr">upload-keystore.jks</span> وكلمة السر في مكان آمن (درايف أو فلاشة). لو ضاع الملف أو كلمة السر، مش هتقدر ترفع تحديث بنفس المفتاح.</li>
     </ul>
   </div>
+
+<h2>إنشاء المفتاح — Windows PowerShell</h2>
+<p class="place">شغّل الأمر ده في PowerShell. الملف بيتحفظ في <span dir="ltr">C:\Users\<اسم-المستخدم>\upload-keystore.jks</span>، أي بره المشروع — وده المقصود.</p>
+<div class="copybar"><button class="copy small" id="copy1" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="code" id="code1"># Windows PowerShell — إنشاء مفتاح التوقيع
+# الملف بيتحفظ في C:\Users\&lt;اسم-المستخدم&gt;\upload-keystore.jks
+# (لو السطر ده مشتغلش معاك، شوف بلوك مسار keytool اللي تحت)
+
+keytool -genkeypair -v -keystore "$env:USERPROFILE\upload-keystore.jks" -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+</pre></div></div>
+<div class="box">
+    <h2>الأسئلة اللي keytool هيسألها وإجاباتها</h2>
+    <ul>
+      <li><span dir="ltr">Enter keystore password</span> → كلمة سر قوية، اكتبها واحفظها في مكان آمن.</li>
+      <li><span dir="ltr">Re-enter new password</span> → نفس كلمة السر تاني.</li>
+      <li><span dir="ltr">What is your first and last name?</span> → اسمك، أو اسم التطبيق (مثلًا <span dir="ltr">Rehlet Namla</span>).</li>
+      <li><span dir="ltr">What is the name of your organizational unit?</span> → سيبها فاضية بـ Enter، أو اكتب اسم التطبيق.</li>
+      <li><span dir="ltr">What is the name of your organization?</span> → اسمك أو اسم النشاط.</li>
+      <li><span dir="ltr">What is the name of your City or Locality?</span> → <span dir="ltr">Luxor</span> أو <span dir="ltr">Armant</span>.</li>
+      <li><span dir="ltr">What is the name of your State or Province?</span> → <span dir="ltr">Luxor</span>.</li>
+      <li><span dir="ltr">What is the two-letter country code for this unit?</span> → <span dir="ltr">EG</span>.</li>
+      <li><span dir="ltr">Is CN=… correct?</span> → اكتب <span dir="ltr">y</span> وبعدها Enter.</li>
+      <li>مهم: القيم دي بتظهر في شهادة التوقيع بس، ومش بتأثر على ظهور التطبيق في Play. المهم اللي فعلاً بيتحفظ: كلمة السر وملف الـ jks.</li>
+    </ul>
+  </div>
+
+<h2>لو keytool مش موجود على PATH</h2>
+<p class="place">لو ظهرت رسالة <span dir="ltr">keytool is not recognized</span>، استخدم نسخة الـ keytool اللي جوه Android Studio بالمسار الكامل.</p>
+<div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5</pre><pre class="code" id="code2"># لو ظهرت الرسالة: keytool is not recognized
+# استخدم keytool اللي جوه Android Studio بالمسار الكامل
+
+&amp; "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore "$env:USERPROFILE\upload-keystore.jks" -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+</pre></div></div>
+<h2><span dir="ltr">android/key.properties</span></h2>
+<p class="place">ملف نصّي جديد جوه فولدر <span dir="ltr">android</span> (مش جوه <span dir="ltr">app</span>). حط كلمة السر بتاعتك مكان <span dir="ltr">PUT_YOUR_PASSWORD_HERE</span>، وخلي المسار فيه <span dir="ltr">\\</span> مضاعفة زي ما هو.</p>
+<div class="copybar"><button class="copy small" id="copy3" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre class="code" id="code3"># android/key.properties
+# الملف ده جوه فولدر android (مش جوه app).
+# استبدل PUT_YOUR_PASSWORD_HERE بكلمة السر اللي كتبتها في keytool.
+# المسار لازم يكون فيه \\ مضاعفة زي ما هو مكتوب تحت.
+
+storePassword=PUT_YOUR_PASSWORD_HERE
+keyPassword=PUT_YOUR_PASSWORD_HERE
+keyAlias=upload
+storeFile=C:\\Users\\&lt;اسم-المستخدم&gt;\\upload-keystore.jks
+</pre></div></div>
+<h2>build.gradle — قراءة المفاتيح وإعداد التوقيع (Groovy)</h2>
+<p class="place">الجزء الأول فوق بلوك <span dir="ltr">android</span>، والجزء التاني جواه قبل <span dir="ltr">buildTypes</span>.</p>
+<div class="copybar"><button class="copy small" id="copy4" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30</pre><pre class="code" id="code4">// android/app/build.gradle  (Groovy)
+// ١) الجزء ده فوق بلوك android خالص — بيقرا ملف key.properties
+
+import java.util.Properties
+import java.io.FileInputStream
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+// ٢) والجزء ده جوه بلوك android، قبل buildTypes
+
+android {
+    signingConfigs {
+        release {
+            keyAlias = keystoreProperties['keyAlias']
+            keyPassword = keystoreProperties['keyPassword']
+            storeFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword = keystoreProperties['storePassword']
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.release
+        }
+    }
+}
+</pre></div></div>
+<h2>build.gradle.kts — نفس الحاجة (Kotlin DSL)</h2>
+<p class="place">لو ملف الـ gradle بتاعك بصيغة Kotlin. استخدم واحدة بس من النسختين حسب صيغة ملفك.</p>
+<div class="copybar"><button class="copy small" id="copy5" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30</pre><pre class="code" id="code5">// android/app/build.gradle.kts  (Kotlin DSL)
+// ١) الجزء ده فوق بلوك android خالص — بيقرا ملف key.properties
+
+import java.util.Properties
+import java.io.FileInputStream
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+// ٢) والجزء ده جوه بلوك android، قبل buildTypes
+
+android {
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties.getProperty("keyAlias")
+            keyPassword = keystoreProperties.getProperty("keyPassword")
+            storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
+            storePassword = keystoreProperties.getProperty("storePassword")
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+}
+</pre></div></div>
+<div class="box warn">
+    <h2>متحطش المفتاح على GitHub</h2>
+    <ul>
+      <li>ضيف السطور دي في ملف <span dir="ltr">.gitignore</span> في جذر المشروع، قبل أي commit.</li>
+      <li>ملف <span dir="ltr">key.properties</span> فيه كلمة السر، وملف <span dir="ltr">.jks</span> هو المفتاح نفسه — لو اترفعوا على مستودع عام، أي حد يقدر يوقّع نسخة من تطبيقك.</li>
+    </ul>
+  </div>
+
+<h2><span dir="ltr">.gitignore</span></h2>
+<p class="place">السطور اللي بتتضاف في آخر الملف.</p>
+<div class="copybar"><button class="copy small" id="copy6" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="code" id="code6"># .gitignore — في جذر المشروع (ضيف السطور دي في آخر الملف)
+
+android/key.properties
+*.jks
+*.keystore
+</pre></div></div>
+<div class="sec">٢) ملفات التشفير</div>
 
 <h2><span dir="ltr">android/app/proguard-rules.pro</span></h2>
 <p class="place">الملف كامل. الصقه بدل اللي عندك في <span dir="ltr">android/app/</span> (أو اعمل الملف لو مش موجود).</p>
-<div class="copybar"><button class="copy small" id="copy1" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="copybar"><button class="copy small" id="copy7" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
@@ -114,7 +324,7 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 40
 41
 42
-43</pre><pre class="code" id="code1"># ============================================================
+43</pre><pre class="code" id="code7"># ============================================================
 # proguard-rules.pro — قواعد آمنة لتطبيق Flutter
 #
 # القاعدة الذهبية: مفيش -keep على باكدج كامل.
@@ -157,9 +367,9 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 # -keep class com.google.gson.** { *; }
 # -keep class com.dexterous.** { *; }
 </pre></div></div>
-<h2>build.gradle — Groovy</h2>
-<p class="place">النسخة اللي بتتضاف جوه <span dir="ltr">buildTypes { release { … } }</span> في <span dir="ltr">android/app/build.gradle</span>.</p>
-<div class="copybar"><button class="copy small" id="copy2" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<h2>build.gradle — سطور R8 (Groovy)</h2>
+<p class="place">بتتضاف جوه <span dir="ltr">release { }</span> في <span dir="ltr">android/app/build.gradle</span>، تحت سطر التوقيع.</p>
+<div class="copybar"><button class="copy small" id="copy8" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
@@ -173,13 +383,15 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 11
 12
 13
-14</pre><pre class="code" id="code2">// android/app/build.gradle  (Groovy)
+14
+15</pre><pre class="code" id="code8">// android/app/build.gradle  (Groovy)
 // حط السطور التلاتة اللي تحت جوه بلوك release { } بتاع buildTypes،
-// تحت سطر signingConfig اللي عندك، ومتلمسش أي حاجة تانية في الملف.
+// تحت سطر signingConfig اللي بقى signingConfigs.release.
+// متلمسش أي حاجة تانية في الملف.
 
     buildTypes {
         release {
-            signingConfig signingConfigs.debug   // سيب سطرك زي ما هو
+            signingConfig = signingConfigs.release
 
             minifyEnabled true
             shrinkResources true
@@ -187,9 +399,9 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
         }
     }
 </pre></div></div>
-<h2>build.gradle.kts — Kotlin DSL</h2>
-<p class="place">نفس الحاجة بالظبط لو ملف الـ gradle بتاعك بصيغة Kotlin. استخدم واحدة بس حسب صيغة ملفك.</p>
-<div class="copybar"><button class="copy small" id="copy3" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<h2>build.gradle.kts — سطور R8 (Kotlin DSL)</h2>
+<p class="place">نفس الحاجة بصيغة Kotlin. واحدة بس حسب صيغة ملفك.</p>
+<div class="copybar"><button class="copy small" id="copy9" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
@@ -205,14 +417,12 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 13
 14
 15
-16
-17</pre><pre class="code" id="code3">// android/app/build.gradle.kts  (Kotlin DSL)
-// نفس الحاجة بالظبط، لو ملف الـ gradle بتاعك بصيغة Kotlin.
-// حط السطور التلاتة جوه release { } تحت سطر signingConfig.
+16</pre><pre class="code" id="code9">// android/app/build.gradle.kts  (Kotlin DSL)
+// نفس الحاجة بالظبط لو ملف الـ gradle بتاعك بصيغة Kotlin.
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")   // سيب سطرك زي ما هو
+            signingConfig = signingConfigs.getByName("release")
 
             isMinifyEnabled = true
             isShrinkResources = true
@@ -223,51 +433,72 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
         }
     }
 </pre></div></div>
-<h2>بناء نسخة التجربة (APK)</h2>
-<p class="place">الأمر ده بيعمل APK مشفّر في <span dir="ltr">build/app/outputs/flutter-apk/app-release.apk</span>، وبيحفظ ملفات الترجمة في <span dir="ltr">build/symbols</span>.</p>
-<div class="copybar"><button class="copy small" id="copy4" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
-<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1</pre><pre class="code" id="code4">flutter build apk --release --obfuscate --split-debug-info=build/symbols</pre></div></div>
-<h2>بناء نسخة الرفع (AAB)</h2>
-<p class="place">نفس الفكرة لملف الرفع على Google Play. متعملهاش غير بعد ما التجربة تنجح.</p>
-<div class="copybar"><button class="copy small" id="copy5" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
-<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1</pre><pre class="code" id="code5">flutter build appbundle --release --obfuscate --split-debug-info=build/symbols</pre></div></div>
-<h2>قراءة كراش في النسخة المشفّرة</h2>
-<p class="place">لو حصل كراش، الكراش بيظهر بأسماء غريبة. حط نص الكراش في ملف <span dir="ltr">crash.txt</span> في جذر المشروع، وبعدين شغّل الأمر ده.</p>
-<div class="copybar"><button class="copy small" id="copy6" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
-<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1</pre><pre class="code" id="code6">flutter symbolize -i crash.txt -d build/symbols/app.android-arm64.symbols</pre></div></div>
-<h2><span dir="ltr">pubspec.yaml — رفع رقم الإصدار</span></h2>
-<p class="place">قبل أي رفع جديد على Play. الرقم اللي بعد <span dir="ltr">+</span> لازم يزيد كل مرة، وإلا Play بيرفض الرفع.</p>
-<div class="copybar"><button class="copy small" id="copy7" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
-<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
-2
-3
-4
-5
-6</pre><pre class="code" id="code7"># pubspec.yaml — زوّد الرقم اللي بعد علامة +
-# 1.0.0 هو اسم الإصدار اللي المستخدم بيشوفه
-# 2 هو versionCode، ولازم يزيد مع كل رفع جديد على Play
+<div class="box">
+    <h2>حاجات لازم تعرفها عن R8</h2>
+    <ul>
+      <li>R8 شغال أصلًا في أي نسخة release من Flutter بشكل افتراضي. اللي بتضيفه السطور دي: تصغير الموارد (<span dir="ltr">shrinkResources</span>) وإظهار الإعداد بشكل صريح.</li>
+      <li><span dir="ltr">shrinkResources</span> بيشيل أي ملف مش مربوط بمكان ثابت في الكود. لو أيقونة إشعار أو صوت بيتنادى بالاسم، حميه بملف <span dir="ltr">keep.xml</span> اللي تحت.</li>
+      <li>مفيش قواعد <span dir="ltr">-keep</span> واسعة شغالة في ملف الـ proguard. لو حصل كراش بعد التفعيل، شغّل «بلوك الطوارئ» اللي في آخر الملف — ده أسرع طريق للحل.</li>
+    </ul>
+  </div>
 
-version: 1.0.0+2
-</pre></div></div>
-<h2><span dir="ltr">res/raw/keep.xml</span></h2>
-<p class="place">ملف اختياري، بس مهم لو بتستخدم أيقونة إشعار أو أي مورد بيتقرا بالاسم وقت التشغيل. مكانه <span dir="ltr">android/app/src/main/res/raw/keep.xml</span>.</p>
-<div class="copybar"><button class="copy small" id="copy8" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<h2><span dir="ltr">android/app/src/main/res/raw/keep.xml</span></h2>
+<p class="place">ملف اختياري، بس مهم لو بتستخدم أيقونة إشعار أو أي مورد بيتقرا بالاسم وقت التشغيل.</p>
+<div class="copybar"><button class="copy small" id="copy10" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
 2
 3
 4
 5
 6
-7</pre><pre class="code" id="code8">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+7</pre><pre class="code" id="code10">&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;!-- android/app/src/main/res/raw/keep.xml
      بيحمي أي مورد بيتقرا بالاسم وقت التشغيل (زي أيقونة الإشعار)
      من إن shrinkResources يشيله. عدّل الأسماء على اللي عندك. --&gt;
 &lt;resources xmlns:tools="http://schemas.android.com/tools"
     tools:keep="@drawable/ic_notification,@mipmap/ic_launcher,@mipmap/ic_launcher_round" /&gt;
 </pre></div></div>
-  <div class="box">
-    <h2>تشيك ليست التجربة بعد تثبيت نسخة release</h2>
-    <p class="hint" style="margin:0 0 10px">ثبّت الـ APK المشفّر على التليفون وجرّب الحاجات دي. أي واحدة تفشل، معناها إن R8 شال حاجة محتاجة — ارجع لبلوك الطوارئ.</p>
+<div class="sec">٣) البناء</div>
+
+<h2><span dir="ltr">pubspec.yaml — رفع رقم الإصدار</span></h2>
+<p class="place">قبل كل رفع جديد على Play. الرقم اللي بعد <span dir="ltr">+</span> لازم يزيد، وإلا Play بيرفض الرفع.</p>
+<div class="copybar"><button class="copy small" id="copy11" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre class="code" id="code11"># pubspec.yaml — زوّد الرقم اللي بعد علامة +
+# 1.0.0 هو اسم الإصدار اللي المستخدم بيشوفه
+# 2 هو versionCode، ولازم يزيد مع كل رفع جديد على Play
+
+version: 1.0.0+2
+</pre></div></div>
+<h2>بناء نسخة التجربة (APK)</h2>
+<p class="place">بيعمل APK مشفّر في <span dir="ltr">build/app/outputs/flutter-apk/app-release.apk</span>، وبيحفظ ملفات الترجمة في <span dir="ltr">build/symbols</span>. ثبّته على التليفون وجرّب.</p>
+<div class="copybar"><button class="copy small" id="copy12" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1</pre><pre class="code" id="code12">flutter build apk --release --obfuscate --split-debug-info=build/symbols</pre></div></div>
+<h2>بناء نسخة الرفع (AAB)</h2>
+<p class="place">متعملهاش غير بعد ما التجربة تنجح. الملف بيطلع في <span dir="ltr">build/app/outputs/bundle/release/app-release.aab</span>.</p>
+<div class="copybar"><button class="copy small" id="copy13" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1</pre><pre class="code" id="code13">flutter build appbundle --release --obfuscate --split-debug-info=build/symbols</pre></div></div>
+<h2>قراءة كراش في النسخة المشفّرة</h2>
+<p class="place">لو حصل كراش، الكراش بيظهر بأسماء غريبة. حط نص الكراش في ملف <span dir="ltr">crash.txt</span> في جذر المشروع وشغّل الأمر.</p>
+<div class="copybar"><button class="copy small" id="copy14" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
+<div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1</pre><pre class="code" id="code14">flutter symbolize -i crash.txt -d build/symbols/app.android-arm64.symbols</pre></div></div>
+<div class="box warn">
+    <h2>احفظ مجلد build/symbols</h2>
+    <ul>
+      <li>المجلد ده فيه خريطة الأسماء القديمة بالجديدة. من غيره مش هتعرف تقرا أي كراش في النسخة المشفّرة.</li>
+      <li>انسخه بره المشروع (درايف مثلًا) بعد كل بناء، وسمّيه باسم الإصدار: <span dir="ltr">symbols-1.0.0+2</span>.</li>
+      <li><span dir="ltr">flutter clean</span> بيمسح مجلد <span dir="ltr">build</span> كله — يعني بيمسح الـ symbols كمان.</li>
+    </ul>
+  </div>
+
+<div class="sec">٤) تشيك ليست التجربة</div>
+
+<div class="box">
+    <h2>بعد تثبيت الـ APK المشفّر على التليفون</h2>
     <ul>
       <li>الإعلانات: البانر بيظهر، والإنترستيشن بيظهر بعد الجلسة، والريواردد بيدّي المكافأة.</li>
       <li>إضافة ملصقات واتساب: الملصقات بتتضاف من غير كراش، وبعد الإضافة بتفتح في واتساب.</li>
@@ -276,6 +507,7 @@ version: 1.0.0+2
       <li>الوضع الليلي: التبديل شغال، والألوان والخطوط مقروءة في الشاشتين.</li>
       <li>الاستوديو والتصدير: التصدير بينتج ملف سليم، وبيفتح في المعرض أو واتساب.</li>
       <li>أي شاشة فيها صور من النت: الصور بتظهر (لو مش ظاهرة، يبقى مكتبة الصور اتأثرت بـ R8).</li>
+      <li>لو حاجة فشلت: شغّل «بلوك الطوارئ» في ملف الـ proguard وابنِ تاني، وشوف اللوج في <span dir="ltr">flutter run --release</span> أو <span dir="ltr">adb logcat</span>.</li>
     </ul>
   </div>
 
@@ -287,12 +519,18 @@ version: 1.0.0+2
 function legacyCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(ta.setSelectionRange){ta.setSelectionRange(0,text.length);}var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);return ok;}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
 function wire(btnId,data){var btn=document.getElementById(btnId); if(!btn) return;var label=btn.getAttribute('data-label');function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم نسخ الكود ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}btn.addEventListener('click',function(){var settled=false;function ok(){if(settled)return;settled=true;done();}function no(){if(settled)return;settled=true;if(legacyCopy(data)){done();}else{toast('لم يتم النسخ، حدد الكود وانسخه يدوياً');}}if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(data).then(ok).catch(no);}catch(e){no();}setTimeout(function(){if(!settled){no();}},1200);} else { no(); }});}
-wire("copy1","# ============================================================\n# proguard-rules.pro — قواعد آمنة لتطبيق Flutter\n#\n# القاعدة الذهبية: مفيش -keep على باكدج كامل.\n# محرّك Flutter و Google Play Services و AdMob و AndroidX كلهم\n# بيشحنوا قواعدهم جوه المكتبة نفسها، فمش محتاجين نكتبها هنا.\n# أي -keep واسع بيقفل شغل R8 وبيكبّر حجم التطبيق من غير فايدة.\n# ============================================================\n\n# أسماء الملفات وأرقام السطور تفضل موجودة في تقارير الأعطال\n-keepattributes SourceFile,LineNumberTable\n-keep public class * extends java.lang.Exception\n\n# خصائص الكود اللي بعض المكتبات بتقراها بالـ reflection\n-keepattributes Signature,*Annotation*,EnclosingMethod,InnerClasses\n\n# الدوال الـ native لازم تفضل بأسمائها\n-keepclasseswithmembernames,includedescriptorclasses class * {\n    native <methods>;\n}\n\n# ============================================================\n# بلوك الطوارئ — مش شغال دلوقتي.\n# شغّله بس لو التطبيق كراش أول ما بيفتح بعد تفعيل minify:\n# شيل علامة # من السطور اللي تحت، وابنِ تاني.\n# ============================================================\n# -keep class io.flutter.app.** { *; }\n# -keep class io.flutter.embedding.** { *; }\n# -keep class io.flutter.plugin.** { *; }\n# -keep class io.flutter.view.** { *; }\n# -keep class io.flutter.** { *; }\n# -keep class io.flutter.plugins.** { *; }\n# -dontwarn io.flutter.**\n\n# ولو الكراش في الإعلانات تحديدًا، شغّل دول كمان:\n# -keep class com.google.android.gms.ads.** { *; }\n# -keep class com.google.ads.** { *; }\n# -dontwarn com.google.android.gms.**\n\n# ولو الإشعارات المجدولة بقت بتفشل:\n# -keep class com.google.gson.** { *; }\n# -keep class com.dexterous.** { *; }\n");
-wire("copy2","// android/app/build.gradle  (Groovy)\n// حط السطور التلاتة اللي تحت جوه بلوك release { } بتاع buildTypes،\n// تحت سطر signingConfig اللي عندك، ومتلمسش أي حاجة تانية في الملف.\n\n    buildTypes {\n        release {\n            signingConfig signingConfigs.debug   // سيب سطرك زي ما هو\n\n            minifyEnabled true\n            shrinkResources true\n            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'\n        }\n    }\n");
-wire("copy3","// android/app/build.gradle.kts  (Kotlin DSL)\n// نفس الحاجة بالظبط، لو ملف الـ gradle بتاعك بصيغة Kotlin.\n// حط السطور التلاتة جوه release { } تحت سطر signingConfig.\n\n    buildTypes {\n        release {\n            signingConfig = signingConfigs.getByName(\"debug\")   // سيب سطرك زي ما هو\n\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\n                \"proguard-rules.pro\"\n            )\n        }\n    }\n");
-wire("copy4","flutter build apk --release --obfuscate --split-debug-info=build/symbols");
-wire("copy5","flutter build appbundle --release --obfuscate --split-debug-info=build/symbols");
-wire("copy6","flutter symbolize -i crash.txt -d build/symbols/app.android-arm64.symbols");
-wire("copy7","# pubspec.yaml — زوّد الرقم اللي بعد علامة +\n# 1.0.0 هو اسم الإصدار اللي المستخدم بيشوفه\n# 2 هو versionCode، ولازم يزيد مع كل رفع جديد على Play\n\nversion: 1.0.0+2\n");
-wire("copy8","<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!-- android/app/src/main/res/raw/keep.xml\n     بيحمي أي مورد بيتقرا بالاسم وقت التشغيل (زي أيقونة الإشعار)\n     من إن shrinkResources يشيله. عدّل الأسماء على اللي عندك. -->\n<resources xmlns:tools=\"http://schemas.android.com/tools\"\n    tools:keep=\"@drawable/ic_notification,@mipmap/ic_launcher,@mipmap/ic_launcher_round\" />\n");
+wire("copy1","# Windows PowerShell — إنشاء مفتاح التوقيع\n# الملف بيتحفظ في C:\\Users\\<اسم-المستخدم>\\upload-keystore.jks\n# (لو السطر ده مشتغلش معاك، شوف بلوك مسار keytool اللي تحت)\n\nkeytool -genkeypair -v -keystore \"$env:USERPROFILE\\upload-keystore.jks\" -keyalg RSA -keysize 2048 -validity 10000 -alias upload\n");
+wire("copy2","# لو ظهرت الرسالة: keytool is not recognized\n# استخدم keytool اللي جوه Android Studio بالمسار الكامل\n\n& \"C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\keytool.exe\" -genkeypair -v -keystore \"$env:USERPROFILE\\upload-keystore.jks\" -keyalg RSA -keysize 2048 -validity 10000 -alias upload\n");
+wire("copy3","# android/key.properties\n# الملف ده جوه فولدر android (مش جوه app).\n# استبدل PUT_YOUR_PASSWORD_HERE بكلمة السر اللي كتبتها في keytool.\n# المسار لازم يكون فيه \\\\ مضاعفة زي ما هو مكتوب تحت.\n\nstorePassword=PUT_YOUR_PASSWORD_HERE\nkeyPassword=PUT_YOUR_PASSWORD_HERE\nkeyAlias=upload\nstoreFile=C:\\\\Users\\\\<اسم-المستخدم>\\\\upload-keystore.jks\n");
+wire("copy4","// android/app/build.gradle  (Groovy)\n// ١) الجزء ده فوق بلوك android خالص — بيقرا ملف key.properties\n\nimport java.util.Properties\nimport java.io.FileInputStream\n\ndef keystoreProperties = new Properties()\ndef keystorePropertiesFile = rootProject.file('key.properties')\nif (keystorePropertiesFile.exists()) {\n    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))\n}\n\n// ٢) والجزء ده جوه بلوك android، قبل buildTypes\n\nandroid {\n    signingConfigs {\n        release {\n            keyAlias = keystoreProperties['keyAlias']\n            keyPassword = keystoreProperties['keyPassword']\n            storeFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null\n            storePassword = keystoreProperties['storePassword']\n        }\n    }\n    buildTypes {\n        release {\n            signingConfig = signingConfigs.release\n        }\n    }\n}\n");
+wire("copy5","// android/app/build.gradle.kts  (Kotlin DSL)\n// ١) الجزء ده فوق بلوك android خالص — بيقرا ملف key.properties\n\nimport java.util.Properties\nimport java.io.FileInputStream\n\nval keystoreProperties = Properties()\nval keystorePropertiesFile = rootProject.file(\"key.properties\")\nif (keystorePropertiesFile.exists()) {\n    keystoreProperties.load(FileInputStream(keystorePropertiesFile))\n}\n\n// ٢) والجزء ده جوه بلوك android، قبل buildTypes\n\nandroid {\n    signingConfigs {\n        create(\"release\") {\n            keyAlias = keystoreProperties.getProperty(\"keyAlias\")\n            keyPassword = keystoreProperties.getProperty(\"keyPassword\")\n            storeFile = keystoreProperties.getProperty(\"storeFile\")?.let { file(it) }\n            storePassword = keystoreProperties.getProperty(\"storePassword\")\n        }\n    }\n    buildTypes {\n        release {\n            signingConfig = signingConfigs.getByName(\"release\")\n        }\n    }\n}\n");
+wire("copy6","# .gitignore — في جذر المشروع (ضيف السطور دي في آخر الملف)\n\nandroid/key.properties\n*.jks\n*.keystore\n");
+wire("copy7","# ============================================================\n# proguard-rules.pro — قواعد آمنة لتطبيق Flutter\n#\n# القاعدة الذهبية: مفيش -keep على باكدج كامل.\n# محرّك Flutter و Google Play Services و AdMob و AndroidX كلهم\n# بيشحنوا قواعدهم جوه المكتبة نفسها، فمش محتاجين نكتبها هنا.\n# أي -keep واسع بيقفل شغل R8 وبيكبّر حجم التطبيق من غير فايدة.\n# ============================================================\n\n# أسماء الملفات وأرقام السطور تفضل موجودة في تقارير الأعطال\n-keepattributes SourceFile,LineNumberTable\n-keep public class * extends java.lang.Exception\n\n# خصائص الكود اللي بعض المكتبات بتقراها بالـ reflection\n-keepattributes Signature,*Annotation*,EnclosingMethod,InnerClasses\n\n# الدوال الـ native لازم تفضل بأسمائها\n-keepclasseswithmembernames,includedescriptorclasses class * {\n    native <methods>;\n}\n\n# ============================================================\n# بلوك الطوارئ — مش شغال دلوقتي.\n# شغّله بس لو التطبيق كراش أول ما بيفتح بعد تفعيل minify:\n# شيل علامة # من السطور اللي تحت، وابنِ تاني.\n# ============================================================\n# -keep class io.flutter.app.** { *; }\n# -keep class io.flutter.embedding.** { *; }\n# -keep class io.flutter.plugin.** { *; }\n# -keep class io.flutter.view.** { *; }\n# -keep class io.flutter.** { *; }\n# -keep class io.flutter.plugins.** { *; }\n# -dontwarn io.flutter.**\n\n# ولو الكراش في الإعلانات تحديدًا، شغّل دول كمان:\n# -keep class com.google.android.gms.ads.** { *; }\n# -keep class com.google.ads.** { *; }\n# -dontwarn com.google.android.gms.**\n\n# ولو الإشعارات المجدولة بقت بتفشل:\n# -keep class com.google.gson.** { *; }\n# -keep class com.dexterous.** { *; }\n");
+wire("copy8","// android/app/build.gradle  (Groovy)\n// حط السطور التلاتة اللي تحت جوه بلوك release { } بتاع buildTypes،\n// تحت سطر signingConfig اللي بقى signingConfigs.release.\n// متلمسش أي حاجة تانية في الملف.\n\n    buildTypes {\n        release {\n            signingConfig = signingConfigs.release\n\n            minifyEnabled true\n            shrinkResources true\n            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'\n        }\n    }\n");
+wire("copy9","// android/app/build.gradle.kts  (Kotlin DSL)\n// نفس الحاجة بالظبط لو ملف الـ gradle بتاعك بصيغة Kotlin.\n\n    buildTypes {\n        release {\n            signingConfig = signingConfigs.getByName(\"release\")\n\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(\n                getDefaultProguardFile(\"proguard-android-optimize.txt\"),\n                \"proguard-rules.pro\"\n            )\n        }\n    }\n");
+wire("copy10","<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!-- android/app/src/main/res/raw/keep.xml\n     بيحمي أي مورد بيتقرا بالاسم وقت التشغيل (زي أيقونة الإشعار)\n     من إن shrinkResources يشيله. عدّل الأسماء على اللي عندك. -->\n<resources xmlns:tools=\"http://schemas.android.com/tools\"\n    tools:keep=\"@drawable/ic_notification,@mipmap/ic_launcher,@mipmap/ic_launcher_round\" />\n");
+wire("copy11","# pubspec.yaml — زوّد الرقم اللي بعد علامة +\n# 1.0.0 هو اسم الإصدار اللي المستخدم بيشوفه\n# 2 هو versionCode، ولازم يزيد مع كل رفع جديد على Play\n\nversion: 1.0.0+2\n");
+wire("copy12","flutter build apk --release --obfuscate --split-debug-info=build/symbols");
+wire("copy13","flutter build appbundle --release --obfuscate --split-debug-info=build/symbols");
+wire("copy14","flutter symbolize -i crash.txt -d build/symbols/app.android-arm64.symbols");
 </script>
