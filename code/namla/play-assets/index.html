@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>صور متجر Play — رحلة نملة | تطبيقاتي</title>
-<meta name="description" content="صور جاهزة لرفعها على Google Play لتطبيق رحلة نملة: أيقونة 512×512 والرسم المميّز 1024×500، بالمقاسات المطلوبة مع زرار تحميل لكل صورة.">
+<title>حزمة متجر Play — رحلة نملة | تطبيقاتي</title>
+<meta name="description" content="حزمة رفع كاملة لتطبيق رحلة نملة على Google Play: لقطات الشاشة الستة بالترتيب، الأيقونة 512×512، الرسم المميّز 1024×500، اسم التطبيق والوصف المختصر والكامل، وكل حقل بيطلبه Play Console جاهز للنسخ.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://ahmedgahlan293.github.io/code/namla/play-assets/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -19,51 +19,51 @@
 .qstamp code{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px}
 .qbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
 .qbox h2{margin:0 0 12px;font-size:18px;font-weight:800}
-.flist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.flist li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
-.inum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px}
-.ipath{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9fd3ff;direction:ltr;text-align:left;word-break:break-all}
-.ititle{flex:1 1 160px;font-size:13px;color:var(--muted)}
-.ibadge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.45);color:#6ee7b7}
-.ibadge.rep{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.5);color:#fcd34d}
-.repnote{color:#fcd34d;font-weight:700}
-.steps{margin:0;padding-inline-start:20px;line-height:2.1;font-size:14.5px}
-.steps li{margin:0 0 4px}
-.cmdrow{margin:0 0 18px}
-.cmdhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
-.cmdnum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px}
-.cmdtitle{flex:1 1 180px;font-weight:800;font-size:14.5px}
 .qblock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin:0 0 18px}
 .qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
 .qnum{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
 .qtitles{flex:1 1 200px;min-width:0}
 .qtitles h2{margin:0;font-size:17px;font-weight:800;line-height:1.4}
 .qpath{margin:4px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9fd3ff;word-break:break-all}
-.qnote{margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.qnote{margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.75}
 .qbtn{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:800;font-size:14px;background:var(--g);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .qbtn.done{background:#34d399;color:#06281c}
-.qbtn.err{background:#f87171;color:#2a0a0a}
-.qcode{margin:0;padding:14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);overflow-x:auto;max-height:520px;overflow-y:auto}
-.qcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;color:#dbe7f5;white-space:pre;direction:ltr;text-align:left;display:block}
-.qmeta{margin:8px 0 0;font-size:11px;color:var(--muted);opacity:.7;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left}
-#qtoast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#0f172a;border:1px solid var(--line);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;z-index:99}
-#qtoast.on{opacity:1;transform:translateY(0)}
-@media(max-width:520px){
-  .qblock{padding:13px 12px 12px;border-radius:16px}
-  .qtitles h2{font-size:15.5px}
-  .qbtn{padding:10px 18px;font-size:13.5px;flex:1 1 auto}
-  .qcode code{font-size:11.5px}
-  .qmeta{font-size:10px}
-}
-</style>
-<style>
 .pa-img{background:#eef2f5;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;justify-content:center;align-items:center}
 .pa-cap{margin:8px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
 .pa-img img{max-width:100%;height:auto;border-radius:10px;display:block}
 .pa-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
-.pa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0 0}
-.pa-slot{aspect-ratio:9/16;border:1px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(0,0,0,.18);color:var(--muted);font-size:13px}
-.pa-slot small{font-size:11px;opacity:.7}
+.shotwrap{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin:6px 0 0}
+.shot{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.shot img{width:100%;height:auto;display:block;border-radius:9px}
+.shot .lbl{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12.5px;font-weight:800}
+.shot .num{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11.5px}
+.shot .sub{color:var(--muted);font-size:11.5px;margin:8px 0 0;line-height:1.7}
+.shot .dl{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;color:#9fd3ff;border-bottom:1px dashed rgba(159,211,255,.5)}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.tcard h3{margin:0 0 4px;font-size:15.5px;font-weight:800}
+.tcard .hint{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.75}
+.txt{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:14px;line-height:2;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext;max-height:340px;overflow:auto}
+.tfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.tfoot .cnt{color:var(--muted);font-size:12.5px}
+.tfoot .qbtn{padding:9px 20px;font-size:13px;border-radius:11px}
+.tag{display:inline-block;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-inline-start:8px}
+.ok{color:#34d399;font-weight:800}
+.fld{display:grid;gap:4px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.fld:last-child{border-bottom:0}
+.fld .k{font-size:13px;font-weight:800}
+.fld .v{font-size:13.5px;color:var(--muted);line-height:1.85}
+.fld .v b{color:var(--text)}
+.fld .v code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.steps{margin:0;padding-inline-start:20px;line-height:2.05;font-size:14px}
+.steps li{margin:0 0 3px}
+.warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.85;color:#fcd34d;margin:0 0 14px}
+.vid{background:rgba(0,0,0,.28);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.nav a{font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.nav a:hover{color:var(--text);border-color:var(--c2)}
+#toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#0f172a;border:1px solid var(--line);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateY(0)}
+@media(max-width:520px){.txt{font-size:13px}.shotwrap{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 </style>
 </head>
 <body>
@@ -75,34 +75,263 @@
 <main class="wrap">
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a> / <a href="/code/namla/">رحلة نملة</a></div>
   <div class="qwrap">
-  <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">صور متجر Play — رحلة نملة</h1>
-  <p class="qintro">كل صورة من صور المتجر في بلوك لوحدها: مقاسها الحقيقي زي ما هي، والمقاس اللي Play بيطلبه جنبها، وزرار تحميل. نزّل الصورة وارفعها في Play Console من: زيادة المستخدمين ← التوفّر في المتجر ← بطاقة بيانات المتجر الرئيسية ← قسم «الرسومات».</p>
-  <p class="qstamp">آخر تحديث: ١٤ ديسمبر ٢٠٢٦ · ٩:٢٥ م (القاهرة)</p>
+  <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">حزمة متجر Play — رحلة نملة</h1>
+  <p class="qintro">كل حاجة بتحتاجها لرفع «رحلة نملة» على Google Play في صفحة واحدة: الأيقونة، الرسم المميّز، لقطات الشاشة الستة بالترتيب، اسم التطبيق، الوصف المختصر، الوصف الكامل، ملاحظات الإصدار، وباقي الحقول اللي Play Console بيطلبها. كل نص في بلوك لوحده وبزر «انسخ» جنبه — انسخ والصق زي ما هو.</p>
+  <p class="qstamp">آخر تحديث: ١٥ ديسمبر ٢٠٢٦ · ٣:١٥ ص (القاهرة)</p>
+
+  <div class="nav"><a href="#icon">الأيقونة</a><a href="#feature">الرسم المميّز</a><a href="#shots">لقطات الشاشة</a><a href="#video">الفيديو</a><a href="#texts">النصوص</a><a href="#texts-en">English</a><a href="#fields">حقول Play Console</a><a href="#order">ترتيب الرفع</a></div>
 
 <section class="qblock" id="icon">
   <div class="qhead"><div class="qtitles"><h2>أيقونة التطبيق (App icon)</h2><p class="qnote">٥١٢ × ٥١٢ بكسل · ٣٦٨ كيلوبايت · PNG 32 بت مع قناة ألفا</p></div></div>
   <div class="pa-img"><img src="../icon/store_512.png" alt="أيقونة التطبيق (App icon)" loading="lazy"></div>
   <p class="pa-cap">معروضة بمقاسها الحقيقي 512×512</p>
-  <p class="qnote" style="margin:12px 0 0">مطلوب من Play: PNG 32 بت، 512×512، وأقل من 1024 كيلوبايت — الصورة دي مطابقة ✓</p>
-  
+  <p class="qnote" style="margin:12px 0 0">مطلوب من Play: PNG 32 بت، 512×512، وأقل من 1024 كيلوبايت — الصورة دي مطابقة <span class="ok">✓</span></p>
   <div class="pa-actions"><a class="btn" href="../icon/store_512.png" download="store_512.png">تحميل الصورة</a><a class="btn" href="../icon/store_512.png" target="_blank" rel="noopener">افتحها بحجمها الكامل</a></div>
 </section>
+
 <section class="qblock" id="feature">
   <div class="qhead"><div class="qtitles"><h2>الرسم المميّز (Feature graphic)</h2><p class="qnote">١٠٢٤ × ٥٠٠ بكسل · ٥٧٩ كيلوبايت · PNG 24 بت بدون شفافية</p></div></div>
   <div class="pa-img"><img src="feature_graphic_1024x500.png" alt="الرسم المميّز (Feature graphic)" loading="lazy"></div>
   <p class="pa-cap">معروضة مصغّرة للعرض بس — التحميل بالمقاس الأصلي 1024×500</p>
-  <p class="qnote" style="margin:12px 0 0">مطلوب من Play: JPEG أو PNG 24 بت بدون ألفا، 1024×500 — الصورة دي مطابقة ✓</p>
-  
+  <p class="qnote" style="margin:12px 0 0">مطلوب من Play: JPEG أو PNG 24 بت بدون ألفا، 1024×500 — الصورة دي مطابقة <span class="ok">✓</span></p>
   <div class="pa-actions"><a class="btn" href="feature_graphic_1024x500.png" download="feature_graphic_1024x500.png">تحميل الصورة</a><a class="btn" href="feature_graphic_1024x500.png" target="_blank" rel="noopener">افتحها بحجمها الكامل</a></div>
 </section>
+
 <section class="qblock" id="shots">
-  <div class="qhead"><div class="qtitles"><h2>لقطات الشاشة (Screenshots)</h2><p class="qnote">هتتضاف هنا أول ما أحمد يبعتها — الأماكن محجوزة تحت</p></div></div>
-  <p class="qnote">مطلوب من Play: لقطتين على الأقل لكل نوع جهاز، PNG أو JPEG 24 بت بدون شفافية، أصغر ضلع ٣٢٠ بكسل وأكبر ضلع ٣٨٤٠ بكسل، وأكبر ضلع ما يزيدش عن ضعف أصغر ضلع.</p>
-  <div class="pa-grid"><div class="pa-slot"><span>لقطة 1</span><small>في الانتظار</small></div><div class="pa-slot"><span>لقطة 2</span><small>في الانتظار</small></div><div class="pa-slot"><span>لقطة 3</span><small>في الانتظار</small></div><div class="pa-slot"><span>لقطة 4</span><small>في الانتظار</small></div><div class="pa-slot"><span>لقطة 5</span><small>في الانتظار</small></div><div class="pa-slot"><span>لقطة 6</span><small>في الانتظار</small></div></div>
+  <div class="qhead"><div class="qtitles"><h2>لقطات الشاشة (Screenshots)</h2><p class="qnote">٦ لقطات · ١٠٨٠ × ١٩٢٠ بكسل · PNG 24 بت بدون شفافية · كل واحدة أقل من ٨ ميجا</p></div></div>
+  <p class="qnote">ارفعهم بالترتيب ده بالظبط في قسم «الصور» جوه بيانات المتجر الرئيسية — Play بيعرضهم بنفس ترتيب الرفع. أول ٤ لقطات للنسخة العربية (بيانات المتجر العربي)، وآخر ٢ للنسخة الإنجليزية (بيانات المتجر الإنجليزي). مطلوب من Play: من ٢ لـ ٨ لقطات للموبايل، كل ضلع بين ٣٢٠ و٣٨٤٠ بكسل، والنسبة 9:16 — الستة مطابقين <span class="ok">✓</span></p>
+  <div class="shotwrap"><div class="shot"><div class="lbl"><span class="num">01</span>الرحلة — عربي</div>
+<img src="shots/01-journey-ar.png" alt="الشاشة الأساسية: الخريطة والنملة والعداد شغال." loading="lazy">
+<p class="sub">لقطة لشاشة الرحلة بالعربي والوضع الفاتح، والنملة في إسكندرية والعداد 05:43.</p>
+<a class="dl" href="shots/01-journey-ar.png" download="01-journey-ar.png">تحميل اللقطة</a></div>
+<div class="shot"><div class="lbl"><span class="num">02</span>كروتي — عربي</div>
+<img src="shots/02-cards-ar.png" alt="الكروت والمدن المفتوحة والمقفولة." loading="lazy">
+<p class="sub">لقطة لشاشة «كروتي» بالعربي: ١ من ١٢ مدينة، وإسكندرية مفتوحة والباقي مقفول.</p>
+<a class="dl" href="shots/02-cards-ar.png" download="02-cards-ar.png">تحميل اللقطة</a></div>
+<div class="shot"><div class="lbl"><span class="num">03</span>الرحلة — الوضع الداكن</div>
+<img src="shots/03-journey-dark-ar.png" alt="نفس الشاشة بالوضع الداكن." loading="lazy">
+<p class="sub">لقطة لشاشة الرحلة بالعربي والوضع الداكن، والعداد شغال.</p>
+<a class="dl" href="shots/03-journey-dark-ar.png" download="03-journey-dark-ar.png">تحميل اللقطة</a></div>
+<div class="shot"><div class="lbl"><span class="num">04</span>الإعدادات — عربي</div>
+<img src="shots/04-settings-ar.png" alt="اللغة والأرقام والتذكير." loading="lazy">
+<p class="sub">لقطة لشاشة الإعدادات بالعربي: الوضع واللغة والأرقام والتذكير اليومي وحول التطبيق.</p>
+<a class="dl" href="shots/04-settings-ar.png" download="04-settings-ar.png">تحميل اللقطة</a></div>
+<div class="shot"><div class="lbl"><span class="num">05</span>الرحلة — English</div>
+<img src="shots/05-journey-en.png" alt="نسخة إنجليزي، وضع داكن." loading="lazy">
+<p class="sub">لقطة لشاشة الرحلة بالإنجليزي والوضع الداكن.</p>
+<a class="dl" href="shots/05-journey-en.png" download="05-journey-en.png">تحميل اللقطة</a></div>
+<div class="shot"><div class="lbl"><span class="num">06</span>الرحلة — English (فاتح)</div>
+<img src="shots/06-journey-light-en.png" alt="نسخة إنجليزي، وضع فاتح." loading="lazy">
+<p class="sub">لقطة لشاشة الرحلة بالإنجليزي والوضع الفاتح.</p>
+<a class="dl" href="shots/06-journey-light-en.png" download="06-journey-light-en.png">تحميل اللقطة</a></div>
+</div>
+</section>
+
+<section class="qblock" id="video">
+  <div class="qhead"><div class="qtitles"><h2>فيديو المعاينة (Preview video)</h2><p class="qnote">لينك يوتيوب — هيتحط هنا أول ما الفيديو يجهز</p></div></div>
+  <div class="vid">مكان لينك اليوتيوب محفوظ.<br>الفيديو لسه بيتجهز، وأول ما يخلص هتحط اللينك هنا في الحقل ده وتلزقه في خانة «فيديو المعاينة» في Play Console.</div>
+  <p class="qnote" style="margin:12px 0 0">شرط Play: لينك يوتيوب عادي (مش Shorts)، والفيديو يكون عام أو غير مدرج — مش خاص. بيتعرض كصورة الغلاف جنب الرسم المميّز.</p>
+</section>
+
+<section class="qblock" id="texts">
+  <div class="qhead"><div class="qtitles"><h2>نصوص المتجر — العربي</h2><p class="qnote">بيانات المتجر الرئيسية (Main store listing)</p></div></div>
+<div class="tcard"><h3>اسم التطبيق (App name) <span class="tag">حد أقصى ٣٠ حرف</span></h3>
+<p class="hint">ده اللي بيظهر في نتايج البحث وعلى صفحة التطبيق. فيه اسم البراند «رحلة نملة» والكلمات اللي الناس بتدوّر بيها فعلاً: مؤقت تركيز، مذاكرة.</p>
+<div class="txt" id="name-ar">رحلة نملة - مؤقت تركيز ومذاكرة</div>
+<div class="tfoot"><span class="cnt">٣٠ / ٣٠ حرف</span><button class="qbtn copy" data-target="name-ar" type="button">انسخ النص</button></div>
+</div>
+
+<div class="tcard"><h3>الوصف المختصر (Short description) <span class="tag">حد أقصى ٨٠ حرف</span></h3>
+<p class="hint">السطر اللي بيظهر تحت الاسم في نتايج البحث. مكتوب فيه أهم كلمات البحث (مؤقت تركيز، مذاكرة، خريطة مصر) في جملة واحدة مفهومة.</p>
+<div class="txt" id="short-ar">مؤقت تركيز ومذاكرة: كل دقيقة تركيز بتمشي النملة كيلومتر على خريطة مصر.</div>
+<div class="tfoot"><span class="cnt">٧٠ / ٨٠ حرف</span><button class="qbtn copy" data-target="short-ar" type="button">انسخ النص</button></div>
+</div>
+
+<div class="tcard"><h3>الوصف الكامل (Full description) <span class="tag">حد أقصى ٤٠٠٠ حرف</span></h3>
+<p class="hint">الوصف كامل بكل المزايا وأسماء المدن اللي الناس بتدوّر بيها، من غير حشو كلمات مفتاحية.</p>
+<div class="txt" id="full-ar">رحلة نملة مؤقت تركيز بشكل مختلف: بدل ما تعدّ الدقايق على شاشة سودا، كل دقيقة تركيز بتمشي نملة كيلومتر واحد على خريطة مصر، من إسكندرية لحد أسوان.
+
+اختار جلسة تركيز ١٥ أو ٣٠ أو ٦٠ أو ٩٠ دقيقة، سيب الموبايل، وارجع تلاقي النملة مشيت. الرحلة كلها ١٢٠٠ كيلومتر، يعني ١٢٠٠ دقيقة تركيز لحد ما توصل أسوان.
+
+إزاي بيشتغل؟
+١. اختار مدة التركيز.
+٢. دوس «يلا بينا» وسيب الموبايل.
+٣. العداد شغال حتى لو قفلت التطبيق أو قفلت الشاشة، وإشعار بيوصلك أول ما الجلسة تخلص.
+٤. النملة بتمشي على خريطة مصر، وكل مدينة توصلها بتفتح كارت.
+
+١٢ محطة من إسكندرية لأسوان:
+إسكندرية، طنطا، القاهرة، بني سويف، المنيا، أسيوط، سوهاج، نجع حمادي، قنا، الأقصر، إدفو، أسوان.
+
+الكروت:
+كل مدينة بتفتح كارت فيه اسمها ومسافتها وحكاية صغيرة عنها. ١٢ كارت تجمعهم واحد ورا التاني، وشريط تقدم بيقولك باقي كام مدينة.
+
+المزايا:
+• مؤقت تركيز بسيط من غير تعقيد، مصمم للمذاكرة والشغل.
+• خريطة مصر بزوم: تقرّب وتشوف النملة على المسار.
+• عدّاد الأيام المتتالية: خليك ماشي كل يوم.
+• تذكير يومي في الوقت اللي تختاره.
+• وضع فاتح وداكن وتلقائي.
+• عربي وإنجليزي، وأرقام عربية (١٢٣) أو إنجليزية (123) تختارها بنفسك.
+• مفيش حساب ومفيش تسجيل دخول، وكل تقدمك محفوظ على جهازك.
+• المؤقت والخريطة والكروت شغالين بدون إنترنت.
+• الإعلانات: بانر صغير في شاشة الكروت، وإعلان بيني بعد جلسة كاملة — مش وسط التركيز.
+
+لمين؟
+للطلبة اللي بيدرسوا وبيتشتتوا كل شوية، ولأي حد عايز يشتغل شغل مركّز من غير ما يفتح الموبايل كل دقيقة.
+
+الخصوصية:
+التطبيق مش بيجمع بيانات شخصية، والصلاحية الوحيدة اللي بيطلبها هي الإشعارات، عشان إشعار نهاية الجلسة والتذكير اليومي. التفاصيل كاملة في سياسة الخصوصية.
+
+من تطوير أحمد عبدالوهاب — تطبيقاتي.</div>
+<div class="tfoot"><span class="cnt">١٥٤٨ / ٤٠٠٠ حرف</span><button class="qbtn copy" data-target="full-ar" type="button">انسخ النص</button></div>
+</div>
+
+<div class="tcard"><h3>ملاحظات الإصدار (What's new) <span class="tag">حد أقصى ٥٠٠ حرف</span></h3>
+<p class="hint">تتحط في صفحة الإصدار نفسه، مش في بيانات المتجر. دي بتاعة أول إصدار (1.0.0).</p>
+<div class="txt" id="rel-ar">أول إصدار: مؤقت تركيز ١٥ و٣٠ و٦٠ و٩٠ دقيقة، نملة بتمشي كيلومتر كل دقيقة على خريطة مصر من إسكندرية لأسوان، ١٢ محطة و١٢ كارت، عدّاد أيام متتالية، تذكير يومي، وضع فاتح وداكن، عربي وإنجليزي، وأرقام عربية أو إنجليزية.</div>
+<div class="tfoot"><span class="cnt">٢١٢ / ٥٠٠ حرف</span><button class="qbtn copy" data-target="rel-ar" type="button">انسخ النص</button></div>
+</div>
+
+</section>
+
+<section class="qblock" id="texts-en">
+  <div class="qhead"><div class="qtitles"><h2>Store texts — English</h2><p class="qnote">بيانات المتجر الإنجليزي (لو هتضيف لغة إنجليزي للتطبيق)</p></div></div>
+<div class="tcard"><h3>App name <span class="tag">max 30 characters</span></h3>
+<p class="hint">Same brand, plus the words people search for in English.</p>
+<div class="txt" id="name-en">Rehlet Namla - Focus Timer</div>
+<div class="tfoot"><span class="cnt">٢٦ / ٣٠ حرف</span><button class="qbtn copy" data-target="name-en" type="button">انسخ النص</button></div>
+</div>
+
+<div class="tcard"><h3>Short description <span class="tag">max 80 characters</span></h3>
+<p class="hint"></p>
+<div class="txt" id="short-en">Focus timer: every minute walks an ant across Egypt and unlocks a city card.</div>
+<div class="tfoot"><span class="cnt">٧٦ / ٨٠ حرف</span><button class="qbtn copy" data-target="short-en" type="button">انسخ النص</button></div>
+</div>
+
+<div class="tcard"><h3>Full description <span class="tag">max 4000 characters</span></h3>
+<p class="hint"></p>
+<div class="txt" id="full-en">Rehlet Namla is a focus timer with a difference: instead of a countdown on a blank screen, every focus minute walks an ant one kilometre across a map of Egypt, from Alexandria to Aswan.
+
+Pick 15, 30, 60 or 90 minutes, put the phone down, and come back to find the ant has moved. The whole journey is 1,200 km, which is 1,200 focus minutes.
+
+How it works
+1. Choose your focus length.
+2. Tap Let's go and leave the phone alone.
+3. The timer keeps running when the app is closed, and a notification tells you when the session ends.
+4. The ant walks the map, and every city it reaches unlocks a card.
+
+12 stops: Alexandria, Tanta, Cairo, Beni Suef, Minya, Asyut, Sohag, Nag Hammadi, Qena, Luxor, Edfu, Aswan.
+
+Cards
+Each city unlocks a card with its name, distance and a short story. Twelve cards to collect, with a progress bar for the cities left.
+
+Features
+- A simple focus timer built for study and deep work.
+- Zoomable map of Egypt so you can watch the ant up close.
+- Daily streak counter.
+- Daily reminder at a time you choose.
+- Light, dark and system themes.
+- Arabic and English interface, with Arabic (١٢٣) or Western (123) digits.
+- No account, no sign-in. Your progress stays on your device.
+- The timer, map and cards work offline.
+- Ads: a small banner on the cards screen and an interstitial after a finished session, never during focus.
+
+Who it is for
+Students who keep reaching for the phone while studying, and anyone who wants a focused stretch of work.
+
+Privacy
+The app collects no personal data. The only permission it asks for is notifications, for the end-of-session alert and the daily reminder. Full details in the privacy policy.
+
+Made by Ahmed Abdelwahab - Tatbiqati.</div>
+<div class="tfoot"><span class="cnt">١٦٩٢ / ٤٠٠٠ حرف</span><button class="qbtn copy" data-target="full-en" type="button">انسخ النص</button></div>
+</div>
+
+<div class="tcard"><h3>What's new <span class="tag">max 500 characters</span></h3>
+<p class="hint"></p>
+<div class="txt" id="rel-en">First release: 15, 30, 60 and 90 minute focus sessions, an ant that walks one kilometre per focus minute across Egypt from Alexandria to Aswan, 12 stops and 12 cards, daily streak, daily reminder, light and dark themes, Arabic and English, and Arabic or Western digits.</div>
+<div class="tfoot"><span class="cnt">٢٦٩ / ٥٠٠ حرف</span><button class="qbtn copy" data-target="rel-en" type="button">انسخ النص</button></div>
+</div>
+
+</section>
+
+<section class="qblock" id="fields">
+  <div class="qhead"><div class="qtitles"><h2>حقول Play Console — القيم الجاهزة</h2><p class="qnote">كل اللي جوجل بتطلبه غير النصوص والصور، والإجابة الجاهزة لكل حقل</p></div></div>
+  <div class="warn">الإجابات دي متطابقة مع اللي مكتوب في <a href="/rehlet-namla/privacy/" target="_blank" rel="noopener">سياسة الخصوصية المنشورة</a> ومع الكود الفعلي للتطبيق (الصلاحيات وإعلانات AdMob). لو غيّرت أي حاجة في التطبيق بعد كده، لازم تتغير معاها.</div>
+
+  <div class="fld"><div class="k">نوع التطبيق</div><div class="v"><b>تطبيق (App)</b> — مش لعبة. السعر: <b>مجاني</b>.</div></div>
+  <div class="fld"><div class="k">اسم الحزمة (Package name)</div><div class="v"><code>com.ahmed.rehlet_namla</code> — ثابت ومش بيتغير بعد أول رفع.</div></div>
+  <div class="fld"><div class="k">الإصدار</div><div class="v"><code>1.0.0</code> ورقم البناء <code>1</code>.</div></div>
+  <div class="fld"><div class="k">الفئة (Category)</div><div class="v"><b>الإنتاجية (Productivity)</b> — ده التصنيف اللي تطبيقات المؤقتات بتقع فيه، والناس بتتصفحه. التعليم (Education) بديل، بس الإنتاجية أدق لوظيفة التطبيق.</div></div>
+  <div class="fld"><div class="k">الوسوم (Tags)</div><div class="v">اختار من القايمة اللي Play Console بيعرضها بعد ما تختار الفئة: <b>Productivity</b> و<b>Education</b> و<b>Tools</b> (٥ وسوم كحد أقصى، والقايمة بتتغير حسب الفئة).</div></div>
+  <div class="fld"><div class="k">بيانات الاتصال (Contact details)</div><div class="v">البريد: <b>phahmed842@gmail.com</b><br>الموقع: <code>https://ahmedgahlan293.github.io/rehlet-namla/</code><br>الهاتف: اختياري — لو حبيت يظهر رقم، ده اختيارك إنت.</div></div>
+  <div class="fld"><div class="k">سياسة الخصوصية (Privacy policy)</div><div class="v"><code>https://ahmedgahlan293.github.io/rehlet-namla/privacy/</code> — الصفحة لايف ومكتوب فيها الإعلانات والصلاحيات بالتفصيل.</div></div>
+  <div class="fld"><div class="k">هل التطبيق فيه إعلانات؟</div><div class="v"><b>أيوه</b> — بانر AdMob في شاشة «كروتي»، وإعلان بيني بعد جلسة كاملة (كل جلستين). لازم تختار «أيوه» عشان ده سؤال إلزامي.</div></div>
+  <div class="fld"><div class="k">الوصول للتطبيق (App access)</div><div class="v"><b>كل الوظائف متاحة من غير أي قيود</b> — مفيش تسجيل دخول ولا حساب ولا كود.</div></div>
+  <div class="fld"><div class="k">الجمهور المستهدف (Target audience)</div><div class="v">الفئة العمرية: <b>١٣ سنة وأكبر</b> (اختار 13-15 و16-17 و18 وأكبر).<br>«هل التطبيق معمول للأطفال؟» <b>لا</b> — وده متطابق مع سياسة الخصوصية اللي بتقول إن التطبيق مش موجّه لأقل من ١٣ سنة. متختارش «Designed for Families» عشان متحتاجش شروط عيلة جوجل.</div></div>
+  <div class="fld"><div class="k">تقييم المحتوى (Content rating)</div><div class="v">الفئة في الاستبيان: <b>Utility, Productivity, Communication or Other</b>.<br>كل أسئلة العنف والجنس والكلام البذيء والمخدرات والكبار والمقامرة: <b>لا</b>.<br>تفاعل بين المستخدمين أو محتوى من المستخدمين: <b>لا</b>. مشاركة الموقع: <b>لا</b>. شراء داخل التطبيق: <b>لا</b>.<br>النتيجة المتوقعة: <b>Everyone / 3+</b>.</div></div>
+  <div class="fld"><div class="k">أمان البيانات (Data safety)</div><div class="v">
+  «هل التطبيق بيجمع أو بيشارك بيانات مطلوبة؟» <b>أيوه</b> (بسبب AdMob).<br>
+  <b>معرّفات الجهاز أو غيرها</b> (Advertising ID): بتتجمع ✓ · بتتشارك ✓ · الغرض: الإعلانات والقياس · إلزامية (مش اختيارية).<br>
+  <b>الموقع التقريبي</b> (مستنتج من IP عن طريق AdMob): بيتجمع ✓ · بيتشارك ✓ · نفس الغرض.<br>
+  <b>التفاعل مع التطبيق/الإعلانات</b>: بيتجمع ✓ · بيتشارك ✓ · نفس الغرض.<br>
+  البيانات مشفّرة أثناء النقل: <b>أيوه</b> (HTTPS).<br>
+  المستخدم يقدر يطلب حذف بياناته: <b>لا ينطبق</b> — مفيش حساب؛ بيانات الرحلة على الجهاز وبتتمسح مع مسح بيانات التطبيق، ومعرّف الإعلانات من إعدادات أندرويد.<br>
+  مفيش جمع لأي بيانات شخصية (اسم، بريد، صور، جهات اتصال، موقع دقيق).</div></div>
+  <div class="fld"><div class="k">إقرارات إضافية</div><div class="v">تطبيق حكومي: <b>لا</b> · تطبيق أخبار: <b>لا</b> · صحة: <b>لا</b> · خدمات مالية: <b>لا</b> · COVID-19: <b>لا</b> · صلاحية «الإعلانات» (Advertising ID) مستخدمة: <b>أيوه</b>.</div></div>
+  <div class="fld"><div class="k">الأجهزة المدعومة</div><div class="v">موبايل بورتريه (9:16). لقطات التابلت اختيارية — لو هتضيفها، نفس الشاشات بمقاس ١٦:٩ أفقي أو ٩:١٦ طولي بحد أدنى ١٠٨٠ بكسل.</div></div>
+  <div class="fld"><div class="k">الصلاحيات اللي التطبيق بيطلبها</div><div class="v">الإشعارات (نهاية الجلسة + التذكير اليومي)، الإنترنت وحالة الشبكة (الخطوط والإعلانات)، جدولة تنبيه دقيق، وإعادة الجدولة بعد ريستارت الموبايل. مفيش موقع ولا كاميرا ولا جهات اتصال.</div></div>
+</section>
+
+<section class="qblock" id="order">
+  <div class="qhead"><div class="qtitles"><h2>ترتيب الرفع</h2><p class="qnote">من فوق لتحت، وكل خطوة بتخلص قبل اللي بعدها</p></div></div>
+  <ol class="steps">
+    <li><b>بيانات المتجر الرئيسية:</b> انسخ اسم التطبيق والوصف المختصر والوصف الكامل من فوق.</li>
+    <li><b>الصور:</b> ارفع الأيقونة 512، والرسم المميّز 1024×500، ولقطات الشاشة الستة بالترتيب (١ → ٦).</li>
+    <li><b>فيديو المعاينة:</b> لينك اليوتيوب لما يجهز.</li>
+    <li><b>بيانات المتجر:</b> الفئة والوسوم وبيانات الاتصال وسياسة الخصوصية.</li>
+    <li><b>تقييم المحتوى:</b> استبيان IARC بالإجابات اللي فوق.</li>
+    <li><b>الجمهور المستهدف:</b> ١٣ سنة وأكبر، ومش معمول للأطفال.</li>
+    <li><b>أمان البيانات:</b> الإجابات اللي فوق.</li>
+    <li><b>الإعلانات:</b> «أيوه، التطبيق فيه إعلانات».</li>
+    <li><b>ملاحظات الإصدار:</b> نص «ملاحظات الإصدار» في صفحة الإصدار.</li>
+    <li><b>ارفع الـAAB</b> وابدأ الاختبار الداخلي، وبعدها اطلب الإصدار للجمهور.</li>
+  </ol>
 </section>
 
   <p class="qnote" style="margin:22px 0 0">راجع كود المشروع كامل من <a href="/code/namla/">صفحة رحلة نملة</a> — وفيها قسم «تركيب الأيقونة» بأوامر جاهزة.</p>
   </div>
 </main>
-</body>
-</html>
+<div id="toast">اتنسخ ✓</div>
+<script>
+(function(){
+  function legacyCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta); return ok;
+  }
+  var toastEl=document.getElementById('toast'), tt=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('on'); clearTimeout(tt);
+    tt=setTimeout(function(){ toastEl.classList.remove('on'); },1700); }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el=document.getElementById(btn.getAttribute('data-target'));
+      if(!el) return;
+      var text=el.innerText;
+      var settled=false;
+      function ok(){ if(settled) return; settled=true; btn.classList.add('done'); btn.textContent='اتنسخ ✓'; toast('اتنسخ ✓');
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent='انسخ النص'; },1900); }
+      function no(){ if(settled) return; settled=true;
+        if(legacyCopy(text)){ ok(); } else { toast('مقدرناش ننسخ — حدّد النص وانسخه يدويًا'); } }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        try{ navigator.clipboard.writeText(text).then(ok).catch(no); }catch(e){ no(); }
+        setTimeout(function(){ if(!settled) no(); },1200);
+      } else { no(); }
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
