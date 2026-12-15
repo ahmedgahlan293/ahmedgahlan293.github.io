@@ -48,6 +48,15 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
   </section>
 
 <div class="box">
+    <h2>التطبيق اللي بنشتغل عليه</h2>
+    <ul>
+      <li>الاسم: رحلة نملة — مشروع Flutter في <span dir="ltr">D:\FlutterProjects\rehlet_namla</span>.</li>
+      <li>اسم الحزمة: <span dir="ltr">com.ahmed.rehlet_namla</span>.</li>
+      <li>ده أول رفع للتطبيق على Google Play، يعني مفتاح توقيع جديد من الأول — مش تحديث لتطبيق موجود.</li>
+    </ul>
+  </div>
+
+<div class="box">
     <h2>الترتيب كامل في سطر واحد</h2>
     <ul>
       <li>١) تعمل مفتاح التوقيع وملف <span dir="ltr">key.properties</span>، وتظبط الـ gradle عليه.</li>
@@ -60,10 +69,10 @@ footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;
 <div class="sec">١) مفتاح التوقيع</div>
 
 <div class="box warn">
-    <h2>قبل ما تبدأ — اقرا السطرين دول</h2>
+    <h2>قبل ما تبدأ</h2>
     <ul>
-      <li>لو التطبيق اترفع على Google Play قبل كده، استخدم نفس ملف المفتاح القديم اللي عملته أول مرة. متعملش مفتاح جديد، لأن Play بيرفض أي رفع بمفتاح مختلف.</li>
-      <li>احفظ نسخة من ملف <span dir="ltr">upload-keystore.jks</span> وكلمة السر في مكان آمن (درايف أو فلاشة). لو ضاع الملف أو كلمة السر، مش هتقدر ترفع تحديث بنفس المفتاح.</li>
+      <li>احفظ نسخة من ملف <span dir="ltr">upload-keystore.jks</span> وكلمة السر في مكان آمن (درايف أو فلاشة) أول ما تخلص.</li>
+      <li>لو ضاع الملف أو كلمة السر، مش هتقدر ترفع تحديث بنفس المفتاح.</li>
     </ul>
   </div>
 
@@ -460,7 +469,7 @@ android/key.properties
 </pre></div></div>
 <div class="sec">٣) البناء</div>
 
-<h2><span dir="ltr">pubspec.yaml — رفع رقم الإصدار</span></h2>
+<h2><span dir="ltr">pubspec.yaml</span> — رفع رقم الإصدار</h2>
 <p class="place">قبل كل رفع جديد على Play. الرقم اللي بعد <span dir="ltr">+</span> لازم يزيد، وإلا Play بيرفض الرفع.</p>
 <div class="copybar"><button class="copy small" id="copy11" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1
@@ -475,11 +484,11 @@ android/key.properties
 version: 1.0.0+2
 </pre></div></div>
 <h2>بناء نسخة التجربة (APK)</h2>
-<p class="place">بيعمل APK مشفّر في <span dir="ltr">build/app/outputs/flutter-apk/app-release.apk</span>، وبيحفظ ملفات الترجمة في <span dir="ltr">build/symbols</span>. ثبّته على التليفون وجرّب.</p>
+<p class="place">بيعمل APK مشفّر في <span dir="ltr">build\app\outputs\flutter-apk\app-release.apk</span>، وبيحفظ ملفات الترجمة في <span dir="ltr">build/symbols</span>. ثبّته على التليفون وجرّب.</p>
 <div class="copybar"><button class="copy small" id="copy12" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1</pre><pre class="code" id="code12">flutter build apk --release --obfuscate --split-debug-info=build/symbols</pre></div></div>
 <h2>بناء نسخة الرفع (AAB)</h2>
-<p class="place">متعملهاش غير بعد ما التجربة تنجح. الملف بيطلع في <span dir="ltr">build/app/outputs/bundle/release/app-release.aab</span>.</p>
+<p class="place">متعملهاش غير بعد ما التجربة تنجح. الملف بيطلع في <span dir="ltr">build\app\outputs\bundle\release\app-release.aab</span>.</p>
 <div class="copybar"><button class="copy small" id="copy13" data-label="نسخ الملف كامل" type="button">نسخ الملف كامل</button></div>
 <div class="codebox"><div class="codeinner"><pre class="gutter" aria-hidden="true">1</pre><pre class="code" id="code13">flutter build appbundle --release --obfuscate --split-debug-info=build/symbols</pre></div></div>
 <h2>قراءة كراش في النسخة المشفّرة</h2>
@@ -508,6 +517,13 @@ version: 1.0.0+2
       <li>الاستوديو والتصدير: التصدير بينتج ملف سليم، وبيفتح في المعرض أو واتساب.</li>
       <li>أي شاشة فيها صور من النت: الصور بتظهر (لو مش ظاهرة، يبقى مكتبة الصور اتأثرت بـ R8).</li>
       <li>لو حاجة فشلت: شغّل «بلوك الطوارئ» في ملف الـ proguard وابنِ تاني، وشوف اللوج في <span dir="ltr">flutter run --release</span> أو <span dir="ltr">adb logcat</span>.</li>
+    </ul>
+  </div>
+
+<div class="box">
+    <h2>للتطبيقات اللي اترفعت قبل كده</h2>
+    <ul>
+      <li>لو التطبيق اترفع على Play قبل كده، استخدم نفس ملف المفتاح القديم ومتعملش مفتاح جديد — Play بيرفض أي رفع بمفتاح مختلف.</li>
     </ul>
   </div>
 
