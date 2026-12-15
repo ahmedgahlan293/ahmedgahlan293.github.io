@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>رحلة نملة — الملفات المتغيرة (batch 28 + 29)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F;
+    --mint-dark:#0B7A5C; --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height:1.7; padding:18px 14px 60px;
+  }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:800; margin:0 0 6px; }
+  .sub { color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; }
+  .card {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .cmd { background:var(--ink); color:#EAF7F2; border:0; }
+  .cmd h2 { font-size:14px; margin:0 0 8px; color:#9FE3C9; font-weight:700; }
+  .cmd pre { margin:0; direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .cmd code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:#EAF7F2; }
+  .cmd .copy { background:var(--mint); color:#fff; border:0; }
+  .note { font-size:13.5px; color:var(--ink-soft); }
+  .note b { color:var(--ink); }
+  .file { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:12px 14px; margin-bottom:14px; }
+  .fhead { display:flex; gap:10px; align-items:flex-start; }
+  .num {
+    flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--mint);
+    color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .ftitle { flex:1 1 auto; min-width:0; }
+  .path {
+    display:block; direction:ltr; text-align:left; font-size:12px; color:var(--mint-dark);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-weight:700;
+  }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; }
+  .tag { padding:2px 8px; border-radius:99px; font-weight:700; }
+  .tag.new { background:#FFF3D6; color:#8A6100; }
+  .tag.rep { background:var(--mint-pale); color:var(--mint-dark); }
+  .blk, .lines { color:var(--ink-soft); align-self:center; }
+  .desc { margin:6px 0 0; font-size:13px; color:var(--ink-soft); }
+  .copy {
+    flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border);
+    border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .copy:active { transform:scale(.97); }
+  .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  pre {
+    margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto;
+    max-height:60vh; direction:ltr; text-align:left;
+  }
+  pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+  .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رحلة نملة — الملفات المتغيرة</h1>
+  <p class="sub">كل اللي اتغيّر في batch 28 و29 بس: ١٠ ملفات، بالكود الكامل. الزقهم بالترتيب من ١ لـ ١٠.</p>
+
+  <div class="card cmd">
+    <h2>الأوامر (PowerShell) — بعد ما تلزق الملفات</h2>
+    <pre><code id="cmdcode">cd D:\FlutterProjects\rehlet_namla; flutter pub get
+cd D:\FlutterProjects\rehlet_namla; flutter run</code></pre>
+    <div style="margin-top:10px"><button class="copy" data-copy="cmdcode">نسخ الأوامر</button></div>
+  </div>
+
+  <div class="card note">
+    <b>قبل ما تبدأ:</b> الملفات ١–٣ جديدة (مجلدات مش موجودة عندك — اعملها لو مش موجودة). الباقي بدائل: استبدل الملف كله بالكود اللي هنا.<br>
+    <b>بعد اللزق:</b> شغّل <code style="direction:ltr;display:inline-block">flutter pub get</code> مرة، وبعدها <code style="direction:ltr;display:inline-block">flutter run</code> (مش hot reload — المانيفست والريسيفرز اتغيروا في البلوكات السابقة).
+  </div>
+
+  <section class="file" id="f1">
+    <div class="fhead">
+      <span class="num">1</span>
+      <div class="ftitle">
+        <code class="path">android/app/proguard-rules.pro</code>
+        <div class="meta"><span class="tag new">جديد</span> <span class="blk">بلوك #113</span> <span class="lines">37 سطر</span></div>
+        <p class="desc">قواعد R8/Gson للإشعارات المجدولة</p>
+      </div>
+      <button class="copy" data-copy="c1">نسخ</button>
+    </div>
+    <pre><code id="c1"># قواعد R8 للبناء النهائي (release). Flutter بيفعّل minify + shrinkResources
+# في الـrelease وبيمرر الملف ده تلقائيًا (FlutterPlugin.kt).
+#
+# flutter_local_notifications 18.0.1 مش بتشحن قواعد Gson، وبدونها الإشعارات
+# المجدولة ممكن تتفشل بعد ريستارت الموبايل أو بعد تحديث التطبيق.
+# القواعد دي منقولة من README الباكدج (نسخة Gson 2.10.1+).
+
+# ---- Gson (flutter_local_notifications) ----
+-keepattributes Signature
+
+# For using GSON @Expose annotation
+-keepattributes *Annotation*
+
+# Gson specific classes
+-dontwarn sun.misc.**
+
+# Prevent proguard from stripping interface information from TypeAdapter,
+# TypeAdapterFactory, JsonSerializer, JsonDeserializer instances
+-keep class * extends com.google.gson.TypeAdapter
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+
+# Prevent R8 from leaving Data object members always null
+-keepclassmembers,allowobfuscation class * {
+  @com.google.gson.annotations.SerializedName &lt;fields&gt;;
+}
+
+# Retain generic signatures of TypeToken and its subclasses
+-keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+
+# ---- إشعارات مجدولة ----
+# الريسيفرز مذكورين في المانيفست فبيتحفظوا، لكن الموديل اللي بيتقرا من
+# التخزين بيتفك بـ Gson فمحتاج يفضل زي ما هو.
+-keep class com.dexterous.flutterlocalnotifications.** { *; }
+</code></pre>
+  </section>
+  <section class="file" id="f2">
+    <div class="fhead">
+      <span class="num">2</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/raw/keep.xml</code>
+        <div class="meta"><span class="tag new">جديد</span> <span class="blk">بلوك #114</span> <span class="lines">6 سطر</span></div>
+        <p class="desc">منع shrinkResources من شيل أيقونة الإشعار</p>
+      </div>
+      <button class="copy" data-copy="c2">نسخ</button>
+    </div>
+    <pre><code id="c2">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;!-- أيقونة الإشعار بيتشار ليها بالاسم من الكود، وshrinkResources مش شايفها
+     فممكن يشيلها في الـrelease. السطر ده بيمنع ده. --&gt;
+&lt;resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_namla" /&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f3">
+    <div class="fhead">
+      <span class="num">3</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/drawable/ic_stat_namla.xml</code>
+        <div class="meta"><span class="tag new">جديد</span> <span class="blk">بلوك #112</span> <span class="lines">38 سطر</span></div>
+        <p class="desc">أيقونة الإشعار أحادية اللون</p>
+      </div>
+      <button class="copy" data-copy="c3">نسخ</button>
+    </div>
+    <pre><code id="c3">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;!-- أيقونة الإشعار: نملة أحادية اللون (أبيض على شفاف) — أندرويد بيلوّنها لوحده. --&gt;
+&lt;vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"&gt;
+    &lt;!-- الراس --&gt;
+    &lt;path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,4.4m-2.1,0a2.1,2.1 0 1,0 4.2,0a2.1,2.1 0 1,0 -4.2,0" /&gt;
+    &lt;!-- الوسط --&gt;
+    &lt;path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,10m-2.6,0a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0" /&gt;
+    &lt;!-- البطن --&gt;
+    &lt;path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,16.9m-3.4,0a3.4,3.4 0 1,0 6.8,0a3.4,3.4 0 1,0 -6.8,0" /&gt;
+    &lt;!-- الأرجل --&gt;
+    &lt;path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M9.4,9.2 L5.2,7.4 M9.4,10.4 L4.8,10.8 M9.6,11.6 L5.4,13.6" /&gt;
+    &lt;path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M14.6,9.2 L18.8,7.4 M14.6,10.4 L19.2,10.8 M14.4,11.6 L18.6,13.6" /&gt;
+    &lt;!-- قرون الاستشعار --&gt;
+    &lt;path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M11,3 L9,0.9 M13,3 L15,0.9" /&gt;
+&lt;/vector&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f4">
+    <div class="fhead">
+      <span class="num">4</span>
+      <div class="ftitle">
+        <code class="path">lib/services/settings_controller.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #111</span> <span class="blk">بلوك #118</span> <span class="lines">158 سطر</span></div>
+        <p class="desc">notifAsked + notifEnabled + التخزين الاختياري</p>
+      </div>
+      <button class="copy" data-copy="c4">نسخ</button>
+    </div>
+    <pre><code id="c4">import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../i18n/strings.dart';
+import 'session_notifier.dart';
+
+/// إعدادات المستخدم: الوضع واللغة. بتتحفظ وتفضل بعد ما يقفل التطبيق.
+class SettingsController extends ChangeNotifier {
+  /// [_prefs] ممكن تكون null لو التخزين فشل — بنشتغل بالقيم الافتراضية.
+  SettingsController(this._prefs) {
+    final mode = _prefs?.getString(_kTheme);
+    if (mode != null) {
+      _themeMode = ThemeMode.values.firstWhere(
+        (m) =&gt; m.name == mode,
+        orElse: () =&gt; ThemeMode.system,
+      );
+    }
+    _language = _prefs?.getString(_kLang) ?? 'ar';
+    _numerals = _prefs?.getString(_kNumerals);
+    Digits.apply(_numerals, isArabic: isArabic);
+    _reminderOn = _prefs?.getBool(_kReminderOn) ?? false;
+    _reminderHour = _prefs?.getInt(_kReminderHour) ?? 20;
+    _reminderMinute = _prefs?.getInt(_kReminderMinute) ?? 0;
+    _notifAsked = _prefs?.getBool(_kNotifAsked) ?? false;
+  }
+
+  static const _kTheme = 'namla.themeMode';
+  static const _kLang = 'namla.language';
+  static const _kNumerals = 'namla.numerals';
+  static const _kReminderOn = 'namla.reminderOn';
+  static const _kReminderHour = 'namla.reminderHour';
+  static const _kReminderMinute = 'namla.reminderMinute';
+  static const _kNotifAsked = 'namla.notifAsked';
+
+  final SharedPreferences? _prefs;
+
+  ThemeMode _themeMode = ThemeMode.system;
+  String _language = 'ar';
+  String? _numerals;
+  bool _reminderOn = false;
+  int _reminderHour = 20;
+  int _reminderMinute = 0;
+  bool _notifAsked = false;
+  bool _notifEnabled = true;
+
+  ThemeMode get themeMode =&gt; _themeMode;
+  String get language =&gt; _language;
+  bool get isArabic =&gt; _language == 'ar';
+  Locale get locale =&gt; Locale(_language);
+
+  /// 'ar' أو 'en'، أو null معناها «يتبع لغة الواجهة».
+  String? get numerals =&gt; _numerals;
+  bool get arabicDigits =&gt; Digits.style == NumStyle.arabic;
+
+  bool get reminderOn =&gt; _reminderOn;
+
+  /// اتطلب إذن الإشعارات مرة واحدة في العمر؟
+  bool get notifAsked =&gt; _notifAsked;
+
+  /// الإشعارات مفتوحة من إعدادات الموبايل دلوقتي؟
+  bool get notifEnabled =&gt; _notifEnabled;
+  int get reminderHour =&gt; _reminderHour;
+  int get reminderMinute =&gt; _reminderMinute;
+
+  /// «٢٠:٠٠» — بيتكتب بأرقام المستخدم.
+  String get reminderTimeLabel =&gt; Digits.format(
+      '${_reminderHour.toString().padLeft(2, '0')}:'
+      '${_reminderMinute.toString().padLeft(2, '0')}');
+
+  Future&lt;void&gt; setThemeMode(ThemeMode mode) async {
+    _themeMode = mode;
+    await _prefs?.setString(_kTheme, mode.name);
+    notifyListeners();
+  }
+
+  Future&lt;void&gt; setLanguage(String lang) async {
+    _language = lang;
+    await _prefs?.setString(_kLang, lang);
+    Digits.apply(_numerals, isArabic: isArabic);
+    SessionNotifier.setLanguage(isArabic);
+    if (_reminderOn) {
+      await SessionNotifier.scheduleDaily(_reminderHour, _reminderMinute);
+    }
+    notifyListeners();
+  }
+
+  /// بعد ما نطلب الإذن مرة واحدة، بنسجّل إنه اتطلب وبنقرا حالة الإشعارات.
+  Future&lt;void&gt; markNotifAsked() async {
+    _notifAsked = true;
+    await _prefs?.setBool(_kNotifAsked, true);
+    _notifEnabled = await SessionNotifier.areEnabled();
+    notifyListeners();
+  }
+
+  /// تحديث حالة الإشعارات (بتتنادى وقت فتح الإعدادات).
+  Future&lt;void&gt; refreshNotificationState() async {
+    final enabled = await SessionNotifier.areEnabled();
+    if (enabled == _notifEnabled) return;
+    _notifEnabled = enabled;
+    notifyListeners();
+  }
+
+  /// تشغيل/إيقاف التذكير اليومي. بيرجع false لو الإشعارات مقفولة.
+  Future&lt;bool&gt; setReminder(bool on) async {
+    if (on) {
+      final granted = await SessionNotifier.ensurePermission();
+      if (!granted) return false;
+      _reminderOn = true;
+      await _prefs?.setBool(_kReminderOn, true);
+      await SessionNotifier.scheduleDaily(_reminderHour, _reminderMinute);
+    } else {
+      _reminderOn = false;
+      await _prefs?.setBool(_kReminderOn, false);
+      await SessionNotifier.cancelDaily();
+    }
+    notifyListeners();
+    return true;
+  }
+
+  Future&lt;void&gt; setReminderTime(int hour, int minute) async {
+    _reminderHour = hour;
+    _reminderMinute = minute;
+    await _prefs?.setInt(_kReminderHour, hour);
+    await _prefs?.setInt(_kReminderMinute, minute);
+    if (_reminderOn) await SessionNotifier.scheduleDaily(hour, minute);
+    notifyListeners();
+  }
+
+  /// إعادة جدولة التذكير بعد فتح التطبيق (لو كان شغال).
+  Future&lt;void&gt; restoreReminder() async {
+    if (_reminderOn) {
+      await SessionNotifier.scheduleDaily(_reminderHour, _reminderMinute);
+    }
+  }
+
+  /// اختيار المستخدم لنمط الأرقام — مستقل عن اللغة وثابت بعد كده.
+  Future&lt;void&gt; setNumerals(String style) async {
+    _numerals = style;
+    await _prefs?.setString(_kNumerals, style);
+    Digits.apply(_numerals, isArabic: isArabic);
+    notifyListeners();
+  }
+}
+
+class SettingsScope extends InheritedNotifier&lt;SettingsController&gt; {
+  const SettingsScope({
+    super.key,
+    required SettingsController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static SettingsController of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;SettingsScope&gt;();
+    assert(scope != null, 'SettingsScope مش موجود فوق الشجرة');
+    return scope!.notifier!;
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f5">
+    <div class="fhead">
+      <span class="num">5</span>
+      <div class="ftitle">
+        <code class="path">lib/services/journey_controller.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #107</span> <span class="blk">بلوك #117</span> <span class="lines">403 سطر</span></div>
+        <p class="desc">النتيجة من إجمالي الجلسة + التصفير الآمن + مدة الإشعار</p>
+      </div>
+      <button class="copy" data-copy="c5">نسخ</button>
+    </div>
+    <pre><code id="c5">import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/cities.dart';
+import 'session_notifier.dart';
+
+/// نتيجة جلسة خلصت (كاملة أو مقطوعة) — الشاشة بتعرضها للمستخدم.
+class SessionResult {
+  const SessionResult({
+    required this.minutes,
+    required this.kmGained,
+    required this.unlocked,
+    required this.completed,
+  });
+
+  final int minutes;
+  final double kmGained;
+  final List&lt;City&gt; unlocked;
+
+  /// true لو الجلسة كملت لآخرها، false لو اتقطعت.
+  final bool completed;
+}
+
+class JourneyController extends ChangeNotifier {
+  /// [_prefs] ممكن تكون null لو التخزين فشل — التطبيق بيفتح بقيم افتراضية
+  /// بدل ما يفضل على الشاشة التيل.
+  JourneyController(this._prefs) {
+    _restore();
+  }
+
+  static const _kKm = 'namla.km';
+  static const _kStreak = 'namla.streak';
+  static const _kLastDay = 'namla.lastDay';
+  static const _kSelected = 'namla.selectedMinutes';
+  static const _kSessions = 'namla.sessions';
+  static const _kUnlock = 'namla.unlockDates';
+  static const _kStart = 'namla.sessionStartMs';
+  static const _kSessionMinutes = 'namla.sessionMinutes';
+  static const _kCredited = 'namla.creditedMinutes';
+
+  static const List&lt;int&gt; durations = [15, 30, 60, 90];
+
+  final SharedPreferences? _prefs;
+  Timer? _ticker;
+
+  double _km = 0;
+  int _streak = 0;
+  String? _lastDay;
+  int _selectedMinutes = 30;
+  int _sessions = 0;
+  final Map&lt;String, String&gt; _unlockDates = {};
+
+  int? _startMs;
+  int _sessionMinutes = 0;
+  int _credited = 0;
+
+  SessionResult? _lastResult;
+
+  // ---- قراءة ----
+
+  double get km =&gt; _km;
+  int get streak =&gt; _streak;
+  int get selectedMinutes =&gt; _selectedMinutes;
+  int get sessions =&gt; _sessions;
+  Map&lt;String, String&gt; get unlockDates =&gt; Map.unmodifiable(_unlockDates);
+  SessionResult? get lastResult =&gt; _lastResult;
+  bool get isRunning =&gt; _startMs != null;
+
+  int get totalSeconds =&gt; _sessionMinutes * 60;
+
+  int get elapsedSeconds {
+    if (_startMs == null) return 0;
+    final diff = (DateTime.now().millisecondsSinceEpoch - _startMs!) ~/ 1000;
+    return diff.clamp(0, totalSeconds);
+  }
+
+  int get remainingSeconds =&gt;
+      isRunning ? (totalSeconds - elapsedSeconds) : _selectedMinutes * 60;
+
+  double get progress =&gt; (_km / kTotalKm).clamp(0.0, 1.0);
+
+  int get unlockedCount =&gt;
+      kCities.where((c) =&gt; _unlockDates.containsKey(c.name)).length;
+
+  City get currentCity {
+    var city = kCities.first;
+    for (final c in kCities) {
+      if (_km &gt;= c.km) city = c;
+    }
+    return city;
+  }
+
+  City? get nextCity {
+    for (final c in kCities) {
+      if (_km &lt; c.km) return c;
+    }
+    return null;
+  }
+
+  bool isUnlocked(City c) =&gt; _unlockDates.containsKey(c.name);
+
+  String? unlockDate(City c) =&gt; _unlockDates[c.name];
+
+  /// «باقي ٩٨٠ كم لأسوان» — للمحطة الجاية.
+  int get kmToGo {
+    final next = nextCity;
+    if (next == null) return 0;
+    return (next.km - _km).ceil();
+  }
+
+  /// الباقي للمحطة الأخيرة (أسوان) — ده اللي بيتكتب تحت العدّاد
+  /// عشان يتفق مع «{km} / {total} كم» فوقه.
+  int get kmToEnd =&gt; (kTotalKm - _km).ceil().clamp(0, kTotalKm);
+
+  // ---- تشغيل الجلسة ----
+
+  void selectMinutes(int minutes) {
+    if (isRunning) return;
+    _selectedMinutes = minutes;
+    _prefs?.setInt(_kSelected, minutes);
+    notifyListeners();
+  }
+
+  void start() {
+    if (isRunning) return;
+    _startMs = DateTime.now().millisecondsSinceEpoch;
+    _sessionMinutes = _selectedMinutes;
+    _credited = 0;
+    _lastResult = null;
+    _persistSession();
+    _startTicker();
+    SessionNotifier.scheduleEnd(
+      DateTime.now().add(Duration(minutes: _sessionMinutes)),
+      _sessionMinutes,
+    );
+    notifyListeners();
+  }
+
+  /// يوقف الجلسة بدري ويحسب الدقايق الكاملة اللي عدّت.
+  void stopEarly() {
+    if (!isRunning) return;
+    _creditElapsed(completed: false);
+    _clearSession();
+    notifyListeners();
+  }
+
+  void clearResult() {
+    _lastResult = null;
+    notifyListeners();
+  }
+
+  void _startTicker() {
+    _ticker?.cancel();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!isRunning) {
+        _ticker?.cancel();
+        return;
+      }
+      if (elapsedSeconds &gt;= totalSeconds) {
+        _creditElapsed(completed: true);
+        _clearSession();
+        // جلسة خلصت والتطبيق مقفول: اتخصمت في العدادات والكروت، ومفيش
+        // نتيجة تفضل معلّقة تظهر على أول لمسة — ومفيش إعلان بيني بسببها.
+        _lastResult = null;
+      } else {
+        _creditElapsed(completed: false, silent: true);
+      }
+      notifyListeners();
+    });
+  }
+
+  /// بيضيف كيلومترات الدقايق اللي عدّت من آخر مرة.
+  void _creditElapsed({required bool completed, bool silent = false}) {
+    if (_startMs == null) return;
+    final elapsedMin = (elapsedSeconds ~/ 60).clamp(0, _sessionMinutes);
+    // النتيجة بتتحسب من إجمالي الجلسة، مش من الفرق اللي اتضاف في آخر ثانية.
+    if (elapsedMin &lt;= _credited) {
+      if (completed) {
+        _finish(result: _buildResult(_credited, true));
+      } else if (!silent &amp;&amp; _credited &gt; 0) {
+        // وقف على حدود دقيقة بالظبط — لازم النتيجة تظهر برضه.
+        _lastResult = _buildResult(_credited, false);
+      }
+      return;
+    }
+    final delta = elapsedMin - _credited;
+    _credited = elapsedMin;
+    _km += delta * kKmPerFocusMinute;
+    final unlocked = _unlockNewCities();
+    _persistSession();
+    _saveProgress();
+    if (completed) {
+      _finish(result: _buildResult(_credited, true, unlocked: unlocked));
+    } else if (!silent) {
+      _lastResult = _buildResult(_credited, false, unlocked: unlocked);
+    }
+  }
+
+  SessionResult _buildResult(int minutes, bool completed,
+      {List&lt;City&gt; unlocked = const []}) {
+    return SessionResult(
+      minutes: minutes,
+      kmGained: minutes * kKmPerFocusMinute,
+      unlocked: unlocked,
+      completed: completed,
+    );
+  }
+
+  void _finish({required SessionResult result}) {
+    _sessions += 1;
+    _updateStreak();
+    _prefs?.setInt(_kSessions, _sessions);
+    _lastResult = result;
+    _saveProgress();
+  }
+
+  void _updateStreak() {
+    final today = _dayKey(DateTime.now());
+    if (_lastDay == today) return;
+    final yesterday = _dayKey(DateTime.now().subtract(const Duration(days: 1)));
+    if (_lastDay == yesterday) {
+      _streak += 1;
+    } else {
+      _streak = 1;
+    }
+    _lastDay = today;
+    _prefs?.setInt(_kStreak, _streak);
+    _prefs?.setString(_kLastDay, today);
+  }
+
+  List&lt;City&gt; _unlockNewCities() {
+    final unlocked = &lt;City&gt;[];
+    final today = _dayKey(DateTime.now());
+    for (final c in kCities) {
+      if (_km &gt;= c.km &amp;&amp; !_unlockDates.containsKey(c.name)) {
+        _unlockDates[c.name] = today;
+        unlocked.add(c);
+      }
+    }
+    if (unlocked.isNotEmpty) _saveUnlocks();
+    return unlocked;
+  }
+
+  void _clearSession() {
+    SessionNotifier.cancel();
+    _ticker?.cancel();
+    _ticker = null;
+    _startMs = null;
+    _sessionMinutes = 0;
+    _credited = 0;
+    _persistSession();
+  }
+
+  // ---- تخزين ----
+
+  void _restore() {
+    _km = _prefs?.getDouble(_kKm) ?? 0;
+    _streak = _prefs?.getInt(_kStreak) ?? 0;
+    _lastDay = _prefs?.getString(_kLastDay);
+    _selectedMinutes = _prefs?.getInt(_kSelected) ?? 30;
+    _sessions = _prefs?.getInt(_kSessions) ?? 0;
+
+    final rawUnlocks = _prefs?.getStringList(_kUnlock);
+    if (rawUnlocks != null) {
+      for (final entry in rawUnlocks) {
+        final i = entry.indexOf('|');
+        if (i &gt; 0) {
+          _unlockDates[entry.substring(0, i)] = entry.substring(i + 1);
+        }
+      }
+    }
+    // إسكندرية مفتوحة من أول يوم.
+    if (_unlockDates.isEmpty) {
+      _unlockDates[kCities.first.name] = _dayKey(DateTime.now());
+      _saveUnlocks();
+    }
+    // لو الكيلومترات سبقت الكروت، نفتح اللي وصله.
+    _unlockNewCities();
+
+    final start = _prefs?.getInt(_kStart);
+    final sessionMinutes = _prefs?.getInt(_kSessionMinutes) ?? 0;
+    final credited = _prefs?.getInt(_kCredited) ?? 0;
+    // حماية: لو وقت البداية في المستقبل (ساعة الموبايل اتغيرت) بنلغي الجلسة.
+    if (start != null &amp;&amp; start &gt; DateTime.now().millisecondsSinceEpoch) {
+      _startMs = null;
+      _sessionMinutes = 0;
+      _credited = 0;
+      _persistSession();
+    } else if (start != null &amp;&amp; sessionMinutes &gt; 0) {
+      _startMs = start;
+      _sessionMinutes = sessionMinutes;
+      _credited = credited;
+      // المؤقت كان شغال والتطبيق مقفول — نحسب اللي فات.
+      if (elapsedSeconds &gt;= totalSeconds) {
+        _creditElapsed(completed: true);
+        _clearSession();
+        // جلسة خلصت والتطبيق مقفول: اتخصمت في العدادات والكروت، ومفيش
+        // نتيجة تفضل معلّقة تظهر على أول لمسة — ومفيش إعلان بيني بسببها.
+        _lastResult = null;
+      } else {
+        _creditElapsed(completed: false, silent: true);
+        _startTicker();
+        // التطبيق كان مقفول والجلسة لسه شغالة — بنعيد جدولة إشعار النهاية
+        // على نفس وقت النهاية، من غير ما نسأل عن الإذن تاني.
+        SessionNotifier.scheduleEnd(
+          DateTime.fromMillisecondsSinceEpoch(
+              _startMs! + _sessionMinutes * 60 * 1000),
+          _sessionMinutes,
+          askPermission: false,
+        );
+      }
+    }
+  }
+
+  void _persistSession() {
+    if (_startMs == null) {
+      _prefs?.remove(_kStart);
+      _prefs?.remove(_kSessionMinutes);
+      _prefs?.remove(_kCredited);
+    } else {
+      _prefs?.setInt(_kStart, _startMs!);
+      _prefs?.setInt(_kSessionMinutes, _sessionMinutes);
+      _prefs?.setInt(_kCredited, _credited);
+    }
+  }
+
+  void _saveProgress() {
+    _prefs?.setDouble(_kKm, _km);
+    _prefs?.setInt(_kStreak, _streak);
+    _prefs?.setInt(_kSessions, _sessions);
+    if (_lastDay != null) _prefs?.setString(_kLastDay, _lastDay!);
+  }
+
+  void _saveUnlocks() {
+    _prefs?.setStringList(
+      _kUnlock,
+      [for (final e in _unlockDates.entries) '${e.key}|${e.value}'],
+    );
+  }
+
+  /// تصفير الرحلة (للتجربة).
+  Future&lt;void&gt; resetJourney() async {
+    _ticker?.cancel();
+    _ticker = null;
+    _km = 0;
+    _streak = 0;
+    _lastDay = null;
+    _sessions = 0;
+    _startMs = null;
+    _sessionMinutes = 0;
+    _credited = 0;
+    _lastResult = null;
+    _unlockDates
+      ..clear()
+      ..[kCities.first.name] = _dayKey(DateTime.now());
+    // إشعار نهاية الجلسة بيتلغي لو كانت شغالة.
+    await SessionNotifier.cancel();
+    // بنمسح مفاتيح الرحلة بس — اللغة والوضع ونمط الأرقام والتذكير بيفضلوا.
+    for (final key in [
+      _kKm,
+      _kStreak,
+      _kLastDay,
+      _kSessions,
+      _kUnlock,
+      _kStart,
+      _kSessionMinutes,
+      _kCredited,
+    ]) {
+      await _prefs?.remove(key);
+    }
+    _saveProgress();
+    _saveUnlocks();
+    _persistSession();
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  static String _dayKey(DateTime d) =&gt;
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
+
+/// بيمرّر المتحكم لكل الشاشات.
+class JourneyScope extends InheritedNotifier&lt;JourneyController&gt; {
+  const JourneyScope({
+    super.key,
+    required JourneyController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static JourneyController of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;JourneyScope&gt;();
+    assert(scope != null, 'JourneyScope مش موجود فوق الشجرة');
+    return scope!.notifier!;
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f6">
+    <div class="fhead">
+      <span class="num">6</span>
+      <div class="ftitle">
+        <code class="path">lib/services/session_notifier.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #108</span> <span class="blk">بلوك #116</span> <span class="lines">244 سطر</span></div>
+        <p class="desc">نص لكل مدة + تذكير بتوقيت الجهاز + إذن الإشعارات</p>
+      </div>
+      <button class="copy" data-copy="c6">نسخ</button>
+    </div>
+    <pre><code id="c6">import 'dart:ui' show Color;
+
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
+
+import '../data/cities.dart';
+import '../i18n/strings.dart';
+
+/// إشعار نهاية الجلسة — بيوصل حتى لو التطبيق مقفول أو الموبايل اتعمله ريستارت.
+///
+/// الإشعار بيتجدول لحظة بداية الجلسة على وقت النهاية بالظبط، وبيتلغي لو
+/// المستخدم وقّف بدري. لو التطبيق اتقفل واتفتح والجلسة لسه شغالة، بيتجدول
+/// تاني على نفس وقت النهاية.
+class SessionNotifier {
+  SessionNotifier._();
+
+  static const int _id = 7;
+  static const int _reminderId = 100;
+
+  /// كام يوم قدام بنجدول التذكير (كل فتحة للتطبيق بتعيد التعبئة).
+  static const int reminderDays = 30;
+
+  /// قناة جديدة عشان لون الأيقونة (النعناعي) يتطبق من أول مرة.
+  static const String _channelId = 'namla_sessions_v2';
+  static const String _oldChannelId = 'namla_sessions';
+  static const String _reminderChannelId = 'namla_reminder_v1';
+  static const String _channelName = 'جلسات رحلة نملة';
+  static const String _channelDesc = 'إشعار لما جلسة التركيز تخلص';
+
+  /// لون التطبيق النعناعي — نفس p.mint.
+  static const Color _mint = Color(0xFF0FA97F);
+
+  static final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
+
+  /// لغة نصوص الإشعار — بتتظبط من إعدادات التطبيق.
+  static bool _ar = true;
+  static void setLanguage(bool ar) =&gt; _ar = ar;
+
+  static bool _askedThisRun = false;
+
+  static Future&lt;void&gt;? _initFuture;
+
+  /// تحضير الإشعارات — من غير طلب إذن. آمنة لو اتنادت أكتر من مرة.
+  static Future&lt;void&gt; init() =&gt; _initFuture ??= _init();
+
+  static Future&lt;void&gt; _init() async {
+    try {
+      tzdata.initializeTimeZones();
+      await _plugin.initialize(
+        const InitializationSettings(
+          android: AndroidInitializationSettings('ic_stat_namla'),
+        ),
+        // الضغط على الإشعار بيفتح التطبيق (MainActivity) — مش محتاجين نعمل
+        // حاجة زيادة هنا، بس بنسجل الرد عشان لو حبينا نفتح شاشة معينة بعدين.
+        onDidReceiveNotificationResponse: (response) {},
+      );
+      // قناة قديمة من غير اللون — بنشيلها عشان مايبقاش فيه قناتين.
+      await _plugin
+          .resolvePlatformSpecificImplementation&lt;
+              AndroidFlutterLocalNotificationsPlugin&gt;()
+          ?.deleteNotificationChannel(_oldChannelId);
+    } catch (_) {
+      // لو الإشعارات مش متاحة، التطبيق بيكمل عادي.
+    }
+  }
+
+  /// طلب إذن الإشعارات — مرة واحدة أول ما يبدأ جلسة، مش وقت فتح التطبيق.
+  /// لو رفض، التطبيق بيكمل عادي ومبنطلبش تاني في نفس الفتحة.
+  static Future&lt;void&gt; _askPermissionOnce() async {
+    if (_askedThisRun) return;
+    _askedThisRun = true;
+    try {
+      final android = _plugin.resolvePlatformSpecificImplementation&lt;
+          AndroidFlutterLocalNotificationsPlugin&gt;();
+      final enabled = await android?.areNotificationsEnabled() ?? true;
+      if (!enabled) {
+        await android?.requestNotificationsPermission();
+      }
+    } catch (_) {}
+  }
+
+  static AndroidNotificationDetails get _details =&gt;
+      const AndroidNotificationDetails(
+        _channelId,
+        _channelName,
+        channelDescription: _channelDesc,
+        importance: Importance.max,
+        priority: Priority.high,
+        color: _mint,
+        enableVibration: true,
+        category: AndroidNotificationCategory.reminder,
+      );
+
+  /// مفتاح نص الإشعار حسب مدة الجلسة — أي مدة تانية تاخد النص العام.
+  static String bodyKeyFor(int minutes) =&gt; switch (minutes) {
+        15 =&gt; 'notif15',
+        30 =&gt; 'notif30',
+        60 =&gt; 'notif60',
+        90 =&gt; 'notif90',
+        _ =&gt; 'notifBody',
+      };
+
+  /// بيعيّن إشعار في وقت نهاية الجلسة.
+  /// [minutes] مدة الجلسة — منها بنجيب نصها ومنها الكيلومترات.
+  static Future&lt;void&gt; scheduleEnd(
+    DateTime end,
+    int minutes, {
+    bool askPermission = true,
+  }) async {
+    try {
+      await init();
+      if (askPermission) await _askPermissionOnce();
+      await _plugin.cancel(_id);
+      // الإذن بالإشعارات لو مرفوض: بنكمل عادي، الإشعار مش هيظهر وخلاص.
+      final when = tz.TZDateTime.from(end, tz.UTC);
+      if (!when.isAfter(tz.TZDateTime.now(tz.UTC))) return;
+      final s = S(_ar);
+      final title = s.t('sessionDone');
+      final km = (minutes * kKmPerFocusMinute).round();
+      final body = s.f(bodyKeyFor(minutes), {'km': s.n(km)});
+      await _plugin.zonedSchedule(
+        _id,
+        title,
+        body,
+        when,
+        NotificationDetails(android: _details),
+        androidScheduleMode: await _scheduleMode(),
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        payload: 'session_end',
+      );
+    } catch (_) {
+      // أي فشل هنا مايوقفش الجلسة.
+    }
+  }
+
+  /// الإشعارات مفتوحة من إعدادات الموبايل؟
+  static Future&lt;bool&gt; areEnabled() async {
+    try {
+      final android = _plugin.resolvePlatformSpecificImplementation&lt;
+          AndroidFlutterLocalNotificationsPlugin&gt;();
+      if (android == null) return true;
+      return await android.areNotificationsEnabled() ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  /// طلب إذن الإشعارات من النظام. بيرجع true لو المستخدم وافق.
+  static Future&lt;bool&gt; requestPermission() async {
+    try {
+      final android = _plugin.resolvePlatformSpecificImplementation&lt;
+          AndroidFlutterLocalNotificationsPlugin&gt;();
+      if (android == null) return true;
+      _askedThisRun = true;
+      return await android.requestNotificationsPermission() ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// بيرجع true لو الإشعارات مأذونة. لو مأذونة خلاص بيخلص على طول،
+  /// ولو مش مأذونة بيطلب مرة واحدة بس في الفتحة — من غير إزعاج.
+  static Future&lt;bool&gt; ensurePermission() async {
+    if (await areEnabled()) return true;
+    if (_askedThisRun) return false;
+    return requestPermission();
+  }
+
+  static AndroidNotificationDetails get _reminderDetails =&gt;
+      const AndroidNotificationDetails(
+        _reminderChannelId,
+        'تذكير يومي',
+        channelDescription: 'تذكير واحد كل يوم بجلسة تركيز',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+        color: _mint,
+        category: AndroidNotificationCategory.reminder,
+      );
+
+  /// تذكير يومي على نفس الساعة بتوقيت الموبايل.
+  ///
+  /// بنجدول [reminderDays] إشعارات مرة واحدة، كل واحد على وقت مطلق محسوب
+  /// من ساعة الجهاز المحلية — فالتوقيت الصيفي مش بيزحزحهم، لأن Dart بيحوّل
+  /// الوقت المحلي لوقت مطلق بقواعد الجهاز وقت الجدولة. وكل فتحة للتطبيق
+  /// بتعيد التعبئة من أول وجديد (restoreReminder).
+  static Future&lt;void&gt; scheduleDaily(int hour, int minute) async {
+    try {
+      await init();
+      await cancelDaily();
+      final s = S(_ar);
+      final mode = await _scheduleMode();
+      final now = DateTime.now();
+      for (var i = 0; i &lt; reminderDays; i++) {
+        final when = DateTime(now.year, now.month, now.day + i, hour, minute);
+        if (!when.isAfter(now)) continue;
+        await _plugin.zonedSchedule(
+          _reminderId + i,
+          s.t('reminder'),
+          s.t('reminderBody'),
+          tz.TZDateTime.from(when, tz.UTC),
+          NotificationDetails(android: _reminderDetails),
+          androidScheduleMode: mode,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
+          payload: 'reminder',
+        );
+      }
+    } catch (_) {
+      // لو فشل الجدولة، التطبيق بيكمل عادي.
+    }
+  }
+
+  static Future&lt;void&gt; cancelDaily() async {
+    try {
+      // تنظيف معرّف التذكير القديم (كان رقم ٨) لو لسه مجدول.
+      await _plugin.cancel(8);
+      for (var i = 0; i &lt; reminderDays; i++) {
+        await _plugin.cancel(_reminderId + i);
+      }
+    } catch (_) {}
+  }
+
+  /// إشعارات دقيقة محتاجة إذن خاص على أندرويد ١٤+.
+  /// لو مش مأذون، بنجدول إشعار عادي (بيوصل خلال دقايق) بدل ما يضيع خالص.
+  static Future&lt;AndroidScheduleMode&gt; _scheduleMode() async {
+    try {
+      final android = _plugin.resolvePlatformSpecificImplementation&lt;
+          AndroidFlutterLocalNotificationsPlugin&gt;();
+      final exact = await android?.canScheduleExactNotifications();
+      if (exact == false) return AndroidScheduleMode.inexactAllowWhileIdle;
+    } catch (_) {}
+    return AndroidScheduleMode.exactAllowWhileIdle;
+  }
+
+  static Future&lt;void&gt; cancel() async {
+    try {
+      await _plugin.cancel(_id);
+    } catch (_) {}
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f7">
+    <div class="fhead">
+      <span class="num">7</span>
+      <div class="ftitle">
+        <code class="path">lib/services/ad_service.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #64</span> <span class="blk">بلوك #109</span> <span class="lines">87 سطر</span></div>
+        <p class="desc">إعادة محاولة تهيئة الإعلانات</p>
+      </div>
+      <button class="copy" data-copy="c7">نسخ</button>
+    </div>
+    <pre><code id="c7">import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+import '../config/ad_config.dart';
+
+/// تحميل وإظهار الإعلانات — وأي فشل بيتجاهل بهدوء والتطبيق بيكمل.
+class AdService {
+  AdService._();
+
+  static final AdService instance = AdService._();
+
+  Future&lt;void&gt;? _initFuture;
+  bool _initialized = false;
+  InterstitialAd? _interstitial;
+  bool _loading = false;
+
+  bool get isReady =&gt; _initialized;
+
+  /// بتبدأ مرة واحدة؛ أي نداء تاني وقت التهيئة بيرجع نفس الـFuture.
+  /// لو التهيئة فشلت، المحاولة الجاية بتبدأ من جديد بدل ما تفضل فاشلة للأبد.
+  Future&lt;void&gt; init() {
+    if (_initialized) return Future&lt;void&gt;.value();
+    final running = _initFuture;
+    if (running != null) return running;
+    final future = _doInit();
+    _initFuture = future;
+    return future;
+  }
+
+  Future&lt;void&gt; _doInit() async {
+    try {
+      await MobileAds.instance.initialize();
+      _initialized = true;
+      _preloadInterstitial();
+    } catch (_) {
+      _initialized = false;
+      // نسمح بمحاولة تانية في المرة الجاية.
+      _initFuture = null;
+    }
+  }
+
+  void _preloadInterstitial() {
+    if (!_initialized || _loading || _interstitial != null) return;
+    _loading = true;
+    try {
+      InterstitialAd.load(
+        adUnitId: AdConfig.interstitialUnitId,
+        request: const AdRequest(),
+        adLoadCallback: InterstitialAdLoadCallback(
+          onAdLoaded: (ad) {
+            _loading = false;
+            _interstitial = ad;
+          },
+          onAdFailedToLoad: (_) {
+            _loading = false;
+            _interstitial = null;
+          },
+        ),
+      );
+    } catch (_) {
+      _loading = false;
+    }
+  }
+
+  /// بيظهر إعلان بعد الجلسة كل [AdConfig.showInterstitialEvery] جلسة كاملة.
+  Future&lt;void&gt; maybeShowAfterSession(int completedSessions) async {
+    if (completedSessions &lt;= 0) return;
+    if (completedSessions % AdConfig.showInterstitialEvery != 0) return;
+    await init();
+    if (!_initialized) return;
+    final ad = _interstitial;
+    if (ad == null) {
+      _preloadInterstitial();
+      return;
+    }
+    _interstitial = null;
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (_) =&gt; _preloadInterstitial(),
+      onAdFailedToShowFullScreenContent: (_, __) =&gt; _preloadInterstitial(),
+    );
+    try {
+      await ad.show();
+    } catch (_) {
+      _preloadInterstitial();
+    }
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f8">
+    <div class="fhead">
+      <span class="num">8</span>
+      <div class="ftitle">
+        <code class="path">lib/i18n/strings.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #103</span> <span class="blk">بلوك #115</span> <span class="lines">236 سطر</span></div>
+        <p class="desc">نصوص الإشعارات + تنبيه الإشعارات المقفولة</p>
+      </div>
+      <button class="copy" data-copy="c8">نسخ</button>
+    </div>
+    <pre><code id="c8">import 'package:flutter/widgets.dart';
+
+import '../data/cities.dart';
+import '../theme/app_theme.dart';
+
+/// نمط الأرقام المعروضة — مستقل عن لغة الواجهة.
+enum NumStyle { arabic, western }
+
+/// بيتظبط من الإعدادات، وكل S.n() و S.mmss() بيقروا منه، فالأرقام
+/// بتتغير في كل شاشة مرة واحدة.
+class Digits {
+  Digits._();
+
+  static NumStyle style = NumStyle.arabic;
+
+  /// [override]: 'ar' أو 'en'، أو null معناها «يتبع لغة الواجهة».
+  static void apply(String? override, {required bool isArabic}) {
+    style = switch (override) {
+      'ar' =&gt; NumStyle.arabic,
+      'en' =&gt; NumStyle.western,
+      _ =&gt; isArabic ? NumStyle.arabic : NumStyle.western,
+    };
+  }
+
+  static String format(Object value) =&gt;
+      style == NumStyle.arabic ? arDigits(value) : value.toString();
+}
+
+/// نصوص التطبيق بالعربي والإنجليزي.
+class S {
+  const S(this.ar);
+
+  final bool ar;
+
+  static S of(BuildContext context) {
+    final locale = Localizations.maybeLocaleOf(context) ?? const Locale('ar');
+    return S(locale.languageCode != 'en');
+  }
+
+  static const Map&lt;String, List&lt;String&gt;&gt; _t = {
+    'appName': ['رحلة نملة', 'Rehlet Namla'],
+    'tagline': ['خطوة ورا خطوة، لحد أسوان.', 'Step by step to Aswan.'],
+    'journey': ['الرحلة', 'Journey'],
+    'cards': ['كروتي', 'My Cards'],
+    'settings': ['الإعدادات', 'Settings'],
+    'focusTime': ['وقت التركيز', 'Focus time'],
+    'holding': ['ماسك تركيزك', 'Holding focus'],
+    'letsGo': ['يلا بينا', 'Let’s go'],
+    'stop': ['وقّف', 'Stop'],
+    'runningShort': ['شغالة', 'Running'],
+    'alreadyRunning': [
+      'فيه جلسة شغالة بالفعل — استخدم زر «وقّف» لو عايز تقطعها.',
+      'A session is already running. Use Stop if you want to end it.',
+    ],
+    'minute': ['دقيقة', 'min'],
+    'minShort': ['د', 'm'],
+    'antIn': ['النملة في {city}', 'The ant is in {city}'],
+    'toNext': ['باقي {km} كم ل{city}', '{km} km to {city}'],
+    'nextStop': [
+      'المحطة القادمة: {city}، باقي {km} كم',
+      'Next stop: {city}, {km} km to go',
+    ],
+    'toAswan': ['باقي {km} كم لأسوان', '{km} km to Aswan'],
+    'allDone': [
+      'وصلت آخر المحطات — مبروك!',
+      'You reached the last stop. Well done!'
+    ],
+    'kmOf': ['{km} / {total} كم', '{km} / {total} km'],
+    'walkHint': [
+      'العدّاد بيمشي النملة كل دقيقة — العداد شغال حتى لو قفلت التطبيق.',
+      'The timer moves the ant every minute. It keeps running even when the app is closed.',
+    ],
+    'sessionDone': ['خلصت الجلسة 👏', 'Session complete 👏'],
+    'notifBody': ['النملة مشيت {km} كم', 'The ant walked {km} km'],
+    'notif15': [
+      'ربع ساعة تركيز خلصوا — النملة مشيت {km} كم 👏',
+      'A quarter of an hour of focus done. The ant walked {km} km 👏',
+    ],
+    'notif30': [
+      'نص ساعة كاملة — النملة مشيت {km} كم وقربت من أسوان',
+      'A full half hour. The ant walked {km} km and got closer to Aswan.',
+    ],
+    'notif60': [
+      'ساعة تركيز كاملة — النملة مشيت {km} كم النهاردة 👏',
+      'A whole hour of focus. The ant walked {km} km today 👏',
+    ],
+    'notif90': [
+      'ساعة ونص تركيز — النملة مشيت {km} كم، يوم جامد 👏',
+      'An hour and a half of focus. The ant walked {km} km. Big day 👏',
+    ],
+    'reminders': ['التذكيرات', 'Reminders'],
+    'reminder': ['تذكير يومي', 'Daily reminder'],
+    'reminderBody': [
+      'النملة مستنياك — ١٥ دقيقة تركيز وتبقى أقرب لأسوان',
+      'The ant is waiting: 15 minutes of focus',
+    ],
+    'notifOffNotice': [
+      'الإشعارات مقفولة من إعدادات الموبايل. افتح إعدادات الموبايل ثم التطبيقات ثم رحلة نملة ثم الإشعارات وشغّلها.',
+      'Notifications are off in your phone settings. Open Settings, then Apps, then Rehlet Namla, then Notifications, and turn them on.',
+    ],
+    'notifDenied': [
+      'الإشعارات مقفولة من إعدادات الموبايل — افتحها عشان التذكير يشتغل.',
+      'Notifications are off in your phone settings. Turn them on for the reminder to work.',
+    ],
+    'stoppedEarly': ['وقفت بدري', 'Stopped early'],
+    'resultDone': [
+      'ركزت {min} دقيقة، والنملة مشيت {km} كم.',
+      'You focused {min} min, and the ant walked {km} km.',
+    ],
+    'resultStopped': [
+      'حسبتلك {min} دقيقة كاملة، والنملة مشيت {km} كم.',
+      'Counted {min} full minutes, and the ant walked {km} km.',
+    ],
+    'newCard': ['كارت جديد: {name}', 'New card: {name}'],
+    'newCards': ['{n} كروت جديدة: {names}', '{n} new cards: {names}'],
+    'ok': ['تمام', 'OK'],
+    'cardsLeft': ['باقي {n} مدن', '{n} cities to go'],
+    'cardLeftOne': ['باقي مدينة واحدة', '1 city to go'],
+    'cardLeftTwo': ['باقي مدينتين', '2 cities to go'],
+    'allCards': ['جمعت كل الكروت', 'All cards collected'],
+    'unlocked': ['اتفتحت', 'Unlocked'],
+    'locked': ['مقفولة', 'Locked'],
+    'atKm': ['عند {km} كم', 'At {km} km'],
+    'cardsSubtitle': [
+      'كل مدينة بتفتح كارت. مشيت، خدت.',
+      'Every city unlocks a card. Walk, and collect.'
+    ],
+    'resetTitle': ['تصفير الرحلة؟', 'Reset the journey?'],
+    'resetBody': [
+      'الكيلومترات والكروت والأيام هترجع من الأول. مش هينفع نرجّعها.',
+      'Kilometres, cards and streak all go back to zero. This can’t be undone.',
+    ],
+    'no': ['لا', 'No'],
+    'yesReset': ['أيوه، صفّر', 'Yes, reset'],
+    'appearance': ['الوضع', 'Appearance'],
+    'light': ['فاتح', 'Light'],
+    'dark': ['داكن', 'Dark'],
+    'system': ['تلقائي', 'System'],
+    'language': ['اللغة', 'Language'],
+    'numbers': ['الأرقام', 'Numbers'],
+    'digitsArabic': ['عربية', 'Arabic'],
+    'digitsWestern': ['إنجليزية', 'Western'],
+    'arabic': ['عربي', 'Arabic'],
+    'english': ['إنجليزي', 'English'],
+    'privacy': ['سياسة الخصوصية', 'Privacy policy'],
+    'shareApp': ['مشاركة التطبيق', 'Share the app'],
+    'rateApp': ['تقييم التطبيق', 'Rate the app'],
+    'about': ['حول التطبيق', 'About'],
+    'aboutBody': [
+      'رحلة نملة مؤقت تركيز: كل دقيقة تركيز بتقصّها النملة على خريطة مصر من إسكندرية لأسوان، وكل مدينة بتوصلها بتفتح كارت.',
+      'Rehlet Namla is a focus timer: every focus minute walks the ant across Egypt from Alexandria to Aswan, and every city it reaches unlocks a card.',
+    ],
+    'version': ['الإصدار', 'Version'],
+    'streakStart': ['ابدأ', 'Start'],
+    'day1': ['يوم', 'day'],
+    'day2': ['يومين', 'days'],
+    'days': ['أيام', 'days'],
+    'openFailed': ['مش قادر أفتح الرابط', 'Couldn’t open the link'],
+  };
+
+  String t(String key) =&gt; _t[key]![ar ? 0 : 1];
+
+  String f(String key, Map&lt;String, String&gt; vars) {
+    var out = t(key);
+    vars.forEach((k, v) =&gt; out = out.replaceAll('{$k}', v));
+    return out;
+  }
+
+  /// أرقام حسب اختيار المستخدم في الإعدادات (مش حسب اللغة).
+  String n(Object value) =&gt; Digits.format(value);
+
+  String mmss(int totalSeconds) {
+    final m = (totalSeconds ~/ 60).toString().padLeft(2, '0');
+    final sec = (totalSeconds % 60).toString().padLeft(2, '0');
+    return n('$m:$sec');
+  }
+
+  String cityName(City c) =&gt; ar ? c.name : c.nameEn;
+
+  String cityStory(City c) =&gt; ar ? c.story : c.storyEn;
+
+  /// «باقي ٩ مدن» / «باقي مدينتين» / «باقي مدينة واحدة»
+  String cardsLeft(int n) {
+    if (n &lt;= 0) return t('allCards');
+    if (n == 1) return t('cardLeftOne');
+    if (n == 2) return t('cardLeftTwo');
+    return f('cardsLeft', {'n': this.n(n)});
+  }
+
+  String streak(int days) {
+    if (days &lt;= 0) return t('streakStart');
+    if (!ar) return '$days ${days == 1 ? 'day' : 'days'}';
+    if (days == 1) return '${n(1)} ${t('day1')}';
+    if (days == 2) return t('day2');
+    return '${n(days)} ${t('days')}';
+  }
+
+  static const _monthsAr = [
+    'يناير',
+    'فبراير',
+    'مارس',
+    'أبريل',
+    'مايو',
+    'يونيو',
+    'يوليو',
+    'أغسطس',
+    'سبتمبر',
+    'أكتوبر',
+    'نوفمبر',
+    'ديسمبر',
+  ];
+  static const _monthsEn = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  String date(String? iso) {
+    if (iso == null) return '';
+    final parts = iso.split('-');
+    if (parts.length != 3) return '';
+    final d = int.tryParse(parts[2]) ?? 1;
+    final m = (int.tryParse(parts[1]) ?? 1).clamp(1, 12);
+    return ar ? '${n(d)} ${_monthsAr[m - 1]}' : '${n(d)} ${_monthsEn[m - 1]}';
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f9">
+    <div class="fhead">
+      <span class="num">9</span>
+      <div class="ftitle">
+        <code class="path">lib/screens/settings_screen.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #100</span> <span class="blk">بلوك #120</span> <span class="lines">503 سطر</span></div>
+        <p class="desc">تنبيه الإشعارات المقفولة في الإعدادات</p>
+      </div>
+      <button class="copy" data-copy="c9">نسخ</button>
+    </div>
+    <pre><code id="c9">import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../config/app_links.dart';
+import '../i18n/strings.dart';
+import '../services/settings_controller.dart';
+import '../theme/app_theme.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State&lt;SettingsScreen&gt; createState() =&gt; _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
+  /// إصدار التطبيق من ملف البناء (pubspec.yaml) — مفيش رقم مكتوب في الكود.
+  static final Future&lt;PackageInfo&gt; _package = PackageInfo.fromPlatform();
+
+  @override
+  void initState() {
+    super.initState();
+    // بنقرا حالة الإشعارات كل ما الإعدادات تتفتح (ممكن يكون غيّرها من النظام).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      SettingsScope.of(context).refreshNotificationState();
+    });
+  }
+
+  /// تشغيل/إيقاف التذكير — لو الإشعارات مقفولة، السويتش يفضل مقفول
+  /// وبنقول السبب مرة واحدة من غير ما نزنّ.
+  Future&lt;void&gt; _toggleReminder(
+    BuildContext context,
+    SettingsController settings,
+    bool on,
+  ) async {
+    final s = S.of(context);
+    final ok = await settings.setReminder(on);
+    if (!ok &amp;&amp; context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('notifDenied'))),
+      );
+    }
+  }
+
+  /// اختيار ساعة التذكير بنظام ٢٤ ساعة عشان يتفق مع «٢٠:٠٠».
+  Future&lt;void&gt; _pickTime(
+      BuildContext context, SettingsController settings) async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(
+        hour: settings.reminderHour,
+        minute: settings.reminderMinute,
+      ),
+      builder: (ctx, child) =&gt; MediaQuery(
+        data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true),
+        child: child ?? const SizedBox.shrink(),
+      ),
+    );
+    if (picked != null) {
+      await settings.setReminderTime(picked.hour, picked.minute);
+    }
+  }
+
+  Future&lt;void&gt; _open(BuildContext context, String url) async {
+    final s = S.of(context);
+    final ok = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!ok &amp;&amp; context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('openFailed'))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final settings = SettingsScope.of(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // الهيدر بنفس الشكل الفيزيائي في اللغتين:
+              // العنوان على الشمال وزر الرجوع على اليمين.
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: SizedBox(
+                  height: 44,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            s.t('settings'),
+                            style: AppTheme.title(p),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints.tightFor(
+                            width: 40,
+                            height: 40,
+                          ),
+                          onPressed: () =&gt; Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.arrow_forward_rounded,
+                            color: p.ink,
+                            size: 24,
+                          ),
+                          tooltip: s.t('settings'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              _Section(
+                title: s.t('appearance'),
+                child: Row(
+                  children: [
+                    for (final entry in [
+                      (ThemeMode.light, s.t('light'), Icons.light_mode_rounded),
+                      (ThemeMode.dark, s.t('dark'), Icons.dark_mode_rounded),
+                      (
+                        ThemeMode.system,
+                        s.t('system'),
+                        Icons.brightness_auto_rounded
+                      ),
+                    ]) ...[
+                      Expanded(
+                        child: _Choice(
+                          label: entry.$2,
+                          icon: entry.$3,
+                          selected: settings.themeMode == entry.$1,
+                          onTap: () =&gt; settings.setThemeMode(entry.$1),
+                        ),
+                      ),
+                      if (entry.$1 != ThemeMode.system)
+                        const SizedBox(width: 8),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Section(
+                title: s.t('language'),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _Choice(
+                        label: s.t('arabic'),
+                        icon: Icons.translate_rounded,
+                        selected: settings.isArabic,
+                        onTap: () =&gt; settings.setLanguage('ar'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _Choice(
+                        label: s.t('english'),
+                        icon: Icons.language_rounded,
+                        selected: !settings.isArabic,
+                        onTap: () =&gt; settings.setLanguage('en'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Section(
+                title: s.t('numbers'),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _Choice(
+                        label: s.t('digitsArabic'),
+                        glyph: '١٢٣',
+                        selected: settings.arabicDigits,
+                        onTap: () =&gt; settings.setNumerals('ar'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _Choice(
+                        label: s.t('digitsWestern'),
+                        glyph: '123',
+                        selected: !settings.arabicDigits,
+                        onTap: () =&gt; settings.setNumerals('en'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Section(
+                title: s.t('reminders'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () =&gt; _pickTime(context, settings),
+                      child: Container(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: 12,
+                          end: 4,
+                          top: 2,
+                          bottom: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: p.mintPale,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(Icons.alarm_rounded, size: 19, color: p.mint),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                s.t('reminder'),
+                                style: GoogleFonts.cairo(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: p.ink,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              settings.reminderTimeLabel,
+                              style: GoogleFonts.cairo(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700,
+                                color: p.mintDark,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Switch(
+                              value: settings.reminderOn,
+                              activeTrackColor: p.mint,
+                              onChanged: (v) =&gt;
+                                  _toggleReminder(context, settings, v),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (!settings.notifEnabled) ...[
+                      const SizedBox(height: 8),
+                      _Notice(text: s.t('notifOffNotice')),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Section(
+                title: s.t('about'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _LinkRow(
+                      icon: Icons.privacy_tip_rounded,
+                      label: s.t('privacy'),
+                      onTap: () =&gt; _open(context, AppLinks.privacy),
+                    ),
+                    const SizedBox(height: 8),
+                    _LinkRow(
+                      icon: Icons.share_rounded,
+                      label: s.t('shareApp'),
+                      onTap: () =&gt; Share.share(AppLinks.shareMessage),
+                    ),
+                    const SizedBox(height: 8),
+                    _LinkRow(
+                      icon: Icons.star_rounded,
+                      label: s.t('rateApp'),
+                      onTap: () =&gt; _open(context, AppLinks.playStore),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(s.t('aboutBody'), style: AppTheme.body(p)),
+                    const SizedBox(height: 10),
+                    FutureBuilder&lt;PackageInfo&gt;(
+                      future: _package,
+                      builder: (context, snap) {
+                        final info = snap.data;
+                        final version = info == null
+                            ? '—'
+                            : '${info.version} (${info.buildNumber})';
+                        return Text(
+                          '${s.t('version')} $version',
+                          style: GoogleFonts.cairo(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: p.muted,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: p.mintBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: GoogleFonts.cairo(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: p.muted,
+            ),
+          ),
+          const SizedBox(height: 10),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _Choice extends StatelessWidget {
+  const _Choice({
+    required this.label,
+    this.icon,
+    this.glyph,
+    required this.selected,
+    required this.onTap,
+  }) : assert(icon != null || glyph != null, 'لازم أيقونة أو مثال أرقام');
+
+  final String label;
+  final IconData? icon;
+
+  /// مثال الأرقام اللي بيظهر مكان الأيقونة (١٢٣ / 123).
+  final String? glyph;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        decoration: BoxDecoration(
+          color: selected ? p.mint : p.bg,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: selected ? p.mintDark : p.mintBorder),
+        ),
+        child: Column(
+          children: [
+            if (glyph != null)
+              Text(
+                glyph!,
+                style: GoogleFonts.cairo(
+                  fontSize: 17,
+                  height: 1.1,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? Colors.white : p.inkSoft,
+                ),
+              )
+            else
+              Icon(icon, size: 19, color: selected ? Colors.white : p.inkSoft),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: GoogleFonts.cairo(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: selected ? Colors.white : p.inkSoft,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+        decoration: BoxDecoration(
+          color: p.mintPale,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 19, color: p.mint),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                label,
+                style: GoogleFonts.cairo(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w700,
+                  color: p.ink,
+                ),
+              ),
+            ),
+            Icon(Icons.chevron_left_rounded, size: 18, color: p.muted),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// تنبيه صغير جوه قسم — بيوضّح إن الإشعارات مقفولة وإزاي تفتح.
+class _Notice extends StatelessWidget {
+  const _Notice({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: p.bg,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: p.mintBorder),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.notifications_off_rounded, size: 18, color: p.mintDark),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: GoogleFonts.cairo(
+                fontSize: 12.5,
+                height: 1.5,
+                fontWeight: FontWeight.w600,
+                color: p.inkSoft,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f10">
+    <div class="fhead">
+      <span class="num">10</span>
+      <div class="ftitle">
+        <code class="path">lib/main.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #110</span> <span class="blk">بلوك #119</span> <span class="lines">157 سطر</span></div>
+        <p class="desc">طلب الإذن مرة واحدة + التخزين الآمن</p>
+      </div>
+      <button class="copy" data-copy="c10">نسخ</button>
+    </div>
+    <pre><code id="c10">import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'screens/home_shell.dart';
+import 'services/ad_service.dart';
+import 'services/journey_controller.dart';
+import 'services/session_notifier.dart';
+import 'services/settings_controller.dart';
+import 'theme/app_theme.dart';
+
+/// بيبدأ أول ما الـisolate يشتغل — بنقيس بيه وقت الفتح.
+final Stopwatch bootWatch = Stopwatch()..start();
+
+/// مفيش أي await قبل runApp: أول إطار بيظهر على طول بلون التطبيق،
+/// وقراءة الإعدادات بتحصل بعده. الإشعارات والإعلانات lazy خالص.
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // ملء الشاشة: شريط الحالة وشريط التنقل مخفيين، وبيرجعوا لما المستخدم
+  // يسحب من الحرف (immersiveSticky). الـSafeArea في الشاشات بتتعامل مع الباقي.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  runApp(const NamlaBootstrap());
+  // رقم وقت الفتح — بيظهر في كونسول flutter run وفي logcat.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    debugPrint('[namla] أول فريم بعد ${bootWatch.elapsedMilliseconds} مللي');
+  });
+}
+
+/// بتعرض شاشة تيل سادة (نفس لون شاشة البداية) لحد ما الإعدادات المحفوظة تقرا،
+/// وبعد كده بتفتح التطبيق.
+class NamlaBootstrap extends StatefulWidget {
+  const NamlaBootstrap({super.key});
+
+  @override
+  State&lt;NamlaBootstrap&gt; createState() =&gt; _NamlaBootstrapState();
+}
+
+class _NamlaBootstrapState extends State&lt;NamlaBootstrap&gt; {
+  JourneyController? _journey;
+  SettingsController? _settings;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPrefs();
+    // الإعلانات بس هي اللي بتتأجل — بعد ٣ ثواني عشان ما تزاحمش الفتح.
+    Timer(const Duration(seconds: 3), () =&gt; AdService.instance.init());
+  }
+
+  Future&lt;void&gt; _loadPrefs() async {
+    // لو التخزين فشل، التطبيق بيفتح بقيم افتراضية بدل ما يفضل على الشاشة التيل.
+    SharedPreferences? prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      prefs = null;
+    }
+    if (!mounted) return;
+    setState(() {
+      _journey = JourneyController(prefs);
+      _settings = SettingsController(prefs);
+    });
+    // نصوص الإشعارات بلغة التطبيق، والتذكير اليومي يتعاد جدولته لو كان شغال.
+    SessionNotifier.setLanguage(_settings!.isArabic);
+    _settings!.restoreReminder();
+    // إذن الإشعارات: مرة واحدة في العمر، بعد ما الواجهة تظهر (مش قبل أول إطار).
+    WidgetsBinding.instance.addPostFrameCallback((_) =&gt; _askNotificationsOnce());
+    debugPrint(
+        '[namla] الشاشة كاملة بعد ${bootWatch.elapsedMilliseconds} مللي');
+  }
+
+  /// طلب إذن الإشعارات أول مرة يفتح التطبيق — مرة واحدة بس في العمر.
+  Future&lt;void&gt; _askNotificationsOnce() async {
+    final settings = _settings;
+    if (settings == null || settings.notifAsked) return;
+    await SessionNotifier.init();
+    // مهلة صغيرة عشان الطلب ميطلعش على شاشة فاضية.
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    if (!await SessionNotifier.areEnabled()) {
+      await SessionNotifier.requestPermission();
+    }
+    if (!mounted) return;
+    await settings.markNotifAsked();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final journey = _journey;
+    final settings = _settings;
+    if (journey == null || settings == null) {
+      return const ColoredBox(color: Color(0xFF0B3B36));
+    }
+    return NamlaApp(journey: journey, settings: settings);
+  }
+}
+
+class NamlaApp extends StatelessWidget {
+  const NamlaApp({super.key, required this.journey, required this.settings});
+
+  final JourneyController journey;
+  final SettingsController settings;
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsScope(
+      controller: settings,
+      child: JourneyScope(
+        controller: journey,
+        child: AnimatedBuilder(
+          animation: settings,
+          builder: (context, _) {
+            // نصوص إشعار نهاية الجلسة تتبع لغة التطبيق.
+            SessionNotifier.setLanguage(settings.isArabic);
+            return MaterialApp(
+              title: 'رحلة نملة',
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.build(Palette.light),
+              darkTheme: AppTheme.build(Palette.darkPalette),
+              themeMode: settings.themeMode,
+              locale: settings.locale,
+              supportedLocales: const [Locale('ar'), Locale('en')],
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              builder: (context, child) {
+                final platformDark =
+                    MediaQuery.platformBrightnessOf(context) == Brightness.dark;
+                final isDark = switch (settings.themeMode) {
+                  ThemeMode.dark =&gt; true,
+                  ThemeMode.light =&gt; false,
+                  ThemeMode.system =&gt; platformDark,
+                };
+                return PaletteScope(
+                  palette: isDark ? Palette.darkPalette : Palette.light,
+                  child: Directionality(
+                    textDirection: settings.isArabic
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                );
+              },
+              home: const HomeShell(),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <p class="foot">رحلة نملة · الملفات المتغيرة · batch 28 + 29</p>
+</div>
+<script>
+  function flash(btn, text) {
+    var old = btn.textContent;
+    btn.textContent = text;
+    btn.classList.add('done');
+    setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy');
+    if (!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    if (!el) return;
+    var text = el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn, 'اتنسخ ✓'); }, function () { fallback(text, btn); });
+    } else {
+      fallback(text, btn);
+    }
+  });
+  function fallback(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash(btn, 'اتنسخ ✓'); } catch (err) { flash(btn, 'انسخ يدوي'); }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
