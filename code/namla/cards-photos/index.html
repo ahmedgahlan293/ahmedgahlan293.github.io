@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة نملة — كروت بالصور (١٢ محطة) (batch 28 + 29)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F;
+    --mint-dark:#0B7A5C; --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height:1.7; padding:18px 14px 60px;
+  }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:800; margin:0 0 6px; }
+  .sub { color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; }
+  .card {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .cmd { background:var(--ink); color:#EAF7F2; border:0; }
+  .cmd h2 { font-size:14px; margin:0 0 8px; color:#9FE3C9; font-weight:700; }
+  .cmd pre { margin:0; direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .cmd code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:#EAF7F2; }
+  .cmd .copy { background:var(--mint); color:#fff; border:0; }
+  .note { font-size:13.5px; color:var(--ink-soft); }
+  .note b { color:var(--ink); }
+  .file { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:12px 14px; margin-bottom:14px; }
+  .fhead { display:flex; gap:10px; align-items:flex-start; }
+  .num {
+    flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--mint);
+    color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .ftitle { flex:1 1 auto; min-width:0; }
+  .path {
+    display:block; direction:ltr; text-align:left; font-size:12px; color:var(--mint-dark);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-weight:700;
+  }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; }
+  .tag { padding:2px 8px; border-radius:99px; font-weight:700; }
+  .tag.new { background:#FFF3D6; color:#8A6100; }
+  .tag.rep { background:var(--mint-pale); color:var(--mint-dark); }
+  .blk, .lines { color:var(--ink-soft); align-self:center; }
+  .desc { margin:6px 0 0; font-size:13px; color:var(--ink-soft); }
+  .copy {
+    flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border);
+    border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .copy:active { transform:scale(.97); }
+  .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  pre {
+    margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto;
+    max-height:60vh; direction:ltr; text-align:left;
+  }
+  pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+  .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رحلة نملة — كروت بالصور (١٢ محطة)</h1>
+  <p class="sub">الكروت الجديدة بصور المحطات الـ١٢: ٧ ملفات كود، بالكامل. الزقهم بالترتيب من ١ لـ ٧، وبعدهم حط الصور.</p>
+
+  <div class="card cmd">
+    <h2>الأوامر (PowerShell) — بعد ما تلزق الملفات</h2>
+    <pre><code id="cmdcode">cd D:\FlutterProjects\rehlet_namla; flutter pub get
+cd D:\FlutterProjects\rehlet_namla; flutter run</code></pre>
+    <div style="margin-top:10px"><button class="copy" data-copy="cmdcode">نسخ الأوامر</button></div>
+  </div>
+
+  <div class="card note">
+    <b>قبل ما تبدأ:</b> ملفين جديدين: <code style="direction:ltr;display:inline-block">lib/data/credits.dart</code> و<code style="direction:ltr;display:inline-block">lib/screens/credits_screen.dart</code>. الباقي بدائل: استبدل الملف كله بالكود اللي هنا.<br>
+    <b>بعد اللزق:</b> شغّل <code style="direction:ltr;display:inline-block">flutter pub get</code> مرة (pubspec اتغير)، وبعدها <code style="direction:ltr;display:inline-block">flutter run</code> — مش hot reload، الصور والأصول محتاجة build جديد.
+  </div>
+
+      <div class="card note">
+    <b>الصور (مش كود — ملفات):</b> حط الـ١٢ صورة من المضغوط اللي وصلك في مجلد <code style="direction:ltr;display:inline-block">assets/stations/</code> بنفس الأسماء دي بالظبط:
+    <ul style="direction:ltr;text-align:left;columns:2;margin:8px 0 0;padding-inline-start:18px;font-size:12px">
+      <li><code>01-alexandria.jpg</code></li><li><code>02-tanta.jpg</code></li><li><code>03-cairo.jpg</code></li><li><code>04-beni-suef.jpg</code></li><li><code>05-minya.jpg</code></li><li><code>06-asyut.jpg</code></li><li><code>07-sohag.jpg</code></li><li><code>08-nag-hammadi.jpg</code></li><li><code>09-qena.jpg</code></li><li><code>10-luxor.jpg</code></li><li><code>11-edfu.jpg</code></li><li><code>12-aswan.jpg</code></li>
+    </ul>
+  </div>
+
+  <section class="file" id="f1">
+    <div class="fhead">
+      <span class="num">1</span>
+      <div class="ftitle">
+        <code class="path">pubspec.yaml</code>
+        <div class="meta"><span class="tag rep">بديل فوق #90</span> <span class="blk">بلوك #123</span> <span class="lines">45 سطر</span></div>
+        <p class="desc">assets/stations في pubspec</p>
+      </div>
+      <button class="copy" data-copy="c1">نسخ</button>
+    </div>
+    <pre><code id="c1">name: rehlet_namla
+description: "رحلة نملة — مؤقت تركيز والنملة بتمشي على خريطة مصر."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '&gt;=3.4.0 &lt;4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  google_fonts: ^6.2.1
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.9.4
+  url_launcher: ^6.3.0
+  share_plus: ^10.1.4
+  google_mobile_ads: ^9.3.0
+  package_info_plus: ^9.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+
+  # صور محطات الرحلة ١٢ (٧٢٠×٩٠٠)
+  assets:
+    - assets/stations/
+
+# أيقونة التطبيق — بعد ما تحط الصور في assets/icon:
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#0B3B36"
+  adaptive_icon_foreground: "assets/icon/icon.png"
+  min_sdk_android: 21
+</code></pre>
+  </section>
+  <section class="file" id="f2">
+    <div class="fhead">
+      <span class="num">2</span>
+      <div class="ftitle">
+        <code class="path">lib/data/cities.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #83</span> <span class="blk">بلوك #124</span> <span class="lines">241 سطر</span></div>
+        <p class="desc">مسار صورة كل محطة + اسم المعلم</p>
+      </div>
+      <button class="copy" data-copy="c2">نسخ</button>
+    </div>
+    <pre><code id="c2">import 'package:flutter/material.dart';
+
+/// محطة على خريطة الرحلة.
+class City {
+  const City({
+    required this.number,
+    required this.name,
+    required this.nameEn,
+    required this.km,
+    required this.lon,
+    required this.lat,
+    required this.story,
+    required this.storyEn,
+    required this.icon,
+    required this.accent,
+    required this.photo,
+    required this.landmark,
+    required this.landmarkEn,
+  });
+
+  /// رقم الكارت: ١..١٢
+  final int number;
+  final String name;
+  final String nameEn;
+
+  /// المسافة من إسكندرية بالكيلومتر.
+  final int km;
+
+  final double lon;
+  final double lat;
+
+  /// جملة القصة اللي بتظهر تحت الخريطة لما توصلها.
+  final String story;
+  final String storyEn;
+
+  final IconData icon;
+  final Color accent;
+
+  /// صورة المحطة في assets/stations (٧٢٠×٩٠٠).
+  final String photo;
+
+  /// المعلم اللي في الصورة — بيظهر في شاشة حقوق الصور.
+  final String landmark;
+  final String landmarkEn;
+
+  String get numberLabel =&gt; number.toString().padLeft(2, '0');
+}
+
+/// المسافة الكاملة: من إسكندرية لأسوان.
+const int kTotalKm = 1200;
+
+/// كل دقيقة تركيز = كيلومتر واحد على الخريطة.
+const double kKmPerFocusMinute = 1.0;
+
+const List&lt;City&gt; kCities = [
+  City(
+    number: 1,
+    name: 'إسكندرية',
+    nameEn: 'Alexandria',
+    km: 0,
+    lon: 29.95,
+    lat: 31.22,
+    story: 'من هنا بدأت الحكاية. نملة على البحر، وطريق طويل قدامها.',
+    storyEn:
+        'This is where it starts. One ant by the sea, and a long road ahead.',
+    icon: Icons.sailing_rounded,
+    accent: Color(0xFF0FA97F),
+    photo: 'assets/stations/01-alexandria.jpg',
+    landmark: 'قلعة قايتباي',
+    landmarkEn: 'Qaitbay Citadel',
+  ),
+  City(
+    number: 2,
+    name: 'طنطا',
+    nameEn: 'Tanta',
+    km: 120,
+    lon: 31.00,
+    lat: 30.79,
+    story: 'مدينة الحلويات والموالد. النملة خدت نفس، وكملت.',
+    storyEn:
+        'The city of sweets and festivals. The ant caught its breath and kept going.',
+    icon: Icons.bakery_dining_rounded,
+    accent: Color(0xFFB0742F),
+    photo: 'assets/stations/02-tanta.jpg',
+    landmark: 'مسجد السيد البدوي',
+    landmarkEn: 'El-Sayed El-Badawi Mosque',
+  ),
+  City(
+    number: 3,
+    name: 'القاهرة',
+    nameEn: 'Cairo',
+    km: 220,
+    lon: 31.24,
+    lat: 30.04,
+    story: 'العاصمة والزحمة. أول محطة على الخريطة، وأول كارت في جيبك.',
+    storyEn:
+        'The capital and the traffic. First stop on the map, first card in your pocket.',
+    icon: Icons.change_history_rounded,
+    accent: Color(0xFF2C6B60),
+    photo: 'assets/stations/03-cairo.jpg',
+    landmark: 'هرم خوفو — الجيزة',
+    landmarkEn: 'Great Pyramid of Khufu, Giza',
+  ),
+  City(
+    number: 4,
+    name: 'بني سويف',
+    nameEn: 'Beni Suef',
+    km: 340,
+    lon: 31.10,
+    lat: 29.07,
+    story: 'النيل هنا بيهدى، والطريق بيبقى أسهل شوية.',
+    storyEn: 'The Nile calms down here, and the road gets a little easier.',
+    icon: Icons.landscape_rounded,
+    accent: Color(0xFF4C8C6B),
+    photo: 'assets/stations/04-beni-suef.jpg',
+    landmark: 'هرم ميدوم',
+    landmarkEn: 'Meidum Pyramid',
+  ),
+  City(
+    number: 5,
+    name: 'المنيا',
+    nameEn: 'Minya',
+    km: 470,
+    lon: 30.75,
+    lat: 28.10,
+    story: 'الصعيد بدأ، والنيل بقى ماشي معاك على طول الطريق.',
+    storyEn:
+        'Upper Egypt begins, and the Nile keeps you company the whole way.',
+    icon: Icons.agriculture_rounded,
+    accent: Color(0xFF3E9E6B),
+    photo: 'assets/stations/05-minya.jpg',
+    landmark: 'مقابر بني حسن',
+    landmarkEn: 'Beni Hasan tombs',
+  ),
+  City(
+    number: 6,
+    name: 'أسيوط',
+    nameEn: 'Asyut',
+    km: 620,
+    lon: 31.18,
+    lat: 27.18,
+    story: 'خطوة ورا خطوة. النملة مش بتستعجل، وبتوصل.',
+    storyEn: 'Step by step. The ant never hurries, and still arrives.',
+    icon: Icons.water_rounded,
+    accent: Color(0xFF2F8FA6),
+    photo: 'assets/stations/06-asyut.jpg',
+    landmark: 'كوبري ٢٥ يناير على النيل',
+    landmarkEn: 'January 25th Bridge over the Nile',
+  ),
+  City(
+    number: 7,
+    name: 'سوهاج',
+    nameEn: 'Sohag',
+    km: 720,
+    lon: 31.70,
+    lat: 26.56,
+    story: 'نص الرحلة عدّى. اللي فاضل أقل من اللي مشيته.',
+    storyEn: 'Halfway done. What is left is less than what you walked.',
+    icon: Icons.account_balance_rounded,
+    accent: Color(0xFF6BAF3C),
+    photo: 'assets/stations/07-sohag.jpg',
+    landmark: 'معبد سيتي الأول — أبيدوس',
+    landmarkEn: 'Temple of Seti I, Abydos',
+  ),
+  City(
+    number: 8,
+    name: 'نجع حمادي',
+    nameEn: 'Nag Hammadi',
+    km: 800,
+    lon: 32.24,
+    lat: 26.05,
+    story: 'قصب السكر على الطرفين، والنملة ماشية في النص.',
+    storyEn: 'Sugar cane on both banks, and the ant walks right between them.',
+    icon: Icons.grain_rounded,
+    accent: Color(0xFF7A9E3F),
+    photo: 'assets/stations/08-nag-hammadi.jpg',
+    landmark: 'قناطر نجع حمادي',
+    landmarkEn: 'Nag Hammadi Barrage',
+  ),
+  City(
+    number: 9,
+    name: 'قنا',
+    nameEn: 'Qena',
+    km: 840,
+    lon: 32.72,
+    lat: 26.16,
+    story: 'الدنيا بقت دافية، والطريق لسه طويل شوية.',
+    storyEn: 'It gets warmer here, and the road is still a little long.',
+    icon: Icons.terrain_rounded,
+    accent: Color(0xFFC98A2E),
+    photo: 'assets/stations/09-qena.jpg',
+    landmark: 'معبد دندرة',
+    landmarkEn: 'Dendera Temple',
+  ),
+  City(
+    number: 10,
+    name: 'الأقصر',
+    nameEn: 'Luxor',
+    km: 920,
+    lon: 32.64,
+    lat: 25.69,
+    story: 'محطة الفراعنة. فاضل مشوار صغير على أسوان.',
+    storyEn: 'The pharaohs stop. Only a short walk left to Aswan.',
+    icon: Icons.temple_buddhist_rounded,
+    accent: Color(0xFF8E6BB5),
+    photo: 'assets/stations/10-luxor.jpg',
+    landmark: 'مسلة حتشبسوت — الكرنك',
+    landmarkEn: 'Obelisk of Hatshepsut, Karnak',
+  ),
+  City(
+    number: 11,
+    name: 'إدفو',
+    nameEn: 'Edfu',
+    km: 1030,
+    lon: 32.87,
+    lat: 24.98,
+    story: 'معبد قديم على النيل. النملة بتبص وبتمشي.',
+    storyEn: 'An old temple by the Nile. The ant looks, then keeps walking.',
+    icon: Icons.fort_rounded,
+    accent: Color(0xFFA9743F),
+    photo: 'assets/stations/11-edfu.jpg',
+    landmark: 'معبد حورس — إدفو',
+    landmarkEn: 'Temple of Horus, Edfu',
+  ),
+  City(
+    number: 12,
+    name: 'أسوان',
+    nameEn: 'Aswan',
+    km: 1200,
+    lon: 32.90,
+    lat: 24.09,
+    story: 'آخر المحطات. الشمس والنيل، والنملة وصلت.',
+    storyEn: 'The last stop. Sun, Nile, and the ant made it.',
+    icon: Icons.wb_sunny_rounded,
+    accent: Color(0xFFE0A020),
+    photo: 'assets/stations/12-aswan.jpg',
+    landmark: 'النيل والفلوكة',
+    landmarkEn: 'The Nile and the felucca',
+  ),
+];
+</code></pre>
+  </section>
+  <section class="file" id="f3">
+    <div class="fhead">
+      <span class="num">3</span>
+      <div class="ftitle">
+        <code class="path">lib/data/credits.dart</code>
+        <div class="meta"><span class="tag new">جديد</span> <span class="blk">بلوك #125</span> <span class="lines">161 سطر</span></div>
+        <p class="desc">بيانات حقوق الصور الـ١٢</p>
+      </div>
+      <button class="copy" data-copy="c3">نسخ</button>
+    </div>
+    <pre><code id="c3">/// حقوق الصور — كل صورة محطة ومصدرها وترخيصها.
+///
+/// الصور من ويكيميديا كومنز. CC0 وPublic Domain مش محتاجة ذكر،
+/// وCC BY محتاجة ذكر المؤلف — عشان كده الشاشة بتعرض الكل.
+class PhotoCredit {
+  const PhotoCredit({
+    required this.cityAr,
+    required this.cityEn,
+    required this.landmarkAr,
+    required this.landmarkEn,
+    required this.author,
+    required this.license,
+    required this.source,
+    required this.needsAttribution,
+  });
+
+  final String cityAr;
+  final String cityEn;
+  final String landmarkAr;
+  final String landmarkEn;
+  final String author;
+  final String license;
+  final String source;
+
+  /// الرخصة بتطلب ذكر المؤلف؟
+  final bool needsAttribution;
+}
+
+const List&lt;PhotoCredit&gt; kPhotoCredits = [
+  PhotoCredit(
+    cityAr: 'إسكندرية',
+    cityEn: 'Alexandria',
+    landmarkAr: 'قلعة قايتباي',
+    landmarkEn: 'Qaitbay Citadel',
+    author: 'Ahnaf Saber',
+    license: 'CC BY 3.0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:Alexandria_Egypt_(235108463).jpeg',
+    needsAttribution: true,
+  ),
+  PhotoCredit(
+    cityAr: 'طنطا',
+    cityEn: 'Tanta',
+    landmarkAr: 'مسجد السيد البدوي',
+    landmarkEn: 'El-Sayed El-Badawi Mosque',
+    author: 'Faris knight',
+    license: 'CC0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:Mosque_of_St._Ahmed_El-Badawi.jpg',
+    needsAttribution: false,
+  ),
+  PhotoCredit(
+    cityAr: 'القاهرة',
+    cityEn: 'Cairo',
+    landmarkAr: 'هرم خوفو — الجيزة',
+    landmarkEn: 'Great Pyramid of Khufu, Giza',
+    author: 'Gary Todd',
+    license: 'CC0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793885004).jpg',
+    needsAttribution: false,
+  ),
+  PhotoCredit(
+    cityAr: 'بني سويف',
+    cityEn: 'Beni Suef',
+    landmarkAr: 'هرم ميدوم',
+    landmarkEn: 'Meidum Pyramid',
+    author: 'Neithsabes',
+    license: 'Public domain',
+    source: 'https://commons.wikimedia.org/wiki/File:Meidoum_pyramide_002.JPG',
+    needsAttribution: false,
+  ),
+  PhotoCredit(
+    cityAr: 'المنيا',
+    cityEn: 'Minya',
+    landmarkAr: 'مقابر بني حسن',
+    landmarkEn: 'Beni Hasan tombs',
+    author: 'Olaf Tausch',
+    license: 'CC BY 3.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Beni_Hassan_11.jpg',
+    needsAttribution: true,
+  ),
+  PhotoCredit(
+    cityAr: 'أسيوط',
+    cityEn: 'Asyut',
+    landmarkAr: 'كوبري ٢٥ يناير على النيل',
+    landmarkEn: 'January 25th Bridge over the Nile',
+    author: 'Hypatia Foundation',
+    license: 'CC BY 3.0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:January_25th_Bridge_%D9%83%D9%88%D8%A8%D8%B1%D9%8A_25_%D9%8A%D9%86%D8%A7%D9%8A%D8%B1_-_panoramio.jpg',
+    needsAttribution: true,
+  ),
+  PhotoCredit(
+    cityAr: 'سوهاج',
+    cityEn: 'Sohag',
+    landmarkAr: 'معبد سيتي الأول — أبيدوس',
+    landmarkEn: 'Temple of Seti I, Abydos',
+    author: 'Vyacheslav Argenberg',
+    license: 'CC BY 4.0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:Temple_of_Seti_I,_Abydos,_Egypt.jpg',
+    needsAttribution: true,
+  ),
+  PhotoCredit(
+    cityAr: 'نجع حمادي',
+    cityEn: 'Nag Hammadi',
+    landmarkAr: 'قناطر نجع حمادي',
+    landmarkEn: 'Nag Hammadi Barrage',
+    author: 'Mahmoud Farrag',
+    license: 'CC BY 3.0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:%D9%85%D8%AF%D8%AE%D9%84_%D8%A7%D8%AE%D9%85%D9%8A%D9%85_-_%D9%86%D8%AC%D8%B9_%D8%AD%D9%85%D8%A7%D8%AF%D9%8A_-_panoramio.jpg',
+    needsAttribution: true,
+  ),
+  PhotoCredit(
+    cityAr: 'قنا',
+    cityEn: 'Qena',
+    landmarkAr: 'معبد دندرة',
+    landmarkEn: 'Dendera Temple',
+    author: 'ولاء',
+    license: 'Public domain',
+    source:
+        'https://commons.wikimedia.org/wiki/File:Dendera_Temple_%D9%85%D8%B9%D8%A8%D8%AF_%D8%AF%D9%86%D8%AF%D8%B1%D8%A9_(49).jpg',
+    needsAttribution: false,
+  ),
+  PhotoCredit(
+    cityAr: 'الأقصر',
+    cityEn: 'Luxor',
+    landmarkAr: 'مسلة حتشبسوت — الكرنك',
+    landmarkEn: 'Obelisk of Hatshepsut, Karnak',
+    author: 'Tsyganov Sergey',
+    license: 'CC0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:Karnak_Temple_Obelisk_of_Hatshepsut_2014.jpg',
+    needsAttribution: false,
+  ),
+  PhotoCredit(
+    cityAr: 'إدفو',
+    cityEn: 'Edfu',
+    landmarkAr: 'معبد حورس — إدفو',
+    landmarkEn: 'Temple of Horus, Edfu',
+    author: 'Vyacheslav Argenberg',
+    license: 'CC BY 4.0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:Temple_of_Edfu,_Pylon,_Egypt.jpg',
+    needsAttribution: true,
+  ),
+  PhotoCredit(
+    cityAr: 'أسوان',
+    cityEn: 'Aswan',
+    landmarkAr: 'النيل والفلوكة',
+    landmarkEn: 'The Nile and the felucca',
+    author: 'Warren LeMay',
+    license: 'CC0',
+    source:
+        'https://commons.wikimedia.org/wiki/File:Aswan_from_the_Nile_River,_Aswan,_AG,_EGY_(48025263471).jpg',
+    needsAttribution: false,
+  ),
+];
+</code></pre>
+  </section>
+  <section class="file" id="f4">
+    <div class="fhead">
+      <span class="num">4</span>
+      <div class="ftitle">
+        <code class="path">lib/i18n/strings.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #115</span> <span class="blk">بلوك #126</span> <span class="lines">246 سطر</span></div>
+        <p class="desc">نصوص «حقوق الصور» والمسافة «كم من إسكندرية»</p>
+      </div>
+      <button class="copy" data-copy="c4">نسخ</button>
+    </div>
+    <pre><code id="c4">import 'package:flutter/widgets.dart';
+
+import '../data/cities.dart';
+import '../theme/app_theme.dart';
+
+/// نمط الأرقام المعروضة — مستقل عن لغة الواجهة.
+enum NumStyle { arabic, western }
+
+/// بيتظبط من الإعدادات، وكل S.n() و S.mmss() بيقروا منه، فالأرقام
+/// بتتغير في كل شاشة مرة واحدة.
+class Digits {
+  Digits._();
+
+  static NumStyle style = NumStyle.arabic;
+
+  /// [override]: 'ar' أو 'en'، أو null معناها «يتبع لغة الواجهة».
+  static void apply(String? override, {required bool isArabic}) {
+    style = switch (override) {
+      'ar' =&gt; NumStyle.arabic,
+      'en' =&gt; NumStyle.western,
+      _ =&gt; isArabic ? NumStyle.arabic : NumStyle.western,
+    };
+  }
+
+  static String format(Object value) =&gt;
+      style == NumStyle.arabic ? arDigits(value) : value.toString();
+}
+
+/// نصوص التطبيق بالعربي والإنجليزي.
+class S {
+  const S(this.ar);
+
+  final bool ar;
+
+  static S of(BuildContext context) {
+    final locale = Localizations.maybeLocaleOf(context) ?? const Locale('ar');
+    return S(locale.languageCode != 'en');
+  }
+
+  static const Map&lt;String, List&lt;String&gt;&gt; _t = {
+    'appName': ['رحلة نملة', 'Rehlet Namla'],
+    'tagline': ['خطوة ورا خطوة، لحد أسوان.', 'Step by step to Aswan.'],
+    'journey': ['الرحلة', 'Journey'],
+    'cards': ['كروتي', 'My Cards'],
+    'settings': ['الإعدادات', 'Settings'],
+    'focusTime': ['وقت التركيز', 'Focus time'],
+    'holding': ['ماسك تركيزك', 'Holding focus'],
+    'letsGo': ['يلا بينا', 'Let’s go'],
+    'stop': ['وقّف', 'Stop'],
+    'runningShort': ['شغالة', 'Running'],
+    'alreadyRunning': [
+      'فيه جلسة شغالة بالفعل — استخدم زر «وقّف» لو عايز تقطعها.',
+      'A session is already running. Use Stop if you want to end it.',
+    ],
+    'minute': ['دقيقة', 'min'],
+    'minShort': ['د', 'm'],
+    'antIn': ['النملة في {city}', 'The ant is in {city}'],
+    'toNext': ['باقي {km} كم ل{city}', '{km} km to {city}'],
+    'nextStop': [
+      'المحطة القادمة: {city}، باقي {km} كم',
+      'Next stop: {city}, {km} km to go',
+    ],
+    'toAswan': ['باقي {km} كم لأسوان', '{km} km to Aswan'],
+    'allDone': [
+      'وصلت آخر المحطات — مبروك!',
+      'You reached the last stop. Well done!'
+    ],
+    'kmOf': ['{km} / {total} كم', '{km} / {total} km'],
+    'walkHint': [
+      'العدّاد بيمشي النملة كل دقيقة — العداد شغال حتى لو قفلت التطبيق.',
+      'The timer moves the ant every minute. It keeps running even when the app is closed.',
+    ],
+    'sessionDone': ['خلصت الجلسة 👏', 'Session complete 👏'],
+    'notifBody': ['النملة مشيت {km} كم', 'The ant walked {km} km'],
+    'notif15': [
+      'ربع ساعة تركيز خلصوا — النملة مشيت {km} كم 👏',
+      'A quarter of an hour of focus done. The ant walked {km} km 👏',
+    ],
+    'notif30': [
+      'نص ساعة كاملة — النملة مشيت {km} كم وقربت من أسوان',
+      'A full half hour. The ant walked {km} km and got closer to Aswan.',
+    ],
+    'notif60': [
+      'ساعة تركيز كاملة — النملة مشيت {km} كم النهاردة 👏',
+      'A whole hour of focus. The ant walked {km} km today 👏',
+    ],
+    'notif90': [
+      'ساعة ونص تركيز — النملة مشيت {km} كم، يوم جامد 👏',
+      'An hour and a half of focus. The ant walked {km} km. Big day 👏',
+    ],
+    'reminders': ['التذكيرات', 'Reminders'],
+    'reminder': ['تذكير يومي', 'Daily reminder'],
+    'reminderBody': [
+      'النملة مستنياك — ١٥ دقيقة تركيز وتبقى أقرب لأسوان',
+      'The ant is waiting: 15 minutes of focus',
+    ],
+    'notifOffNotice': [
+      'الإشعارات مقفولة من إعدادات الموبايل. افتح إعدادات الموبايل ثم التطبيقات ثم رحلة نملة ثم الإشعارات وشغّلها.',
+      'Notifications are off in your phone settings. Open Settings, then Apps, then Rehlet Namla, then Notifications, and turn them on.',
+    ],
+    'notifDenied': [
+      'الإشعارات مقفولة من إعدادات الموبايل — افتحها عشان التذكير يشتغل.',
+      'Notifications are off in your phone settings. Turn them on for the reminder to work.',
+    ],
+    'stoppedEarly': ['وقفت بدري', 'Stopped early'],
+    'resultDone': [
+      'ركزت {min} دقيقة، والنملة مشيت {km} كم.',
+      'You focused {min} min, and the ant walked {km} km.',
+    ],
+    'resultStopped': [
+      'حسبتلك {min} دقيقة كاملة، والنملة مشيت {km} كم.',
+      'Counted {min} full minutes, and the ant walked {km} km.',
+    ],
+    'newCard': ['كارت جديد: {name}', 'New card: {name}'],
+    'newCards': ['{n} كروت جديدة: {names}', '{n} new cards: {names}'],
+    'ok': ['تمام', 'OK'],
+    'cardsLeft': ['باقي {n} مدن', '{n} cities to go'],
+    'cardLeftOne': ['باقي مدينة واحدة', '1 city to go'],
+    'cardLeftTwo': ['باقي مدينتين', '2 cities to go'],
+    'allCards': ['جمعت كل الكروت', 'All cards collected'],
+    'unlocked': ['اتفتحت', 'Unlocked'],
+    'locked': ['مقفولة', 'Locked'],
+    'atKm': ['عند {km} كم', 'At {km} km'],
+    'cardsSubtitle': [
+      'كل مدينة بتفتح كارت. مشيت، خدت.',
+      'Every city unlocks a card. Walk, and collect.'
+    ],
+    'resetTitle': ['تصفير الرحلة؟', 'Reset the journey?'],
+    'resetBody': [
+      'الكيلومترات والكروت والأيام هترجع من الأول. مش هينفع نرجّعها.',
+      'Kilometres, cards and streak all go back to zero. This can’t be undone.',
+    ],
+    'no': ['لا', 'No'],
+    'yesReset': ['أيوه، صفّر', 'Yes, reset'],
+    'appearance': ['الوضع', 'Appearance'],
+    'light': ['فاتح', 'Light'],
+    'dark': ['داكن', 'Dark'],
+    'system': ['تلقائي', 'System'],
+    'language': ['اللغة', 'Language'],
+    'numbers': ['الأرقام', 'Numbers'],
+    'digitsArabic': ['عربية', 'Arabic'],
+    'digitsWestern': ['إنجليزية', 'Western'],
+    'arabic': ['عربي', 'Arabic'],
+    'english': ['إنجليزي', 'English'],
+    'privacy': ['سياسة الخصوصية', 'Privacy policy'],
+    'photoCredits': ['حقوق الصور', 'Photo credits'],
+    'creditsIntro': [
+      'صور المحطات من ويكيميديا كومنز، وأصحابها مذكورين تحت.',
+      'The station photos come from Wikimedia Commons. Their authors are listed below.',
+    ],
+    'creditBy': ['المصور: {name}', 'Photo: {name}'],
+    'creditLicense': ['الرخصة: {license}', 'License: {license}'],
+    'creditSource': ['المصدر على ويكيميديا', 'Source on Wikimedia'],
+    'fromAlex': ['{km} كم من إسكندرية', '{km} km from Alexandria'],
+    'journeyStart': ['بداية الرحلة', 'Start of the journey'],
+    'shareApp': ['مشاركة التطبيق', 'Share the app'],
+    'rateApp': ['تقييم التطبيق', 'Rate the app'],
+    'about': ['حول التطبيق', 'About'],
+    'aboutBody': [
+      'رحلة نملة مؤقت تركيز: كل دقيقة تركيز بتقصّها النملة على خريطة مصر من إسكندرية لأسوان، وكل مدينة بتوصلها بتفتح كارت.',
+      'Rehlet Namla is a focus timer: every focus minute walks the ant across Egypt from Alexandria to Aswan, and every city it reaches unlocks a card.',
+    ],
+    'version': ['الإصدار', 'Version'],
+    'streakStart': ['ابدأ', 'Start'],
+    'day1': ['يوم', 'day'],
+    'day2': ['يومين', 'days'],
+    'days': ['أيام', 'days'],
+    'openFailed': ['مش قادر أفتح الرابط', 'Couldn’t open the link'],
+  };
+
+  String t(String key) =&gt; _t[key]![ar ? 0 : 1];
+
+  String f(String key, Map&lt;String, String&gt; vars) {
+    var out = t(key);
+    vars.forEach((k, v) =&gt; out = out.replaceAll('{$k}', v));
+    return out;
+  }
+
+  /// أرقام حسب اختيار المستخدم في الإعدادات (مش حسب اللغة).
+  String n(Object value) =&gt; Digits.format(value);
+
+  String mmss(int totalSeconds) {
+    final m = (totalSeconds ~/ 60).toString().padLeft(2, '0');
+    final sec = (totalSeconds % 60).toString().padLeft(2, '0');
+    return n('$m:$sec');
+  }
+
+  String cityName(City c) =&gt; ar ? c.name : c.nameEn;
+
+  String cityStory(City c) =&gt; ar ? c.story : c.storyEn;
+
+  /// «باقي ٩ مدن» / «باقي مدينتين» / «باقي مدينة واحدة»
+  String cardsLeft(int n) {
+    if (n &lt;= 0) return t('allCards');
+    if (n == 1) return t('cardLeftOne');
+    if (n == 2) return t('cardLeftTwo');
+    return f('cardsLeft', {'n': this.n(n)});
+  }
+
+  String streak(int days) {
+    if (days &lt;= 0) return t('streakStart');
+    if (!ar) return '$days ${days == 1 ? 'day' : 'days'}';
+    if (days == 1) return '${n(1)} ${t('day1')}';
+    if (days == 2) return t('day2');
+    return '${n(days)} ${t('days')}';
+  }
+
+  static const _monthsAr = [
+    'يناير',
+    'فبراير',
+    'مارس',
+    'أبريل',
+    'مايو',
+    'يونيو',
+    'يوليو',
+    'أغسطس',
+    'سبتمبر',
+    'أكتوبر',
+    'نوفمبر',
+    'ديسمبر',
+  ];
+  static const _monthsEn = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  String date(String? iso) {
+    if (iso == null) return '';
+    final parts = iso.split('-');
+    if (parts.length != 3) return '';
+    final d = int.tryParse(parts[2]) ?? 1;
+    final m = (int.tryParse(parts[1]) ?? 1).clamp(1, 12);
+    return ar ? '${n(d)} ${_monthsAr[m - 1]}' : '${n(d)} ${_monthsEn[m - 1]}';
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f5">
+    <div class="fhead">
+      <span class="num">5</span>
+      <div class="ftitle">
+        <code class="path">lib/screens/cards_screen.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #89</span> <span class="blk">بلوك #127</span> <span class="lines">322 سطر</span></div>
+        <p class="desc">الكارت الجديد: صورة + شريط أبيض فيه الاسم والمسافة والزرار</p>
+      </div>
+      <button class="copy" data-copy="c5">نسخ</button>
+    </div>
+    <pre><code id="c5">import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../data/cities.dart';
+import '../i18n/strings.dart';
+import '../services/journey_controller.dart';
+import '../widgets/banner_ad_slot.dart';
+import '../theme/app_theme.dart';
+
+class CardsScreen extends StatelessWidget {
+  const CardsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = JourneyScope.of(context);
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final unlocked = c.unlockedCount;
+
+    return SafeArea(
+      top: false,
+      bottom: false,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          18,
+          MediaQuery.paddingOf(context).top + 16,
+          18,
+          20,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s.t('cards'), style: AppTheme.title(p)),
+            const SizedBox(height: 2),
+            Text(s.t('cardsSubtitle'), style: AppTheme.label(p)),
+            const SizedBox(height: 14),
+            GestureDetector(
+              onLongPress: () =&gt; _confirmReset(context, c),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: p.card,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: p.mintBorder),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          '${s.n(unlocked)} / ${s.n(kCities.length)}',
+                          style: GoogleFonts.cairo(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                            color: p.ink,
+                            height: 1.1,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Flexible(
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 5),
+                            child: Text(
+                              s.cardsLeft(kCities.length - unlocked),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTheme.label(p),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: LinearProgressIndicator(
+                          value: unlocked / kCities.length,
+                          minHeight: 8,
+                          backgroundColor: p.mintPale,
+                          valueColor: AlwaysStoppedAnimation(p.mint),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: kCities.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.55,
+              ),
+              itemBuilder: (context, i) {
+                final city = kCities[i];
+                return _CityCard(
+                  city: city,
+                  unlocked: c.isUnlocked(city),
+                  date: s.date(c.unlockDate(city)),
+                );
+              },
+            ),
+            const SizedBox(height: 14),
+            const Center(child: BannerAdSlot()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future&lt;void&gt; _confirmReset(BuildContext context, JourneyController c) async {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final ok = await showDialog&lt;bool&gt;(
+      context: context,
+      builder: (context) =&gt; AlertDialog(
+        backgroundColor: p.card,
+        title: Text(
+          s.t('resetTitle'),
+          style: GoogleFonts.cairo(
+            fontWeight: FontWeight.w800,
+            color: p.ink,
+          ),
+        ),
+        content: Text(s.t('resetBody'), style: AppTheme.body(p)),
+        actions: [
+          TextButton(
+            onPressed: () =&gt; Navigator.of(context).pop(false),
+            child: Text(s.t('no'), style: TextStyle(color: p.muted)),
+          ),
+          TextButton(
+            onPressed: () =&gt; Navigator.of(context).pop(true),
+            child: Text(
+              s.t('yesReset'),
+              style: GoogleFonts.cairo(
+                fontWeight: FontWeight.w700,
+                color: p.mint,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) await c.resetJourney();
+  }
+}
+
+class _CityCard extends StatelessWidget {
+  const _CityCard({
+    required this.city,
+    required this.unlocked,
+    required this.date,
+  });
+
+  final City city;
+  final bool unlocked;
+  final String date;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    // بنحدد أقصى تكبير للخط جوه الكارت عشان مفيش overflow على أي مقاس شاشة.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.15,
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: p.card,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+            color: unlocked ? p.mintBorder : p.lockedBorder,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // الصورة فوق — ٤:٥ زي ما اتقصّت بالظبط (٧٢٠×٩٠٠).
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    city.photo,
+                    fit: BoxFit.cover,
+                    filterQuality: FilterQuality.medium,
+                  ),
+                  if (!unlocked)
+                    ColoredBox(
+                      color: Colors.black.withValues(alpha: 0.32),
+                    ),
+                  PositionedDirectional(
+                    top: 8,
+                    start: 8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.92),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (!unlocked) ...[
+                            Icon(Icons.lock_rounded, size: 11, color: p.muted),
+                            const SizedBox(width: 4),
+                          ],
+                          Text(
+                            unlocked
+                                ? date
+                                : s.f('atKm', {'km': s.n(city.km)}),
+                            maxLines: 1,
+                            style: GoogleFonts.cairo(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w800,
+                              color: unlocked ? p.mintDark : p.muted,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // الشريط الأبيض: الاسم + المسافة + الزرار.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 9, 12, 11),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    s.cityName(city),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.cairo(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w800,
+                      color: unlocked ? p.ink : p.muted,
+                      height: 1.25,
+                    ),
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    city.km == 0
+                        ? s.t('journeyStart')
+                        : s.f('fromAlex', {'km': s.n(city.km)}),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.cairo(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: p.muted,
+                      height: 1.35,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    height: 27,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: unlocked ? p.mint : p.lockedFill,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: unlocked ? p.mint : p.lockedBorder,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (!unlocked) ...[
+                          Icon(Icons.lock_rounded, size: 12, color: p.muted),
+                          const SizedBox(width: 4),
+                        ],
+                        Flexible(
+                          child: Text(
+                            unlocked ? s.t('unlocked') : s.t('locked'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.cairo(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w800,
+                              color: unlocked ? Colors.white : p.muted,
+                              height: 1.3,
+                            ),
+                          ),
+                        ),
+                        if (unlocked) ...[
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.check_rounded,
+                            size: 13,
+                            color: Colors.white,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f6">
+    <div class="fhead">
+      <span class="num">6</span>
+      <div class="ftitle">
+        <code class="path">lib/screens/credits_screen.dart</code>
+        <div class="meta"><span class="tag new">جديد</span> <span class="blk">بلوك #128</span> <span class="lines">186 سطر</span></div>
+        <p class="desc">شاشة حقوق الصور</p>
+      </div>
+      <button class="copy" data-copy="c6">نسخ</button>
+    </div>
+    <pre><code id="c6">import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../data/credits.dart';
+import '../i18n/strings.dart';
+import '../theme/app_theme.dart';
+
+/// شاشة «حول» — حقوق الصور: كل محطة، معلمها، مصورها، ورخصتها.
+class CreditsScreen extends StatelessWidget {
+  const CreditsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 10, 18, 6),
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: SizedBox(
+                  height: 44,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            s.t('photoCredits'),
+                            style: AppTheme.title(p),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints.tightFor(
+                            width: 40,
+                            height: 40,
+                          ),
+                          onPressed: () =&gt; Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.arrow_forward_rounded,
+                            color: p.ink,
+                            size: 24,
+                          ),
+                          tooltip: s.t('photoCredits'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListView.separated(
+                padding: const EdgeInsets.fromLTRB(18, 4, 18, 24),
+                itemCount: kPhotoCredits.length + 1,
+                separatorBuilder: (_, __) =&gt; const SizedBox(height: 10),
+                itemBuilder: (context, i) {
+                  if (i == 0) {
+                    return Text(s.t('creditsIntro'), style: AppTheme.body(p));
+                  }
+                  return _CreditTile(credit: kPhotoCredits[i - 1]);
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CreditTile extends StatelessWidget {
+  const _CreditTile({required this.credit});
+
+  final PhotoCredit credit;
+
+  Future&lt;void&gt; _openSource(BuildContext context) async {
+    final s = S.of(context);
+    final ok = await launchUrl(
+      Uri.parse(credit.source),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!ok &amp;&amp; context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('openFailed'))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final city = s.ar ? credit.cityAr : credit.cityEn;
+    final landmark = s.ar ? credit.landmarkAr : credit.landmarkEn;
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: p.mintBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            city,
+            style: GoogleFonts.cairo(
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+              color: p.ink,
+              height: 1.3,
+            ),
+          ),
+          const SizedBox(height: 1),
+          Text(
+            landmark,
+            style: GoogleFonts.cairo(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: p.muted,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            s.f('creditBy', {'name': credit.author}),
+            style: GoogleFonts.cairo(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: p.inkSoft,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            s.f('creditLicense', {'license': credit.license}),
+            style: GoogleFonts.cairo(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: p.inkSoft,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 6),
+          InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: () =&gt; _openSource(context),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                children: [
+                  Icon(Icons.open_in_new_rounded, size: 14, color: p.mint),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      s.t('creditSource'),
+                      style: GoogleFonts.cairo(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: p.mintDark,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f7">
+    <div class="fhead">
+      <span class="num">7</span>
+      <div class="ftitle">
+        <code class="path">lib/screens/settings_screen.dart</code>
+        <div class="meta"><span class="tag rep">بديل فوق #120</span> <span class="blk">بلوك #129</span> <span class="lines">514 سطر</span></div>
+        <p class="desc">صف «حقوق الصور» جوه قسم حول</p>
+      </div>
+      <button class="copy" data-copy="c7">نسخ</button>
+    </div>
+    <pre><code id="c7">import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../config/app_links.dart';
+import '../i18n/strings.dart';
+import '../services/settings_controller.dart';
+import '../theme/app_theme.dart';
+import 'credits_screen.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State&lt;SettingsScreen&gt; createState() =&gt; _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
+  /// إصدار التطبيق من ملف البناء (pubspec.yaml) — مفيش رقم مكتوب في الكود.
+  static final Future&lt;PackageInfo&gt; _package = PackageInfo.fromPlatform();
+
+  @override
+  void initState() {
+    super.initState();
+    // بنقرا حالة الإشعارات كل ما الإعدادات تتفتح (ممكن يكون غيّرها من النظام).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      SettingsScope.of(context).refreshNotificationState();
+    });
+  }
+
+  /// تشغيل/إيقاف التذكير — لو الإشعارات مقفولة، السويتش يفضل مقفول
+  /// وبنقول السبب مرة واحدة من غير ما نزنّ.
+  Future&lt;void&gt; _toggleReminder(
+    BuildContext context,
+    SettingsController settings,
+    bool on,
+  ) async {
+    final s = S.of(context);
+    final ok = await settings.setReminder(on);
+    if (!ok &amp;&amp; context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('notifDenied'))),
+      );
+    }
+  }
+
+  /// اختيار ساعة التذكير بنظام ٢٤ ساعة عشان يتفق مع «٢٠:٠٠».
+  Future&lt;void&gt; _pickTime(
+      BuildContext context, SettingsController settings) async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(
+        hour: settings.reminderHour,
+        minute: settings.reminderMinute,
+      ),
+      builder: (ctx, child) =&gt; MediaQuery(
+        data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true),
+        child: child ?? const SizedBox.shrink(),
+      ),
+    );
+    if (picked != null) {
+      await settings.setReminderTime(picked.hour, picked.minute);
+    }
+  }
+
+  Future&lt;void&gt; _open(BuildContext context, String url) async {
+    final s = S.of(context);
+    final ok = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!ok &amp;&amp; context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('openFailed'))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    final s = S.of(context);
+    final settings = SettingsScope.of(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // الهيدر بنفس الشكل الفيزيائي في اللغتين:
+              // العنوان على الشمال وزر الرجوع على اليمين.
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: SizedBox(
+                  height: 44,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            s.t('settings'),
+                            style: AppTheme.title(p),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints.tightFor(
+                            width: 40,
+                            height: 40,
+                          ),
+                          onPressed: () =&gt; Navigator.of(context).pop(),
+                          icon: Icon(
+                            Icons.arrow_forward_rounded,
+                            color: p.ink,
+                            size: 24,
+                          ),
+                          tooltip: s.t('settings'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              _Section(
+                title: s.t('appearance'),
+                child: Row(
+                  children: [
+                    for (final entry in [
+                      (ThemeMode.light, s.t('light'), Icons.light_mode_rounded),
+                      (ThemeMode.dark, s.t('dark'), Icons.dark_mode_rounded),
+                      (
+                        ThemeMode.system,
+                        s.t('system'),
+                        Icons.brightness_auto_rounded
+                      ),
+                    ]) ...[
+                      Expanded(
+                        child: _Choice(
+                          label: entry.$2,
+                          icon: entry.$3,
+                          selected: settings.themeMode == entry.$1,
+                          onTap: () =&gt; settings.setThemeMode(entry.$1),
+                        ),
+                      ),
+                      if (entry.$1 != ThemeMode.system)
+                        const SizedBox(width: 8),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Section(
+                title: s.t('language'),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _Choice(
+                        label: s.t('arabic'),
+                        icon: Icons.translate_rounded,
+                        selected: settings.isArabic,
+                        onTap: () =&gt; settings.setLanguage('ar'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _Choice(
+                        label: s.t('english'),
+                        icon: Icons.language_rounded,
+                        selected: !settings.isArabic,
+                        onTap: () =&gt; settings.setLanguage('en'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Section(
+                title: s.t('numbers'),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _Choice(
+                        label: s.t('digitsArabic'),
+                        glyph: '١٢٣',
+                        selected: settings.arabicDigits,
+                        onTap: () =&gt; settings.setNumerals('ar'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _Choice(
+                        label: s.t('digitsWestern'),
+                        glyph: '123',
+                        selected: !settings.arabicDigits,
+                        onTap: () =&gt; settings.setNumerals('en'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Section(
+                title: s.t('reminders'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () =&gt; _pickTime(context, settings),
+                      child: Container(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: 12,
+                          end: 4,
+                          top: 2,
+                          bottom: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: p.mintPale,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(Icons.alarm_rounded, size: 19, color: p.mint),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                s.t('reminder'),
+                                style: GoogleFonts.cairo(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: p.ink,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              settings.reminderTimeLabel,
+                              style: GoogleFonts.cairo(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700,
+                                color: p.mintDark,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Switch(
+                              value: settings.reminderOn,
+                              activeTrackColor: p.mint,
+                              onChanged: (v) =&gt;
+                                  _toggleReminder(context, settings, v),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (!settings.notifEnabled) ...[
+                      const SizedBox(height: 8),
+                      _Notice(text: s.t('notifOffNotice')),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _Section(
+                title: s.t('about'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _LinkRow(
+                      icon: Icons.privacy_tip_rounded,
+                      label: s.t('privacy'),
+                      onTap: () =&gt; _open(context, AppLinks.privacy),
+                    ),
+                    const SizedBox(height: 8),
+                    _LinkRow(
+                      icon: Icons.photo_library_rounded,
+                      label: s.t('photoCredits'),
+                      onTap: () =&gt; Navigator.of(context).push(
+                        MaterialPageRoute&lt;void&gt;(
+                          builder: (_) =&gt; const CreditsScreen(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _LinkRow(
+                      icon: Icons.share_rounded,
+                      label: s.t('shareApp'),
+                      onTap: () =&gt; Share.share(AppLinks.shareMessage),
+                    ),
+                    const SizedBox(height: 8),
+                    _LinkRow(
+                      icon: Icons.star_rounded,
+                      label: s.t('rateApp'),
+                      onTap: () =&gt; _open(context, AppLinks.playStore),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(s.t('aboutBody'), style: AppTheme.body(p)),
+                    const SizedBox(height: 10),
+                    FutureBuilder&lt;PackageInfo&gt;(
+                      future: _package,
+                      builder: (context, snap) {
+                        final info = snap.data;
+                        final version = info == null
+                            ? '—'
+                            : '${info.version} (${info.buildNumber})';
+                        return Text(
+                          '${s.t('version')} $version',
+                          style: GoogleFonts.cairo(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: p.muted,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: p.mintBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: GoogleFonts.cairo(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: p.muted,
+            ),
+          ),
+          const SizedBox(height: 10),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _Choice extends StatelessWidget {
+  const _Choice({
+    required this.label,
+    this.icon,
+    this.glyph,
+    required this.selected,
+    required this.onTap,
+  }) : assert(icon != null || glyph != null, 'لازم أيقونة أو مثال أرقام');
+
+  final String label;
+  final IconData? icon;
+
+  /// مثال الأرقام اللي بيظهر مكان الأيقونة (١٢٣ / 123).
+  final String? glyph;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        decoration: BoxDecoration(
+          color: selected ? p.mint : p.bg,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: selected ? p.mintDark : p.mintBorder),
+        ),
+        child: Column(
+          children: [
+            if (glyph != null)
+              Text(
+                glyph!,
+                style: GoogleFonts.cairo(
+                  fontSize: 17,
+                  height: 1.1,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? Colors.white : p.inkSoft,
+                ),
+              )
+            else
+              Icon(icon, size: 19, color: selected ? Colors.white : p.inkSoft),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: GoogleFonts.cairo(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: selected ? Colors.white : p.inkSoft,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+        decoration: BoxDecoration(
+          color: p.mintPale,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 19, color: p.mint),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                label,
+                style: GoogleFonts.cairo(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w700,
+                  color: p.ink,
+                ),
+              ),
+            ),
+            Icon(Icons.chevron_left_rounded, size: 18, color: p.muted),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// تنبيه صغير جوه قسم — بيوضّح إن الإشعارات مقفولة وإزاي تفتح.
+class _Notice extends StatelessWidget {
+  const _Notice({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Palette.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: p.bg,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: p.mintBorder),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.notifications_off_rounded, size: 18, color: p.mintDark),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: GoogleFonts.cairo(
+                fontSize: 12.5,
+                height: 1.5,
+                fontWeight: FontWeight.w600,
+                color: p.inkSoft,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <p class="foot">رحلة نملة · كروت بالصور · batch 31</p>
+</div>
+<script>
+  function flash(btn, text) {
+    var old = btn.textContent;
+    btn.textContent = text;
+    btn.classList.add('done');
+    setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy');
+    if (!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    if (!el) return;
+    var text = el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn, 'اتنسخ ✓'); }, function () { fallback(text, btn); });
+    } else {
+      fallback(text, btn);
+    }
+  });
+  function fallback(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash(btn, 'اتنسخ ✓'); } catch (err) { flash(btn, 'انسخ يدوي'); }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
