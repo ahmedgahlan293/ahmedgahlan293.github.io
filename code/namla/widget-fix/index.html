@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>رحلة نملة — ويدجت الشاشة الرئيسية: تصليح المسار · batch 36</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F;
+    --mint-dark:#0B7A5C; --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height:1.7; padding:18px 14px 60px;
+  }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:800; margin:0 0 6px; }
+  .sub { color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; }
+  .card {
+    background:var(--card); border:1px solid var(--border); border-radius:20px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .cmd { background:var(--ink); color:#EAF7F2; border:0; }
+  .cmd h2 { font-size:14px; margin:0 0 8px; color:#9FE3C9; font-weight:700; }
+  .cmd pre { margin:0; direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .cmd code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:#EAF7F2; }
+  .cmd .copy { background:var(--mint); color:#fff; border:0; }
+  .note { font-size:13.5px; color:var(--ink-soft); }
+  .note b { color:var(--ink); }
+  .note ul { margin:8px 0 0; padding-inline-start:18px; }
+  .note li { margin-bottom:4px; }
+  .file { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:12px 14px; margin-bottom:14px; }
+  .fhead { display:flex; gap:10px; align-items:flex-start; }
+  .num {
+    flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--mint);
+    color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .ftitle { flex:1 1 auto; min-width:0; }
+  .path {
+    display:block; direction:ltr; text-align:left; font-size:12px; color:var(--mint-dark);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-weight:700;
+  }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; }
+  .tag { padding:2px 8px; border-radius:99px; font-weight:700; }
+  .tag.new { background:#FFF3D6; color:#8A6100; }
+  .tag.rep { background:var(--mint-pale); color:var(--mint-dark); }
+  .blk, .lines { color:var(--ink-soft); align-self:center; }
+  .desc { margin:6px 0 0; font-size:13px; color:var(--ink-soft); }
+  .copy {
+    flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border);
+    border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
+  }
+  .copy:active { transform:scale(.97); }
+  .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  pre {
+    margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto;
+    max-height:60vh; direction:ltr; text-align:left;
+  }
+  pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+  .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
+
+  .note ol { margin:8px 0 0; padding-inline-start:20px; }
+  .note ol li { margin-bottom:6px; list-style-type: arabic-indic; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رحلة نملة — الويدجت بقى يقرا بياناته</h1>
+  <p class="sub">الويدجت كان بيترسم صح بس من غير بيانات. ٦ ملفات، <b>#152 ← #157</b>، بالترتيب.</p>
+
+  <div class="card cmd">
+    <h2>الأوامر (PowerShell) — بعد ما تلزق الملفات الستة</h2>
+    <pre><code id="cmdcode">cd D:\FlutterProjects\rehlet_namla; flutter analyze; flutter run</code></pre>
+    <div style="margin-top:10px"><button class="copy" data-copy="cmdcode">نسخ الأوامر</button></div>
+  </div>
+
+  <div class="card note">
+    <b>إيه اللي كان ناقص:</b>
+    <ul>      <li><b>اللي كان ناقص بالظبط:</b> التطبيق كان بيبعت النصوص والصورة في <b>نداء واحد</b> جوه <code>try/catch</code> بيسكت على أي خطأ. لو رسم صورة الخريطة رمى أي استثناء (أو الصورة كانت كبيرة على RemoteViews)، النصوص كمان ما كانتش بتوصل — والويدجت يفضل على الافتراضي: اسم التطبيق + شيب فاضي + زرار «ابدأ». وده بالظبط اللي في الصورة.</li>      <li>الدليل: الويدجت اترسم فعلًا وطالع بالاتجاه الصح (العنوان على اليمين) — يعني <code>updateAppWidget</code> شغال، بس <code>SharedPreferences</code> بتاعته فاضية. يعني المشكلة في الدفع من التطبيق، مش في رسم الويدجت.</li>      <li><b>مكانش فيه طريق تاني للبيانات:</b> الويدجت ماكانش بيقرا غير نسخته اللي بتتكتب وقت الدفع بس، و<code>updatePeriodMillis</code> كان ٠ يعني ماكانش بيطلب تحديث لنفسه أبدًا. مرة واحدة تفشل = كارت فاضي للأبد.</li>      <li><b>مكانش فيه حالة «مفيش بيانات»:</b> الكارت كان بيطلع فاضي. دلوقتي بيطلع: اسم التطبيق + «افتح التطبيق مرة واحدة عشان يظهر تقدمك».</li>      <li>دلوقتي بقى فيه <b>مسارين مستقلين</b>: (١) التطبيق بيحفظ نسخة من البيانات في تخزينه في كل تحديث، والويدجت بيقراها في أي <code>onUpdate</code> — حتى والتطبيق مقفول. (٢) دفع فوري عبر القناة: النصوص الأول في نداء، والصورة في نداء تاني.</li>      <li>التحديث بيتبعت: أول ما التطبيق يفتح، وكل مرة يرجع من الخلفية، ومع أي تغيير في التقدم/السلسلة/المدة/اللغة (عن طريق listener على الكنترولر)، وبعد كل جلسة، وكمان كل ٣٠ دقيقة من الويدجت نفسه.</li>      <li>مفيش حزمة جديدة ومفيش <code>flutter pub get</code>. لازم <b>build كامل</b> (<code>flutter run</code>) لأن فيه كوتلن وXML جديدين — الـhot reload مش كفاية.</li>    </ul>
+  </div>
+
+  <div class="card note">
+    <b>خطوات الاختبار على الموبايل (بالترتيب):</b>
+    <ol>      <li>من غير ما تفتح التطبيق: اضغط مطوّل على الويدجت القديم ← Remove، وبعدها مطوّل على الشاشة ← Widgets ← «رحلة نملة» ← اسحب ٤×٢. <b>المفروض يبان فيه بياناتك الحقيقية على طول</b> (المحطة الجاية، باقي كم، السلسلة) — لأن الويدجت بيقراها من تخزين التطبيق. لو ظهرت رسالة «افتح التطبيق مرة واحدة عشان يظهر تقدمك» يبقى النسخة المحفوظة لسه ما اتكتبتش — كمّل للخطوة اللي بعدها.</li>      <li>افتح التطبيق بـ<code>flutter run</code> (build كامل). في الكونسول المفروض تشوف سطرين: <code>[namla] widget labels pushed</code> و<code>[namla] widget map pushed</code>.</li>      <li>لو شفت <code>[namla] widget labels failed: ...</code> أو <code>widget map failed: ...</code> — ابعتلنا السطر بالظبط، هو اللي هيقولنا السبب الحقيقي.</li>      <li>روح للشاشة الرئيسية: الكارت المفروض يبقى فيه صورة الخريطة + «المحطة الجاية: ...» + «باقي ... كم» + شيب السلسلة + «ابدأ ٣٠ د».</li>      <li>ارجع للتطبيق وغيّر المدة لـ٦٠ دقيقة، وبعدين اطلع للشاشة الرئيسية: زرار الويدجت المفروض يقول «ابدأ ٦٠ د» من غير ما تعيد تشغيل حاجة.</li>      <li>اضغط «ابدأ» من الويدجت نفسه: التطبيق يفتح ويبدأ جلسة ٦٠ دقيقة على طول.</li>    </ol>
+  </div>
+  <section class="file" id="f152">
+    <div class="fhead">
+      <span class="num">152</span>
+      <div class="ftitle">
+        <code class="path">lib/services/home_widget.dart</code>
+        <div class="meta"><span class="tag rep">بديل لـ #140</span> <span class="blk">بلوك #152</span> <span class="lines">193 سطر</span></div>
+        <p class="desc">المسار الجديد: يحفظ نسخة من بيانات الويدجت في تخزين التطبيق، وبعدها يدفع النصوص لوحدها والصورة لوحدها. أي فشل بيتطبع في الكونسول بدل ما يتسكت عليه.</p>
+      </div>
+      <button class="copy" data-copy="c152">نسخ الكود كامل</button>
+    </div>
+    <pre><code id="c152">import &#x27;dart:async&#x27;;
+import &#x27;dart:convert&#x27;;
+
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter/widgets.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;../data/cities.dart&#x27;;
+import &#x27;../i18n/strings.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
+import &#x27;../widgets/egypt_map.dart&#x27;;
+import &#x27;journey_controller.dart&#x27;;
+import &#x27;settings_controller.dart&#x27;;
+
+/// الجسر بين التطبيق وويدجت الشاشة الرئيسية (أندرويد).
+///
+/// الويدجت نفسه RemoteViews في الكوتلن، فمش بيقدر يشغّل ودجت فلاتر حيّ:
+/// التطبيق بيجهّز النصوص ويرسم صورة الخريطة، والويدجت بيعرضهم.
+///
+/// المسار من ناحيتين عشان الويدجت مايفضلش فاضي:
+/// ١) كل تحديث بيتحفظ في تخزين التطبيق (مفتاح [payloadKey]). الويدجت بيقرا
+///    النسخة دي في أي `onUpdate` — يعني حتى لو التطبيق مقفول، أو القناة
+///    فشلت، أو الصورة ما اترسمتش.
+/// ٢) دفع فوري عبر القناة: النصوص في نداء، والصورة في نداء تاني — فأي فشل
+///    في رسم الصورة مش بيمنع النصوص إنها توصل.
+class HomeWidget {
+  HomeWidget._();
+
+  static const MethodChannel _channel = MethodChannel(&#x27;namla/widget&#x27;);
+
+  /// آخر نسخة من بيانات الويدجت، محفوظة في تخزين التطبيق نفسه.
+  static const String payloadKey = &#x27;namla.widgetPayload&#x27;;
+
+  static JourneyController? _controller;
+  static SettingsController? _settings;
+
+  /// بصمة آخر تحديث نجح — بنتخطى إعادة الرسم لو مفيش تغيير حقيقي.
+  static String? _lastSig;
+  static bool _busy = false;
+  static DateTime? _retryAfter;
+
+  /// بتربط الويدجت بالكنترولر: أول تحديث، وبعدها أي تغيير في التقدم أو
+  /// السلسلة أو المدة أو اللغة.
+  static void attach(JourneyController c, SettingsController st) {
+    _controller = c;
+    _settings = st;
+    listen(c);
+    consumePendingStart(c);
+    c.addListener(_onChange);
+    st.addListener(_onChange);
+    refresh(c, st);
+  }
+
+  static void _onChange() {
+    final JourneyController? c = _controller;
+    final SettingsController? st = _settings;
+    if (c == null || st == null) return;
+    refresh(c, st);
+  }
+
+  /// بيحدّث الويدجت: المحطة الجاية + السلسلة + زرار ابدأ + صورة الخريطة.
+  static Future&lt;void&gt; refresh(JourneyController c, SettingsController st) async {
+    final String sig = _signature(c, st);
+    if (sig == _lastSig) return;
+    if (_busy) return;
+    final DateTime? retry = _retryAfter;
+    if (retry != null &amp;&amp; DateTime.now().isBefore(retry)) return;
+
+    _busy = true;
+    bool pushed = false;
+    try {
+      final Map&lt;String, String&gt; labels = _labels(c, st);
+
+      // ١) النسخة المحفوظة — الويدجت بيقراها لو التطبيق مقفول.
+      try {
+        await _savePayload(labels);
+      } catch (e) {
+        debugPrint(&#x27;[namla] widget payload: $e&#x27;);
+      }
+
+      // ٢) النصوص — نداء لوحده، سريع ومستقل عن الصورة.
+      try {
+        await _channel.invokeMethod&lt;void&gt;(
+          &#x27;update&#x27;,
+          &lt;String, Object&gt;{&#x27;labels&#x27;: labels},
+        );
+        pushed = true;
+        debugPrint(&#x27;[namla] widget labels pushed&#x27;);
+      } catch (e) {
+        debugPrint(&#x27;[namla] widget labels failed: $e&#x27;);
+      }
+
+      // ٣) الصورة — لو فشلت، الويدجت بيعرض النصوص بس.
+      try {
+        final Uint8List png = await renderMapThumbnail(
+          km: c.km,
+          // ٢٠٠ بكسل كفاية لخانة ٨٤dp، وبتفضل أصغر من حد الصورة في RemoteViews.
+          size: const Size(200, 200),
+          palette: Palette.light,
+        );
+        await _channel.invokeMethod&lt;void&gt;(
+          &#x27;updateMap&#x27;,
+          &lt;String, Object&gt;{&#x27;map&#x27;: png},
+        );
+        debugPrint(&#x27;[namla] widget map pushed&#x27;);
+      } catch (e) {
+        debugPrint(&#x27;[namla] widget map failed: $e&#x27;);
+      }
+    } finally {
+      _busy = false;
+      if (pushed) {
+        _lastSig = sig;
+        _retryAfter = null;
+      } else {
+        // القناة مش متاحة (مثلاً نسخة أندرويد قديمة) — بنعيد المحاولة بعد شوية.
+        _retryAfter = DateTime.now().add(const Duration(seconds: 30));
+      }
+    }
+  }
+
+  /// بصمة الحالة اللي الويدجت بيعرضها — عشان ما نعيدش الرسم كل ثانية.
+  static String _signature(JourneyController c, SettingsController st) {
+    final City? next = c.nextCity;
+    return &lt;Object&gt;[
+      st.isArabic ? &#x27;ar&#x27; : &#x27;en&#x27;,
+      c.selectedMinutes,
+      c.streak,
+      next?.name ?? &#x27;-&#x27;,
+      (c.km * 10).round(),
+      c.isRunning ? &#x27;run&#x27; : &#x27;idle&#x27;,
+    ].join(&#x27;|&#x27;);
+  }
+
+  static Map&lt;String, String&gt; _labels(JourneyController c, SettingsController st) {
+    final S s = S(st.isArabic);
+    final City? next = c.nextCity;
+    return &lt;String, String&gt;{
+      &#x27;rtl&#x27;: st.isArabic ? &#x27;1&#x27; : &#x27;0&#x27;,
+      &#x27;next&#x27;: next == null
+          ? s.t(&#x27;widgetDone&#x27;)
+          : s.f(&#x27;widgetNext&#x27;, &lt;String, String&gt;{&#x27;city&#x27;: s.cityName(next)}),
+      &#x27;km&#x27;: next == null
+          ? &#x27;&#x27;
+          : s.f(&#x27;widgetKm&#x27;, &lt;String, String&gt;{&#x27;km&#x27;: s.n(c.kmToGo)}),
+      &#x27;streak&#x27;: c.streak &gt; 0 ? s.streakChip(c.streak) : &#x27;&#x27;,
+      &#x27;start&#x27;: s.f(&#x27;widgetStart&#x27;, &lt;String, String&gt;{&#x27;min&#x27;: s.n(c.selectedMinutes)}),
+      &#x27;minutes&#x27;: &#x27;${c.selectedMinutes}&#x27;,
+    };
+  }
+
+  /// بيحفظ النسخة اللي الويدجت بيقراها من ملف تخزين فلاتر
+  /// (FlutterSharedPreferences، بمفتاح flutter.namla.widgetPayload).
+  static Future&lt;void&gt; _savePayload(Map&lt;String, String&gt; labels) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      payloadKey,
+      jsonEncode(&lt;String, Object&gt;{
+        &#x27;labels&#x27;: labels,
+        &#x27;ts&#x27;: DateTime.now().millisecondsSinceEpoch,
+      }),
+    );
+  }
+
+  /// بيسمع لضغطة «ابدأ» في الويدجت والتطبيق شغال في الخلفية.
+  static void listen(JourneyController c) {
+    _channel.setMethodCallHandler((MethodCall call) async {
+      if (call.method == &#x27;start&#x27;) {
+        _start(c, _asInt(call.arguments));
+      }
+      return null;
+    });
+  }
+
+  /// أول ما التطبيق يتفتح من زرار الويدجت — بناخد الطلب المعلّق.
+  static Future&lt;void&gt; consumePendingStart(JourneyController c) async {
+    try {
+      final int? minutes = await _channel.invokeMethod&lt;int&gt;(&#x27;takeStart&#x27;);
+      _start(c, minutes);
+    } catch (_) {}
+  }
+
+  static int? _asInt(Object? value) {
+    if (value is int) return value;
+    return int.tryParse(&#x27;$value&#x27;);
+  }
+
+  static void _start(JourneyController c, int? minutes) {
+    if (minutes == null || minutes &lt;= 0) return;
+    if (c.isRunning) return;
+    c.selectMinutes(minutes);
+    c.start();
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f153">
+    <div class="fhead">
+      <span class="num">153</span>
+      <div class="ftitle">
+        <code class="path">lib/main.dart</code>
+        <div class="meta"><span class="tag rep">بديل لـ #141</span> <span class="blk">بلوك #153</span> <span class="lines">182 سطر</span></div>
+        <p class="desc">سطر واحد اتغير: HomeWidget.attach بدل listen + consumePendingStart + refresh. بقى الويدجت بيتحدّث مع أي تغيير في التقدم أو السلسلة أو المدة أو اللغة.</p>
+      </div>
+      <button class="copy" data-copy="c153">نسخ الكود كامل</button>
+    </div>
+    <pre><code id="c153">import &#x27;dart:async&#x27;;
+
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_localizations/flutter_localizations.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;screens/home_shell.dart&#x27;;
+import &#x27;services/ad_service.dart&#x27;;
+import &#x27;services/home_widget.dart&#x27;;
+import &#x27;services/journey_controller.dart&#x27;;
+import &#x27;services/session_notifier.dart&#x27;;
+import &#x27;services/settings_controller.dart&#x27;;
+import &#x27;theme/app_theme.dart&#x27;;
+
+/// بيبدأ أول ما الـisolate يشتغل — بنقيس بيه وقت الفتح.
+final Stopwatch bootWatch = Stopwatch()..start();
+
+/// مفيش أي await قبل runApp: أول إطار بيظهر على طول بلون التطبيق،
+/// وقراءة الإعدادات بتحصل بعده. الإشعارات والإعلانات lazy خالص.
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // ملء الشاشة: شريط الحالة وشريط التنقل مخفيين، وبيرجعوا لما المستخدم
+  // يسحب من الحرف (immersiveSticky). الـSafeArea في الشاشات بتتعامل مع الباقي.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  runApp(const NamlaBootstrap());
+  // رقم وقت الفتح — بيظهر في كونسول flutter run وفي logcat.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    debugPrint(&#x27;[namla] أول فريم بعد ${bootWatch.elapsedMilliseconds} مللي&#x27;);
+  });
+}
+
+/// بتعرض شاشة تيل سادة (نفس لون شاشة البداية) لحد ما الإعدادات المحفوظة تقرا،
+/// وبعد كده بتفتح التطبيق.
+class NamlaBootstrap extends StatefulWidget {
+  const NamlaBootstrap({super.key});
+
+  @override
+  State&lt;NamlaBootstrap&gt; createState() =&gt; _NamlaBootstrapState();
+}
+
+class _NamlaBootstrapState extends State&lt;NamlaBootstrap&gt;
+    with WidgetsBindingObserver {
+  JourneyController? _journey;
+  SettingsController? _settings;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _loadPrefs();
+    // الإعلانات بس هي اللي بتتأجل — بعد ٣ ثواني عشان ما تزاحمش الفتح.
+    Timer(const Duration(seconds: 3), () =&gt; AdService.instance.init());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// لما التطبيق يرجع من الخلفية: نحدّث السلسلة (لو فاضل مفتوح ليلة كاملة)
+  /// ونجدّد التذكير اليومي.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    _journey?.syncStreak();
+    _settings?.restoreReminder();
+    final journey = _journey;
+    final settings = _settings;
+    if (journey != null &amp;&amp; settings != null) {
+      HomeWidget.refresh(journey, settings);
+    }
+  }
+
+  Future&lt;void&gt; _loadPrefs() async {
+    // لو التخزين فشل، التطبيق بيفتح بقيم افتراضية بدل ما يفضل على الشاشة التيل.
+    SharedPreferences? prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      prefs = null;
+    }
+    if (!mounted) return;
+    setState(() {
+      _journey = JourneyController(prefs);
+      _settings = SettingsController(prefs);
+    });
+    // نصوص الإشعارات بلغة التطبيق، والتذكير اليومي يتعاد جدولته لو كان شغال.
+    SessionNotifier.setLanguage(_settings!.isArabic);
+    _settings!.restoreReminder();
+    // ويدجت الشاشة الرئيسية: نربطه بالكنترولر — أول تحديث، وبعدها أي تغيير
+    // في التقدم أو السلسلة أو المدة أو اللغة، وكمان زرار «ابدأ».
+    HomeWidget.attach(_journey!, _settings!);
+    // إذن الإشعارات: مرة واحدة في العمر، بعد ما الواجهة تظهر (مش قبل أول إطار).
+    WidgetsBinding.instance.addPostFrameCallback((_) =&gt; _askNotificationsOnce());
+    debugPrint(
+        &#x27;[namla] الشاشة كاملة بعد ${bootWatch.elapsedMilliseconds} مللي&#x27;);
+  }
+
+  /// طلب إذن الإشعارات أول مرة يفتح التطبيق — مرة واحدة بس في العمر.
+  Future&lt;void&gt; _askNotificationsOnce() async {
+    final settings = _settings;
+    if (settings == null || settings.notifAsked) return;
+    await SessionNotifier.init();
+    // مهلة صغيرة عشان الطلب ميطلعش على شاشة فاضية.
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    if (!await SessionNotifier.areEnabled()) {
+      await SessionNotifier.requestPermission();
+    }
+    if (!mounted) return;
+    await settings.markNotifAsked();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final journey = _journey;
+    final settings = _settings;
+    if (journey == null || settings == null) {
+      return const ColoredBox(color: Color(0xFF0B3B36));
+    }
+    return NamlaApp(journey: journey, settings: settings);
+  }
+}
+
+class NamlaApp extends StatelessWidget {
+  const NamlaApp({super.key, required this.journey, required this.settings});
+
+  final JourneyController journey;
+  final SettingsController settings;
+
+  @override
+  Widget build(BuildContext context) {
+    return SettingsScope(
+      controller: settings,
+      child: JourneyScope(
+        controller: journey,
+        child: AnimatedBuilder(
+          animation: settings,
+          builder: (context, _) {
+            // نصوص إشعار نهاية الجلسة تتبع لغة التطبيق.
+            SessionNotifier.setLanguage(settings.isArabic);
+            return MaterialApp(
+              title: &#x27;رحلة نملة&#x27;,
+              debugShowCheckedModeBanner: false,
+              theme: AppTheme.build(Palette.light),
+              darkTheme: AppTheme.build(Palette.darkPalette),
+              themeMode: settings.themeMode,
+              locale: settings.locale,
+              supportedLocales: const [Locale(&#x27;ar&#x27;), Locale(&#x27;en&#x27;)],
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              builder: (context, child) {
+                final platformDark =
+                    MediaQuery.platformBrightnessOf(context) == Brightness.dark;
+                final isDark = switch (settings.themeMode) {
+                  ThemeMode.dark =&gt; true,
+                  ThemeMode.light =&gt; false,
+                  ThemeMode.system =&gt; platformDark,
+                };
+                return PaletteScope(
+                  palette: isDark ? Palette.darkPalette : Palette.light,
+                  child: Directionality(
+                    textDirection: settings.isArabic
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                );
+              },
+              home: const HomeShell(),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f154">
+    <div class="fhead">
+      <span class="num">154</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/kotlin/com/ahmed/rehlet_namla/NamlaWidgetProvider.kt</code>
+        <div class="meta"><span class="tag rep">بديل لـ #143</span> <span class="blk">بلوك #154</span> <span class="lines">195 سطر</span></div>
+        <p class="desc">الويدجت بيقرا بياناته من نسخة التطبيق المحفوظة (flutter.namla.widgetPayload) الأول، وبعدها من نسخته. وفيه حالة «مفيش بيانات» بدل الكارت الفاضي، وكل خطوة متلفوفة بـtry/catch مع Log.</p>
+      </div>
+      <button class="copy" data-copy="c154">نسخ الكود كامل</button>
+    </div>
+    <pre><code id="c154">package com.ahmed.rehlet_namla
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.BitmapFactory
+import android.util.Log
+import android.view.View
+import android.widget.RemoteViews
+import org.json.JSONObject
+import java.io.File
+
+/**
+ * ويدجت الشاشة الرئيسية (٤×٢).
+ *
+ * فلاتر مش بيقدر يشغّل ودجت حيّ جوه RemoteViews، فالتطبيق بيرسم صورة الخريطة
+ * والنملة ويبعتها هنا مع النصوص (المحطة الجاية، السلسلة، زرار ابدأ).
+ *
+ * البيانات بتتقري من مكانين بالترتيب:
+ * ١) نسخة التطبيق المحفوظة في تخزين فلاتر (مفتاح flutter.namla.widgetPayload) —
+ *    دي بتفضل موجودة والتطبيق مقفول، فاليدجت بيعرض آخر حالة معروفة.
+ * ٢) نسخة الويدجت نفسه (namla_widget) — آخر دفع مباشر من التطبيق.
+ * ولو الاتنين فاضيين، الويدجت بيعرض رسالة «افتح التطبيق» بدل كارت فاضي.
+ */
+class NamlaWidgetProvider : AppWidgetProvider() {
+
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
+        for (id in appWidgetIds) render(context, appWidgetManager, id)
+    }
+
+    companion object {
+        private const val TAG = &quot;NamlaWidget&quot;
+        private const val PREFS = &quot;namla_widget&quot;
+        private const val FLUTTER_PREFS = &quot;FlutterSharedPreferences&quot;
+        private const val PAYLOAD_KEY = &quot;flutter.namla.widgetPayload&quot;
+        private const val MAP_FILE = &quot;namla_widget_map.png&quot;
+
+        /** بينادى من MainActivity لما التطبيق يبعت نصوص جديدة. */
+        fun saveAndUpdate(context: Context, labels: Map&lt;String, String&gt;) {
+            try {
+                val editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                for ((key, value) in labels) editor.putString(key, value)
+                editor.apply()
+            } catch (e: Exception) {
+                Log.w(TAG, &quot;save failed&quot;, e)
+            }
+            repaintAll(context)
+        }
+
+        /** بينادى من MainActivity لما التطبيق يبعت صورة الخريطة. */
+        fun saveMapAndUpdate(context: Context, map: ByteArray?) {
+            if (map != null) {
+                try {
+                    File(context.filesDir, MAP_FILE).writeBytes(map)
+                } catch (e: Exception) {
+                    Log.w(TAG, &quot;map write failed&quot;, e)
+                }
+            }
+            repaintAll(context)
+        }
+
+        fun repaintAll(context: Context) {
+            try {
+                val manager = AppWidgetManager.getInstance(context)
+                val ids = manager.getAppWidgetIds(
+                    ComponentName(context, NamlaWidgetProvider::class.java)
+                )
+                for (id in ids) render(context, manager, id)
+            } catch (e: Exception) {
+                Log.w(TAG, &quot;repaint failed&quot;, e)
+            }
+        }
+
+        private fun render(context: Context, manager: AppWidgetManager, id: Int) {
+            try {
+                val data = readData(context)
+                val next = data[&quot;next&quot;].orEmpty()
+                val hasData = next.isNotBlank()
+
+                val views = RemoteViews(context.packageName, R.layout.namla_widget)
+
+                views.setTextViewText(
+                    R.id.widget_next,
+                    if (hasData) next else context.getString(R.string.namla_widget_name)
+                )
+                views.setTextViewText(
+                    R.id.widget_km,
+                    if (hasData) data[&quot;km&quot;].orEmpty()
+                    else context.getString(R.string.namla_widget_hint)
+                )
+
+                val streak = data[&quot;streak&quot;].orEmpty()
+                if (streak.isBlank()) {
+                    views.setViewVisibility(R.id.widget_streak, View.GONE)
+                } else {
+                    views.setTextViewText(R.id.widget_streak, streak)
+                    views.setViewVisibility(R.id.widget_streak, View.VISIBLE)
+                }
+
+                views.setTextViewText(
+                    R.id.widget_start,
+                    data[&quot;start&quot;].orEmpty()
+                        .ifBlank { context.getString(R.string.namla_widget_start) }
+                )
+
+                val rtl = data[&quot;rtl&quot;].orEmpty() != &quot;0&quot;
+                views.setInt(
+                    R.id.widget_root,
+                    &quot;setLayoutDirection&quot;,
+                    if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+                )
+
+                val file = File(context.filesDir, MAP_FILE)
+                val bitmap = if (file.exists()) BitmapFactory.decodeFile(file.absolutePath) else null
+                if (bitmap != null) {
+                    views.setImageViewBitmap(R.id.widget_map, bitmap)
+                    views.setViewVisibility(R.id.widget_map, View.VISIBLE)
+                } else {
+                    views.setViewVisibility(R.id.widget_map, View.GONE)
+                }
+
+                val minutes = data[&quot;minutes&quot;]?.toIntOrNull() ?: 30
+                val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                val startIntent = Intent(context, MainActivity::class.java).apply {
+                    action = &quot;com.ahmed.rehlet_namla.START_SESSION&quot;
+                    putExtra(MainActivity.EXTRA_START, true)
+                    putExtra(MainActivity.EXTRA_MINUTES, minutes)
+                    this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                }
+                views.setOnClickPendingIntent(
+                    R.id.widget_start,
+                    PendingIntent.getActivity(context, 101, startIntent, flags)
+                )
+
+                val openIntent = Intent(context, MainActivity::class.java).apply {
+                    this.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                }
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    PendingIntent.getActivity(context, 102, openIntent, flags)
+                )
+
+                manager.updateAppWidget(id, views)
+            } catch (e: Exception) {
+                Log.e(TAG, &quot;render failed&quot;, e)
+            }
+        }
+
+        /** نصوص الويدجت: نسخة التطبيق الأول، وبعدها نسخة الويدجت. */
+        private fun readData(context: Context): Map&lt;String, String&gt; {
+            val payload = readPayload(context)
+            if (payload.isNotEmpty()) return payload
+            return try {
+                val own = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                own.all.mapValues { it.value?.toString().orEmpty() }
+            } catch (e: Exception) {
+                Log.w(TAG, &quot;widget prefs read failed&quot;, e)
+                emptyMap()
+            }
+        }
+
+        private fun readPayload(context: Context): Map&lt;String, String&gt; {
+            return try {
+                val prefs = context.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE)
+                val raw = prefs.getString(PAYLOAD_KEY, null)
+                if (raw.isNullOrBlank()) {
+                    emptyMap()
+                } else {
+                    val labels = JSONObject(raw).optJSONObject(&quot;labels&quot;)
+                    if (labels == null) {
+                        emptyMap()
+                    } else {
+                        val out = HashMap&lt;String, String&gt;()
+                        val keys = labels.keys()
+                        while (keys.hasNext()) {
+                            val key = keys.next()
+                            out[key] = labels.optString(key, &quot;&quot;)
+                        }
+                        out
+                    }
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, &quot;payload read failed&quot;, e)
+                emptyMap()
+            }
+        }
+    }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f155">
+    <div class="fhead">
+      <span class="num">155</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/kotlin/com/ahmed/rehlet_namla/MainActivity.kt</code>
+        <div class="meta"><span class="tag rep">بديل لـ #142</span> <span class="blk">بلوك #155</span> <span class="lines">66 سطر</span></div>
+        <p class="desc">قناة namla/widget بقى فيها مسارين: update للنصوص و updateMap للصورة — عشان فشل واحد ما يوقفش التاني.</p>
+      </div>
+      <button class="copy" data-copy="c155">نسخ الكود كامل</button>
+    </div>
+    <pre><code id="c155">package com.ahmed.rehlet_namla
+
+import android.content.Intent
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {
+
+    private var channel: MethodChannel? = null
+    private var pendingStart: Int? = null
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        readStart(intent)
+        val ch = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, &quot;namla/widget&quot;)
+        channel = ch
+        ch.setMethodCallHandler { call, result -&gt;
+            when (call.method) {
+                &quot;update&quot; -&gt; {
+                    val raw = call.argument&lt;Map&lt;*, *&gt;&gt;(&quot;labels&quot;)
+                    val labels = HashMap&lt;String, String&gt;()
+                    raw?.forEach { (k, v) -&gt; labels[k.toString()] = v?.toString() ?: &quot;&quot; }
+                    NamlaWidgetProvider.saveAndUpdate(applicationContext, labels)
+                    result.success(true)
+                }
+                &quot;updateMap&quot; -&gt; {
+                    NamlaWidgetProvider.saveMapAndUpdate(
+                        applicationContext,
+                        call.argument&lt;ByteArray&gt;(&quot;map&quot;)
+                    )
+                    result.success(true)
+                }
+                &quot;takeStart&quot; -&gt; {
+                    val minutes = pendingStart
+                    pendingStart = null
+                    result.success(minutes)
+                }
+                else -&gt; result.notImplemented()
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        readStart(intent)
+        val minutes = pendingStart
+        if (minutes != null) {
+            pendingStart = null
+            channel?.invokeMethod(&quot;start&quot;, minutes)
+        }
+    }
+
+    /** زرار «ابدأ» في الويدجت بيبعت المدة المختارة مع الـintent. */
+    private fun readStart(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_START, false) == true) {
+            pendingStart = intent.getIntExtra(EXTRA_MINUTES, 30)
+        }
+    }
+
+    companion object {
+        const val EXTRA_START = &quot;namla_start&quot;
+        const val EXTRA_MINUTES = &quot;namla_minutes&quot;
+    }
+}
+</code></pre>
+  </section>
+  <section class="file" id="f156">
+    <div class="fhead">
+      <span class="num">156</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/values/strings.xml</code>
+        <div class="meta"><span class="tag rep">بديل لـ #149</span> <span class="blk">بلوك #156</span> <span class="lines">7 سطر</span></div>
+        <p class="desc">نصوص الويدجت: اسم التطبيق، رسالة «افتح التطبيق»، ونص زرار ابدأ الافتراضي.</p>
+      </div>
+      <button class="copy" data-copy="c156">نسخ الكود كامل</button>
+    </div>
+    <pre><code id="c156">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources&gt;
+    &lt;string name=&quot;namla_widget_desc&quot;&gt;رحلة نملة — المحطة الجاية والسلسلة&lt;/string&gt;
+    &lt;string name=&quot;namla_widget_name&quot;&gt;رحلة نملة&lt;/string&gt;
+    &lt;string name=&quot;namla_widget_hint&quot;&gt;افتح التطبيق مرة واحدة عشان يظهر تقدمك&lt;/string&gt;
+    &lt;string name=&quot;namla_widget_start&quot;&gt;ابدأ&lt;/string&gt;
+&lt;/resources&gt;
+</code></pre>
+  </section>
+  <section class="file" id="f157">
+    <div class="fhead">
+      <span class="num">157</span>
+      <div class="ftitle">
+        <code class="path">android/app/src/main/res/xml/namla_widget_info.xml</code>
+        <div class="meta"><span class="tag rep">بديل لـ #145</span> <span class="blk">بلوك #157</span> <span class="lines">12 سطر</span></div>
+        <p class="desc">updatePeriodMillis من ٠ لـ٣٠ دقيقة: الويدجت بقى بيطلب تحديث لنفسه من النسخة المحفوظة، حتى والتطبيق مقفول.</p>
+      </div>
+      <button class="copy" data-copy="c157">نسخ الكود كامل</button>
+    </div>
+    <pre><code id="c157">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;appwidget-provider xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:description=&quot;@string/namla_widget_desc&quot;
+    android:initialLayout=&quot;@layout/namla_widget&quot;
+    android:minHeight=&quot;110dp&quot;
+    android:minWidth=&quot;250dp&quot;
+    android:previewLayout=&quot;@layout/namla_widget&quot;
+    android:resizeMode=&quot;horizontal|vertical&quot;
+    android:targetCellHeight=&quot;2&quot;
+    android:targetCellWidth=&quot;4&quot;
+    android:updatePeriodMillis=&quot;1800000&quot;
+    android:widgetCategory=&quot;home_screen&quot; /&gt;
+</code></pre>
+  </section>
+  <p class="foot">رحلة نملة — بلوكات ١٥٢ ← ١٥٧</p>
+</div>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var el = document.getElementById(b.dataset.copy);
+    if (!el) return;
+    var text = el.innerText;
+    var done = function () {
+      var old = b.textContent;
+      b.textContent = 'تم النسخ';
+      b.classList.add('done');
+      setTimeout(function () { b.textContent = old; b.classList.remove('done'); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+});
+</script>
+</body>
+</html>
