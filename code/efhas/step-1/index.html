@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>افحص — الخطوة ١: الهيكل والواجهة والإعدادات</title>
-<meta name="description" content="الخطوة الأولى في تطبيق افحص: ٢١ ملف كامل — هيكل المشروع والثيم والترجمة والموديلات والودجات والشاشات والأيقونة، بمساراتها وزرار نسخ لكل ملف.">
+<meta name="description" content="الخطوة الأولى في تطبيق افحص: ٢٢ ملف كامل — هيكل المشروع والثيم والترجمة والموديلات والودجات والشاشات والأيقونة، بمساراتها وزرار نسخ لكل ملف.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -67,36 +67,46 @@
   .updline code { direction:ltr; display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:#fff; border:1px solid #C7D9F7; border-radius:7px; padding:1px 6px; }
   .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
   @media (max-width:560px){ h1{font-size:20px} .fhead{flex-wrap:wrap} }
+  .dlcard { background:linear-gradient(135deg,#0B7A5C,#0FA97F); border:0; text-align:center; padding:18px 16px; }
+  .dlcard .bigdl { display:inline-block; background:#fff; color:#0B7A5C; font-weight:800; font-size:16px; padding:12px 26px; border-radius:14px; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+  .dlcard .dlnote { color:#EAF7F2; font-size:13px; margin:10px 0 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>افحص — الخطوة ١: الهيكل والواجهة والإعدادات</h1>
-  <p class="sub">٢١ ملف كامل: هيكل المشروع والثيم والترجمة والموديلات والودجات والشاشات، ومعاهم ملفين الأيقونة. كل ملف بمساره وبادج حالته وزرار نسخ.</p>
-  <p class="updline">تحديث ١٢:٢٥ ص: اتصلح ملف <code>lib/theme/app_text_styles.dart</code> — استبدله باللي في الصفحة.</p>
+  <p class="sub">٢٢ ملف كامل: هيكل المشروع والثيم والترجمة والموديلات والودجات والشاشات، ومعاهم ملفين الأيقونة. كل ملف بمساره وبادج حالته وزرار نسخ.</p>
+
+  <div class="card dlcard">
+    <a class="bigdl" href="assets/efhas-project.zip" download="efhas-project.zip">حمّل المشروع كامل (zip)</a>
+    <p class="dlnote">فك الضغط جوه مجلد efhas واستبدل — أسهل من النسخ ملف ملف.</p>
+  </div>
 
   <div class="card cmd">
     <h2>خطوات التشغيل بالترتيب</h2>
 <div class="sline"><code id="s1">flutter create --org com.ahmed --project-name efhas efhas</code><button class="copy" data-copy="s1">نسخ</button></div>
 <div class="sline"><code id="s2">cd efhas</code><button class="copy" data-copy="s2">نسخ</button></div>
-<div class="sline"><code id="s3">انسخ الملفات دي في المشروع بنفس المسارات اللي تحت</code><button class="copy" data-copy="s3">نسخ</button></div>
+<div class="sline"><code id="s3">نزّل الـzip وفكّه جوه المجلد واستبدل</code><button class="copy" data-copy="s3">نسخ</button></div>
 <div class="sline"><code id="s4">flutter pub get</code><button class="copy" data-copy="s4">نسخ</button></div>
 <div class="sline"><code id="s5">dart run flutter_launcher_icons</code><button class="copy" data-copy="s5">نسخ</button></div>
-<div class="sline"><code id="s6">flutter run</code><button class="copy" data-copy="s6">نسخ</button></div>
-    <button class="allbtn copy" data-copy="stepsall">انسخ الخطوات الستة</button>
+<div class="sline"><code id="s6">Add-Content android\gradle.properties "android.r8.strictFullModeForKeepRules=false"</code><button class="copy" data-copy="s6">نسخ</button></div>
+<div class="sline"><code id="s7">flutter run</code><button class="copy" data-copy="s7">نسخ</button></div>
+    <button class="allbtn copy" data-copy="stepsall">انسخ الخطوات السبعة</button>
     <pre style="display:none"><code id="stepsall">flutter create --org com.ahmed --project-name efhas efhas
 cd efhas
-انسخ الملفات دي في المشروع بنفس المسارات اللي تحت
+نزّل الـzip وفكّه جوه المجلد واستبدل
 flutter pub get
 dart run flutter_launcher_icons
+Add-Content android\gradle.properties "android.r8.strictFullModeForKeepRules=false"
 flutter run</code></pre>
   </div>
 
-  <div class="card note">
+<div class="card note">
     ملفين الأيقونة تحطهم في <code style="direction:ltr;display:inline-block">assets/icon/</code> بالاسمين اللي في المسار.
   </div>
 
-  <div class="icons">
+
+<div class="icons">
     <div class="icon">
       <div class="thumb"><img src="assets/app_icon.png" alt="أيقونة افحص 1024×1024" loading="lazy" width="1024" height="1024"></div>
       <code class="p">assets/icon/app_icon.png</code>
@@ -111,13 +121,14 @@ flutter run</code></pre>
     </div>
   </div>
 
+
   <div class="card idx">
-    <h2 style="font-size:14px;margin:0 0 8px;color:var(--mint-dark)">فهرس الملفات (٢١)</h2>
+    <h2 style="font-size:14px;margin:0 0 8px;color:var(--mint-dark)">فهرس الملفات (٢٢)</h2>
     <ol>
 <li><span class="n">١.</span><a href="#f1"><span class="ip">pubspec.yaml</span></a> <span class="tag rep">استبدال</span></li>
 <li><span class="n">٢.</span><a href="#f2"><span class="ip">lib/main.dart</span></a> <span class="tag rep">استبدال</span></li>
 <li><span class="n">٣.</span><a href="#f3"><span class="ip">lib/theme/app_colors.dart</span></a> <span class="tag new">جديد</span></li>
-<li><span class="n">٤.</span><a href="#f4"><span class="ip">lib/theme/app_text_styles.dart</span></a> <span class="tag upd">محدث</span></li>
+<li><span class="n">٤.</span><a href="#f4"><span class="ip">lib/theme/app_text_styles.dart</span></a> <span class="tag new">جديد</span></li>
 <li><span class="n">٥.</span><a href="#f5"><span class="ip">lib/theme/app_theme.dart</span></a> <span class="tag new">جديد</span></li>
 <li><span class="n">٦.</span><a href="#f6"><span class="ip">lib/l10n/app_localizations.dart</span></a> <span class="tag new">جديد</span></li>
 <li><span class="n">٧.</span><a href="#f7"><span class="ip">lib/utils/numeral_format.dart</span></a> <span class="tag new">جديد</span></li>
@@ -132,9 +143,10 @@ flutter run</code></pre>
 <li><span class="n">١٦.</span><a href="#f16"><span class="ip">lib/widgets/coming_soon_sheet.dart</span></a> <span class="tag new">جديد</span></li>
 <li><span class="n">١٧.</span><a href="#f17"><span class="ip">lib/screens/home_screen.dart</span></a> <span class="tag new">جديد</span></li>
 <li><span class="n">١٨.</span><a href="#f18"><span class="ip">lib/screens/settings_screen.dart</span></a> <span class="tag new">جديد</span></li>
-<li><span class="n">١٩.</span><a href="#f19"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a> <span class="tag rep">استبدال</span></li>
-<li><span class="n">٢٠.</span><a href="#f20"><span class="ip">test/widget_test.dart</span></a> <span class="tag rep">استبدال</span></li>
-<li><span class="n">٢١.</span><a href="#f21"><span class="ip">README.md</span></a> <span class="tag rep">استبدال</span></li>
+<li><span class="n">١٩.</span><a href="#f19"><span class="ip">android/app/proguard-rules.pro</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">٢٠.</span><a href="#f20"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a> <span class="tag rep">استبدال</span></li>
+<li><span class="n">٢١.</span><a href="#f21"><span class="ip">test/widget_test.dart</span></a> <span class="tag rep">استبدال</span></li>
+<li><span class="n">٢٢.</span><a href="#f22"><span class="ip">README.md</span></a> <span class="tag rep">استبدال</span></li>
     </ol>
   </div>
 
@@ -154,20 +166,21 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '&gt;=3.4.0 &lt;4.0.0'
+  sdk: '&gt;=3.11.0 &lt;4.0.0'
+  flutter: '&gt;=3.50.0'
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  shared_preferences: ^2.3.2
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
-  flutter_launcher_icons: ^0.14.1
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
@@ -176,17 +189,18 @@ flutter_launcher_icons:
   android: true
   ios: false
   image_path: "assets/icon/app_icon.png"
-  min_sdk_android: 21
+  min_sdk_android: 24
   adaptive_icon_background: "#2BC4BC"
   adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
 </code></pre>
 </section>
+
 <section class="file" id="f2">
   <div class="fhead">
     <span class="num">2</span>
     <div class="ftitle">
       <code class="path">lib/main.dart</code>
-      <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">42 سطر</span></div>
+      <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">41 سطر</span></div>
     </div>
     <button class="copy" data-copy="c2">انسخ الكود كله</button>
   </div>
@@ -233,12 +247,13 @@ class EfhasApp extends StatelessWidget {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f3">
   <div class="fhead">
     <span class="num">3</span>
     <div class="ftitle">
       <code class="path">lib/theme/app_colors.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">123 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">122 سطر</span></div>
     </div>
     <button class="copy" data-copy="c3">انسخ الكود كله</button>
   </div>
@@ -366,12 +381,13 @@ extension AppColorsContext on BuildContext {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f4">
   <div class="fhead">
     <span class="num">4</span>
     <div class="ftitle">
       <code class="path">lib/theme/app_text_styles.dart</code>
-      <div class="meta"><span class="tag upd">محدث</span> <span class="lines">113 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">113 سطر</span></div>
     </div>
     <button class="copy" data-copy="c4">انسخ الكود كله</button>
   </div>
@@ -490,12 +506,13 @@ class AppTextStyles {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f5">
   <div class="fhead">
     <span class="num">5</span>
     <div class="ftitle">
       <code class="path">lib/theme/app_theme.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">53 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">52 سطر</span></div>
     </div>
     <button class="copy" data-copy="c5">انسخ الكود كله</button>
   </div>
@@ -553,12 +570,13 @@ class AppTheme {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f6">
   <div class="fhead">
     <span class="num">6</span>
     <div class="ftitle">
       <code class="path">lib/l10n/app_localizations.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">323 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">322 سطر</span></div>
     </div>
     <button class="copy" data-copy="c6">انسخ الكود كله</button>
   </div>
@@ -886,12 +904,13 @@ const Map&lt;String, Map&lt;String, String&gt;&gt; _values = &lt;String, Map&lt;
 };
 </code></pre>
 </section>
+
 <section class="file" id="f7">
   <div class="fhead">
     <span class="num">7</span>
     <div class="ftitle">
       <code class="path">lib/utils/numeral_format.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">48 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">47 سطر</span></div>
     </div>
     <button class="copy" data-copy="c7">انسخ الكود كله</button>
   </div>
@@ -944,12 +963,13 @@ class NumeralFormat {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f8">
   <div class="fhead">
     <span class="num">8</span>
     <div class="ftitle">
       <code class="path">lib/models/settings_model.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">119 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">118 سطر</span></div>
     </div>
     <button class="copy" data-copy="c8">انسخ الكود كله</button>
   </div>
@@ -1073,12 +1093,13 @@ class SettingsModel extends ChangeNotifier {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f9">
   <div class="fhead">
     <span class="num">9</span>
     <div class="ftitle">
       <code class="path">lib/models/check_item.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">21 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">20 سطر</span></div>
     </div>
     <button class="copy" data-copy="c9">انسخ الكود كله</button>
   </div>
@@ -1104,12 +1125,13 @@ class CheckItem {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f10">
   <div class="fhead">
     <span class="num">10</span>
     <div class="ftitle">
       <code class="path">lib/models/checks_repository.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">65 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">64 سطر</span></div>
     </div>
     <button class="copy" data-copy="c10">انسخ الكود كله</button>
   </div>
@@ -1179,12 +1201,13 @@ class ChecksRepository {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f11">
   <div class="fhead">
     <span class="num">11</span>
     <div class="ftitle">
       <code class="path">lib/widgets/app_scope.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">20 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">19 سطر</span></div>
     </div>
     <button class="copy" data-copy="c11">انسخ الكود كله</button>
   </div>
@@ -1209,12 +1232,13 @@ class AppScope extends InheritedNotifier&lt;SettingsModel&gt; {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f12">
   <div class="fhead">
     <span class="num">12</span>
     <div class="ftitle">
       <code class="path">lib/widgets/result_badge.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">93 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">92 سطر</span></div>
     </div>
     <button class="copy" data-copy="c12">انسخ الكود كله</button>
   </div>
@@ -1312,12 +1336,13 @@ class ResultBadge extends StatelessWidget {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f13">
   <div class="fhead">
     <span class="num">13</span>
     <div class="ftitle">
       <code class="path">lib/widgets/segmented_progress_bar.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">51 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">50 سطر</span></div>
     </div>
     <button class="copy" data-copy="c13">انسخ الكود كله</button>
   </div>
@@ -1373,12 +1398,13 @@ class SegmentedProgressBar extends StatelessWidget {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f14">
   <div class="fhead">
     <span class="num">14</span>
     <div class="ftitle">
       <code class="path">lib/widgets/check_row.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">122 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">121 سطر</span></div>
     </div>
     <button class="copy" data-copy="c14">انسخ الكود كله</button>
   </div>
@@ -1505,12 +1531,13 @@ class _StatusStyle {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f15">
   <div class="fhead">
     <span class="num">15</span>
     <div class="ftitle">
       <code class="path">lib/widgets/primary_button.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">52 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">51 سطر</span></div>
     </div>
     <button class="copy" data-copy="c15">انسخ الكود كله</button>
   </div>
@@ -1567,12 +1594,13 @@ class PrimaryButton extends StatelessWidget {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f16">
   <div class="fhead">
     <span class="num">16</span>
     <div class="ftitle">
       <code class="path">lib/widgets/coming_soon_sheet.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">80 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">79 سطر</span></div>
     </div>
     <button class="copy" data-copy="c16">انسخ الكود كله</button>
   </div>
@@ -1657,12 +1685,13 @@ Future&lt;void&gt; showComingSoonSheet(BuildContext context) {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f17">
   <div class="fhead">
     <span class="num">17</span>
     <div class="ftitle">
       <code class="path">lib/screens/home_screen.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">224 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">223 سطر</span></div>
     </div>
     <button class="copy" data-copy="c17">انسخ الكود كله</button>
   </div>
@@ -1891,12 +1920,13 @@ class _BottomBar extends StatelessWidget {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f18">
   <div class="fhead">
     <span class="num">18</span>
     <div class="ftitle">
       <code class="path">lib/screens/settings_screen.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">437 سطر</span></div>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">436 سطر</span></div>
     </div>
     <button class="copy" data-copy="c18">انسخ الكود كله</button>
   </div>
@@ -2338,16 +2368,49 @@ class _SettingsTile extends StatelessWidget {
 }
 </code></pre>
 </section>
+
 <section class="file" id="f19">
   <div class="fhead">
     <span class="num">19</span>
     <div class="ftitle">
-      <code class="path">android/app/src/main/AndroidManifest.xml</code>
-      <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">35 سطر</span></div>
+      <code class="path">android/app/proguard-rules.pro</code>
+      <div class="meta"><span class="tag new">جديد</span> <span class="lines">20 سطر</span></div>
     </div>
     <button class="copy" data-copy="c19">انسخ الكود كله</button>
   </div>
-  <pre><code id="c19">&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+  <pre><code id="c19"># قواعد R8 لبناء الـ release.
+# Flutter بيضيف الملف ده لوحده لبناء الـ release لما يكون موجود في android/app/،
+# فمش محتاجين نلمس build.gradle.kts.
+
+# ١) Room و WorkManager: الكلاسات دي بتتبني بالاسم وقت التشغيل.
+-keep class androidx.room.RoomDatabase { *; }
+-keep class androidx.room.RoomDatabase_Impl { *; }
+-keep class androidx.work.impl.WorkDatabase { *; }
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+
+# ٢) شبكة أمان لـ shared_preferences: بيتكلم مع كود Kotlin عبر JNI،
+# وR8 بيعيد تسمية كلاسات الكوتلن دي فبيدوّر عليها بالاسم ويلاقيها متغير.
+# (النسخ الحديثة من shared_preferences_android وjni بقت بتحط القواعد دي بنفسها،
+# فوجودها هنا مش بيضر، وبنتأكد إنها موجودة مهما كانت نسخة الحزمة.)
+-keep class kotlin.Unit { *; }
+-keep class kotlin.Result { *; }
+-keep class kotlin.Result$Failure { *; }
+-keep class kotlin.coroutines.Continuation { *; }
+-keep class kotlin.coroutines.intrinsics.CoroutineSingletons { *; }
+-keep class kotlin.coroutines.intrinsics.IntrinsicsKt { *; }
+</code></pre>
+</section>
+
+<section class="file" id="f20">
+  <div class="fhead">
+    <span class="num">20</span>
+    <div class="ftitle">
+      <code class="path">android/app/src/main/AndroidManifest.xml</code>
+      <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">34 سطر</span></div>
+    </div>
+    <button class="copy" data-copy="c20">انسخ الكود كله</button>
+  </div>
+  <pre><code id="c20">&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
     &lt;application
         android:label="افحص"
         android:name="${applicationName}"
@@ -2383,16 +2446,17 @@ class _SettingsTile extends StatelessWidget {
 &lt;/manifest&gt;
 </code></pre>
 </section>
-<section class="file" id="f20">
+
+<section class="file" id="f21">
   <div class="fhead">
-    <span class="num">20</span>
+    <span class="num">21</span>
     <div class="ftitle">
       <code class="path">test/widget_test.dart</code>
-      <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">42 سطر</span></div>
+      <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">41 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c20">انسخ الكود كله</button>
+    <button class="copy" data-copy="c21">انسخ الكود كله</button>
   </div>
-  <pre><code id="c20">import 'package:efhas/main.dart';
+  <pre><code id="c21">import 'package:efhas/main.dart';
 import 'package:efhas/models/settings_model.dart';
 import 'package:efhas/widgets/app_scope.dart';
 import 'package:flutter/material.dart';
@@ -2435,22 +2499,23 @@ void main() {
 }
 </code></pre>
 </section>
-<section class="file" id="f21">
+
+<section class="file" id="f22">
   <div class="fhead">
-    <span class="num">21</span>
+    <span class="num">22</span>
     <div class="ftitle">
       <code class="path">README.md</code>
-      <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">61 سطر</span></div>
+      <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">72 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c21">انسخ الكود كله</button>
+    <button class="copy" data-copy="c22">انسخ الكود كله</button>
   </div>
-  <pre><code id="c21"># افحص — الخطوة الأولى
+  <pre><code id="c22"># افحص — الخطوة الأولى
 
 مشروع Flutter كامل بيوريك الشكل النهائي على تليفونك: الشريط التركوازي، شارة «٧ من ٩ سليم»، شريط التقدم، الاختبارات التسعة، وزرار «ابدأ الفحص». صفحة الإعدادات شغالة بجد: الوضع واللغة والأرقام بتتغير وبتتحفظ.
 
 ## الأوامر بالترتيب
 
-١. في فولدر الأب (مثلًا `D:\`):
+١. في فولدر الأب (مثلًا `D:\FlutterProjects`):
 
 ```
 flutter create --org com.ahmed --project-name efhas efhas
@@ -2476,7 +2541,13 @@ flutter pub get
 dart run flutter_launcher_icons
 ```
 
-٥. شغّل:
+٥. ضيف سطر R8 لإصلاحات بناء الـrelease (مرة واحدة؛ لو السطر موجود عندك متكررهوش):
+
+```
+Add-Content android\gradle.properties "android.r8.strictFullModeForKeepRules=false"
+```
+
+٦. شغّل:
 
 ```
 flutter run
@@ -2491,6 +2562,11 @@ flutter run
 
 إعداداتها في آخر `pubspec.yaml` تحت `flutter_launcher_icons`، والأمر بيعمل كل المقاسات لوحده: mipmap لكل الكثافات + الأيقونة التكيفية بخلفية تركواز. أيقونة المتجر ٥١٢ بره المشروع.
 
+## إصلاحات بناء الـrelease (متضافة بدري)
+
+- `android/app/proguard-rules.pro` — فيه قواعد R8 لـ Room و WorkManager، وشبكة أمان لـ shared_preferences. Flutter بيضيف الملف ده تلقائيًا لبناء الـrelease لما يكون موجود، فمش محتاجين نلمس `build.gradle.kts`.
+- سطر `android.r8.strictFullModeForKeepRules=false` في `android/gradle.properties` (خطوة ٥ فوق). السطر ده في ملف بيولّده `flutter create`، عشان كده بينضاف بأمر مش بنستبدل الملف كله.
+
 ## اللي هتشوفه
 
 - شاشة رئيسية: شريط تركوازي فيه «فحص الموبايل» وتحته «افحص المستعمل قبل ما تشتري»، وجنب العنوان ترس الإعدادات.
@@ -2504,10 +2580,11 @@ flutter run
 - مفيش أي حزمة كاميرا أو ميكروفون أو حساسات في الخطوة دي، فمفيش إذن هيتطلب منك ومفيش حاجة تقدر تكسر التطبيق.
 - «مشاركة» بينسخ نص التطبيق على الحافظة دلوقتي. شيت المشاركة الحقيقي هييجي مع `share_plus` في خطوة النشر.
 - «تقييم» بيفتح رسالة بتقول إن التطبيق لسه مش على جوجل بلاي، لحد ما يبقى له لينك.
+- الكود بيستورد `package:flutter/material.dart`، وده بقى deprecated في Flutter 3.50 (بيطلع تحذير مش خطأ). الترحيل لـ `material_ui` بعدين بـ`dart fix --apply --code=migrate_design_widgets`، ومش مطلوب دلوقتي.
 </code></pre>
 </section>
 
-  <p class="foot">افحص — الخطوة ١ · ٢١ ملف · كل الكود منسوخ زي ما هو من ملفات المشروع.</p>
+<p class="foot">افحص — الخطوة ١ · ٢١ ملف · كل الكود منسوخ زي ما هو من ملفات المشروع.</p>
 </div>
 <script>
   function flash(btn, text) {
