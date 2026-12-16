@@ -56,12 +56,15 @@
   .tag { padding:2px 9px; border-radius:99px; font-weight:700; }
   .tag.new { background:var(--green-bg); color:var(--green); }
   .tag.rep { background:var(--amber-bg); color:var(--amber); }
+  .tag.upd { background:#E6EFFC; color:#1B4F9C; }
   .lines { color:var(--ink-soft); align-self:center; }
   .copy { flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border); border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; }
   .copy:active { transform:scale(.97); }
   .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
   pre { margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto; max-height:60vh; direction:ltr; text-align:left; }
   pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+  .updline { background:#E6EFFC; border:1px solid #C7D9F7; color:#123C7A; border-radius:14px; padding:9px 14px; font-size:13.5px; font-weight:600; margin:0 0 14px; }
+  .updline code { direction:ltr; display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:#fff; border:1px solid #C7D9F7; border-radius:7px; padding:1px 6px; }
   .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
   @media (max-width:560px){ h1{font-size:20px} .fhead{flex-wrap:wrap} }
 </style>
@@ -70,6 +73,7 @@
 <div class="wrap">
   <h1>افحص — الخطوة ١: الهيكل والواجهة والإعدادات</h1>
   <p class="sub">٢١ ملف كامل: هيكل المشروع والثيم والترجمة والموديلات والودجات والشاشات، ومعاهم ملفين الأيقونة. كل ملف بمساره وبادج حالته وزرار نسخ.</p>
+  <p class="updline">تحديث ١٢:٢٥ ص: اتصلح ملف <code>lib/theme/app_text_styles.dart</code> — استبدله باللي في الصفحة.</p>
 
   <div class="card cmd">
     <h2>خطوات التشغيل بالترتيب</h2>
@@ -113,7 +117,7 @@ flutter run</code></pre>
 <li><span class="n">١.</span><a href="#f1"><span class="ip">pubspec.yaml</span></a> <span class="tag rep">استبدال</span></li>
 <li><span class="n">٢.</span><a href="#f2"><span class="ip">lib/main.dart</span></a> <span class="tag rep">استبدال</span></li>
 <li><span class="n">٣.</span><a href="#f3"><span class="ip">lib/theme/app_colors.dart</span></a> <span class="tag new">جديد</span></li>
-<li><span class="n">٤.</span><a href="#f4"><span class="ip">lib/theme/app_text_styles.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">٤.</span><a href="#f4"><span class="ip">lib/theme/app_text_styles.dart</span></a> <span class="tag upd">محدث</span></li>
 <li><span class="n">٥.</span><a href="#f5"><span class="ip">lib/theme/app_theme.dart</span></a> <span class="tag new">جديد</span></li>
 <li><span class="n">٦.</span><a href="#f6"><span class="ip">lib/l10n/app_localizations.dart</span></a> <span class="tag new">جديد</span></li>
 <li><span class="n">٧.</span><a href="#f7"><span class="ip">lib/utils/numeral_format.dart</span></a> <span class="tag new">جديد</span></li>
@@ -367,7 +371,7 @@ extension AppColorsContext on BuildContext {
     <span class="num">4</span>
     <div class="ftitle">
       <code class="path">lib/theme/app_text_styles.dart</code>
-      <div class="meta"><span class="tag new">جديد</span> <span class="lines">100 سطر</span></div>
+      <div class="meta"><span class="tag upd">محدث</span> <span class="lines">113 سطر</span></div>
     </div>
     <button class="copy" data-copy="c4">انسخ الكود كله</button>
   </div>
@@ -412,6 +416,20 @@ class AppTextStyles {
       ),
     );
   }
+
+  /// عنوان متوسط — بياخد لونه من اللي حواليه.
+  static const TextStyle titleMedium = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+    height: 1.3,
+  );
+
+  /// نص عادي متوسط — بياخد لونه من اللي حواليه.
+  static const TextStyle bodyMedium = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    height: 1.45,
+  );
 
   /// عنوان الشريط العلوي.
   static const TextStyle headerTitle = TextStyle(
