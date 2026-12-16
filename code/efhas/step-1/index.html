@@ -61,6 +61,8 @@
   .copy { flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border); border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; }
   .copy:active { transform:scale(.97); }
   .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  .dlfile { flex:0 0 auto; background:#fff; color:var(--mint-dark); border:1px solid var(--border); border-radius:12px; padding:7px 12px; font-family:inherit; font-weight:700; font-size:13px; text-decoration:none; }
+  .dlfile:active { transform:scale(.97); }
   pre { margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto; max-height:60vh; direction:ltr; text-align:left; }
   pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
   .updline { background:#E6EFFC; border:1px solid #C7D9F7; color:#123C7A; border-radius:14px; padding:9px 14px; font-size:13.5px; font-weight:600; margin:0 0 14px; }
@@ -157,7 +159,7 @@ flutter run</code></pre>
       <code class="path">pubspec.yaml</code>
       <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">33 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c1">انسخ الكود كله</button>
+    <button class="copy" data-copy="c1">انسخ الكود كله</button><a class="dlfile" href="files/pubspec.yaml" download="pubspec.yaml">نزّل الملف</a>
   </div>
   <pre><code id="c1">name: efhas
 description: "افحص — فحص الموبايل المستعمل قبل ما تشتري."
@@ -202,7 +204,7 @@ flutter_launcher_icons:
       <code class="path">lib/main.dart</code>
       <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">41 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c2">انسخ الكود كله</button>
+    <button class="copy" data-copy="c2">انسخ الكود كله</button><a class="dlfile" href="files/lib/main.dart" download="main.dart">نزّل الملف</a>
   </div>
   <pre><code id="c2">import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -255,7 +257,7 @@ class EfhasApp extends StatelessWidget {
       <code class="path">lib/theme/app_colors.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">122 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c3">انسخ الكود كله</button>
+    <button class="copy" data-copy="c3">انسخ الكود كله</button><a class="dlfile" href="files/lib/theme/app_colors.dart" download="app_colors.dart">نزّل الملف</a>
   </div>
   <pre><code id="c3">import 'package:flutter/material.dart';
 
@@ -389,7 +391,7 @@ extension AppColorsContext on BuildContext {
       <code class="path">lib/theme/app_text_styles.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">113 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c4">انسخ الكود كله</button>
+    <button class="copy" data-copy="c4">انسخ الكود كله</button><a class="dlfile" href="files/lib/theme/app_text_styles.dart" download="app_text_styles.dart">نزّل الملف</a>
   </div>
   <pre><code id="c4">import 'package:flutter/material.dart';
 
@@ -514,7 +516,7 @@ class AppTextStyles {
       <code class="path">lib/theme/app_theme.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">52 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c5">انسخ الكود كله</button>
+    <button class="copy" data-copy="c5">انسخ الكود كله</button><a class="dlfile" href="files/lib/theme/app_theme.dart" download="app_theme.dart">نزّل الملف</a>
   </div>
   <pre><code id="c5">import 'package:flutter/material.dart';
 
@@ -578,7 +580,7 @@ class AppTheme {
       <code class="path">lib/l10n/app_localizations.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">322 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c6">انسخ الكود كله</button>
+    <button class="copy" data-copy="c6">انسخ الكود كله</button><a class="dlfile" href="files/lib/l10n/app_localizations.dart" download="app_localizations.dart">نزّل الملف</a>
   </div>
   <pre><code id="c6">import 'package:flutter/material.dart';
 
@@ -912,7 +914,7 @@ const Map&lt;String, Map&lt;String, String&gt;&gt; _values = &lt;String, Map&lt;
       <code class="path">lib/utils/numeral_format.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">47 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c7">انسخ الكود كله</button>
+    <button class="copy" data-copy="c7">انسخ الكود كله</button><a class="dlfile" href="files/lib/utils/numeral_format.dart" download="numeral_format.dart">نزّل الملف</a>
   </div>
   <pre><code id="c7">/// تحويل الأرقام حسب إعداد «الأرقام» في صفحة الإعدادات.
 /// عربي-هندي (١٢٣) أو إنجليزي (123)، بشكل مستقل عن لغة الواجهة.
@@ -971,7 +973,7 @@ class NumeralFormat {
       <code class="path">lib/models/settings_model.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">118 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c8">انسخ الكود كله</button>
+    <button class="copy" data-copy="c8">انسخ الكود كله</button><a class="dlfile" href="files/lib/models/settings_model.dart" download="settings_model.dart">نزّل الملف</a>
   </div>
   <pre><code id="c8">import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1101,7 +1103,7 @@ class SettingsModel extends ChangeNotifier {
       <code class="path">lib/models/check_item.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">20 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c9">انسخ الكود كله</button>
+    <button class="copy" data-copy="c9">انسخ الكود كله</button><a class="dlfile" href="files/lib/models/check_item.dart" download="check_item.dart">نزّل الملف</a>
   </div>
   <pre><code id="c9">import 'package:flutter/widgets.dart';
 
@@ -1133,7 +1135,7 @@ class CheckItem {
       <code class="path">lib/models/checks_repository.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">64 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c10">انسخ الكود كله</button>
+    <button class="copy" data-copy="c10">انسخ الكود كله</button><a class="dlfile" href="files/lib/models/checks_repository.dart" download="checks_repository.dart">نزّل الملف</a>
   </div>
   <pre><code id="c10">import 'package:flutter/material.dart';
 
@@ -1209,7 +1211,7 @@ class ChecksRepository {
       <code class="path">lib/widgets/app_scope.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">19 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c11">انسخ الكود كله</button>
+    <button class="copy" data-copy="c11">انسخ الكود كله</button><a class="dlfile" href="files/lib/widgets/app_scope.dart" download="app_scope.dart">نزّل الملف</a>
   </div>
   <pre><code id="c11">import 'package:flutter/widgets.dart';
 
@@ -1240,7 +1242,7 @@ class AppScope extends InheritedNotifier&lt;SettingsModel&gt; {
       <code class="path">lib/widgets/result_badge.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">92 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c12">انسخ الكود كله</button>
+    <button class="copy" data-copy="c12">انسخ الكود كله</button><a class="dlfile" href="files/lib/widgets/result_badge.dart" download="result_badge.dart">نزّل الملف</a>
   </div>
   <pre><code id="c12">import 'package:flutter/material.dart';
 
@@ -1344,7 +1346,7 @@ class ResultBadge extends StatelessWidget {
       <code class="path">lib/widgets/segmented_progress_bar.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">50 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c13">انسخ الكود كله</button>
+    <button class="copy" data-copy="c13">انسخ الكود كله</button><a class="dlfile" href="files/lib/widgets/segmented_progress_bar.dart" download="segmented_progress_bar.dart">نزّل الملف</a>
   </div>
   <pre><code id="c13">import 'package:flutter/material.dart';
 
@@ -1406,7 +1408,7 @@ class SegmentedProgressBar extends StatelessWidget {
       <code class="path">lib/widgets/check_row.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">121 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c14">انسخ الكود كله</button>
+    <button class="copy" data-copy="c14">انسخ الكود كله</button><a class="dlfile" href="files/lib/widgets/check_row.dart" download="check_row.dart">نزّل الملف</a>
   </div>
   <pre><code id="c14">import 'package:flutter/material.dart';
 
@@ -1539,7 +1541,7 @@ class _StatusStyle {
       <code class="path">lib/widgets/primary_button.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">51 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c15">انسخ الكود كله</button>
+    <button class="copy" data-copy="c15">انسخ الكود كله</button><a class="dlfile" href="files/lib/widgets/primary_button.dart" download="primary_button.dart">نزّل الملف</a>
   </div>
   <pre><code id="c15">import 'package:flutter/material.dart';
 
@@ -1602,7 +1604,7 @@ class PrimaryButton extends StatelessWidget {
       <code class="path">lib/widgets/coming_soon_sheet.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">79 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c16">انسخ الكود كله</button>
+    <button class="copy" data-copy="c16">انسخ الكود كله</button><a class="dlfile" href="files/lib/widgets/coming_soon_sheet.dart" download="coming_soon_sheet.dart">نزّل الملف</a>
   </div>
   <pre><code id="c16">import 'package:flutter/material.dart';
 
@@ -1693,7 +1695,7 @@ Future&lt;void&gt; showComingSoonSheet(BuildContext context) {
       <code class="path">lib/screens/home_screen.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">223 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c17">انسخ الكود كله</button>
+    <button class="copy" data-copy="c17">انسخ الكود كله</button><a class="dlfile" href="files/lib/screens/home_screen.dart" download="home_screen.dart">نزّل الملف</a>
   </div>
   <pre><code id="c17">import 'package:flutter/material.dart';
 
@@ -1928,7 +1930,7 @@ class _BottomBar extends StatelessWidget {
       <code class="path">lib/screens/settings_screen.dart</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">436 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c18">انسخ الكود كله</button>
+    <button class="copy" data-copy="c18">انسخ الكود كله</button><a class="dlfile" href="files/lib/screens/settings_screen.dart" download="settings_screen.dart">نزّل الملف</a>
   </div>
   <pre><code id="c18">import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -2376,7 +2378,7 @@ class _SettingsTile extends StatelessWidget {
       <code class="path">android/app/proguard-rules.pro</code>
       <div class="meta"><span class="tag new">جديد</span> <span class="lines">20 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c19">انسخ الكود كله</button>
+    <button class="copy" data-copy="c19">انسخ الكود كله</button><a class="dlfile" href="files/android/app/proguard-rules.pro" download="proguard-rules.pro">نزّل الملف</a>
   </div>
   <pre><code id="c19"># قواعد R8 لبناء الـ release.
 # Flutter بيضيف الملف ده لوحده لبناء الـ release لما يكون موجود في android/app/،
@@ -2408,7 +2410,7 @@ class _SettingsTile extends StatelessWidget {
       <code class="path">android/app/src/main/AndroidManifest.xml</code>
       <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">34 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c20">انسخ الكود كله</button>
+    <button class="copy" data-copy="c20">انسخ الكود كله</button><a class="dlfile" href="files/android/app/src/main/AndroidManifest.xml" download="AndroidManifest.xml">نزّل الملف</a>
   </div>
   <pre><code id="c20">&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
     &lt;application
@@ -2454,7 +2456,7 @@ class _SettingsTile extends StatelessWidget {
       <code class="path">test/widget_test.dart</code>
       <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">41 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c21">انسخ الكود كله</button>
+    <button class="copy" data-copy="c21">انسخ الكود كله</button><a class="dlfile" href="files/test/widget_test.dart" download="widget_test.dart">نزّل الملف</a>
   </div>
   <pre><code id="c21">import 'package:efhas/main.dart';
 import 'package:efhas/models/settings_model.dart';
@@ -2507,7 +2509,7 @@ void main() {
       <code class="path">README.md</code>
       <div class="meta"><span class="tag rep">استبدال</span> <span class="lines">72 سطر</span></div>
     </div>
-    <button class="copy" data-copy="c22">انسخ الكود كله</button>
+    <button class="copy" data-copy="c22">انسخ الكود كله</button><a class="dlfile" href="files/README.md" download="README.md">نزّل الملف</a>
   </div>
   <pre><code id="c22"># افحص — الخطوة الأولى
 
