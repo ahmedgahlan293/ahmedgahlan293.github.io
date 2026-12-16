@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>غرس — الخطوة ١</title>
+<meta name="description" content="غرس — الخطوة ١: المشروع كامل (zip) وخطوات التشغيل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F;
+    --mint-dark:#0B7A5C; --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF;
+    --amber:#8A6100; --amber-bg:#FFF3D6; --green:#0B7A5C; --green-bg:#DFF7EC;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height:1.7; padding:18px 14px 60px;
+  }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:800; margin:0 0 6px; }
+  .sub { color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:14px 16px; margin-bottom:14px; }
+  .cmd { background:var(--ink); color:#EAF7F2; border:0; }
+  .cmd h2 { font-size:14px; margin:0 0 10px; color:#9FE3C9; font-weight:700; }
+  .sline { display:flex; align-items:center; gap:8px; padding:3px 0; }
+  .sline code { flex:1 1 auto; min-width:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:#EAF7F2; direction:ltr; unicode-bidi:plaintext; text-align:left; overflow-wrap:anywhere; }
+  .sline .copy { padding:3px 10px; font-size:11.5px; border-radius:9px; background:rgba(255,255,255,.12); color:#9FE3C9; border:1px solid rgba(159,227,201,.35); }
+  .sline .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  .cmd .allbtn { margin-top:10px; background:var(--mint); color:#fff; border:0; border-radius:12px; padding:8px 16px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; }
+  .cmd .allbtn.done { background:#0B7A5C; }
+  .note { font-size:13.5px; color:var(--ink-soft); }
+  .note b { color:var(--ink); }
+  .icons { display:flex; gap:12px; flex-wrap:wrap; }
+  .icon { flex:1 1 240px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:12px; }
+  .icon .thumb { background:#0F2B27; border-radius:12px; display:flex; align-items:center; justify-content:center; padding:10px; }
+  .icon img { max-width:120px; max-height:120px; border-radius:10px; display:block; }
+  .icon .p { display:block; direction:ltr; text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--mint-dark); font-weight:700; margin:8px 0 2px; word-break:break-all; }
+  .icon .m { font-size:11.5px; color:var(--ink-soft); margin:0 0 8px; }
+  .icon a.dl { display:inline-block; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border); border-radius:11px; padding:6px 14px; font-size:12.5px; font-weight:700; text-decoration:none; }
+  .idx ol { margin:0; padding:0; list-style:none; font-size:13px; }
+  .idx li { margin:0 0 4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .idx .n { flex:0 0 auto; color:var(--mint-dark); font-weight:800; font-size:12px; min-width:26px; }
+  .idx a { color:var(--mint-dark); text-decoration:none; border-bottom:1px dashed var(--border); }
+  .idx .ip { direction:ltr; display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+  .file { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:12px 14px; margin-bottom:14px; }
+  .fhead { display:flex; gap:10px; align-items:flex-start; }
+  .num { flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--mint); color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .ftitle { flex:1 1 auto; min-width:0; }
+  .path { display:block; direction:ltr; text-align:left; font-size:12px; color:var(--mint-dark); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-weight:700; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; }
+  .tag { padding:2px 9px; border-radius:99px; font-weight:700; }
+  .tag.new { background:var(--green-bg); color:var(--green); }
+  .tag.rep { background:var(--amber-bg); color:var(--amber); }
+  .tag.upd { background:#E6EFFC; color:#1B4F9C; }
+  .lines { color:var(--ink-soft); align-self:center; }
+  .copy { flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border); border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; }
+  .copy:active { transform:scale(.97); }
+  .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  .icondl-note { font-size:13px; color:var(--ink-soft); margin:0 0 10px; }
+  .dlrow { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:9px 0; border-top:1px solid var(--border); }
+  .dlrow:first-of-type { border-top:0; }
+  .dlinfo { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .dlinfo b { font-size:13.5px; }
+  .dlinfo code { direction:ltr; text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--mint-dark); word-break:break-all; }
+  .dlfile { flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border); border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; text-decoration:none; }
+  .crosslink { font-size:12.5px; color:var(--ink-soft); margin:-2px 0 12px; }
+  .crosslink a { color:var(--mint-dark); text-decoration:none; border-bottom:1px dashed var(--border); }
+  .send h2 { font-size:15px; margin:0 0 6px; color:var(--mint-dark); }
+  .sendhint { font-size:12.5px; color:var(--ink-soft); margin:0 0 10px; }
+  #errbox { width:100%; min-height:240px; resize:vertical; background:#0F2B27; color:#DCEFE7; border:1px solid var(--border); border-radius:14px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; line-height:1.55; direction:ltr; text-align:left; white-space:pre; overflow:auto; }
+  .sendrow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .appf { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink-soft); }
+  .appf input { font-family:inherit; font-size:13px; padding:7px 10px; border-radius:11px; border:1px solid var(--border); background:#fff; color:var(--ink); width:130px; }
+  .sendbtn { margin-inline-start:auto; background:var(--mint); color:#fff; border:0; border-radius:12px; padding:9px 22px; font-family:inherit; font-weight:800; font-size:14px; cursor:pointer; }
+  .sendbtn[disabled] { opacity:.55; }
+  .sendmsg { margin:10px 0 0; font-size:13px; font-weight:700; }
+  .sendmsg.ok { color:var(--green); }
+  .sendmsg.err { color:#B3261E; }
+  .sentwrap { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; }
+  .sentwrap h3 { font-size:12.5px; margin:0 0 6px; color:var(--mint-dark); font-weight:700; }
+  .sentlist { list-style:none; margin:0; padding:0; font-size:12px; color:var(--ink-soft); }
+  .sentlist li { display:flex; gap:8px; padding:3px 0; }
+  .sentlist .d { flex:0 0 auto; color:var(--mint-dark); font-weight:700; direction:ltr; }
+  .sentlist .f { flex:1 1 auto; min-width:0; direction:ltr; text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  pre { margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto; max-height:60vh; direction:ltr; text-align:left; }
+  pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.55; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+  .updline { background:#E6EFFC; border:1px solid #C7D9F7; color:#123C7A; border-radius:14px; padding:9px 14px; font-size:13.5px; font-weight:600; margin:0 0 14px; }
+  .updline code { direction:ltr; display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:#fff; border:1px solid #C7D9F7; border-radius:7px; padding:1px 6px; }
+  .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
+  @media (max-width:560px){ h1{font-size:20px} .fhead{flex-wrap:wrap} }
+  .dlcard { background:linear-gradient(135deg,#0B7A5C,#0FA97F); border:0; text-align:center; padding:18px 16px; }
+  .dlcard .bigdl { display:inline-block; background:#fff; color:#0B7A5C; font-weight:800; font-size:16px; padding:12px 26px; border-radius:14px; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+  .dlcard .dlnote { color:#EAF7F2; font-size:13px; margin:10px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>غرس — الخطوة ١</h1>
+  <p class="crosslink">صفحة تانية: <a href="/code/efhas/step-1/">افحص — الخطوة ٣</a></p>
+
+  <div class="card dlcard">
+    <a class="bigdl" href="#" hidden>حمّل المشروع كامل (zip)</a>
+    <p class="dlnote">الـzip هيظهر هنا أول ما أول نسخة من المشروع تتنشر.</p>
+  </div>
+
+  <div class="card cmd">
+    <h2>خطوات التشغيل بالترتيب</h2>
+<div class="sline"><code id="s1">نزّل الـzip وفكّه جوه مجلد ghars واستبدل</code><button class="copy" data-copy="s1">نسخ</button></div>
+<div class="sline"><code id="s2">flutter pub get</code><button class="copy" data-copy="s2">نسخ</button></div>
+<div class="sline"><code id="s3">dart run flutter_launcher_icons</code><button class="copy" data-copy="s3">نسخ</button></div>
+<div class="sline"><code id="s4">flutter run</code><button class="copy" data-copy="s4">نسخ</button></div>
+    <button class="allbtn copy" data-copy="stepsall">انسخ الخطوات</button>
+    <pre style="display:none"><code id="stepsall">نزّل الـzip وفكّه جوه مجلد ghars واستبدل
+flutter pub get
+dart run flutter_launcher_icons
+flutter run</code></pre>
+  </div>
+
+  <div class="card icondl" hidden>
+    <p class="icondl-note">لو غيّرت الأيقونة بس، نزّل التنين وحطهم في <code style="direction:ltr;display:inline-block">assets/icon/</code> وبعدين شغّل الأمر.</p>
+    <div class="dlrow">
+      <div class="dlinfo"><b>أيقونة التطبيق 1024</b><code>assets/icon/app_icon.png</code></div>
+      <a class="dlfile" href="assets/app_icon.png" download="app_icon.png">نزّل app_icon.png</a>
+    </div>
+    <div class="dlrow">
+      <div class="dlinfo"><b>أيقونة الأندرويد الأمامية</b><code>assets/icon/app_icon_foreground.png</code></div>
+      <a class="dlfile" href="assets/app_icon_foreground.png" download="app_icon_foreground.png">نزّل app_icon_foreground.png</a>
+    </div>
+  </div>
+
+  <div class="card note">كل ملفات المشروع جوه الـzip — مفيش حاجة تنسخها بإيدك.</div>
+
+  <div class="card send">
+    <h2>ابعت لي الأخطاء</h2>
+    <p class="sendhint">الصق نص الخطأ هنا وبعته — بيوصلني على طول.</p>
+    <textarea id="errbox" dir="ltr" spellcheck="false" autocomplete="off" placeholder="الصق نص الخطأ هنا..."></textarea>
+    <div class="sendrow">
+      <label class="appf">التطبيق <input id="appname" type="text" value="غرس" maxlength="40"></label>
+      <button id="sendbtn" class="sendbtn" type="button">ابعت</button>
+    </div>
+    <p id="sendmsg" class="sendmsg" hidden></p>
+    <div id="sentwrap" class="sentwrap" hidden>
+      <h3>آخر اللي بعتّه</h3>
+      <ul id="sentlist" class="sentlist"></ul>
+    </div>
+  </div>
+</div>
+<script>
+  function flash(btn, text) {
+    var old = btn.getAttribute('data-old') || btn.textContent;
+    btn.setAttribute('data-old', old);
+    btn.textContent = text;
+    btn.classList.add('done');
+    setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy');
+    if (!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    if (!el) return;
+    var text = el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn, 'اتنسخ ✓'); }, function () { fallback(text, btn); });
+    } else {
+      fallback(text, btn);
+    }
+  });
+  function fallback(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash(btn, 'اتنسخ ✓'); } catch (err) { flash(btn, 'انسخ يدوي'); }
+    document.body.removeChild(ta);
+  }
+</script>
+
+<script>
+(function(){
+  var box=document.getElementById('errbox'), btn=document.getElementById('sendbtn'),
+      msg=document.getElementById('sendmsg'), app=document.getElementById('appname'),
+      wrap=document.getElementById('sentwrap'), list=document.getElementById('sentlist');
+  var KEY='ghars_sent_v1';
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function render(){
+    var a=read();
+    if(!a.length){ wrap.hidden=true; list.innerHTML=''; return; }
+    wrap.hidden=false; list.innerHTML='';
+    a.slice(0,2).forEach(function(it){
+      var li=document.createElement('li');
+      var d=document.createElement('span'); d.className='d'; d.textContent=it.d;
+      var f=document.createElement('span'); f.className='f'; f.textContent=it.f;
+      li.appendChild(d); li.appendChild(f); list.appendChild(li);
+    });
+  }
+  function stamp(){
+    var d=new Date(), p=function(n){ return (n<10?'0':'')+n; };
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  btn.addEventListener('click', function(){
+    var text=box.value;
+    msg.hidden=false;
+    if(!text.trim()){ msg.className='sendmsg err'; msg.textContent='مفيش نص — الصق الخطأ الأول.'; return; }
+    var d=stamp();
+    var head='# غرس — تقرير خطأ\n# التاريخ: '+d+'\n# التطبيق: '+(app.value.trim()||'افحص')+'\n# ---\n';
+    var fd=new FormData();
+    fd.append('upload_preset','ghars_reports');
+    fd.append('public_id','r-'+d.replace(/[-: ]/g,'')+'-'+Math.random().toString(36).slice(2,7));
+    fd.append('file', new File([head+text], 'report.txt', {type:'text/plain'}));
+    btn.disabled=true; msg.className='sendmsg'; msg.textContent='بيتبعت...';
+    fetch('https://api.cloudinary.com/v1_1/zftmjrax/raw/upload', {method:'POST', body:fd})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){
+        msg.className='sendmsg ok'; msg.textContent='تم — قول له بعت';
+        box.value='';
+        var first=(text.trim().split('\n')[0]||'').slice(0,90);
+        var a=read(); a.unshift({d:d, f:first});
+        try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,5))); }catch(e){}
+        render();
+      })
+      .catch(function(e){
+        msg.className='sendmsg err'; msg.textContent='ماحصلش الإرسال ('+e.message+') — جرّب تاني والنص زي ما هو.';
+      })
+      .then(function(){ btn.disabled=false; });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
