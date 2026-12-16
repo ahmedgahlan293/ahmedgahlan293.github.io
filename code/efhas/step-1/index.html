@@ -42,8 +42,9 @@
   .icon .p { display:block; direction:ltr; text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--mint-dark); font-weight:700; margin:8px 0 2px; word-break:break-all; }
   .icon .m { font-size:11.5px; color:var(--ink-soft); margin:0 0 8px; }
   .icon a.dl { display:inline-block; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border); border-radius:11px; padding:6px 14px; font-size:12.5px; font-weight:700; text-decoration:none; }
-  .idx ol { margin:0; padding-inline-start:22px; font-size:13px; }
-  .idx li { margin:0 0 3px; }
+  .idx ol { margin:0; padding:0; list-style:none; font-size:13px; }
+  .idx li { margin:0 0 4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .idx .n { flex:0 0 auto; color:var(--mint-dark); font-weight:800; font-size:12px; min-width:26px; }
   .idx a { color:var(--mint-dark); text-decoration:none; border-bottom:1px dashed var(--border); }
   .idx .ip { direction:ltr; display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
   .file { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:12px 14px; margin-bottom:14px; }
@@ -109,27 +110,27 @@ flutter run</code></pre>
   <div class="card idx">
     <h2 style="font-size:14px;margin:0 0 8px;color:var(--mint-dark)">فهرس الملفات (٢١)</h2>
     <ol>
-<li><a href="#f1"><span class="ip">pubspec.yaml</span></a> <span class="tag rep">استبدال</span></li>
-<li><a href="#f2"><span class="ip">lib/main.dart</span></a> <span class="tag rep">استبدال</span></li>
-<li><a href="#f3"><span class="ip">lib/theme/app_colors.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f4"><span class="ip">lib/theme/app_text_styles.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f5"><span class="ip">lib/theme/app_theme.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f6"><span class="ip">lib/l10n/app_localizations.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f7"><span class="ip">lib/utils/numeral_format.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f8"><span class="ip">lib/models/settings_model.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f9"><span class="ip">lib/models/check_item.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f10"><span class="ip">lib/models/checks_repository.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f11"><span class="ip">lib/widgets/app_scope.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f12"><span class="ip">lib/widgets/result_badge.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f13"><span class="ip">lib/widgets/segmented_progress_bar.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f14"><span class="ip">lib/widgets/check_row.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f15"><span class="ip">lib/widgets/primary_button.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f16"><span class="ip">lib/widgets/coming_soon_sheet.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f17"><span class="ip">lib/screens/home_screen.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f18"><span class="ip">lib/screens/settings_screen.dart</span></a> <span class="tag new">جديد</span></li>
-<li><a href="#f19"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a> <span class="tag rep">استبدال</span></li>
-<li><a href="#f20"><span class="ip">test/widget_test.dart</span></a> <span class="tag rep">استبدال</span></li>
-<li><a href="#f21"><span class="ip">README.md</span></a> <span class="tag rep">استبدال</span></li>
+<li><span class="n">١.</span><a href="#f1"><span class="ip">pubspec.yaml</span></a> <span class="tag rep">استبدال</span></li>
+<li><span class="n">٢.</span><a href="#f2"><span class="ip">lib/main.dart</span></a> <span class="tag rep">استبدال</span></li>
+<li><span class="n">٣.</span><a href="#f3"><span class="ip">lib/theme/app_colors.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">٤.</span><a href="#f4"><span class="ip">lib/theme/app_text_styles.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">٥.</span><a href="#f5"><span class="ip">lib/theme/app_theme.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">٦.</span><a href="#f6"><span class="ip">lib/l10n/app_localizations.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">٧.</span><a href="#f7"><span class="ip">lib/utils/numeral_format.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">٨.</span><a href="#f8"><span class="ip">lib/models/settings_model.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">٩.</span><a href="#f9"><span class="ip">lib/models/check_item.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٠.</span><a href="#f10"><span class="ip">lib/models/checks_repository.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١١.</span><a href="#f11"><span class="ip">lib/widgets/app_scope.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٢.</span><a href="#f12"><span class="ip">lib/widgets/result_badge.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٣.</span><a href="#f13"><span class="ip">lib/widgets/segmented_progress_bar.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٤.</span><a href="#f14"><span class="ip">lib/widgets/check_row.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٥.</span><a href="#f15"><span class="ip">lib/widgets/primary_button.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٦.</span><a href="#f16"><span class="ip">lib/widgets/coming_soon_sheet.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٧.</span><a href="#f17"><span class="ip">lib/screens/home_screen.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٨.</span><a href="#f18"><span class="ip">lib/screens/settings_screen.dart</span></a> <span class="tag new">جديد</span></li>
+<li><span class="n">١٩.</span><a href="#f19"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a> <span class="tag rep">استبدال</span></li>
+<li><span class="n">٢٠.</span><a href="#f20"><span class="ip">test/widget_test.dart</span></a> <span class="tag rep">استبدال</span></li>
+<li><span class="n">٢١.</span><a href="#f21"><span class="ip">README.md</span></a> <span class="tag rep">استبدال</span></li>
     </ol>
   </div>
 
