@@ -26,7 +26,10 @@
 <h2>8. حسّاسات الحركة</h2>
 <p>يستخدم التطبيق حسّاس التسارع وحسّاس المجال المغناطيسي (عبر مكتبة sensors_plus) لتشغيل بوصلة القبلة واتجاهها. القراءات تُعالج لحظياً على الجهاز فقط، ولا تُخزَّن ولا تُرسَل.</p>
 <h2>9. الموقع الجغرافي</h2>
-<p>التطبيق لا يطلب إذن الموقع ولا يحدّد مكانك تلقائياً. مواقيت الصلاة تُحسب من مدينة تختارها من قائمة داخل التطبيق (الأقصر هي الافتراضية، ومعها القاهرة والإسكندرية وأسوان والجيزة والمنصورة وغيرها)، أو من إحداثيات تكتبها بنفسك.</p>
+<p>يطلب التطبيق إذن الموقع (أثناء استخدام التطبيق فقط، وليس في الخلفية) عند فتح شاشة القبلة، وفقط إذا فعّلها المستخدم بنفسه.</p>
+<ul><li>يُستخدم الموقع لتحديد اتجاه القبلة، ويُحدَّث الاتجاه ما دامت شاشة القبلة مفتوحة.</li><li>لا يُحفظ الموقع ولا يُرسل إلى أي مكان.</li><li>إذا رفض المستخدم إذن الموقع، يتوقف تحديد الموقع المباشر، ويظل التطبيق يعمل بالبوصلة أو بالاتجاه اليدوي.</li></ul>
+<p>مواقيت الصلاة لا تعتمد على إذن الموقع، بل تُحسب من المدينة أو الإحداثيات التي يختارها المستخدم في إعدادات الحساب (الأقصر هي الافتراضية، ومعها القاهرة والإسكندرية وأسوان والجيزة والمنصورة وغيرها).</p>
+<p>وإذا اختار المستخدم صوت أذان من ملفات هاتفه، يُنسخ الملف داخل التطبيق على الجهاز فقط، ولا يُرفع إلى أي سيرفر.</p>
 <h2>10. الإنترنت والخدمات الخارجية</h2>
 <p>يستخدم التطبيق الإنترنت في ثلاثة أغراض فقط:</p>
 <ul><li>تنزيل صوت الآيات للاستماع والتلقين من <a href="https://everyayah.com/" target="_blank" rel="noopener">everyayah.com</a>، ويُحفظ الملف على جهازك للاستخدام دون إنترنت.</li><li>جلب التفسير الميسّر للآيات من <a href="https://alquran.cloud/" target="_blank" rel="noopener">api.alquran.cloud</a>.</li><li>فتح واتساب لإرسال نتيجة التسميع إلى ولي الأمر (البند 11).</li></ul>
@@ -73,7 +76,10 @@
 <h2>8. Motion sensors</h2>
 <p>The app uses the accelerometer and magnetometer (via sensors_plus) to drive the qibla compass. Readings are processed on the device in real time and are never stored or transmitted.</p>
 <h2>9. Location</h2>
-<p>The app does not request location permission and never determines your position automatically. Prayer times are computed from a city you pick from a list inside the app (Luxor is the default, along with Cairo, Alexandria, Aswan, Giza, Mansoura and others), or from coordinates you type in yourself.</p>
+<p>The app requests location permission (while the app is in use only, never in the background) when the Qibla screen is opened, and only if the user has turned Qibla on.</p>
+<ul><li>Location is used to determine the Qibla direction, and the direction is updated while the Qibla screen stays open.</li><li>Location is not stored and is not sent anywhere.</li><li>If the user denies the permission, live location stops and the app keeps working with the compass or with a manual direction.</li></ul>
+<p>Prayer times do not depend on the location permission: they are computed from the city or coordinates the user picks in the app settings (Luxor is the default, along with Cairo, Alexandria, Aswan, Giza, Mansoura and others).</p>
+<p>If the user picks an adhan sound from their phone, the file is copied inside the app on the device only and is never uploaded to any server.</p>
 <h2>10. Internet and third-party services</h2>
 <p>The app uses the internet for three things only:</p>
 <ul><li>Downloading verse audio for listening and repetition from <a href="https://everyayah.com/" target="_blank" rel="noopener">everyayah.com</a>; the file is saved on your device for offline use.</li><li>Fetching the simplified Arabic tafsir from <a href="https://alquran.cloud/" target="_blank" rel="noopener">api.alquran.cloud</a>.</li><li>Opening WhatsApp to send a recitation result to the parent (section 11).</li></ul>
