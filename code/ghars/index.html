@@ -109,15 +109,6 @@
   .newlist li { margin:0 0 5px; }
   .newlist code { direction:ltr; display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--mint-dark); }
 
-  .sec { font-size:18px; font-weight:800; margin:26px 0 10px; color:var(--ink); }
-  .sec small { font-weight:600; font-size:12.5px; color:var(--ink-soft); }
-  details.codebox { margin-top:10px; }
-  details.codebox summary { cursor:pointer; font-size:12.5px; color:var(--mint-dark); font-weight:700; list-style:none; }
-  details.codebox summary::-webkit-details-marker { display:none; }
-  details.codebox summary::before { content:"▾ "; }
-  .newlist { margin:0; padding:0 18px 0 0; font-size:13.5px; }
-  .newlist li { margin:0 0 5px; }
-  .newlist code { direction:ltr; display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--mint-dark); }
 </style>
 </head>
 
@@ -127,8 +118,9 @@
 <p class="sub">الملفات اللي اتغيّرت في النسخة ٥، الجديدة الأول وبعدها المعدّلة. كل ملف مكتوب كامل زي ما هو في المشروع — مفيش جزء ناقص — وجنب كل ملف زرار «نسخ الكود كامل».</p>
 <div class="card dlcard">
   <a class="bigdl" href="assets/ghars-v5.zip" download="ghars-v5.zip">حمّل المشروع كامل (ghars-v5.zip)</a>
-  <p class="dlver">نسخة ٥ · ١٧ ديسمبر ٢٠٢٦ — ١١:٤٤ م</p>
-  <p class="dlnote">٣٣٫٤ ميجا (٣٣٬٤٠٤٬٦١٣ بايت) · المشروع كامل + صوت الرقية. فك الضغط جوه مجلد ghars واستبدل.</p>
+  <p class="dlver">نسخة ٥ · ١٧ ديسمبر ٢٠٢٦ — ١١:٤٦ م</p>
+  <p class="dlnote">٣٣.٤ ميجا (٣٣٬٤٠٤٬٥٨٨ بايت) · المشروع كامل + صوت الرقية. فك الضغط جوه مجلد ghars واستبدل.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: e83980fbd986a4e47fb33863304ae363</p>
 </div>
 <div class="card note"><b>جديد في النسخة ٥:</b>
 <ul class="newlist">
@@ -1051,7 +1043,7 @@ class RuqyahPlaybackService : Service() {
 - الصوت: ملف واحد متواصل `assets/ruqyah/audio/ruqyah_full_single.mp3` (٥٩:٢٣، مونو) بصوت الشيخ مشاري راشد العفاسي، والمصدر archive.org بترخيص CC0، وده مكتوب في «حول التطبيق». التلات برامج بيشغّلوا نفس الملف بدون أي تجميع آية آية. `assets/ruqyah/audio.json` هو بيان التشغيل، ولو الملف مش موجود الشاشة بتعرض النصوص وبتعطّل التشغيل.
 - المشغل خدمة أمامية مستقلة (`RuqyahPlaybackService`) بنوع `mediaPlayback`، إشعار ثابت فيه زر «إيقاف»، wake lock، وتركيز صوت الميديا. لا يلمس جدولة الأذان ولا يستهلك تركيز الصوت وهو واقف. يبدأ فقط بعد ضغط المستخدم «تشغيل الرقية».
 - كل حاجة أوفلاين: لا طلبات شبكة في الرقية ولا في المصحف ولا في الأذكار ولا في الأحاديث ولا في الأذان. المواقيت هي الوحيدة اللي بتستخدم الشبكة، ولو مفيش نت بتفضل آخر مواقيت محفوظة.
-- سطر النسبة في «حول التطبيق»: تسجيلات الرقية بصوت الشيخ أحمد بن علي العجمي، المصدر Islamic Network (alquran.cloud). يتحدّث لو الملف المعتمد النهائي لقارئ تاني.
+- سطر النسبة في «حول التطبيق»: الرقية الشرعية بصوت الشيخ مشاري راشد العفاسي — المصدر archive.org، ترخيص CC0 (ملك عام). نفس صياغة `docs/AUDIO-CREDITS.md`.
 </code></pre></details>
 </div>
 <div class="file" id="f11">
