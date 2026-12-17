@@ -213,15 +213,24 @@ flutter run</code></pre>
     msg.hidden=false;
     if(!text.trim()){ msg.className='sendmsg err'; msg.textContent='مفيش نص — الصق الخطأ الأول.'; return; }
     var d=stamp();
-    var head='# افحص — تقرير خطأ\n# التاريخ: '+d+'\n# التطبيق: '+(app.value.trim()||'افحص')+'\n# ---\n';
-    var fd=new FormData();
-    fd.append('upload_preset','efhas_reports');
-    fd.append('public_id','r-'+d.replace(/[-: ]/g,'')+'-'+Math.random().toString(36).slice(2,7));
-    fd.append('file', new File([head+text], 'report.txt', {type:'text/plain'}));
-    btn.disabled=true; msg.className='sendmsg'; msg.textContent='بيتبعت...';
-    fetch('https://api.cloudinary.com/v1_1/zftmjrax/raw/upload', {method:'POST', body:fd})
+    var appName=app.value.trim()||'افحص';
+    var payload={
+      _subject: 'تقرير خطأ — '+appName+' — '+d,
+      _template: 'table',
+      _captcha: 'false',
+      'الوقت': d,
+      'التطبيق': appName,
+      'النص': text
+    };
+    btn.disabled=true; msg.className='sendmsg'; msg.textContent='بيتبعت... (ممكن ياخد شوية)';
+    fetch('https://formsubmit.co/ajax/5f256d4430dd140f9c543faf3bb8bde3', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    })
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(j){
+        if (j && String(j.success)==='false') throw new Error(j.message||'الخدمة رفضت الإرسال');
         msg.className='sendmsg ok'; msg.textContent='تم — قول له بعت';
         box.value='';
         var first=(text.trim().split('\n')[0]||'').slice(0,90);
