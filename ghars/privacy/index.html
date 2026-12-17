@@ -22,7 +22,7 @@
 <h2>6. تحويل النص إلى كلام</h2>
 <p>عبارات التشجيع الصوتية («أحسنت»، «حاول مرة أخرى») تُنطق عبر محرك تحويل النص إلى كلام المدمج في الجهاز.</p>
 <h2>7. الإشعارات والأذان</h2>
-<ul><li><b>الإشعارات (POST_NOTIFICATIONS):</b> لعرض التذكير اليومي وإشعارات أوقات الصلاة. لا تُستخدم لأي غرض آخر ولا تحمل أي بيانات عنك.</li><li><b>الإشعارات الدقيقة (SCHEDULE_EXACT_ALARM):</b> لضبط إشعار وقت الصلاة في الدقيقة المحددة بدل أن يؤخره النظام. اختياري: إن رفضت الإذن يعمل التطبيق بإشعارات غير دقيقة قد تتأخر.</li><li><b>إعادة الجدولة بعد إعادة التشغيل (RECEIVE_BOOT_COMPLETED):</b> لإعادة ضبط إشعارات التذكير والأذان بعد إعادة تشغيل الهاتف.</li><li>صوت الأذان يُشغَّل من ملفات صوتية مضمّنة داخل التطبيق، ولا يُحمَّل من الإنترنت.</li></ul>
+<ul><li><b>الإشعارات (POST_NOTIFICATIONS):</b> لعرض التذكير اليومي وإشعارات أوقات الصلاة. لا تُستخدم لأي غرض آخر ولا تحمل أي بيانات عنك.</li><li><b>الإشعارات الدقيقة (SCHEDULE_EXACT_ALARM):</b> لضبط إشعار وقت الصلاة في الدقيقة المحددة بدل أن يؤخره النظام. اختياري: إن رفضت الإذن يعمل التطبيق بإشعارات غير دقيقة قد تتأخر.</li><li><b>إعادة الجدولة بعد إعادة التشغيل (RECEIVE_BOOT_COMPLETED):</b> لإعادة ضبط إشعارات التذكير والأذان بعد إعادة تشغيل الهاتف.</li><li>صوت الأذان يُشغَّل من ملفات صوتية مضمّنة داخل التطبيق، أو من ملف صوتي يختاره المستخدم من تليفونه؛ وفي الحالتين لا يُحمَّل شيء من الإنترنت.</li></ul>
 <h2>8. حسّاسات الحركة</h2>
 <p>يستخدم التطبيق حسّاس التسارع وحسّاس المجال المغناطيسي (عبر مكتبة sensors_plus) لتشغيل بوصلة القبلة واتجاهها. القراءات تُعالج لحظياً على الجهاز فقط، ولا تُخزَّن ولا تُرسَل.</p>
 <h2>9. الموقع الجغرافي</h2>
@@ -72,7 +72,7 @@
 <h2>6. Text-to-speech</h2>
 <p>Spoken encouragement ("well done", "try again") is produced by the text-to-speech engine built into the device.</p>
 <h2>7. Notifications and adhan</h2>
-<ul><li><b>Notifications (POST_NOTIFICATIONS):</b> to show the daily reminder and prayer-time notifications. They are not used for anything else and carry no data about you.</li><li><b>Exact alarms (SCHEDULE_EXACT_ALARM):</b> so a prayer-time notification fires at the exact minute instead of being deferred by the system. Optional: if you decline, the app falls back to inexact notifications that may be delayed.</li><li><b>Reschedule after reboot (RECEIVE_BOOT_COMPLETED):</b> to restore reminder and adhan notifications after the phone restarts.</li><li>The adhan sound plays from audio files bundled inside the app; nothing is downloaded.</li></ul>
+<ul><li><b>Notifications (POST_NOTIFICATIONS):</b> to show the daily reminder and prayer-time notifications. They are not used for anything else and carry no data about you.</li><li><b>Exact alarms (SCHEDULE_EXACT_ALARM):</b> so a prayer-time notification fires at the exact minute instead of being deferred by the system. Optional: if you decline, the app falls back to inexact notifications that may be delayed.</li><li><b>Reschedule after reboot (RECEIVE_BOOT_COMPLETED):</b> to restore reminder and adhan notifications after the phone restarts.</li><li>The adhan sound plays from audio files bundled inside the app, or from an audio file the user picks from their phone; either way nothing is downloaded.</li></ul>
 <h2>8. Motion sensors</h2>
 <p>The app uses the accelerometer and magnetometer (via sensors_plus) to drive the qibla compass. Readings are processed on the device in real time and are never stored or transmitted.</p>
 <h2>9. Location</h2>
