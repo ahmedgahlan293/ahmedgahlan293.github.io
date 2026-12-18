@@ -121,8 +121,8 @@
 <div class="card dlcard">
   <a class="bigdl" href="assets/ghars-v7.zip" download="ghars-v7.zip">حمّل المشروع كامل (ghars-v7.zip)</a>
   <p class="dlver">نسخة ٧ · ١٨ ديسمبر ٢٠٢٦</p>
-  <p class="dlnote">٣٤.١ ميجا (٣٤٬١٣٣٬٦٨٨ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: d5198b51e6edeef600228e8b6fc3fcd2</p>
+  <p class="dlnote">٣٤.١ ميجا (٣٤٬١٣٠٬٥٤٧ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 1c5f4f3ba74d5c9e4dea993784f8e82f</p>
   <p class="dlnote" style="font-size:11.5px;opacity:.85;margin-top:4px">النسخة القديمة لسه موجودة: <a href="assets/ghars-v6.zip" style="color:#EAF7F2">ghars-v6.zip</a></p>
 </div>
 <div class="card note"><b>جديد في النسخة ٧:</b>
@@ -131,6 +131,7 @@
 <li>الرقية: مرجع الآية بقى يظهر «سورة البقرة · الآية ٢٥٥» و«الآيات ١-٥» بالأرقام اللي في البيانات بالظبط، من غير أي تحويل أو طرح.</li>
 <li>إعدادات الأذان: النص بقى دقيق — الحجز ٣٠ يوم قدام وبيتجدد مع كل فتح للتطبيق، ولو التطبيق قعد مقفول أكتر من ٣٠ يوم المواعيد بتخلص، والريستارت بيرجّعها، وتوفير الطاقة ممكن يأخّر الإشعار.</li>
 <li>التفسير: تفسير الجلالين جنب كل آية في قارئ المصحف، بيقرأ أوفلاين من <code>assets/tafsir/jalalayn.json</code>.</li>
+<li>اتشالت شاشة تسجيل قديمة مكانتش مستخدمة، والتطبيق مفيش فيه أي حساب أو تسجيل دخول.</li>
 </ul></div>
 <div class="card cmd">
   <h2>خطوات التشغيل</h2>
@@ -162,14 +163,16 @@ flutter run</code></pre>
 
 <div class="card idx"><h2 style="font-size:14px;margin:0 0 8px;color:var(--mint-dark)">فهرس الملفات النصية</h2><ol>
 <li><span class="n">١</span><a href="#f1"><span class="ip">test/audio_paths_test.dart</span></a></li>
-<li><span class="n">٢</span><a href="#f2"><span class="ip">test/ruqyah_reference_test.dart</span></a></li>
-<li><span class="n">٣</span><a href="#f3"><span class="ip">android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt</span></a></li>
-<li><span class="n">٤</span><a href="#f4"><span class="ip">docs/redesign/V6-CHANGES.md</span></a></li>
-<li><span class="n">٥</span><a href="#f5"><span class="ip">lib/adhan_scheduler.dart</span></a></li>
-<li><span class="n">٦</span><a href="#f6"><span class="ip">lib/screens/ruqyah_screen.dart</span></a></li>
-<li><span class="n">٧</span><a href="#f7"><span class="ip">lib/screens/settings_screen.dart</span></a></li>
+<li><span class="n">٢</span><a href="#f2"><span class="ip">test/no_registration_test.dart</span></a></li>
+<li><span class="n">٣</span><a href="#f3"><span class="ip">test/ruqyah_reference_test.dart</span></a></li>
+<li><span class="n">٤</span><a href="#f4"><span class="ip">android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt</span></a></li>
+<li><span class="n">٥</span><a href="#f5"><span class="ip">docs/redesign/BASELINE.md</span></a></li>
+<li><span class="n">٦</span><a href="#f6"><span class="ip">docs/redesign/V6-CHANGES.md</span></a></li>
+<li><span class="n">٧</span><a href="#f7"><span class="ip">lib/adhan_scheduler.dart</span></a></li>
+<li><span class="n">٨</span><a href="#f8"><span class="ip">lib/screens/ruqyah_screen.dart</span></a></li>
+<li><span class="n">٩</span><a href="#f9"><span class="ip">lib/screens/settings_screen.dart</span></a></li>
 </ol></div>
-<h2 class="sec">ملفات جديدة <small>(٢ ملف)</small></h2>
+<h2 class="sec">ملفات جديدة <small>(٣ ملف)</small></h2>
 <div class="file" id="f1">
   <div class="fhead">
     <div class="ftitle">
@@ -263,12 +266,54 @@ void main() {
 <div class="file" id="f2">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">test/ruqyah_reference_test.dart</span>
-      <div class="meta"><span class="tag new">جديد</span><span class="lines">٤٢ سطر · ٢ ك.ب</span></div>
+      <span class="path">test/no_registration_test.dart</span>
+      <div class="meta"><span class="tag new">جديد</span><span class="lines">٣٢ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c2">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2">import &#x27;dart:convert&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2">import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+
+/// التطبيق مبقى فيه تسجيل ولا حساب ولا اسم مستخدم — لا شاشات ولا كلام.
+void main() {
+  test(&#x27;registration screen and widgets are gone from the project&#x27;, () {
+    expect(File(&#x27;lib/screens/registration_screen.dart&#x27;).existsSync(), isFalse);
+    expect(Directory(&#x27;lib/widgets/registration&#x27;).existsSync(), isFalse);
+    final offenders = &lt;String&gt;[];
+    for (final entity in Directory(&#x27;lib&#x27;).listSync(recursive: true)) {
+      if (entity is! File || !entity.path.endsWith(&#x27;.dart&#x27;)) continue;
+      final text = entity.readAsStringSync();
+      if (RegExp(r&#x27;RegistrationScreen|GlassRegistrationField|registration_screen&#x27;)
+          .hasMatch(text)) {
+        offenders.add(entity.path);
+      }
+      // أي كلام عن تسجيل/حساب/دخول في واجهة المستخدم.
+      for (final phrase in const [
+        &#x27;التسجيل الإجباري&#x27;,
+        &#x27;إنشاء حساب&#x27;,
+        &#x27;تسجيل الدخول&#x27;,
+        &#x27;حساب طفل&#x27;,
+        &#x27;حساب كبير&#x27;,
+        &#x27;رقم التليفون&#x27;,
+      ]) {
+        if (text.contains(phrase)) offenders.add(&#x27;${entity.path} → $phrase&#x27;);
+      }
+    }
+    expect(offenders, isEmpty);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f3">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/ruqyah_reference_test.dart</span>
+      <div class="meta"><span class="tag new">جديد</span><span class="lines">٤٢ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c3">نسخ الكود كامل</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3">import &#x27;dart:convert&#x27;;
 import &#x27;dart:io&#x27;;
 
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
@@ -312,16 +357,16 @@ void main() {
 }
 </code></pre></details>
 </div>
-<h2 class="sec">ملفات معدّلة <small>(٥ ملف)</small></h2>
-<div class="file" id="f3">
+<h2 class="sec">ملفات معدّلة <small>(٦ ملف)</small></h2>
+<div class="file" id="f4">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٧٦ سطر · ٣ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c3">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c4">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3">package com.ahmed.ghars
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">package com.ahmed.ghars
 
 import android.content.Context
 import android.media.MediaMetadataRetriever
@@ -399,15 +444,161 @@ internal object AdhanAudio {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f4">
+<div class="file" id="f5">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">docs/redesign/BASELINE.md</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٣٦ سطر · ١١ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c5">نسخ الكود كامل</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5"># خط الأساس لإعادة تصميم تطبيق «غرس» (المرحلة 0)
+
+- **التاريخ**: 2026-12-10
+- **الفرع**: `redesign/glass`
+- **Commit خط الأساس**: `49c7087` (`chore: baseline before glassmorphism redesign (Phase 0)`)
+- **اسم الحزمة**: `ghars` (`pubspec.yaml`: `1.0.0+1`)
+
+---
+
+## 1. نتائج الفحص قبل أي تعديل (`flutter analyze` و `flutter test`)
+
+&gt; ملاحظة بيئة التشغيل: الأمر `flutter` الافتراضي في `PATH` يشير إلى `D:\FlutterSDK\flutter\bin\flutter.bat` (Flutter 3.47.9 / Dart 3.13.7) وهو لا يطابق شرط `sdk: ^3.14.0` في `pubspec.yaml`. الحزمة المطابقة للمشروع موجودة في `D:\flutter\bin\flutter.bat` (Flutter 3.50.0 / Dart 3.14.0).
+
+### `D:\flutter\bin\flutter.bat analyze`
+- **الحالة**: نجح (`exit code: 0`) — **0 أخطاء، 0 تحذيرات، 10 ملاحظات `info`**.
+- **تفاصيل الملاحظات (`info`)**:
+  - `deprecated_member_use`: استيراد `package:flutter/material.dart` بدل `package:material_ui/material_ui.dart` في:
+    - `lib/main.dart:1:1`
+    - `lib/screens/memorization_screen.dart:5:1`
+    - `lib/screens/progress_screen.dart:1:1`
+    - `lib/screens/recitation_screen.dart:4:1`
+    - `lib/screens/session_setup_screen.dart:1:1`
+  - `unnecessary_underscores`: استخدام `__` في `lib/main.dart:34:26`.
+  - `deprecated_member_use`: المعاملات `localeId` و`listenFor` و`pauseFor` في `lib/screens/recitation_screen.dart:73` (يُفضّل `SpeechListenOptions`).
+  - `deprecated_member_use`: المعامل `activeColor` في `lib/screens/session_setup_screen.dart:139:17` (يُفضّل `activeThumbColor`).
+
+### `D:\flutter\bin\flutter.bat test`
+- **الحالة**: نجح (`exit code: 0`) — `00:01 +1: All tests passed!`
+- **الاختبار المنفّذ**: `App smoke test` في `test/widget_test.dart` (يشغّل `GharsApp(isRegistered: false)`).
+
+### حالة تشغيل التطبيق الفعلي
+- الأجهزة المتاحة في `flutter devices`: `Windows` و`Chrome` و`Edge` فقط؛ ولا توجد محاكيات Android (`flutter emulators` = لا توجد محاكيات متاحة) ولا جهاز Android متصل حاليًا.
+- التطبيق الحالي يهيّئ `flutter_local_notifications` بإعداد Android فقط (`AndroidInitializationSettings` في `lib/main.dart:15-16`) ويعتمد على حزم Android/iOS (`google_mlkit_face_detection`, `camera`).
+
+---
+
+## 2. مطابقة الملفات الفعلية مع عناصر خطة إعادة التصميم
+
+في الحالة الحالية للمستودع، التطبيق مقتصر على مسار تحفيظ القرآن الكريم (`غرس - رفيق الحفظ`)، ولا يحتوي بعد على شاشات الأقسام الأخرى أو شريط التنقل السفلي:
+
+- **الشاشات الموجودة فعليًا**: 6 شاشات فقط (`PathSelectionScreen` داخل `lib/main.dart` + 5 شاشات داخل `lib/screens/`).
+- **عناصر غير موجودة في الكود بعد (بيانات ناقصة مقارنة بوصف الخطة)**:
+  - شريط التنقّل السفلي (`BottomNavigationBar` / `NavigationBar`).
+  - شاشات: الأذكار، المسبحة، المواقيت، القبلة، القصص، الحلقات، وشاشة مستقلة لتقدّم الولي.
+  - ملف أو كلاس مركزي مخصّص لتخزين إعدادات المستخدم.
+- **الأصول الموجودة غير المربوطة بعد**: مجلد `assets/` يحتوي حاليًا على `assets/icon.png` (مسجّل في `pubspec.yaml`) بالإضافة إلى ملفات صور غير مسجّلة في `pubspec.yaml` بعد داخل `assets/nav/` (`home.png`, `misbaha.png`, `qibla.png`, `quran.png`, `times.png`) و`assets/icons/settings_gear.png`.
+
+---
+
+## 3. جدول شاشات المشروع الحالية
+
+| الشاشة (الكلاس) | مسار الملف | ما تعرضه في سطر واحد | الحالة |
+|---|---|---|---|
+| `PathSelectionScreen` | `lib/main.dart` | تعرض ترويسة الترحيب وبطاقة حديقة غَرْس التفاعلية والإحصائيات وأزرار الثيم والتذكير ومسارات الحفظ الثلاثة (الأطفال/الكبار/مخصص). | مجمّدة (تحفيظ — الألوان فقط) |
+| ~~`RegistrationScreen`~~ | ~~`lib/screens/registration_screen.dart`~~ | اتشالت خالص في v7: التطبيق مبقى فيه تسجيل ولا حساب ولا اسم مستخدم. | محذوفة |
+| `SessionSetupScreen` | `lib/screens/session_setup_screen.dart` | تعرض إعدادات جلسة الحفظ من اختيار السورة والقارئ ومقدار الحفظ وعدد التكرارات وخيار مراقبة التركيز. | مجمّدة (تحفيظ — الألوان فقط) |
+| `MemorizationScreen` | `lib/screens/memorization_screen.dart` | تعرض آيات الجلسة مع البسملة والاستماع المتصل والتكرار والترديد وتحميل الصوت والتفسير الميسر. | مجمّدة (تحفيظ — الألوان فقط) |
+| `RecitationScreen` | `lib/screens/recitation_screen.dart` | تعرض واجهة التسميع الصوتي بالمايك وتصحيح الكلمات ومراقبة التركيز بالكاميرا وإرسال النتيجة لولي الأمر عبر واتساب. | مجمّدة (تحفيظ — الألوان فقط) |
+| `ProgressScreen` | `lib/screens/progress_screen.dart` | تعرض تقدّم الطالب (مرحلة الشجرة والنجوم والحصص وقائمة السور المحفوظة وتنبيه المراجعة الدورية كل 10 حصص). | **مجمّدة** (تقدّم الطفل — الألوان فقط) |
+
+&gt; **حالة الشاشات المذكورة في خطة التجميد ولم تُنشأ بعد**:
+&gt; - تقدّم الولي المستقل: غير موجود كشاشة مستقلة (بيانات ولي الأمر تُسجَّل في `RegistrationScreen` والتقرير يُرسل عبر واتساب من `RecitationScreen`).
+&gt; - القصص: غير موجودة في المشروع حاليًا (**مجمّدة** عند وجودها — الألوان فقط).
+&gt; - الحلقات: غير موجودة في المشروع حاليًا (**مجمّدة** عند وجودها — الألوان فقط).
+
+---
+
+## 4. شريط التنقّل السفلي، التوجيه، وتخزين الإعدادات
+
+### أ. شريط التنقّل السفلي الحالي
+- **غير موجود حاليًا** في المشروع (لا يوجد `BottomNavigationBar` أو `NavigationBar` أو `IndexedStack` في أي ملف).
+
+### ب. آلية التوجيه الحالية بين الشاشات
+يتم التوجيه عبر `MaterialApp.home` ثم `Navigator.push` و`Navigator.pushReplacement` باستخدام `MaterialPageRoute`:
+1. **نقطة البداية (`GharsApp` في `lib/main.dart`)**:
+   - إذا كان `is_registered == false` → `RegistrationScreen`
+   - إذا كان `is_registered == true` → `PathSelectionScreen`
+2. **من `RegistrationScreen` (`lib/screens/registration_screen.dart`)**:
+   - عند الحفظ والمتابعة → `Navigator.pushReplacement` إلى `PathSelectionScreen`
+3. **من `PathSelectionScreen` (`lib/main.dart`)**:
+   - الضغط على بطاقة «حديقة غَرْسك التفاعلية» → `Navigator.push` إلى `ProgressScreen`
+   - اختيار أحد المسارات (`LearningPath.kids`, `LearningPath.adults`, `LearningPath.custom`) → `Navigator.push` إلى `SessionSetupScreen(path: ...)`
+4. **من `ProgressScreen` (`lib/screens/progress_screen.dart`)**:
+   - الضغط على «ابدأ جلسة المراجعة الآن» (عند استحقاق المراجعة) → `Navigator.push` إلى `SessionSetupScreen(path: LearningPath.custom)`
+5. **من `SessionSetupScreen` (`lib/screens/session_setup_screen.dart`)**:
+   - الضغط على «ابدأ جلسة الحفظ» → `Navigator.push` إلى `MemorizationScreen(...)`
+6. **من `MemorizationScreen` (`lib/screens/memorization_screen.dart`)**:
+   - الضغط على «سمّع الآن» → `Navigator.push` إلى `RecitationScreen(...)`
+
+### ج. تخزين إعدادات المستخدم وبياناته
+- **لا يوجد كلاس أو ملف مخصّص للإعدادات**؛ يُستخدم `SharedPreferences.getInstance()` مباشرة داخل الحالات (`State`) والتابع `main()`، مع `ValueNotifier&lt;ThemeMode&gt;` عام باسم `themeNotifier` في `lib/main.dart:11`.
+- **أماكن القراءة والكتابة ومفاتيح التخزين الحالية**:
+  - `lib/main.dart` (`main`, `_PathSelectionScreenState`):
+    - `is_registered` (`bool`)
+    - `is_dark_mode` (`bool`) — مرتبطة بـ `themeNotifier`
+    - `student_name` (`String`)
+    - `saved_surahs` (`List&lt;String&gt;`)
+    - `total_stars` (`int`)
+    - `total_sessions` (`int`)
+  - `lib/screens/registration_screen.dart` (`_RegistrationScreenState`):
+    - `is_registered` (`bool`), `user_type` (`String`: `&#x27;kid&#x27;` أو `&#x27;adult&#x27;`), `student_name` (`String`), `parent_name` (`String`), `parent_phone` (`String`)
+  - `lib/screens/session_setup_screen.dart` (`_SessionSetupScreenState`):
+    - `kids_unlocked_surah` (`int`)
+  - `lib/screens/memorization_screen.dart` (`_MemorizationScreenState`):
+    - `bookmark_&lt;surahNumber&gt;` (`int`)
+    - تخزين ملفات الصوت والتفسير محليًا عبر `getApplicationDocumentsDirectory()`
+  - `lib/screens/recitation_screen.dart` (`_RecitationScreenState`):
+    - `student_name`, `parent_phone`, `total_sessions`, `total_stars`, `bookmark_&lt;surahNumber&gt;`, `saved_surahs`, `kids_unlocked_surah`
+  - `lib/screens/progress_screen.dart` (`_ProgressScreenState`):
+    - `student_name`, `total_sessions`, `total_stars`, `saved_surahs`
+
+---
+
+## 5. المرجع المعتمد للألوان والقياسات (للمراحل التالية)
+
+| العنصر | القيمة المعتمدة |
+|---|---|
+| **الخلفية الداكنة** | تدرّج من `#1B0E30` إلى `#25123E` إلى `#2B1149` إلى `#140A22` |
+| **الخلفية الفاتحة** | تدرّج من `#FBF8FF` إلى `#F1EAFF` إلى `#EDE6FF` إلى `#FFF6FB` |
+| **حبر النص (الفاتح)** | `#241A38` |
+| **الزجاج — التعبئة** | تعبئة بيضاء من `.145` إلى `.045` إلى `.075` |
+| **الزجاج — الحدّ** | حدّ أبيض `.17` |
+| **الزجاج — الضبابية** | `26px` |
+| **الزجاج — التشبّع** | `165%` |
+| **الزجاج — نصف القطر** | `26` |
+| **الخط** | `Cairo` في كل مكان (أوزان `400` و `600` و `700` و `800`) |
+
+### ألوان الأقسام المعتمدة
+
+| القسم | الداكن | الفاتح (أغمق للتباين) |
+|---|---|---|
+| **أذكار** | `#2CE0A5` | `#0E8F66` |
+| **مسبحة** | `#F5B942` | `#B4791A` |
+| **مواقيت** | `#4F8DFF` | `#2F63D6` |
+| **قبلة** | `#BB7BFF` | `#7B3FD4` |
+| **تحفيظ** | `#FF6E8A` | `#D63A5E` |
+</code></pre></details>
+</div>
+<div class="file" id="f6">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">docs/redesign/V6-CHANGES.md</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٢ سطر · ٩ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c4">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c6">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4"># غرس v6 — التعديلات
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6"># غرس v6 — التعديلات
 
 ## ١) الرقية الشرعية
 - ملف الرقية الواحد اسمه بقى `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (نفس ملف العفاسي المعتمد، ٥٩:٢٣، والمصدر archive.org والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي) — الاسم الجديد عشان مفيش أي نسخة قديمة تقدر تفضل في البناء وتشتغل مكانه.
@@ -461,15 +652,15 @@ internal object AdhanAudio {
 - **إعدادات الأذان:** النص بقى دقيق: الحجز ٣٠ يوم قدام وبيتجدد مع كل فتح للتطبيق، ولو التطبيق قعد مقفول أكتر من ٣٠ يوم المواعيد بتخلص، والريستارت بيرجّع المواعيد، وتوفير الطاقة ممكن يأخر الإشعار.
 </code></pre></details>
 </div>
-<div class="file" id="f5">
+<div class="file" id="f7">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/adhan_scheduler.dart</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٤٢٨ سطر · ١٦ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c5">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c7">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">import &#x27;package:flutter/foundation.dart&#x27; show ValueNotifier;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">import &#x27;package:flutter/foundation.dart&#x27; show ValueNotifier;
 import &#x27;package:flutter/services.dart&#x27;
     show MethodChannel, MissingPluginException, PlatformException;
 import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
@@ -899,15 +1090,15 @@ Future&lt;String?&gt; testAdhanSound(AdhanSound sound) async {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f6">
+<div class="file" id="f8">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/screens/ruqyah_screen.dart</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٢٣ سطر · ١٧ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c6">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c8">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;dart:async&#x27;;
 
 import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -1432,15 +1623,15 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f7">
+<div class="file" id="f9">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/screens/settings_screen.dart</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٠٧١ سطر · ٤٥ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c7">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c9">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">import &#x27;../widgets/home_navigation.dart&#x27;;
 
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
@@ -2513,6 +2704,11 @@ class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
 }
 </code></pre></details>
 </div>
+<h2 class="sec">ملفات اتشالت <small>(٢)</small></h2>
+<div class="card note">الملفات دي مابقتش موجودة في النسخة ٧. لو فكّيت الـzip فوق المجلد القديم، امسحهم بإيدك:<ul class="newlist">
+<li><code>lib/screens/registration_screen.dart</code></li>
+<li><code>lib/widgets/registration/glass_registration_field.dart</code></li>
+</ul></div>
 <div class="card note">صفحة الخصوصية: <a href="/ghars/privacy/">/ghars/privacy/</a> — ونص السياسة الكامل جوه الـzip في <code style="direction:ltr;display:inline-block">docs/redesign/PRIVACY-v5.md</code>.</div>
 
 </div>
