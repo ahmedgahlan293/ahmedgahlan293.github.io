@@ -121,8 +121,8 @@
 <div class="card dlcard">
   <a class="bigdl" href="assets/ghars-v7.zip" download="ghars-v7.zip">حمّل المشروع كامل (ghars-v7.zip)</a>
   <p class="dlver">نسخة ٧ · ١٨ ديسمبر ٢٠٢٦</p>
-  <p class="dlnote">٣٤.١ ميجا (٣٤٬١٣٠٬٥٤٧ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 1c5f4f3ba74d5c9e4dea993784f8e82f</p>
+  <p class="dlnote">٣٤.٥ ميجا (٣٤٬٥٨٧٬٩٤٩ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: fe0178ec1c6194afdc8b0f5965565666</p>
   <p class="dlnote" style="font-size:11.5px;opacity:.85;margin-top:4px">النسخة القديمة لسه موجودة: <a href="assets/ghars-v6.zip" style="color:#EAF7F2">ghars-v6.zip</a></p>
 </div>
 <div class="card note"><b>جديد في النسخة ٧:</b>
@@ -132,6 +132,7 @@
 <li>إعدادات الأذان: النص بقى دقيق — الحجز ٣٠ يوم قدام وبيتجدد مع كل فتح للتطبيق، ولو التطبيق قعد مقفول أكتر من ٣٠ يوم المواعيد بتخلص، والريستارت بيرجّعها، وتوفير الطاقة ممكن يأخّر الإشعار.</li>
 <li>التفسير: تفسير الجلالين جنب كل آية في قارئ المصحف، بيقرأ أوفلاين من <code>assets/tafsir/jalalayn.json</code>.</li>
 <li>اتشالت شاشة تسجيل قديمة مكانتش مستخدمة، والتطبيق مفيش فيه أي حساب أو تسجيل دخول.</li>
+<li>صورة المصحف في شاشة الفتح بقت كاملة من غير قص على كل مقاسات الموبايل (أندرويد ١٢+ والقديم).</li>
 </ul></div>
 <div class="card cmd">
   <h2>خطوات التشغيل</h2>
@@ -166,13 +167,14 @@ flutter run</code></pre>
 <li><span class="n">٢</span><a href="#f2"><span class="ip">test/no_registration_test.dart</span></a></li>
 <li><span class="n">٣</span><a href="#f3"><span class="ip">test/ruqyah_reference_test.dart</span></a></li>
 <li><span class="n">٤</span><a href="#f4"><span class="ip">android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt</span></a></li>
-<li><span class="n">٥</span><a href="#f5"><span class="ip">docs/redesign/BASELINE.md</span></a></li>
-<li><span class="n">٦</span><a href="#f6"><span class="ip">docs/redesign/V6-CHANGES.md</span></a></li>
-<li><span class="n">٧</span><a href="#f7"><span class="ip">lib/adhan_scheduler.dart</span></a></li>
-<li><span class="n">٨</span><a href="#f8"><span class="ip">lib/screens/ruqyah_screen.dart</span></a></li>
-<li><span class="n">٩</span><a href="#f9"><span class="ip">lib/screens/settings_screen.dart</span></a></li>
+<li><span class="n">٥</span><a href="#f5"><span class="ip">android/app/src/main/res/drawable/ghars_splash_mark.xml</span></a></li>
+<li><span class="n">٦</span><a href="#f6"><span class="ip">docs/redesign/BASELINE.md</span></a></li>
+<li><span class="n">٧</span><a href="#f7"><span class="ip">docs/redesign/V6-CHANGES.md</span></a></li>
+<li><span class="n">٨</span><a href="#f8"><span class="ip">lib/adhan_scheduler.dart</span></a></li>
+<li><span class="n">٩</span><a href="#f9"><span class="ip">lib/screens/ruqyah_screen.dart</span></a></li>
+<li><span class="n">١٠</span><a href="#f10"><span class="ip">lib/screens/settings_screen.dart</span></a></li>
 </ol></div>
-<h2 class="sec">ملفات جديدة <small>(٣ ملف)</small></h2>
+<h2 class="sec">ملفات جديدة <small>(٤ ملف)</small></h2>
 <div class="file" id="f1">
   <div class="fhead">
     <div class="ftitle">
@@ -357,7 +359,10 @@ void main() {
 }
 </code></pre></details>
 </div>
-<h2 class="sec">ملفات معدّلة <small>(٦ ملف)</small></h2>
+<div class="card"><h2 style="font-size:14px;margin:0 0 6px;color:var(--mint-dark)">ملفات بيانات جديدة (جوه الـzip)</h2>
+<div class="dlrow"><div class="dlinfo"><b>ghars_splash_icon.png</b><code>android/app/src/main/res/drawable-nodpi/ghars_splash_icon.png</code></div><div class="lines" style="white-space:nowrap"><span class="tag new">جديد</span> · ٤٣٤ ك.ب · جوه الـzip</div></div>
+</div>
+<h2 class="sec">ملفات معدّلة <small>(٨ ملف)</small></h2>
 <div class="file" id="f4">
   <div class="fhead">
     <div class="ftitle">
@@ -447,12 +452,30 @@ internal object AdhanAudio {
 <div class="file" id="f5">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">docs/redesign/BASELINE.md</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٣٦ سطر · ١١ ك.ب</span></div>
+      <span class="path">android/app/src/main/res/drawable/ghars_splash_mark.xml</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٨ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c5">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5"># خط الأساس لإعادة تصميم تطبيق «غرس» (المرحلة 0)
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- أيقونة شاشة الفتح على أندرويد ١٢+: الرسم محصور جوه المربع الداخلي
+     للدايرة اللي النظام بيقص عليها، فالمصحف بيبان كامل بدون أي قص. --&gt;
+&lt;layer-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;item android:width=&quot;192dp&quot; android:height=&quot;192dp&quot; android:gravity=&quot;center&quot;&gt;
+        &lt;bitmap android:src=&quot;@drawable/ghars_splash_icon&quot; android:gravity=&quot;fill&quot; /&gt;
+    &lt;/item&gt;
+&lt;/layer-list&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f6">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">docs/redesign/BASELINE.md</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٣٦ سطر · ١١ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c6">نسخ الكود كامل</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6"># خط الأساس لإعادة تصميم تطبيق «غرس» (المرحلة 0)
 
 - **التاريخ**: 2026-12-10
 - **الفرع**: `redesign/glass`
@@ -590,15 +613,15 @@ internal object AdhanAudio {
 | **تحفيظ** | `#FF6E8A` | `#D63A5E` |
 </code></pre></details>
 </div>
-<div class="file" id="f6">
+<div class="file" id="f7">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">docs/redesign/V6-CHANGES.md</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٢ سطر · ٩ ك.ب</span></div>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٨ سطر · ١٠ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c6">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c7">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6"># غرس v6 — التعديلات
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7"># غرس v6 — التعديلات
 
 ## ١) الرقية الشرعية
 - ملف الرقية الواحد اسمه بقى `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (نفس ملف العفاسي المعتمد، ٥٩:٢٣، والمصدر archive.org والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي) — الاسم الجديد عشان مفيش أي نسخة قديمة تقدر تفضل في البناء وتشتغل مكانه.
@@ -650,17 +673,23 @@ internal object AdhanAudio {
 - **الأذان:** كان في مفتاحين بنفس الاسم `madinah` (النغمة القصيرة وأذان المدينة)، فـ`adhanSoundByKey(&#x27;madinah&#x27;)` كان بيرجع النغمة، والقائمة البيضاء في `AdhanAudio.kt` مكانتش بتشمل `adhan_notice.mp3` فالمعاينة كانت بترجع للأذان الافتراضي (المدينة). النغمة بقى مفتاحها `tone`، و`adhan_notice.mp3` اتضاف للقائمة البيضاء. اختبار `test/audio_paths_test.dart` بيمنع أي مفتاح أو ملف مكرر، وبيتأكد إن كل ملف في `adhanSounds` مذكور في `bundledSounds`، وإن الرقية بتقرأ من `assets/ruqyah/audio` بس.
 - **الرقية:** مرجع الآية بقى بيتعرض «سورة البقرة · الآية ٢٥٥» / «سورة البقرة · الآيات ١-٥» بالأرقام زي ما هي في `content.json` من غير أي تحويل أو طرح (`splitAyahReference`)، وفيه مساحة فوق أول عنصر تحت التابات. اختبار `test/ruqyah_reference_test.dart` بيتأكد إن الأرقام المعروضة هي نفسها المكتوبة في البيانات.
 - **إعدادات الأذان:** النص بقى دقيق: الحجز ٣٠ يوم قدام وبيتجدد مع كل فتح للتطبيق، ولو التطبيق قعد مقفول أكتر من ٣٠ يوم المواعيد بتخلص، والريستارت بيرجّع المواعيد، وتوفير الطاقة ممكن يأخر الإشعار.
+
+## ٩) شاشة الفتح (السبلاش)
+- صورة المصحف بقت بتتعرض كاملة من غير قص ولا تشويه على كل المقاسات:
+  - `drawable-nodpi/ghars_splash_art.png` اتولدت من جديد على كانفس مربع ١٠٢٤ والمحتوى بياخد ٨٦٪ من الارتفاع بنسبة محفوظة، فـ`gravity=&quot;fill&quot;` جوه مربع ٢٦٠dp بيعمل تكبير منتظم مش تشويه.
+  - `drawable-nodpi/ghars_splash_icon.png` نسخة تانية محتواها محصور جوه دايرة بقطر ٢/٣ الكانفس، و`ghars_splash_mark.xml` (أندرويد ١٢+) بقى ١٩٢dp — نفس قطر الدايرة اللي النظام بيقص عليها، فمفيش أي جزء من المصحف بيتقطع.
+- الفحص اتعمل بمحاكاة القص الدائري على ٣٦٠×٧٨٠ و٣٩٣×٨٥١ و٤٣٢×٩٣٦ و١٠٨٠×٢٣٤٠.
 </code></pre></details>
 </div>
-<div class="file" id="f7">
+<div class="file" id="f8">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/adhan_scheduler.dart</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٤٢٨ سطر · ١٦ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c7">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c8">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">import &#x27;package:flutter/foundation.dart&#x27; show ValueNotifier;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;package:flutter/foundation.dart&#x27; show ValueNotifier;
 import &#x27;package:flutter/services.dart&#x27;
     show MethodChannel, MissingPluginException, PlatformException;
 import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
@@ -1090,15 +1119,15 @@ Future&lt;String?&gt; testAdhanSound(AdhanSound sound) async {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f8">
+<div class="file" id="f9">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/screens/ruqyah_screen.dart</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٢٣ سطر · ١٧ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c8">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c9">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">import &#x27;dart:async&#x27;;
 
 import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -1623,15 +1652,15 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f9">
+<div class="file" id="f10">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/screens/settings_screen.dart</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٠٧١ سطر · ٤٥ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c9">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c10">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">import &#x27;../widgets/home_navigation.dart&#x27;;
 
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
@@ -2703,6 +2732,9 @@ class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
   }
 }
 </code></pre></details>
+</div>
+<div class="card"><h2 style="font-size:14px;margin:0 0 6px;color:var(--mint-dark)">ملفات بيانات معدّلة (جوه الـzip)</h2>
+<div class="dlrow"><div class="dlinfo"><b>ghars_splash_art.png</b><code>android/app/src/main/res/drawable-nodpi/ghars_splash_art.png</code></div><div class="lines" style="white-space:nowrap"><span class="tag rep">معدّل</span> · ٥٦٥ ك.ب · جوه الـzip</div></div>
 </div>
 <h2 class="sec">ملفات اتشالت <small>(٢)</small></h2>
 <div class="card note">الملفات دي مابقتش موجودة في النسخة ٧. لو فكّيت الـzip فوق المجلد القديم، امسحهم بإيدك:<ul class="newlist">
