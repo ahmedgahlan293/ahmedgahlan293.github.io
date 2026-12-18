@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غرس — صفحة المتجر | تطبيقاتي</title>
+<meta name="description" content="كل متطلبات صفحة متجر Play لتطبيق غرس: الاسم، الأوصاف، الأيقونات، اللقطات، التصنيف، وسياسة الخصوصية.">
+<style>
+:root{--bg:#080d18;--panel:#0f1728;--panel2:#131d33;--line:#22304d;--tx:#e8eefc;--mut:#93a3c4;--acc:#2fd3c0;--gold:#d9b06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;line-height:1.85}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+header.hero{background:linear-gradient(135deg,#0d2a2a,#0a1424 60%);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:26px}
+h1{margin:0 0 6px;font-size:30px}
+h2{font-size:21px;margin:0 0 12px}
+p.lead{color:var(--mut);margin:0}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.field{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;word-break:break-word;flex:1 1 420px;min-width:0}
+.meta{color:var(--mut);font-size:13px}
+.btn{background:var(--acc);color:#04231f;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+.btn.small{padding:4px 10px;font-size:13px;margin-inline-start:10px}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+figure.shot{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+figure.shot img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;align-items:start}
+.assets img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0b1220}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.kv b{color:var(--mut);font-weight:600}
+a{color:var(--acc)}
+.note{color:var(--gold);font-size:14px}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>غرس — صفحة المتجر</h1>
+  <p class="lead">كل ما يحتاجه Play Console في صفحة واحدة: الاسم، الأوصاف، الأيقونات، اللقطات، التصنيف، البيانات، وسياسة الخصوصية. اضغط «انسخ» بجانب أي نص، و«تحميل» بجانب أي صورة.</p>
+</header>
+
+<section>
+  <h2>اسم التطبيق (٣٠ حرفاً كحد أقصى)</h2>
+  <div class="row"><div class="field" id="appname">غرس - مصحف وأذكار ومواقيت</div><button class="btn" onclick="cp('appname',this)">انسخ</button></div>
+  <p class="meta">عدد الحروف: ٢٥</p>
+</section>
+
+<section>
+  <h2>الوصف القصير (٨٠ حرفاً كحد أقصى)</h2>
+  <div class="row"><div class="field" id="shortdesc">مصحف كامل وأذكار ومسبحة وقبلة ومواقيت صلاة وأحاديث ورقية شرعية بدون إنترنت.</div><button class="btn" onclick="cp('shortdesc',this)">انسخ</button></div>
+  <p class="meta">عدد الحروف: ٧٥</p>
+</section>
+
+<section>
+  <h2>الوصف الكامل (٤٠٠٠ حرف كحد أقصى)</h2>
+  <div class="row"><div class="field" id="fulldesc">غرس تطبيق عربي مجاني لخدمة القرآن الكريم والذكر، صُمّم ليكون رفيقاً هادئاً في يومك: تقرأ فيه المصحف كاملاً، وتحفظ، وتتابع وردك، وتذكر الله، وتعرف مواقيت الصلاة واتجاه القبلة، ويعمل بدون إنترنت.
+
+■ المصحف الكريم
+• المصحف كاملاً بصفحاته، ٦٠٤ صفحات و١١٤ سورة، دون اختصار.
+• يفتح على آخر صفحة توقفت عندها.
+• انتقال سريع إلى أي سورة، وبحث عن آية بكلمة منها.
+• مصحف مستقل للقراءة والورد، وآخر لمسار الحفظ.
+
+■ الحفظ والتسميع
+• مسار حفظ مرتب: جلسات، ودرجات، ونجوم، ومتابعة للتقدم.
+• شاشة تسميع تقارن ما يقوله الطالب بآيات السورة.
+• مسار خاص بالأطفال، مع إمكانية إرسال نتيجة التسميع إلى ولي الأمر عبر واتساب.
+
+■ الأذكار والمسبحة
+• أذكار الصباح والمساء وأذكار اليوم، مرتبة في أبواب، من حصن المسلم.
+• مسبحة إلكترونية بأهداف ٣٣ و٩٩ و١٠٠ أو هدف تختاره، مع عدّاد يومي.
+
+■ الورد والتاريخ
+• ورد يومي تتابعه من الرئيسية، مع تاريخ هجري محدّث.
+• زر واحد يفتح مصحف الورد من أول الفاتحة أو من صفحة الحفظ.
+
+■ مواقيت الصلاة والقبلة
+• مواقيت الصلاة تُحسب على جهازك حسب موقعك، مع عرض الصلاة القادمة ووقتها.
+• تعديل دقائق لكل صلاة لمن أراد مطابقة أذان مسجده.
+• بوصلة قبلة تشير إلى الكعبة.
+
+■ الأحاديث
+• ٣٦٠ حديثاً من صحيح البخاري، كل حديث برقمه وكتابه ومرجعه.
+
+■ الرقية الشرعية
+• آيات الرقية والأدعية المأثورة، والأحاديث الصحيحة في الرقية.
+• تسجيل صوتي كامل للرقية بصوت الشيخ مشاري العفاسي، ورقية قصيرة للأطفال.
+
+■ الأذان
+• أربعة أصوات أذان تختار منها: نغمة الجهاز، وأذان المدينة، والمنشاوي، وعبد الباسط.
+• خمسة تنبيهات منطوقة قصيرة قبل الأذان («حان الآن موعد أذان ...») بثلاث درجات لمستوى الصوت.
+
+■ لمن هذا التطبيق
+• لمن يقرأ القرآن يومياً ويحب أن يتابع ورده.
+• لولي الأمر الذي يتابع حفظ أطفاله.
+• لمن يريد الأذكار ومواقيت الصلاة والقبلة في تطبيق واحد.
+
+■ ما يميز غرس
+• بدون إعلانات، وبدون حساب، وبدون تسجيل دخول.
+• بدون اشتراكات ولا مشتريات داخل التطبيق.
+• بياناتك وتقدمك محفوظان على جهازك.
+• واجهة عربية هادئة، فاتح وداكن، وخط واحد واضح.
+• يعمل بدون إنترنت، ولا يحتاج اتصالاً إلا لجلب اسم مكانك.
+
+النصوص الشرعية منقولة من مصادرها المعروفة: الأذكار من حصن المسلم، والأحاديث من صحيح البخاري بأرقامها. والتطبيق أداة للقراءة والذكر والتذكير، ولا يُغني عن سؤال أهل العلم.
+
+نسأل الله أن ينفع به.</div><button class="btn" onclick="cp('fulldesc',this)">انسخ</button></div>
+  <p class="meta">عدد الحروف: ١٩٤٣</p>
+</section>
+
+<section>
+  <h2>الأيقونة ٥١٢×٥١٢</h2>
+  <div class="assets">
+    <img src="icon-512.png" alt="أيقونة تطبيق غرس 512">
+    <div>
+      <p class="meta">PNG، ٥١٢×٥١٢، بدون شفافية.</p>
+      <a class="btn" href="icon-512.png" download>تحميل الأيقونة</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>الأيقونة المميزة ١٠٢٤×٥٠٠</h2>
+  <div class="assets">
+    <img src="feature-1024x500.png" alt="الأيقونة المميزة لغرس 1024×500">
+    <div>
+      <p class="meta">PNG، ١٠٢٤×٥٠٠.</p>
+      <a class="btn" href="feature-1024x500.png" download>تحميل الأيقونة المميزة</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>لقطات الشاشة</h2>
+  <p class="meta">٧ لقطات، ١٠٨٠×١٩٢٠ PNG، مرقّمة بترتيب العرض.</p>
+  <div class="grid">
+      <figure class="shot">
+        <img src="shots/01-home-dark.png" alt="الرئيسية (الوضع الداكن)" loading="lazy">
+        <figcaption>الرئيسية (الوضع الداكن)<a class="btn small" href="shots/01-home-dark.png" download>تحميل</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/02-prayer-times.png" alt="مواقيت الصلاة" loading="lazy">
+        <figcaption>مواقيت الصلاة<a class="btn small" href="shots/02-prayer-times.png" download>تحميل</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/03-adhkar.png" alt="الأذكار" loading="lazy">
+        <figcaption>الأذكار<a class="btn small" href="shots/03-adhkar.png" download>تحميل</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/04-hadith.png" alt="الأحاديث" loading="lazy">
+        <figcaption>الأحاديث<a class="btn small" href="shots/04-hadith.png" download>تحميل</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/05-misbaha.png" alt="المسبحة" loading="lazy">
+        <figcaption>المسبحة<a class="btn small" href="shots/05-misbaha.png" download>تحميل</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/06-qibla.png" alt="القبلة" loading="lazy">
+        <figcaption>القبلة<a class="btn small" href="shots/06-qibla.png" download>تحميل</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/07-home-light.png" alt="الرئيسية (الوضع الفاتح)" loading="lazy">
+        <figcaption>الرئيسية (الوضع الفاتح)<a class="btn small" href="shots/07-home-light.png" download>تحميل</a></figcaption>
+      </figure>
+  </div>
+</section>
+
+<section>
+  <h2>فيديو التطبيق</h2>
+  <div class="row"><div class="field" id="video">https://youtube.com/shorts/OUEOdmoTfro</div><button class="btn" onclick="cp('video',this)">انسخ</button></div>
+  <p class="meta">فيديو من داخل التطبيق، غير مُدرَج على يوتيوب، مدّته ١:٥٣.</p>
+</section>
+
+<section>
+  <h2>التصنيف والتقييم</h2>
+  <div class="kv">
+    <b>التصنيف المقترح</b><span>Lifestyle (أسلوب حياة)، والبديل: Books &amp; Reference</span>
+    <b>Content rating</b><span>مناسب للجميع، ٣+ (لا عنف ولا محتوى غير لائق ولا إعلانات ولا مشتريات)</span>
+    <b>الجمهور المستهدف</b><span>١٣ سنة وأكثر</span>
+  </div>
+</section>
+
+<section>
+  <h2>أمان البيانات (Data safety)</h2>
+  <div class="row"><div class="field" id="ds">اسم نوع البيانات: الموقع ← الموقع التقريبي.
+يُجمع: نعم.
+يُشارك: لا.
+المعالجة مؤقتة: نعم.
+الغرض: وظائف التطبيق (App functionality).
+إلزامي أم اختياري: اختياري.
+بقية الأنواع: لا.
+تشفير أثناء النقل: نعم.
+معرّف الإعلانات: لا.
+إعلانات أو مشتريات داخل التطبيق: لا.
+حذف البيانات: لا يوجد حساب ولا خادم، والبيانات على الجهاز وتُحذف بإزالة التطبيق.</div><button class="btn" onclick="cp('ds',this)">انسخ</button></div>
+</section>
+
+<section>
+  <h2>البريد وسياسة الخصوصية</h2>
+  <div class="kv">
+    <b>البريد</b><span><span id="mail">ahmedime103@gmail.com</span> <button class="btn small" onclick="cp('mail',this)">انسخ</button></span>
+    <b>سياسة الخصوصية</b><span><a href="https://ahmedgahlan293.github.io/ghars/privacy/" target="_blank" rel="noopener">https://ahmedgahlan293.github.io/ghars/privacy/</a> <button class="btn small" onclick="cp('pol',this)">انسخ</button></span>
+  </div>
+  <p id="pol" hidden>https://ahmedgahlan293.github.io/ghars/privacy/</p>
+</section>
+
+<footer>تطبيقاتي — صفحة عمل لتجهيز الرفع. غرس مجاني، بدون إعلانات، وبدون اشتراكات.</footer>
+</div>
+<script>
+function cp(id,btn){
+  var el=document.getElementById(id);var txt=el.value!==undefined?el.value:el.innerText;
+  navigator.clipboard.writeText(txt).then(function(){
+    var o=btn.textContent;btn.textContent='تم النسخ';setTimeout(function(){btn.textContent=o},1500);
+  }).catch(function(){
+    var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+    btn.textContent='تم النسخ';setTimeout(function(){btn.textContent='انسخ'},1500);
+  });
+}
+</script>
+</body>
+</html>
