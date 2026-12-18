@@ -121,8 +121,8 @@
 <div class="card dlcard">
   <a class="bigdl" href="assets/ghars-v7.zip" download="ghars-v7.zip">حمّل المشروع كامل (ghars-v7.zip)</a>
   <p class="dlver">نسخة ٧ · ١٨ ديسمبر ٢٠٢٦</p>
-  <p class="dlnote">٣٤.٥ ميجا (٣٤٬٥٨٧٬٩٤٩ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: fe0178ec1c6194afdc8b0f5965565666</p>
+  <p class="dlnote">٣٤.٥ ميجا (٣٤٬٥٨٧٬٩٥٤ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 4e83e471efc2376501b5eb49d7a89d9a</p>
   <p class="dlnote" style="font-size:11.5px;opacity:.85;margin-top:4px">النسخة القديمة لسه موجودة: <a href="assets/ghars-v6.zip" style="color:#EAF7F2">ghars-v6.zip</a></p>
 </div>
 <div class="card note"><b>جديد في النسخة ٧:</b>
@@ -133,6 +133,7 @@
 <li>التفسير: تفسير الجلالين جنب كل آية في قارئ المصحف، بيقرأ أوفلاين من <code>assets/tafsir/jalalayn.json</code>.</li>
 <li>اتشالت شاشة تسجيل قديمة مكانتش مستخدمة، والتطبيق مفيش فيه أي حساب أو تسجيل دخول.</li>
 <li>صورة المصحف في شاشة الفتح بقت كاملة من غير قص على كل مقاسات الموبايل (أندرويد ١٢+ والقديم).</li>
+<li>كارت ورد اليوم بقى أكبر وأوضح.</li>
 </ul></div>
 <div class="card cmd">
   <h2>خطوات التشغيل</h2>
@@ -171,8 +172,9 @@ flutter run</code></pre>
 <li><span class="n">٦</span><a href="#f6"><span class="ip">docs/redesign/BASELINE.md</span></a></li>
 <li><span class="n">٧</span><a href="#f7"><span class="ip">docs/redesign/V6-CHANGES.md</span></a></li>
 <li><span class="n">٨</span><a href="#f8"><span class="ip">lib/adhan_scheduler.dart</span></a></li>
-<li><span class="n">٩</span><a href="#f9"><span class="ip">lib/screens/ruqyah_screen.dart</span></a></li>
-<li><span class="n">١٠</span><a href="#f10"><span class="ip">lib/screens/settings_screen.dart</span></a></li>
+<li><span class="n">٩</span><a href="#f9"><span class="ip">lib/screens/home_screen.dart</span></a></li>
+<li><span class="n">١٠</span><a href="#f10"><span class="ip">lib/screens/ruqyah_screen.dart</span></a></li>
+<li><span class="n">١١</span><a href="#f11"><span class="ip">lib/screens/settings_screen.dart</span></a></li>
 </ol></div>
 <h2 class="sec">ملفات جديدة <small>(٤ ملف)</small></h2>
 <div class="file" id="f1">
@@ -362,7 +364,7 @@ void main() {
 <div class="card"><h2 style="font-size:14px;margin:0 0 6px;color:var(--mint-dark)">ملفات بيانات جديدة (جوه الـzip)</h2>
 <div class="dlrow"><div class="dlinfo"><b>ghars_splash_icon.png</b><code>android/app/src/main/res/drawable-nodpi/ghars_splash_icon.png</code></div><div class="lines" style="white-space:nowrap"><span class="tag new">جديد</span> · ٤٣٤ ك.ب · جوه الـzip</div></div>
 </div>
-<h2 class="sec">ملفات معدّلة <small>(٨ ملف)</small></h2>
+<h2 class="sec">ملفات معدّلة <small>(٩ ملف)</small></h2>
 <div class="file" id="f4">
   <div class="fhead">
     <div class="ftitle">
@@ -1122,12 +1124,1441 @@ Future&lt;String?&gt; testAdhanSound(AdhanSound sound) async {
 <div class="file" id="f9">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">lib/screens/ruqyah_screen.dart</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٢٣ سطر · ١٧ ك.ب</span></div>
+      <span class="path">lib/screens/home_screen.dart</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٤١٩ سطر · ٤٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c9">نسخ الكود كامل</button>
   </div>
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">import &#x27;dart:async&#x27;;
+import &#x27;dart:math&#x27; as math;
+import &#x27;dart:ui&#x27; show ImageFilter;
+
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:quran/quran.dart&#x27; as quran;
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:hijri/hijri_calendar.dart&#x27;;
+
+import &#x27;../adhan_scheduler.dart&#x27;;
+import &#x27;../data/daily_ayahs.dart&#x27;;
+import &#x27;../data/hadith_data.dart&#x27;;
+import &#x27;../data/prayer_location.dart&#x27;;
+import &#x27;../data/quran_reading_data.dart&#x27;;
+import &#x27;../data/wird_progress.dart&#x27;;
+import &#x27;../theme/light_palette.dart&#x27;;
+import &#x27;../theme/numerals.dart&#x27;;
+import &#x27;../widgets/app_bottom_nav.dart&#x27;;
+import &#x27;../widgets/home_navigation.dart&#x27;;
+import &#x27;adhkar_screen.dart&#x27;;
+import &#x27;hadith_screen.dart&#x27;;
+import &#x27;misbaha_screen.dart&#x27;;
+import &#x27;prayer_times_screen.dart&#x27;;
+import &#x27;progress_screen.dart&#x27;;
+import &#x27;qibla_screen.dart&#x27;;
+import &#x27;quran_reading_screen.dart&#x27;;
+import &#x27;ruqyah_screen.dart&#x27;;
+import &#x27;session_setup_screen.dart&#x27;;
+import &#x27;settings_screen.dart&#x27;;
+
+class PathSelectionScreen extends StatefulWidget {
+  const PathSelectionScreen({super.key, this.now});
+
+  /// Uses local device time in the app; injectable for clock and date tests.
+  final DateTime Function()? now;
+
+  @override
+  State&lt;PathSelectionScreen&gt; createState() =&gt; _PathSelectionScreenState();
+}
+
+class _PathSelectionScreenState extends State&lt;PathSelectionScreen&gt;
+    with WidgetsBindingObserver {
+  late DateTime _now;
+  Timer? _clock;
+  PrayerDayTimes? _prayers;
+  PrayerDayTimes? _tomorrow;
+  bool _prayersUnavailable = false;
+  bool _returningHome = false;
+  DateTime? _lastHomeBack;
+  int _request = 0;
+  int _wirdPages = 0;
+  String _place = &#x27;&#x27;;
+
+  DateTime get _deviceNow =&gt; widget.now?.call() ?? DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _now = _deviceNow;
+    unawaited(_loadPrayerTimes());
+    unawaited(_loadWird());
+    unawaited(_loadPlace());
+    // This is the existing app-open scheduling call. Do not change adhan logic.
+    unawaited(
+      scheduleAdhan().catchError((Object error, StackTrace stack) {
+        debugPrint(&#x27;Ghars adhan startup: $error&#x27;);
+      }),
+    );
+    _clock = Timer.periodic(const Duration(seconds: 1), (_) =&gt; _tick());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _tick(refresh: true);
+    }
+  }
+
+  void _tick({bool refresh = false}) {
+    final now = _deviceNow;
+    final dayChanged = !DateUtils.isSameDay(_now, now);
+    final zoneChanged = now.timeZoneOffset != _now.timeZoneOffset;
+    if (dayChanged ||
+        zoneChanged ||
+        now.hour != _now.hour ||
+        now.minute != _now.minute) {
+      setState(() {
+        _now = now;
+        if (dayChanged || zoneChanged) {
+          _prayers = null;
+          _tomorrow = null;
+          _prayersUnavailable = false;
+        }
+      });
+    }
+    if (dayChanged || zoneChanged || refresh) unawaited(_loadPrayerTimes());
+  }
+
+  Future&lt;void&gt; _loadPlace() async {
+    final saved = await PrayerLocation.saved();
+    if (mounted &amp;&amp; saved != null) setState(() =&gt; _place = saved.place);
+  }
+
+  Future&lt;void&gt; _loadWird() async {
+    final pages = await WirdProgress.pagesToday(_now);
+    if (mounted) setState(() =&gt; _wirdPages = pages);
+  }
+
+  Future&lt;void&gt; _loadPrayerTimes() async {
+    final generation = ++_request;
+    final date = _now;
+    try {
+      final result = await Future.wait([
+        PrayerTimesService.forDay(date),
+        PrayerTimesService.forDay(
+          DateTime(date.year, date.month, date.day + 1),
+        ),
+      ]);
+      if (!mounted || generation != _request) return;
+      setState(() {
+        _prayers = result[0];
+        _tomorrow = result[1];
+        _prayersUnavailable = false;
+      });
+    } catch (error) {
+      if (!mounted || generation != _request) return;
+      debugPrint(&#x27;Ghars home prayer times: $error&#x27;);
+      setState(() =&gt; _prayersUnavailable = _prayers == null);
+    }
+  }
+
+  @override
+  void dispose() {
+    _clock?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  Future&lt;void&gt; _open(Widget screen) async {
+    _lastHomeBack = null;
+    _returningHome = false;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    await Navigator.of(context)
+        .push(GharsPageRoute&lt;void&gt;(builder: (_) =&gt; screen));
+    if (!mounted) return;
+    _returningHome = true;
+    _tick(refresh: true);
+    unawaited(_loadWird());
+    unawaited(_loadPlace());
+    unawaited(_loadPlace());
+  }
+
+  void _backFromHome() {
+    final now = _deviceNow;
+    final last = _lastHomeBack;
+    if (_returningHome ||
+        (last != null &amp;&amp;
+            !now.isBefore(last) &amp;&amp;
+            now.difference(last) &lt;= const Duration(seconds: 2))) {
+      _returningHome = false;
+      _lastHomeBack = null;
+      unawaited(SystemNavigator.pop());
+      return;
+    }
+    _lastHomeBack = now;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text(&#x27;اضغط مرة أخرى للخروج من غرس&#x27;),
+          duration: Duration(seconds: 2),
+        ),
+      );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final palette = _HomePalette(dark);
+    final prayers = _prayers;
+    final next = prayers == null
+        ? null
+        : PrayerTimesService.next(
+            today: prayers,
+            tomorrow: _tomorrow,
+            now: _now,
+          );
+    return PopScope&lt;void&gt;(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _backFromHome();
+      },
+      child: AnnotatedRegion&lt;SystemUiOverlayStyle&gt;(
+        value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+            .copyWith(
+              systemNavigationBarColor: palette.background,
+              systemNavigationBarIconBrightness: dark
+                  ? Brightness.light
+                  : Brightness.dark,
+            ),
+        child: Scaffold(
+          backgroundColor: palette.background,
+          extendBody: true,
+          body: Stack(
+            children: [
+              Positioned.fill(
+                child: ExcludeSemantics(
+                  child: CustomPaint(
+                    painter: _PatternPainter(
+                      palette.pattern,
+                      palette.patternStrong,
+                    ),
+                  ),
+                ),
+              ),
+              SafeArea(
+                bottom: false,
+                child: ValueListenableBuilder&lt;NumeralStyle&gt;(
+                  valueListenable: numeralsNotifier,
+                  builder: (context, _, _) =&gt; LayoutBuilder(
+                    builder: (context, constraints) {
+                      // كبر الشاشة بيكبر العناصر والخطوط بنفس النسبة عشان
+                      // الرئيسية تبان مليانة على كل المقاسات من غير سكرول.
+                      final double fill =
+                          (constraints.maxHeight / 851).clamp(1.0, 1.16);
+                      return MediaQuery(
+                        data: MediaQuery.of(context).copyWith(
+                          textScaler: TextScaler.linear(fill),
+                        ),
+                        child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(14, 2, 14, 80),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _HomeHeader(
+                                  palette: palette,
+                                  onSettingsTap: () =&gt;
+                                      _open(const SettingsScreen()),
+                                ),
+                                const SizedBox(height: 2),
+                                _DateLine(now: _now, palette: palette),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            _NextPrayerPanel(
+                              fill: fill,
+                              palette: palette,
+                              place: _place,
+                              next: next,
+                              now: _now,
+                              prayers: prayers,
+                              unavailable: _prayersUnavailable,
+                              onTap: () =&gt; _open(const PrayerTimesScreen()),
+                            ),
+                            const SizedBox(height: 5),
+                            _AyahPanel(
+                              fill: fill,
+                              palette: palette,
+                              onTap: (ref) =&gt; _open(
+                                QuranReadingScreen(initialRef: ref),
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            _HadithPanel(
+                              fill: fill,
+                              palette: palette,
+                              onTap: () =&gt; _open(const HadithScreen()),
+                            ),
+                            const SizedBox(height: 5),
+                            _SectionGrid(
+                              fill: fill,
+                              palette: palette,
+                              onOpen: _open,
+                            ),
+                            const SizedBox(height: 5),
+                            _WirdPanel(
+                              palette: palette,
+                              pages: _wirdPages,
+                              onTap: () =&gt; _open(const QuranReadingScreen()),
+                            ),
+                          ],
+                        ),
+                      ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+          bottomNavigationBar: AppBottomNav(
+            currentIndex: 2,
+            onTap: (index) {
+              if (index == 0) {
+                unawaited(_open(const MisbahaScreen()));
+              } else if (index == 1) {
+                unawaited(_open(const QiblaScreen()));
+              } else if (index == 3) {
+                unawaited(_open(const PrayerTimesScreen()));
+              } else if (index == 4) {
+                unawaited(_open(const _TahfeezPaths()));
+              }
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Colors of the approved home design, light and dark.
+class _HomePalette {
+  const _HomePalette(this.dark);
+
+  final bool dark;
+
+  Color get background =&gt;
+      dark ? const Color(0xFF0C1916) : const Color(0xFFF7F4EA);
+  Color get pattern =&gt; dark ? const Color(0xFF24463B) : const Color(0xFFCFC7AE);
+  Color get patternStrong =&gt;
+      dark ? const Color(0xFF2E5647) : const Color(0xFFBDB395);
+  Color get ink =&gt; dark ? const Color(0xFFEDF2EA) : const Color(0xFF16241F);
+  Color get muted =&gt; dark ? const Color(0xFF9DB2A6) : const Color(0xFF6B7A70);
+  Color get brand =&gt; dark ? const Color(0xFF6FD8C9) : const Color(0xFF0E6E6A);
+  Color get navy =&gt; dark ? const Color(0xFF0A2A3D) : const Color(0xFF0F3D57);
+  Color get navySoft =&gt;
+      dark ? const Color(0xFF123A50) : const Color(0xFF1B5573);
+  Color get gold =&gt; dark ? const Color(0xFFEBCB80) : const Color(0xFFC8A24A);
+  Color get glass =&gt; dark
+      ? Colors.white.withValues(alpha: 0.055)
+      : Colors.white.withValues(alpha: 0.58);
+  Color get glassEdge =&gt; dark
+      ? Colors.white.withValues(alpha: 0.11)
+      : Colors.white.withValues(alpha: 0.85);
+  Color get shadow =&gt;
+      dark ? Colors.black.withValues(alpha: 0.34) : const Color(0x1A3B3A2A);
+}
+
+/// Very light Islamic geometric pattern behind the whole home screen.
+class _PatternPainter extends CustomPainter {
+  const _PatternPainter(this.color, this.strong);
+
+  final Color color;
+  final Color strong;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final tile = 78.0;
+    final thin = Paint()
+      ..color = color.withValues(alpha: 0.42)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.9;
+    final soft = Paint()
+      ..color = strong.withValues(alpha: 0.22)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.8;
+    for (double y = -tile; y &lt; size.height + tile; y += tile) {
+      for (double x = -tile; x &lt; size.width + tile; x += tile) {
+        final cx = x + tile / 2;
+        final cy = y + tile / 2;
+        final outer = Path();
+        final inner = Path();
+        for (var i = 0; i &lt; 8; i++) {
+          final angle = i * 3.14159265 / 4;
+          final px = cx + 26 * _cos(angle);
+          final py = cy + 26 * _sin(angle);
+          if (i == 0) {
+            outer.moveTo(px, py);
+          } else {
+            outer.lineTo(px, py);
+          }
+          final qx = cx + 11 * _cos(angle + 3.14159265 / 8);
+          final qy = cy + 11 * _sin(angle + 3.14159265 / 8);
+          if (i == 0) {
+            inner.moveTo(qx, qy);
+          } else {
+            inner.lineTo(qx, qy);
+          }
+        }
+        outer.close();
+        inner.close();
+        canvas.drawPath(outer, thin);
+        canvas.drawPath(inner, soft);
+      }
+    }
+  }
+
+  double _cos(double value) =&gt; math.cos(value);
+  double _sin(double value) =&gt; math.sin(value);
+
+  @override
+  bool shouldRepaint(_PatternPainter oldDelegate) =&gt;
+      oldDelegate.color != color || oldDelegate.strong != strong;
+}
+
+/// Frosted glass card used across the home screen.
+class _Glass extends StatelessWidget {
+  const _Glass({
+    super.key,
+    required this.palette,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.radius = 22,
+    this.onTap,
+    this.tint,
+  });
+
+  final _HomePalette palette;
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final double radius;
+  final VoidCallback? onTap;
+  final Color? tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final content = Container(
+      decoration: BoxDecoration(
+        color: tint ?? palette.glass,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: palette.glassEdge),
+        boxShadow: [
+          BoxShadow(
+            color: palette.shadow,
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: Padding(padding: padding, child: child),
+        ),
+      ),
+    );
+    if (onTap == null) return content;
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(radius),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(onTap: onTap, child: content),
+    );
+  }
+}
+
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader({required this.palette, required this.onSettingsTap});
+
+  final _HomePalette palette;
+  final VoidCallback onSettingsTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              &#x27;غرس&#x27;,
+              style: TextStyle(
+                color: palette.brand,
+                fontSize: 32,
+                height: 1.0,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            const SizedBox(width: 6),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 2),
+              child: Text(
+                &#x27;القرآن والذكر&#x27;,
+                style: TextStyle(
+                  color: palette.muted,
+                  fontFamily: &#x27;Cairo&#x27;,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const Spacer(),
+        Semantics(
+          button: true,
+          label: &#x27;الإعدادات&#x27;,
+          child: Tooltip(
+            message: &#x27;الإعدادات&#x27;,
+            child: Material(
+              color: palette.glass,
+              shape: const CircleBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onSettingsTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(7),
+                  child: Image.asset(
+                    &#x27;assets/icons/settings_gear.png&#x27;,
+                    width: 20,
+                    height: 20,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DateLine extends StatelessWidget {
+  const _DateLine({required this.now, required this.palette});
+
+  final DateTime now;
+  final _HomePalette palette;
+
+  static const weekdays = [
+    &#x27;الإثنين&#x27;,
+    &#x27;الثلاثاء&#x27;,
+    &#x27;الأربعاء&#x27;,
+    &#x27;الخميس&#x27;,
+    &#x27;الجمعة&#x27;,
+    &#x27;السبت&#x27;,
+    &#x27;الأحد&#x27;,
+  ];
+  static const gregorian = [
+    &#x27;يناير&#x27;,
+    &#x27;فبراير&#x27;,
+    &#x27;مارس&#x27;,
+    &#x27;أبريل&#x27;,
+    &#x27;مايو&#x27;,
+    &#x27;يونيو&#x27;,
+    &#x27;يوليو&#x27;,
+    &#x27;أغسطس&#x27;,
+    &#x27;سبتمبر&#x27;,
+    &#x27;أكتوبر&#x27;,
+    &#x27;نوفمبر&#x27;,
+    &#x27;ديسمبر&#x27;,
+  ];
+  static const hijriMonths = [
+    &#x27;محرّم&#x27;,
+    &#x27;صفر&#x27;,
+    &#x27;ربيع الأول&#x27;,
+    &#x27;ربيع الآخر&#x27;,
+    &#x27;جمادى الأولى&#x27;,
+    &#x27;جمادى الآخرة&#x27;,
+    &#x27;رجب&#x27;,
+    &#x27;شعبان&#x27;,
+    &#x27;رمضان&#x27;,
+    &#x27;شوّال&#x27;,
+    &#x27;ذو القعدة&#x27;,
+    &#x27;ذو الحجة&#x27;,
+  ];
+
+  String get _text {
+    final gregorianText =
+        &#x27;${formatNumber(now.day)} ${gregorian[now.month - 1]} ${formatNumber(now.year)} م&#x27;;
+    HijriCalendar? hijri;
+    try {
+      hijri = HijriCalendar.fromDate(now);
+    } on RangeError {
+      hijri = null;
+    } on TypeError {
+      hijri = null;
+    }
+    final day = weekdays[now.weekday - 1];
+    if (hijri == null) return &#x27;$day · $gregorianText&#x27;;
+    return &#x27;$day ${formatNumber(hijri.hDay)} ${hijriMonths[hijri.hMonth - 1]} ${formatNumber(hijri.hYear)} هـ · $gregorianText&#x27;;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: &#x27;التاريخ الهجري حسب تقويم أم القرى. قد يختلف عن الرؤية المحلية.&#x27;,
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              _text,
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                color: palette.muted,
+                fontSize: 13,
+                height: 1.35,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Image.asset(
+            &#x27;assets/icons/calendar.png&#x27;,
+            width: 18,
+            height: 18,
+            excludeFromSemantics: true,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NextPrayerPanel extends StatelessWidget {
+  const _NextPrayerPanel({
+    required this.fill,
+    required this.palette,
+    required this.place,
+    required this.next,
+    required this.now,
+    required this.prayers,
+    required this.unavailable,
+    required this.onTap,
+  });
+
+  final double fill;
+  final _HomePalette palette;
+  final String place;
+  final ({String name, DateTime time})? next;
+  final DateTime now;
+  final PrayerDayTimes? prayers;
+  final bool unavailable;
+  final VoidCallback onTap;
+
+  String _clock(DateTime date) {
+    final hour = date.hour % 12 == 0 ? 12 : date.hour % 12;
+    final minute = date.minute.toString().padLeft(2, &#x27;0&#x27;);
+    return formatNumber(&#x27;$hour:$minute&#x27;);
+  }
+
+  String _remaining(DateTime target) {
+    final diff = target.difference(now);
+    if (diff.isNegative) return &#x27;الآن&#x27;;
+    final hours = diff.inHours;
+    final minutes = diff.inMinutes % 60;
+    if (hours == 0) return &#x27;بعد ${formatNumber(minutes)} دقيقة&#x27;;
+    if (minutes == 0) return &#x27;بعد ${formatNumber(hours)} ساعة&#x27;;
+    return &#x27;بعد ${formatNumber(hours)} ساعة و${formatNumber(minutes)} دقيقة&#x27;;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final current = next;
+    final five = prayers?.five ?? const &lt;({String name, DateTime time})&gt;[];
+    return Material(
+      color: palette.navy,
+      borderRadius: BorderRadius.circular(26),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              colors: [palette.navy, palette.navySoft],
+            ),
+            borderRadius: BorderRadius.circular(26),
+          ),
+          padding: const EdgeInsets.fromLTRB(15, 6, 15, 5),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(
+                    Icons.notifications_none_rounded,
+                    size: 18,
+                    color: Color(0xFFBFD4DE),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    &#x27;الصلاة القادمة&#x27;,
+                    style: TextStyle(
+                      color: const Color(0xFFBFD4DE),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const Spacer(),
+                  Flexible(
+                    child: Text(
+                      place.isEmpty ? &#x27;مواقيت اليوم&#x27; : place,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Color(0xFFBFD4DE),
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          current?.name ??
+                              (unavailable
+                                  ? &#x27;المواقيت غير متاحة&#x27;
+                                  : &#x27;جارٍ الحساب&#x27;),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 29,
+                            height: 1.1,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Text(
+                              current == null ? &#x27;—&#x27; : _clock(current.time),
+                              style: TextStyle(
+                                color: palette.gold,
+                                fontSize: 29,
+                                height: 1.0,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 4),
+                              child: Text(
+                                current == null
+                                    ? &#x27;&#x27;
+                                    : (current.time.hour &lt; 12 ? &#x27;ص&#x27; : &#x27;م&#x27;),
+                                style: TextStyle(
+                                  color: palette.gold,
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (current != null)
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.18),
+                          ),
+                        ),
+                        child: Text(
+                          _remaining(current.time),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 13),
+              Divider(color: Colors.white.withValues(alpha: 0.16), height: 1),
+              const SizedBox(height: 10),
+              if (five.isEmpty)
+                const SizedBox(height: 34)
+              else
+                Row(
+                  children: [
+                    for (final prayer in five)
+                      Expanded(
+                        child: _PrayerSlot(
+                          palette: palette,
+                          name: prayer.name,
+                          time: _clock(prayer.time),
+                          active: prayer.name == current?.name,
+                        ),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PrayerSlot extends StatelessWidget {
+  const _PrayerSlot({
+    required this.palette,
+    required this.name,
+    required this.time,
+    required this.active,
+  });
+
+  final _HomePalette palette;
+  final String name;
+  final String time;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          name,
+          style: TextStyle(
+            color: active ? palette.gold : const Color(0xFFC3D5DD),
+            fontSize: 11.5,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          time,
+          style: TextStyle(
+            color: active ? Colors.white : const Color(0xFFAEC3CC),
+            fontSize: 12.5,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 5),
+        Container(
+          height: 2.5,
+          width: active ? 26 : 0,
+          decoration: BoxDecoration(
+            color: palette.gold,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionGrid extends StatelessWidget {
+  const _SectionGrid({
+    required this.fill,
+    required this.palette,
+    required this.onOpen,
+  });
+
+  final double fill;
+  final _HomePalette palette;
+  final Future&lt;void&gt; Function(Widget screen) onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = &lt;Widget&gt;[
+      _SectionTile(
+        fill: fill,
+        palette: palette,
+        asset: &#x27;mushaf&#x27;,
+        title: &#x27;القرآن&#x27;,
+        subtitle: &#x27;متابعة الورد&#x27;,
+        tint: const Color(0xFF12796B),
+        onTap: () =&gt; onOpen(const QuranReadingScreen()),
+      ),
+      _SectionTile(
+        fill: fill,
+        palette: palette,
+        asset: &#x27;adhkar&#x27;,
+        title: &#x27;الأذكار&#x27;,
+        subtitle: &#x27;صباح ومساء&#x27;,
+        tint: const Color(0xFF2C7FA6),
+        onTap: () =&gt; onOpen(const AdhkarScreen()),
+      ),
+      _SectionTile(
+        fill: fill,
+        palette: palette,
+        asset: &#x27;ruqyah&#x27;,
+        title: &#x27;الرقية الشرعية&#x27;,
+        subtitle: &#x27;آيات وأدعية&#x27;,
+        tint: const Color(0xFF6B4EA8),
+        onTap: () =&gt; onOpen(const RuqyahScreen()),
+      ),
+      _SectionTile(
+        fill: fill,
+        palette: palette,
+        asset: &#x27;hadith&#x27;,
+        title: &#x27;الأحاديث&#x27;,
+        subtitle: &#x27;تصفّح المجموعة&#x27;,
+        tint: const Color(0xFFA6543B),
+        onTap: () =&gt; onOpen(const HadithScreen()),
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth &gt;= 300;
+        final width = wide
+            ? (constraints.maxWidth - 7) / 2
+            : constraints.maxWidth;
+        return Wrap(
+          spacing: 7,
+          runSpacing: 7,
+          children: [
+            for (final tile in tiles) SizedBox(width: width, child: tile),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _SectionTile extends StatelessWidget {
+  const _SectionTile({
+    required this.fill,
+    required this.palette,
+    required this.asset,
+    required this.title,
+    required this.subtitle,
+    required this.tint,
+    required this.onTap,
+  });
+
+  final double fill;
+  final _HomePalette palette;
+  final String asset;
+  final String title;
+  final String subtitle;
+  final Color tint;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final titleColor = palette.dark
+        ? Color.lerp(tint, Colors.white, 0.45)!
+        : tint;
+    return _Glass(
+      palette: palette,
+      radius: 18,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+      onTap: onTap,
+      tint: palette.dark
+          ? tint.withValues(alpha: 0.12)
+          : Color.lerp(Colors.white, tint, 0.07)!.withValues(alpha: 0.72),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: palette.dark
+                  ? const Color(0xFF16241F)
+                  : const Color(0xFFFDFBF3),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: palette.shadow,
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Image.asset(
+              &#x27;assets/icons/$asset.png&#x27;,
+              width: 50 * fill,
+              height: 50 * fill,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: titleColor,
+              fontSize: 18,
+              height: 1.25,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 1),
+          Text(
+            subtitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: palette.muted,
+              fontSize: 13.5,
+              height: 1.2,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AyahPanel extends StatelessWidget {
+  const _AyahPanel({
+    required this.fill,
+    required this.palette,
+    required this.onTap,
+  });
+
+  final double fill;
+  final _HomePalette palette;
+  final void Function(QuranRef ref) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final QuranRef ref = ayahOfTheDay(DateTime.now());
+    final text = quran
+        .getVerse(ref.surah, ref.ayah, verseEndSymbol: false)
+        .trim();
+    return _Glass(
+      key: const ValueKey(&#x27;home-ayah-card&#x27;),
+      palette: palette,
+      onTap: () =&gt; onTap(ref),
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 6),
+      child: SizedBox(
+        height: 72 * fill,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+          Row(
+            children: [
+              Text(
+                &#x27;آية اليوم&#x27;,
+                style: TextStyle(
+                  color: palette.brand,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                &#x27;سورة ${quran.getSurahNameArabic(ref.surah)} ${formatNumber(ref.ayah)}&#x27;,
+                style: TextStyle(
+                  color: palette.muted,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Expanded(
+            child: Center(
+              child: Text(
+                text,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: palette.ink,
+                  fontFamily: &#x27;NotoNaskhArabic&#x27;,
+                  fontSize: 17,
+                  height: 1.3,
+                ),
+              ),
+            ),
+          ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// كارت «حديث اليوم»: نفس شكل ومقاس كارت الآية، وبيتغير كل يوم من
+/// بيانات الأحاديث المدمجة، والضغط عليه بيفتح الحديث جوه قسم الأحاديث.
+class _HadithPanel extends StatelessWidget {
+  const _HadithPanel({
+    required this.fill,
+    required this.palette,
+    required this.onTap,
+  });
+
+  final double fill;
+  final _HomePalette palette;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final hadith = hadithOfTheDay(DateTime.now());
+    final source = hadith.grading.isEmpty
+        ? &#x27;${hadith.collection} ${formatNumber(hadith.number)}${hadith.suffix}&#x27;
+        : &#x27;${hadith.collection} ${formatNumber(hadith.number)}${hadith.suffix} · ${hadith.grading}&#x27;;
+    return _Glass(
+      key: const ValueKey(&#x27;home-hadith-card&#x27;),
+      palette: palette,
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 6),
+      child: SizedBox(
+        height: 66 * fill,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  &#x27;حديث اليوم&#x27;,
+                  style: TextStyle(
+                    color: palette.brand,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const Spacer(),
+                Flexible(
+                  child: Text(
+                    source,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: palette.muted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Expanded(
+              child: Center(
+                child: Text(
+                  hadith.text,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: palette.ink,
+                    fontFamily: &#x27;NotoNaskhArabic&#x27;,
+                    fontSize: 14.5,
+                    height: 1.3,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WirdPanel extends StatelessWidget {
+  const _WirdPanel({
+    required this.palette,
+    required this.pages,
+    required this.onTap,
+  });
+
+  final _HomePalette palette;
+  final int pages;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = pages.clamp(0, WirdProgress.target);
+    return _Glass(
+      palette: palette,
+      radius: 18,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      onTap: onTap,
+      child: Row(
+        children: [
+          Text(
+            &#x27;ورد اليوم&#x27;,
+            style: TextStyle(
+              color: palette.ink,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: done / WirdProgress.target,
+                minHeight: 12,
+                backgroundColor: palette.dark
+                    ? Colors.white.withValues(alpha: 0.10)
+                    : const Color(0xFFE3DFCE),
+                valueColor: AlwaysStoppedAnimation&lt;Color&gt;(palette.brand),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            &#x27;${formatNumber(done)} من ${formatNumber(WirdProgress.target)}&#x27;,
+            style: TextStyle(
+              color: palette.muted,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Palette {
+  const _Palette(this.light, this.lightInk, this.dark, this.darkInk);
+  final int light, lightInk, dark, darkInk;
+  static const adhkar = _Palette(
+    0xFFF6E9C7,
+    0xFF704812,
+    0xFF3D3220,
+    0xFFFFDC96,
+  );
+  static const qibla = _Palette(0xFFDCECE8, 0xFF215850, 0xFF203D36, 0xFFACE2D6);
+  static const hifz = _Palette(0xFFEBDDE9, 0xFF67395F, 0xFF412C40, 0xFFF3C4E9);
+}
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({
+    required this.palette,
+    required this.asset,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+  final _Palette palette;
+  final String asset, title, subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ink = Color(dark ? palette.darkInk : palette.lightInk);
+    final fill = Color(dark ? palette.dark : palette.light);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: fill,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: Color.lerp(fill, ink, 0.18)!),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 76),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              child: Row(
+                children: [
+                  Image.asset(
+                    &#x27;assets/icons/$asset.png&#x27;,
+                    width: 55,
+                    height: 53,
+                    fit: BoxFit.contain,
+                    excludeFromSemantics: true,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          style: TextStyle(
+                            color: ink,
+                            fontSize: 17,
+                            height: 1.34,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle,
+                          style: TextStyle(
+                            color: ink,
+                            fontSize: 12,
+                            height: 1.35,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 7),
+                  Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: dark
+                          ? ink.withValues(alpha: 0.11)
+                          : const Color(0xA8FFFDFA),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: CustomPaint(
+                        size: const Size(8, 12),
+                        painter: _ChevronPainter(ink),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ChevronPainter extends CustomPainter {
+  const _ChevronPainter(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(size.width * .68, size.height * .16)
+      ..lineTo(size.width * .25, size.height * .50)
+      ..lineTo(size.width * .68, size.height * .84);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.65
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ChevronPainter oldDelegate) =&gt; oldDelegate.color != color;
+}
+
+class _TahfeezPaths extends StatelessWidget {
+  const _TahfeezPaths();
+
+  @override
+  Widget build(BuildContext context) {
+    void go(LearningPath path) =&gt; Navigator.of(context).push(
+      GharsPageRoute&lt;void&gt;(builder: (_) =&gt; SessionSetupScreen(path: path)),
+    );
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(&#x27;مصحف الحفظ&#x27;),
+        leading: BackButton(onPressed: () =&gt; goBackToGharsHome(context)),
+        backgroundColor: gharsScreenBackground(Theme.of(context).brightness),
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(18),
+          children: [
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: Text(
+                &#x27;اختر مسار الحفظ المناسب:&#x27;,
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+              ),
+            ),
+            _SectionCard(
+              palette: _Palette.adhkar,
+              asset: &#x27;mushaf&#x27;,
+              title: &#x27;مسار الأطفال (تصاعدي)&#x27;,
+              subtitle: &#x27;من سورة الناس صعوداً • مراقبة ذكية وتدرج إلزامي&#x27;,
+              onTap: () =&gt; go(LearningPath.kids),
+            ),
+            _SectionCard(
+              palette: _Palette.qibla,
+              asset: &#x27;mushaf&#x27;,
+              title: &#x27;مسار الكبار (تنازلي)&#x27;,
+              subtitle: &#x27;من سورة الفاتحة والبقرة نزولاً • مرونة كاملة&#x27;,
+              onTap: () =&gt; go(LearningPath.adults),
+            ),
+            _SectionCard(
+              palette: _Palette.hifz,
+              asset: &#x27;mushaf&#x27;,
+              title: &#x27;مسار مخصص (حر)&#x27;,
+              subtitle: &#x27;اختر أي سورة أو جزء للمراجعة أو الحفظ السريع&#x27;,
+              onTap: () =&gt; go(LearningPath.custom),
+            ),
+            _SectionCard(
+              palette: _Palette.hifz,
+              asset: &#x27;mushaf&#x27;,
+              title: &#x27;تقدّم الحفظ&#x27;,
+              subtitle: &#x27;تابع السور والجلسات المحفوظة&#x27;,
+              onTap: () =&gt; Navigator.of(context).push(
+                GharsPageRoute&lt;void&gt;(builder: (_) =&gt; const ProgressScreen()),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f10">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/screens/ruqyah_screen.dart</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٢٣ سطر · ١٧ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c10">نسخ الكود كامل</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">import &#x27;dart:async&#x27;;
 
 import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -1652,15 +3083,15 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f10">
+<div class="file" id="f11">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/screens/settings_screen.dart</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٠٧١ سطر · ٤٥ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c10">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c11">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11">import &#x27;../widgets/home_navigation.dart&#x27;;
 
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
