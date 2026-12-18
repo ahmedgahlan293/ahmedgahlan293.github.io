@@ -116,24 +116,22 @@
 
 <body>
 <div class="wrap">
-<h1>غرس — نسخة ٧</h1>
-<p class="sub">الملفات اللي اتغيّرت في النسخة ٧، الجديدة الأول وبعدها المعدّلة. كل ملف مكتوب كامل زي ما هو في المشروع — مفيش جزء ناقص — وجنب كل ملف زرار «نسخ الكود كامل».</p>
+<h1>غرس — نسخة ٨</h1>
+<p class="sub">الملفات اللي اتغيّرت في النسخة ٨، الجديدة الأول وبعدها المعدّلة. كل ملف مكتوب كامل زي ما هو في المشروع — مفيش جزء ناقص — وجنب كل ملف زرار «نسخ الكود كامل».</p>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/ghars-v7.zip" download="ghars-v7.zip">حمّل المشروع كامل (ghars-v7.zip)</a>
-  <p class="dlver">نسخة ٧ · ١٨ ديسمبر ٢٠٢٦</p>
-  <p class="dlnote">٣٤.٥ ميجا (٣٤٬٥٨٧٬٩٥٤ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 4e83e471efc2376501b5eb49d7a89d9a</p>
-  <p class="dlnote" style="font-size:11.5px;opacity:.85;margin-top:4px">النسخة القديمة لسه موجودة: <a href="assets/ghars-v6.zip" style="color:#EAF7F2">ghars-v6.zip</a></p>
+  <a class="bigdl" href="assets/ghars-v8.zip" download="ghars-v8.zip">حمّل المشروع كامل (ghars-v8.zip)</a>
+  <p class="dlver">نسخة ٨ · ١٨ ديسمبر ٢٠٢٦</p>
+  <p class="dlnote">٣٤.٦ ميجا (٣٤٬٥٨٨٬٧٩٥ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: a690e36e2f2c6f1d2311472765a2ee38</p>
+  <p class="dlnote" style="font-size:11.5px;opacity:.85;margin-top:4px">النسخة القديمة لسه موجودة: <a href="assets/ghars-v7.zip" style="color:#EAF7F2">ghars-v7.zip</a></p>
 </div>
-<div class="card note"><b>جديد في النسخة ٧:</b>
+<div class="card note"><b>جديد في النسخة ٨:</b>
 <ul class="newlist">
-<li>الأذان: اتصلّح تعارض مفتاحين بنفس الاسم، فالنغمة القصيرة بقت مفتاحها <code>tone</code>، وأذان المدينة بيرجع صح، والمعاينة بقت تشتغل لكل صوت — وفيه اختبار بيمنع أي مفتاح أو ملف مكرر.</li>
-<li>الرقية: مرجع الآية بقى يظهر «سورة البقرة · الآية ٢٥٥» و«الآيات ١-٥» بالأرقام اللي في البيانات بالظبط، من غير أي تحويل أو طرح.</li>
-<li>إعدادات الأذان: النص بقى دقيق — الحجز ٣٠ يوم قدام وبيتجدد مع كل فتح للتطبيق، ولو التطبيق قعد مقفول أكتر من ٣٠ يوم المواعيد بتخلص، والريستارت بيرجّعها، وتوفير الطاقة ممكن يأخّر الإشعار.</li>
-<li>التفسير: تفسير الجلالين جنب كل آية في قارئ المصحف، بيقرأ أوفلاين من <code>assets/tafsir/jalalayn.json</code>.</li>
-<li>اتشالت شاشة تسجيل قديمة مكانتش مستخدمة، والتطبيق مفيش فيه أي حساب أو تسجيل دخول.</li>
-<li>صورة المصحف في شاشة الفتح بقت كاملة من غير قص على كل مقاسات الموبايل (أندرويد ١٢+ والقديم).</li>
-<li>كارت ورد اليوم بقى أكبر وأوضح.</li>
+<li>الألوان بقت موحّدة على أخضر أيقونة التطبيق (كارت الصلاة القادمة، الشريط السفلي، وأسماء الأقسام).</li>
+<li>كارت ورد اليوم أكبر وأوضح.</li>
+<li>إصلاح تشغيل الرقية الشرعية، ورسالة واضحة لو الصوت مشتغلش بدل ما يقف ساكت.</li>
+<li>شاشة التسجيل القديمة اتشالت، وصورة المصحف في شاشة الفتح كاملة من غير قص.</li>
+<li>الصوت والتفسير زي ما هم.</li>
 </ul></div>
 <div class="card cmd">
   <h2>خطوات التشغيل</h2>
@@ -164,972 +162,690 @@ flutter run</code></pre>
 </div>
 
 <div class="card idx"><h2 style="font-size:14px;margin:0 0 8px;color:var(--mint-dark)">فهرس الملفات النصية</h2><ol>
-<li><span class="n">١</span><a href="#f1"><span class="ip">test/audio_paths_test.dart</span></a></li>
-<li><span class="n">٢</span><a href="#f2"><span class="ip">test/no_registration_test.dart</span></a></li>
-<li><span class="n">٣</span><a href="#f3"><span class="ip">test/ruqyah_reference_test.dart</span></a></li>
-<li><span class="n">٤</span><a href="#f4"><span class="ip">android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt</span></a></li>
-<li><span class="n">٥</span><a href="#f5"><span class="ip">android/app/src/main/res/drawable/ghars_splash_mark.xml</span></a></li>
-<li><span class="n">٦</span><a href="#f6"><span class="ip">docs/redesign/BASELINE.md</span></a></li>
-<li><span class="n">٧</span><a href="#f7"><span class="ip">docs/redesign/V6-CHANGES.md</span></a></li>
-<li><span class="n">٨</span><a href="#f8"><span class="ip">lib/adhan_scheduler.dart</span></a></li>
-<li><span class="n">٩</span><a href="#f9"><span class="ip">lib/screens/home_screen.dart</span></a></li>
-<li><span class="n">١٠</span><a href="#f10"><span class="ip">lib/screens/ruqyah_screen.dart</span></a></li>
-<li><span class="n">١١</span><a href="#f11"><span class="ip">lib/screens/settings_screen.dart</span></a></li>
+<li><span class="n">١</span><a href="#f1"><span class="ip">lib/theme/home_emerald.dart</span></a></li>
+<li><span class="n">٢</span><a href="#f2"><span class="ip">android/app/src/main/kotlin/com/ahmed/ghars/RuqyahPlaybackService.kt</span></a></li>
+<li><span class="n">٣</span><a href="#f3"><span class="ip">lib/data/ruqyah_data.dart</span></a></li>
+<li><span class="n">٤</span><a href="#f4"><span class="ip">lib/screens/home_screen.dart</span></a></li>
+<li><span class="n">٥</span><a href="#f5"><span class="ip">lib/screens/ruqyah_screen.dart</span></a></li>
+<li><span class="n">٦</span><a href="#f6"><span class="ip">lib/widgets/app_bottom_nav.dart</span></a></li>
+<li><span class="n">٧</span><a href="#f7"><span class="ip">pubspec.yaml</span></a></li>
+<li><span class="n">٨</span><a href="#f8"><span class="ip">test/ruqyah_test.dart</span></a></li>
 </ol></div>
-<h2 class="sec">ملفات جديدة <small>(٤ ملف)</small></h2>
+<h2 class="sec">ملفات جديدة <small>(١ ملف)</small></h2>
 <div class="file" id="f1">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">test/audio_paths_test.dart</span>
-      <div class="meta"><span class="tag new">جديد</span><span class="lines">٨٠ سطر · ٤ ك.ب</span></div>
+      <span class="path">lib/theme/home_emerald.dart</span>
+      <div class="meta"><span class="tag new">جديد</span><span class="lines">٥ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c1">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1">import &#x27;dart:convert&#x27;;
-import &#x27;dart:io&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1">import &#x27;package:material_ui/material_ui.dart&#x27;;
 
-import &#x27;package:flutter_test/flutter_test.dart&#x27;;
-import &#x27;package:ghars/adhan_scheduler.dart&#x27;;
-
-/// كل مسار صوتي في التطبيق لازم يتحل لملف واحد مختلف، ومفيش ملف واحد
-/// مستخدم في مكانين — ده اللي منع إن «نغمة وقت الصلاة» تشغّل أذان المدينة.
-void main() {
-  final List&lt;AdhanSound&gt; sounds = &lt;AdhanSound&gt;[...adhanSounds, customAdhanSound];
-
-  test(&#x27;every adhan entry has its own key and its own file&#x27;, () {
-    final keys = sounds.map((s) =&gt; s.key).toList();
-    final raws = sounds.map((s) =&gt; s.raw).toList();
-    expect(keys.toSet().length, keys.length, reason: &#x27;مفتاح مكرر: $keys&#x27;);
-    expect(raws.toSet().length, raws.length, reason: &#x27;ملف مكرر: $raws&#x27;);
-  });
-
-  test(&#x27;each key resolves to its own file, not a fallback&#x27;, () {
-    for (final sound in sounds) {
-      expect(adhanSoundByKey(sound.key).raw, sound.raw, reason: sound.key);
-      expect(adhanSoundByKey(sound.key).title, sound.title, reason: sound.key);
-    }
-    expect(adhanSoundByKey(&#x27;tone&#x27;).raw, &#x27;adhan_notice&#x27;);
-    expect(adhanSoundByKey(&#x27;madinah&#x27;).raw, &#x27;adhan_madinah&#x27;);
-    expect(adhanSoundByKey(&#x27;minshawi&#x27;).raw, &#x27;adhan_minshawi&#x27;);
-    expect(adhanSoundByKey(&#x27;abdulbasit&#x27;).raw, &#x27;adhan_abdulbasit&#x27;);
-    expect(defaultAdhanSoundKey, &#x27;madinah&#x27;);
-    // مفتاح غير معروف بيرجع للافتراضي (أذان المدينة) عن قصد.
-    expect(adhanSoundByKey(&#x27;nope&#x27;).key, defaultAdhanSoundKey);
-  });
-
-  test(&#x27;every bundled adhan file exists and is not used twice&#x27;, () {
-    final seen = &lt;String&gt;{};
-    for (final sound in adhanSounds) {
-      final path = &#x27;assets/adhan/${sound.raw}.mp3&#x27;;
-      expect(File(path).existsSync(), isTrue, reason: &#x27;ملف مفقود: $path&#x27;);
-      expect(seen.add(path), isTrue, reason: &#x27;ملف مستخدم مرتين: $path&#x27;);
-    }
-  });
-
-  test(&#x27;the native whitelist accepts every bundled sound&#x27;, () {
-    // لو ملف مش في القائمة البيضاء، AdhanAudio بيرجع للأذان الافتراضي
-    // فالمستخدم يسمع أذان المدينة مهما اختار.
-    final source =
-        File(&#x27;android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt&#x27;)
-            .readAsStringSync();
-    for (final sound in adhanSounds) {
-      expect(
-        source.contains(&#x27;&quot;${sound.raw}.mp3&quot;&#x27;),
-        isTrue,
-        reason: &#x27;مش في bundledSounds: ${sound.raw}.mp3&#x27;,
-      );
-    }
-  });
-
-  test(&#x27;ruqyah audio comes only from assets/ruqyah/audio and never from adhan&#x27;, () {
-    final manifest = jsonDecode(
-      File(&#x27;assets/ruqyah/audio.json&#x27;).readAsStringSync(),
-    ) as Map&lt;String, dynamic&gt;;
-    final adhanFiles = adhanSounds.map((s) =&gt; &#x27;${s.raw}.mp3&#x27;).toSet();
-    final seen = &lt;String&gt;{};
-    for (final reciter in manifest[&#x27;reciters&#x27;] as List&lt;dynamic&gt;) {
-      final programs = (reciter as Map&lt;String, dynamic&gt;)[&#x27;programs&#x27;] as Map&lt;String, dynamic&gt;;
-      for (final entry in programs.entries) {
-        for (final track in entry.value as List&lt;dynamic&gt;) {
-          final file = (track as Map&lt;String, dynamic&gt;)[&#x27;file&#x27;] as String;
-          expect(file, matches(RegExp(r&#x27;^[A-Za-z0-9_-]+\.mp3$&#x27;)));
-          expect(adhanFiles.contains(file), isFalse,
-              reason: &#x27;الرقية بتشير لملف أذان: $file&#x27;);
-          final path = &#x27;assets/ruqyah/audio/$file&#x27;;
-          expect(File(path).existsSync(), isTrue, reason: &#x27;ملف مفقود: $path&#x27;);
-          seen.add(path);
-        }
-      }
-    }
-    // البرامج التلاتة بتشغّل نفس الملف المتواصل عن قصد.
-    expect(seen, &lt;String&gt;{&#x27;assets/ruqyah/audio/ruqyah_afasy_full.mp3&#x27;});
-  });
-}
+/// Home accents based on the Android launcher background (#195C56).
+const homeEmerald = Color(0xFF195C56);
+const homeEmeraldLight = Color(0xFF91DBC9);
 </code></pre></details>
 </div>
+<h2 class="sec">ملفات معدّلة <small>(٧ ملف)</small></h2>
 <div class="file" id="f2">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">test/no_registration_test.dart</span>
-      <div class="meta"><span class="tag new">جديد</span><span class="lines">٣٢ سطر · ١ ك.ب</span></div>
+      <span class="path">android/app/src/main/kotlin/com/ahmed/ghars/RuqyahPlaybackService.kt</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٣٤٠ سطر · ١٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c2">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2">import &#x27;dart:io&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2">package com.ahmed.ghars
 
-import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.content.res.AssetFileDescriptor
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.os.Build
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.ParcelFileDescriptor
+import android.os.PowerManager
+import androidx.core.app.NotificationCompat
+import android.util.Log
+import io.flutter.FlutterInjector
+import io.flutter.plugin.common.EventChannel
+import java.io.File
+import java.util.concurrent.Executors
 
-/// التطبيق مبقى فيه تسجيل ولا حساب ولا اسم مستخدم — لا شاشات ولا كلام.
-void main() {
-  test(&#x27;registration screen and widgets are gone from the project&#x27;, () {
-    expect(File(&#x27;lib/screens/registration_screen.dart&#x27;).existsSync(), isFalse);
-    expect(Directory(&#x27;lib/widgets/registration&#x27;).existsSync(), isFalse);
-    final offenders = &lt;String&gt;[];
-    for (final entity in Directory(&#x27;lib&#x27;).listSync(recursive: true)) {
-      if (entity is! File || !entity.path.endsWith(&#x27;.dart&#x27;)) continue;
-      final text = entity.readAsStringSync();
-      if (RegExp(r&#x27;RegistrationScreen|GlassRegistrationField|registration_screen&#x27;)
-          .hasMatch(text)) {
-        offenders.add(entity.path);
-      }
-      // أي كلام عن تسجيل/حساب/دخول في واجهة المستخدم.
-      for (final phrase in const [
-        &#x27;التسجيل الإجباري&#x27;,
-        &#x27;إنشاء حساب&#x27;,
-        &#x27;تسجيل الدخول&#x27;,
-        &#x27;حساب طفل&#x27;,
-        &#x27;حساب كبير&#x27;,
-        &#x27;رقم التليفون&#x27;,
-      ]) {
-        if (text.contains(phrase)) offenders.add(&#x27;${entity.path} → $phrase&#x27;);
-      }
+/** App-process-only state. It contains no user data and is not persisted. */
+internal object RuqyahPlaybackState : EventChannel.StreamHandler {
+    private var sink: EventChannel.EventSink? = null
+    private var current = mapOf&lt;String, Any&gt;(&quot;phase&quot; to &quot;idle&quot;)
+    val active: Boolean get() = current[&quot;phase&quot;] in setOf(&quot;loading&quot;, &quot;playing&quot;, &quot;paused&quot;)
+
+    override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
+        sink = events
+        events.success(current)
     }
-    expect(offenders, isEmpty);
-  });
+
+    override fun onCancel(arguments: Any?) { sink = null }
+
+    fun send(phase: String, program: String = &quot;&quot;, track: String = &quot;&quot;, index: Int = 0, total: Int = 0, error: String = &quot;&quot;) {
+        current = mapOf(&quot;phase&quot; to phase, &quot;program&quot; to program, &quot;track&quot; to track, &quot;index&quot; to index, &quot;total&quot; to total, &quot;error&quot; to error)
+        sink?.success(current)
+    }
+}
+
+/** Foreground audio queue for user-started Ruqyah. It does not schedule or replace adhan. */
+class RuqyahPlaybackService : Service() {
+    companion object {
+        private const val ACTION_PLAY = &quot;com.ahmed.ghars.ruqyah.PLAY&quot;
+        private const val ACTION_STOP = &quot;com.ahmed.ghars.ruqyah.STOP&quot;
+        private const val CHANNEL_ID = &quot;ghars_ruqyah_playback&quot;
+        private const val NOTIFICATION_ID = 4910
+        private const val ASSET_PREFIX = &quot;assets/ruqyah/audio/&quot;
+        private const val TAG = &quot;GharsRuqyah&quot;
+        private val supportedName = Regex(&quot;^[A-Za-z0-9_-]{1,90}\\.(mp3|ogg|wav|m4a)$&quot;)
+
+        fun play(context: Context, title: String, rawTracks: List&lt;Map&lt;*, *&gt;&gt;): Boolean {
+            if (title.isBlank() || rawTracks.isEmpty() || rawTracks.size &gt; 100) return false
+            val names = ArrayList&lt;String&gt;()
+            val titles = ArrayList&lt;String&gt;()
+            for (track in rawTracks) {
+                val name = track[&quot;file&quot;] as? String ?: return false
+                val label = track[&quot;title&quot;] as? String ?: return false
+                if (!supportedName.matches(name) || label.isBlank()) return false
+                names.add(name)
+                titles.add(label.take(200))
+            }
+            val request = Intent(context, RuqyahPlaybackService::class.java).apply {
+                action = ACTION_PLAY
+                putExtra(&quot;title&quot;, title.take(150))
+                putStringArrayListExtra(&quot;files&quot;, names)
+                putStringArrayListExtra(&quot;labels&quot;, titles)
+            }
+            return runCatching {
+                if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) context.startForegroundService(request)
+                else context.startService(request)
+                true
+            }.getOrDefault(false)
+        }
+
+        fun stop(context: Context): Boolean = runCatching {
+            context.stopService(Intent(context, RuqyahPlaybackService::class.java))
+            true
+        }.getOrDefault(false)
+    }
+
+    private val main = Handler(Looper.getMainLooper())
+    private val filesWorker = Executors.newSingleThreadExecutor()
+    private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+    private val manager by lazy { getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager }
+    private val audioManager by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
+    private var request: AudioFocusRequest? = null
+    private var hasFocus = false
+    private var permittedToPlay = true
+    private var prepared = false
+    private var player: MediaPlayer? = null
+    private var program = &quot;&quot;
+    private var names: List&lt;String&gt; = emptyList()
+    private var titles: List&lt;String&gt; = emptyList()
+    private var cursor = 0
+    private var generation = 0
+
+    private val focusChanged = AudioManager.OnAudioFocusChangeListener { change -&gt;
+        when (change) {
+            AudioManager.AUDIOFOCUS_LOSS -&gt; finish(&quot;idle&quot;)
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -&gt; {
+                permittedToPlay = false
+                runCatching { if (player?.isPlaying == true) player?.pause() }
+                emit(&quot;paused&quot;)
+            }
+            AudioManager.AUDIOFOCUS_GAIN -&gt; {
+                permittedToPlay = true
+                if (prepared) playPrepared()
+            }
+        }
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_STOP -&gt; finish(&quot;idle&quot;)
+            ACTION_PLAY -&gt; {
+                val paths = intent.getStringArrayListExtra(&quot;files&quot;) ?: arrayListOf()
+                val labels = intent.getStringArrayListExtra(&quot;labels&quot;) ?: arrayListOf()
+                if (paths.isEmpty() || paths.size != labels.size || paths.any { !supportedName.matches(it) }) {
+                    finish(&quot;error&quot;)
+                    return START_NOT_STICKY
+                }
+                generation++
+                releasePlayer()
+                program = intent.getStringExtra(&quot;title&quot;) ?: &quot;الرقية الشرعية&quot;
+                names = paths
+                titles = labels
+                cursor = 0
+                permittedToPlay = true
+                if (!startPlaybackNotification()) {
+                    finish(&quot;error&quot;, &quot;service&quot;)
+                } else if (!hasFocus &amp;&amp; !runCatching { requestAudioFocus() }.getOrDefault(false)) {
+                    finish(&quot;error&quot;, &quot;focus&quot;)
+                } else {
+                    prepareTrack(generation)
+                }
+            }
+            else -&gt; stopSelf()
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun startPlaybackNotification(): Boolean = runCatching {
+        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(NotificationChannel(CHANNEL_ID, &quot;تشغيل الرقية&quot;, NotificationManager.IMPORTANCE_LOW).apply {
+                description = &quot;برنامج الرقية قيد التشغيل&quot;
+                setSound(null, null)
+            })
+        }
+        val notification = notification(&quot;بيجهّز الصوت…&quot;)
+        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
+        true
+    }.getOrDefault(false)
+
+    private fun notification(text: String): Notification {
+        val openApp = PendingIntent.getActivity(this, 4910, Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val stop = PendingIntent.getService(this, 4911, Intent(this, RuqyahPlaybackService::class.java).apply {
+            action = ACTION_STOP
+        }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_ghars)
+            .setContentTitle(program.ifBlank { &quot;الرقية الشرعية&quot; })
+            .setContentText(text).setContentIntent(openApp)
+            .setOnlyAlertOnce(true).setSilent(true).setOngoing(true)
+            .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
+            .addAction(android.R.drawable.ic_media_pause, &quot;إيقاف&quot;, stop).build()
+    }
+
+    private fun emit(phase: String) {
+        val label = titles.getOrNull(cursor).orEmpty()
+        RuqyahPlaybackState.send(phase, program, label, (cursor + 1).coerceAtMost(names.size), names.size)
+        if (phase == &quot;playing&quot; || phase == &quot;paused&quot;) runCatching {
+            manager.notify(NOTIFICATION_ID, notification(if (phase == &quot;paused&quot;) &quot;متوقف مؤقتًا&quot; else label))
+        }
+    }
+
+    private data class LocalTrack(val descriptor: AssetFileDescriptor, val temp: File? = null) {
+        fun close() {
+            runCatching { descriptor.close() }
+            temp?.delete()
+        }
+    }
+
+    private fun openAudio(name: String, copyOnly: Boolean): LocalTrack {
+        val path = FlutterInjector.instance().flutterLoader().getLookupKeyForAsset(ASSET_PREFIX + name)
+        if (!copyOnly) {
+            runCatching { assets.openFd(path) }.getOrNull()?.let { return LocalTrack(it) }
+        }
+        val temp = File.createTempFile(&quot;ruqyah-audio-&quot;, &quot;.tmp&quot;, cacheDir)
+        try {
+            assets.open(path).use { input -&gt; temp.outputStream().use { output -&gt; input.copyTo(output) } }
+            return LocalTrack(AssetFileDescriptor(ParcelFileDescriptor.open(temp, ParcelFileDescriptor.MODE_READ_ONLY), 0L, temp.length()), temp)
+        } catch (e: Exception) {
+            temp.delete()
+            throw e
+        }
+    }
+
+    private fun prepareTrack(token: Int, copyOnly: Boolean = false) {
+        val next = names.getOrNull(cursor)
+        if (next == null) {
+            finish(&quot;complete&quot;)
+            return
+        }
+        emit(&quot;loading&quot;)
+        filesWorker.execute {
+            val source = runCatching { openAudio(next, copyOnly) }
+                .onFailure { Log.w(TAG, &quot;Cannot open bundled Ruqyah asset&quot;, it) }
+                .getOrNull()
+            main.post {
+                if (token != generation) {
+                    source?.close()
+                } else if (source == null) {
+                    finish(&quot;error&quot;, if (copyOnly) &quot;decode&quot; else &quot;asset&quot;)
+                } else {
+                    preparePlayer(source, token, retryFromCopy = source.temp == null)
+                }
+            }
+        }
+    }
+
+    private fun preparePlayer(source: LocalTrack, token: Int, retryFromCopy: Boolean) {
+        fun recover() {
+            if (token != generation) return
+            releasePlayer()
+            if (retryFromCopy) prepareTrack(token, copyOnly = true)
+            else finish(&quot;error&quot;, &quot;decode&quot;)
+        }
+        try {
+            releasePlayer()
+            val created = MediaPlayer()
+            player = created
+            created.setAudioAttributes(attributes)
+            created.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK)
+            created.setDataSource(source.descriptor.fileDescriptor, source.descriptor.startOffset, source.descriptor.length)
+            created.setOnPreparedListener {
+                if (token == generation &amp;&amp; player === it) {
+                    prepared = true
+                    if (permittedToPlay) playPrepared() else emit(&quot;paused&quot;)
+                }
+            }
+            created.setOnCompletionListener {
+                if (token == generation &amp;&amp; player === it) {
+                    releasePlayer()
+                    cursor++
+                    prepareTrack(token)
+                }
+            }
+            created.setOnErrorListener { failed, what, extra -&gt;
+                Log.w(TAG, &quot;MediaPlayer error: $what / $extra&quot;)
+                if (token == generation &amp;&amp; player === failed) {
+                    if (!prepared) recover() else finish(&quot;error&quot;, &quot;decode&quot;)
+                }
+                true
+            }
+            created.prepareAsync()
+        } catch (error: Exception) {
+            Log.w(TAG, &quot;MediaPlayer could not prepare Ruqyah audio&quot;, error)
+            recover()
+        } finally {
+            source.close()
+        }
+    }
+
+    private fun playPrepared() {
+        if (!prepared || player == null) return
+        try {
+            player?.start()
+            emit(&quot;playing&quot;)
+        } catch (error: Exception) {
+            Log.w(TAG, &quot;MediaPlayer could not start Ruqyah audio&quot;, error)
+            finish(&quot;error&quot;, &quot;decode&quot;)
+        }
+    }
+
+    @Suppress(&quot;DEPRECATION&quot;)
+    private fun requestAudioFocus(): Boolean {
+        val result = if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+            val focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                .setAudioAttributes(attributes).setWillPauseWhenDucked(true)
+                .setOnAudioFocusChangeListener(focusChanged, main).build()
+            request = focusRequest
+            audioManager.requestAudioFocus(focusRequest)
+        } else audioManager.requestAudioFocus(focusChanged, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
+        hasFocus = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        return hasFocus
+    }
+
+    @Suppress(&quot;DEPRECATION&quot;)
+    private fun releaseAudioFocus() {
+        runCatching {
+            if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) request?.let(audioManager::abandonAudioFocusRequest)
+            else if (hasFocus) audioManager.abandonAudioFocus(focusChanged)
+        }
+        request = null
+        hasFocus = false
+    }
+
+    private fun releasePlayer() {
+        prepared = false
+        val previous = player
+        player = null
+        runCatching { previous?.release() }
+    }
+
+    private fun finish(phase: String, error: String = &quot;&quot;) {
+        generation++
+        releasePlayer()
+        releaseAudioFocus()
+        RuqyahPlaybackState.send(phase, program, error = error)
+        @Suppress(&quot;DEPRECATION&quot;)
+        stopForeground(true)
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        generation++
+        releasePlayer()
+        releaseAudioFocus()
+        filesWorker.shutdownNow()
+        if (RuqyahPlaybackState.active) RuqyahPlaybackState.send(&quot;idle&quot;)
+        super.onDestroy()
+    }
 }
 </code></pre></details>
 </div>
 <div class="file" id="f3">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">test/ruqyah_reference_test.dart</span>
-      <div class="meta"><span class="tag new">جديد</span><span class="lines">٤٢ سطر · ٢ ك.ب</span></div>
+      <span class="path">lib/data/ruqyah_data.dart</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٢٨٩ سطر · ٩ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c3">نسخ الكود كامل</button>
   </div>
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3">import &#x27;dart:convert&#x27;;
-import &#x27;dart:io&#x27;;
 
-import &#x27;package:flutter_test/flutter_test.dart&#x27;;
-import &#x27;package:ghars/screens/ruqyah_screen.dart&#x27;;
+import &#x27;package:flutter/services.dart&#x27;;
 
-/// أرقام الآيات في الرقية لازم تتعرض زي ما هي في البيانات بالظبط،
-/// من غير أي تحويل أو طرح أو فهرسة داخلية.
-void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
+const ruqyahContentAsset = &#x27;assets/ruqyah/content.json&#x27;;
+const ruqyahAudioManifestAsset = &#x27;assets/ruqyah/audio.json&#x27;;
+const ruqyahAudioDirectory = &#x27;assets/ruqyah/audio/&#x27;;
+final _trackName = RegExp(r&#x27;^[a-zA-Z0-9_-]{1,90}\.(mp3|ogg|wav|m4a)$&#x27;);
+final _numberRange = RegExp(
+  r&#x27;[\u0660-\u0669\u06F0-\u06F90-9]+(?:\s*[-–]\s*[\u0660-\u0669\u06F0-\u06F90-9]+)+&#x27;,
+);
 
-  test(&#x27;references split into surah name and the exact numbers&#x27;, () {
-    expect(splitAyahReference(&#x27;البقرة: ٢٥٥&#x27;), (surah: &#x27;البقرة&#x27;, numbers: &#x27;٢٥٥&#x27;));
-    expect(splitAyahReference(&#x27;البقرة: ١-٥&#x27;), (surah: &#x27;البقرة&#x27;, numbers: &#x27;١-٥&#x27;));
-    expect(
-      splitAyahReference(&#x27;البقرة: ٢٨٥-٢٨٦&#x27;),
-      (surah: &#x27;البقرة&#x27;, numbers: &#x27;٢٨٥-٢٨٦&#x27;),
-    );
-    // اللي مش مرجع آية (أحاديث وأدعية) بيرجع null فيتعرض زي ما هو.
-    expect(splitAyahReference(&#x27;صحيح مسلم&#x27;), isNull);
-    expect(splitAyahReference(&#x27;صحيح مسلم: ٢١٨٦&#x27;), (surah: &#x27;صحيح مسلم&#x27;, numbers: &#x27;٢١٨٦&#x27;));
+/// Keeps a printed range such as «البقرة: ٢٥٥-٢٥٦» in reading order inside RTL text.
+String formatReference(String source) =&gt;
+    source.replaceAllMapped(_numberRange, (match) =&gt; &#x27;\u2066${match[0]}\u2069&#x27;);
+
+/// A verse, hadith or dua with its printed reference.
+class RuqyahReading {
+  const RuqyahReading({
+    required this.text,
+    required this.source,
+    this.title = &#x27;&#x27;,
+    this.grade = &#x27;&#x27;,
   });
 
-  test(&#x27;every ruqyah verse keeps the number written in the data&#x27;, () {
-    final manifest =
-        jsonDecode(File(&#x27;assets/ruqyah/content.json&#x27;).readAsStringSync())
-            as Map&lt;String, dynamic&gt;;
-    final verses = manifest[&#x27;verses&#x27;] as List&lt;dynamic&gt;;
-    expect(verses.length, 13);
-    final numbers = &lt;String&gt;[];
-    for (final verse in verses) {
-      final ref = splitAyahReference((verse as Map&lt;String, dynamic&gt;)[&#x27;source&#x27;] as String);
-      expect(ref, isNotNull, reason: verse[&#x27;source&#x27;] as String);
-      numbers.add(ref!.numbers);
+  final String text;
+  final String source;
+  final String title;
+  final String grade;
+
+  bool matches(String item) =&gt;
+      text.trim() == item.trim() || source.trim() == item.trim();
+}
+
+/// One step of a program: a heading plus the verses and duas it recites.
+class RuqyahStep {
+  const RuqyahStep({required this.title, required this.items});
+
+  final String title;
+  final List&lt;String&gt; items;
+}
+
+class RuqyahProgram {
+  const RuqyahProgram({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.steps,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final List&lt;RuqyahStep&gt; steps;
+}
+
+/// One bundled audio file. Order inside a program is the order it is played.
+class RuqyahTrack {
+  const RuqyahTrack({required this.file, required this.title});
+
+  final String file;
+  final String title;
+}
+
+class RuqyahReciter {
+  const RuqyahReciter({
+    required this.id,
+    required this.name,
+    required this.programs,
+  });
+
+  final String id;
+  final String name;
+  final Map&lt;String, List&lt;RuqyahTrack&gt;&gt; programs;
+
+  List&lt;RuqyahTrack&gt; tracksFor(String programId) =&gt;
+      programs[programId] ?? const [];
+}
+
+class RuqyahData {
+  const RuqyahData({
+    required this.verses,
+    required this.hadiths,
+    required this.duas,
+    required this.programs,
+    required this.reciters,
+  });
+
+  final List&lt;RuqyahReading&gt; verses;
+  final List&lt;RuqyahReading&gt; hadiths;
+  final List&lt;RuqyahReading&gt; duas;
+  final List&lt;RuqyahProgram&gt; programs;
+  final List&lt;RuqyahReciter&gt; reciters;
+
+  bool get hasAudio =&gt; reciters.any(
+    (reciter) =&gt; reciter.programs.values.any((tracks) =&gt; tracks.isNotEmpty),
+  );
+
+  /// Keeps only tracks whose audio file is really bundled, so a manifest can land before its files.
+  Future&lt;RuqyahData&gt; withExistingAudio() async {
+    if (reciters.isEmpty) return this;
+    final kept = &lt;RuqyahReciter&gt;[];
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final bundledAssets = manifest.listAssets().toSet();
+    for (final reciter in reciters) {
+      final programs = &lt;String, List&lt;RuqyahTrack&gt;&gt;{};
+      for (final entry in reciter.programs.entries) {
+        final tracks = &lt;RuqyahTrack&gt;[];
+        for (final track in entry.value) {
+          final present = bundledAssets.contains(&#x27;$ruqyahAudioDirectory${track.file}&#x27;);
+          if (present) tracks.add(track);
+        }
+        programs[entry.key] = List.unmodifiable(tracks);
+      }
+      kept.add(
+        RuqyahReciter(
+          id: reciter.id,
+          name: reciter.name,
+          programs: Map.unmodifiable(programs),
+        ),
+      );
     }
-    // آية الكرسي وأول آية في البقرة زي ما هما في content.json.
-    expect(numbers, contains(&#x27;٢٥٥&#x27;));
-    expect(numbers, contains(&#x27;١-٥&#x27;));
-    expect(numbers, isNot(contains(&#x27;٥٠٠&#x27;)));
-    expect(numbers, isNot(contains(&#x27;٠-١&#x27;)));
-  });
+    return RuqyahData(
+      verses: verses,
+      hadiths: hadiths,
+      duas: duas,
+      programs: programs,
+      reciters: List.unmodifiable(kept),
+    );
+  }
+
+  /// Resolves a program step item to the verse or dua it names.
+  String? readingFor(String item) {
+    for (final entry in [...verses, ...duas]) {
+      if (entry.matches(item)) return entry.text;
+    }
+    return null;
+  }
+
+  static Future&lt;RuqyahData&gt; load() async {
+    final content = await rootBundle.loadString(ruqyahContentAsset);
+    String? audio;
+    try {
+      audio = await rootBundle.loadString(ruqyahAudioManifestAsset);
+    } catch (_) {
+      // Text stays usable before any Ruqyah audio is bundled.
+    }
+    final data = RuqyahData.parse(content, audioManifest: audio);
+    return data.withExistingAudio();
+  }
+
+  factory RuqyahData.parse(String content, {String? audioManifest}) {
+    final json = jsonDecode(content);
+    if (json is! Map&lt;String, dynamic&gt;) {
+      throw const FormatException(&#x27;Invalid Ruqyah root&#x27;);
+    }
+
+    List&lt;RuqyahReading&gt; readings(String key) {
+      final rows = json[key];
+      if (rows is! List) {
+        throw FormatException(&#x27;Missing $key&#x27;);
+      }
+      return List.unmodifiable(
+        rows.map((row) {
+          if (row is! Map&lt;String, dynamic&gt;) {
+            throw FormatException(&#x27;Invalid entry in $key&#x27;);
+          }
+          final text = row[&#x27;text&#x27;];
+          final source = row[&#x27;source&#x27;];
+          if (text is! String ||
+              text.trim().isEmpty ||
+              source is! String ||
+              source.trim().isEmpty) {
+            throw FormatException(&#x27;Invalid entry in $key&#x27;);
+          }
+          return RuqyahReading(
+            text: text,
+            source: source,
+            title: row[&#x27;title&#x27;] is String ? row[&#x27;title&#x27;] as String : &#x27;&#x27;,
+            grade: row[&#x27;grade&#x27;] is String ? row[&#x27;grade&#x27;] as String : &#x27;&#x27;,
+          );
+        }),
+      );
+    }
+
+    final rawPrograms = json[&#x27;programs&#x27;];
+    if (rawPrograms is! List || rawPrograms.isEmpty) {
+      throw const FormatException(&#x27;Missing Ruqyah programs&#x27;);
+    }
+    final ids = &lt;String&gt;{};
+    final programs = rawPrograms.map((row) {
+      if (row is! Map&lt;String, dynamic&gt;) {
+        throw const FormatException(&#x27;Invalid Ruqyah program&#x27;);
+      }
+      final id = row[&#x27;id&#x27;];
+      final title = row[&#x27;title&#x27;];
+      final tracks = row[&#x27;tracks&#x27;];
+      if (id is! String ||
+          title is! String ||
+          tracks is! List ||
+          !ids.add(id)) {
+        throw const FormatException(&#x27;Invalid or repeated Ruqyah program&#x27;);
+      }
+      final steps = tracks.map((track) {
+        if (track is! Map&lt;String, dynamic&gt; ||
+            track[&#x27;title&#x27;] is! String ||
+            track[&#x27;items&#x27;] is! List) {
+          throw const FormatException(&#x27;Invalid Ruqyah program step&#x27;);
+        }
+        final items = (track[&#x27;items&#x27;] as List).map((item) {
+          if (item is! String || item.trim().isEmpty) {
+            throw const FormatException(&#x27;Invalid Ruqyah program item&#x27;);
+          }
+          return item;
+        });
+        return RuqyahStep(
+          title: track[&#x27;title&#x27;] as String,
+          items: List.unmodifiable(items),
+        );
+      });
+      return RuqyahProgram(
+        id: id,
+        title: title,
+        description: row[&#x27;description&#x27;] is String
+            ? row[&#x27;description&#x27;] as String
+            : &#x27;&#x27;,
+        steps: List.unmodifiable(steps),
+      );
+    });
+
+    return RuqyahData(
+      verses: readings(&#x27;verses&#x27;),
+      hadiths: readings(&#x27;hadiths&#x27;),
+      duas: readings(&#x27;duas&#x27;),
+      programs: List.unmodifiable(programs),
+      reciters: _reciters(audioManifest),
+    );
+  }
+
+  static List&lt;RuqyahReciter&gt; _reciters(String? manifest) {
+    if (manifest == null || manifest.trim().isEmpty) return const [];
+    final json = jsonDecode(manifest);
+    if (json is! Map&lt;String, dynamic&gt; || json[&#x27;reciters&#x27;] is! List) {
+      throw const FormatException(&#x27;Invalid Ruqyah audio manifest&#x27;);
+    }
+    final ids = &lt;String&gt;{};
+    return List.unmodifiable(
+      (json[&#x27;reciters&#x27;] as List).map((row) {
+        if (row is! Map&lt;String, dynamic&gt;) {
+          throw const FormatException(&#x27;Invalid Ruqyah reciter&#x27;);
+        }
+        final id = row[&#x27;id&#x27;];
+        final name = row[&#x27;name&#x27;];
+        final programs = row[&#x27;programs&#x27;];
+        if (id is! String ||
+            name is! String ||
+            programs is! Map ||
+            !ids.add(id)) {
+          throw const FormatException(&#x27;Invalid Ruqyah reciter&#x27;);
+        }
+        final mapped = &lt;String, List&lt;RuqyahTrack&gt;&gt;{};
+        for (final entry in programs.entries) {
+          if (entry.value is! List) {
+            throw const FormatException(&#x27;Invalid Ruqyah reciter program&#x27;);
+          }
+          mapped[entry.key as String] = List.unmodifiable(
+            (entry.value as List).map((track) {
+              if (track is! Map ||
+                  track[&#x27;file&#x27;] is! String ||
+                  !_trackName.hasMatch(track[&#x27;file&#x27;] as String) ||
+                  track[&#x27;title&#x27;] is! String) {
+                throw const FormatException(&#x27;Invalid Ruqyah track&#x27;);
+              }
+              return RuqyahTrack(
+                file: track[&#x27;file&#x27;] as String,
+                title: track[&#x27;title&#x27;] as String,
+              );
+            }),
+          );
+        }
+        return RuqyahReciter(
+          id: id,
+          name: name,
+          programs: Map.unmodifiable(mapped),
+        );
+      }),
+    );
+  }
 }
 </code></pre></details>
 </div>
-<div class="card"><h2 style="font-size:14px;margin:0 0 6px;color:var(--mint-dark)">ملفات بيانات جديدة (جوه الـzip)</h2>
-<div class="dlrow"><div class="dlinfo"><b>ghars_splash_icon.png</b><code>android/app/src/main/res/drawable-nodpi/ghars_splash_icon.png</code></div><div class="lines" style="white-space:nowrap"><span class="tag new">جديد</span> · ٤٣٤ ك.ب · جوه الـzip</div></div>
-</div>
-<h2 class="sec">ملفات معدّلة <small>(٩ ملف)</small></h2>
 <div class="file" id="f4">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٧٦ سطر · ٣ ك.ب</span></div>
+      <span class="path">lib/screens/home_screen.dart</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٤١٢ سطر · ٤٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c4">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">package com.ahmed.ghars
-
-import android.content.Context
-import android.media.MediaMetadataRetriever
-import android.net.Uri
-import android.system.Os
-import java.io.File
-
-/** Owns user-selected audio only. No storage permission or remote upload is needed. */
-internal object AdhanAudio {
-    const val DEFAULT_SOUND = &quot;adhan_madinah.mp3&quot;
-    // كل نغمة مضمنة لازم تكون هنا، وإلا audioNameFor بيرجع للأذان الافتراضي
-    // فتتشغّل نغمة تانية غير اللي المستخدم اختارها.
-    private val bundledSounds = setOf(
-        &quot;adhan_notice.mp3&quot;, &quot;adhan_madinah.mp3&quot;, &quot;adhan_minshawi.mp3&quot;, &quot;adhan_abdulbasit.mp3&quot;
-    )
-    const val CUSTOM_SOUND = &quot;adhan_custom.mp3&quot;
-    private const val MAX_BYTES = 25L * 1024L * 1024L
-    private const val MAX_DURATION_MS = 10L * 60L * 1000L
-
-    fun customFile(context: Context): File = File(context.noBackupFilesDir, &quot;adhan-user-audio&quot;)
-    fun hasCustom(context: Context): Boolean = customFile(context).let { it.isFile &amp;&amp; it.length() &gt; 0 }
-
-    // Titles were already saved with alarms before v5. Resolve the clip only when an alarm fires.
-    fun lightClipForTitle(title: String): AdhanLightClip? = AdhanLightClip.entries.firstOrNull { it.title == title.trim() }
-
-    fun lightForTitle(title: String): String? = lightClipForTitle(title)?.assetName
-
-    fun lightFilesAvailable(context: Context): Boolean = AdhanLightClip.entries.all { clip -&gt;
-        runCatching { context.assets.open(&quot;flutter_assets/assets/adhan/${clip.assetName}&quot;).use { it.read() &gt;= 0 } }
-            .getOrDefault(false)
-    }
-
-    fun audioNameFor(context: Context, name: String): String = when {
-        name in bundledSounds || AdhanLightClip.entries.any { it.assetName == name } -&gt; name
-        name == CUSTOM_SOUND &amp;&amp; hasCustom(context) -&gt; CUSTOM_SOUND
-        else -&gt; DEFAULT_SOUND
-    }
-
-    fun import(context: Context, uri: Uri) {
-        require(uri.scheme == &quot;content&quot;)
-        val destination = customFile(context)
-        val temp = File.createTempFile(&quot;adhan-import-&quot;, &quot;.tmp&quot;, context.noBackupFilesDir)
-        try {
-            val opened = context.contentResolver.openInputStream(uri) ?: error(&quot;audio unavailable&quot;)
-            opened.use { source -&gt;
-                temp.outputStream().use { target -&gt;
-                    var total = 0L
-                    val buffer = ByteArray(64 * 1024)
-                    while (true) {
-                        val count = source.read(buffer)
-                        if (count &lt; 0) break
-                        total += count
-                        require(total &lt;= MAX_BYTES)
-                        target.write(buffer, 0, count)
-                    }
-                    require(total &gt; 0)
-                }
-            }
-            val meta = MediaMetadataRetriever()
-            try {
-                meta.setDataSource(temp.absolutePath)
-                val duration = meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
-                require(meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) == &quot;yes&quot;)
-                require(meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) != &quot;yes&quot;)
-                require(duration in 1..MAX_DURATION_MS)
-            } finally {
-                meta.release()
-            }
-            // Both files are on the same volume; replacement is atomic.
-            Os.rename(temp.absolutePath, destination.absolutePath)
-        } finally {
-            temp.delete()
-        }
-    }
-}
-</code></pre></details>
-</div>
-<div class="file" id="f5">
-  <div class="fhead">
-    <div class="ftitle">
-      <span class="path">android/app/src/main/res/drawable/ghars_splash_mark.xml</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٨ سطر · ١ ك.ب</span></div>
-    </div>
-    <button class="copy" data-copy="c5">نسخ الكود كامل</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
-&lt;!-- أيقونة شاشة الفتح على أندرويد ١٢+: الرسم محصور جوه المربع الداخلي
-     للدايرة اللي النظام بيقص عليها، فالمصحف بيبان كامل بدون أي قص. --&gt;
-&lt;layer-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
-    &lt;item android:width=&quot;192dp&quot; android:height=&quot;192dp&quot; android:gravity=&quot;center&quot;&gt;
-        &lt;bitmap android:src=&quot;@drawable/ghars_splash_icon&quot; android:gravity=&quot;fill&quot; /&gt;
-    &lt;/item&gt;
-&lt;/layer-list&gt;
-</code></pre></details>
-</div>
-<div class="file" id="f6">
-  <div class="fhead">
-    <div class="ftitle">
-      <span class="path">docs/redesign/BASELINE.md</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٣٦ سطر · ١١ ك.ب</span></div>
-    </div>
-    <button class="copy" data-copy="c6">نسخ الكود كامل</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6"># خط الأساس لإعادة تصميم تطبيق «غرس» (المرحلة 0)
-
-- **التاريخ**: 2026-12-10
-- **الفرع**: `redesign/glass`
-- **Commit خط الأساس**: `49c7087` (`chore: baseline before glassmorphism redesign (Phase 0)`)
-- **اسم الحزمة**: `ghars` (`pubspec.yaml`: `1.0.0+1`)
-
----
-
-## 1. نتائج الفحص قبل أي تعديل (`flutter analyze` و `flutter test`)
-
-&gt; ملاحظة بيئة التشغيل: الأمر `flutter` الافتراضي في `PATH` يشير إلى `D:\FlutterSDK\flutter\bin\flutter.bat` (Flutter 3.47.9 / Dart 3.13.7) وهو لا يطابق شرط `sdk: ^3.14.0` في `pubspec.yaml`. الحزمة المطابقة للمشروع موجودة في `D:\flutter\bin\flutter.bat` (Flutter 3.50.0 / Dart 3.14.0).
-
-### `D:\flutter\bin\flutter.bat analyze`
-- **الحالة**: نجح (`exit code: 0`) — **0 أخطاء، 0 تحذيرات، 10 ملاحظات `info`**.
-- **تفاصيل الملاحظات (`info`)**:
-  - `deprecated_member_use`: استيراد `package:flutter/material.dart` بدل `package:material_ui/material_ui.dart` في:
-    - `lib/main.dart:1:1`
-    - `lib/screens/memorization_screen.dart:5:1`
-    - `lib/screens/progress_screen.dart:1:1`
-    - `lib/screens/recitation_screen.dart:4:1`
-    - `lib/screens/session_setup_screen.dart:1:1`
-  - `unnecessary_underscores`: استخدام `__` في `lib/main.dart:34:26`.
-  - `deprecated_member_use`: المعاملات `localeId` و`listenFor` و`pauseFor` في `lib/screens/recitation_screen.dart:73` (يُفضّل `SpeechListenOptions`).
-  - `deprecated_member_use`: المعامل `activeColor` في `lib/screens/session_setup_screen.dart:139:17` (يُفضّل `activeThumbColor`).
-
-### `D:\flutter\bin\flutter.bat test`
-- **الحالة**: نجح (`exit code: 0`) — `00:01 +1: All tests passed!`
-- **الاختبار المنفّذ**: `App smoke test` في `test/widget_test.dart` (يشغّل `GharsApp(isRegistered: false)`).
-
-### حالة تشغيل التطبيق الفعلي
-- الأجهزة المتاحة في `flutter devices`: `Windows` و`Chrome` و`Edge` فقط؛ ولا توجد محاكيات Android (`flutter emulators` = لا توجد محاكيات متاحة) ولا جهاز Android متصل حاليًا.
-- التطبيق الحالي يهيّئ `flutter_local_notifications` بإعداد Android فقط (`AndroidInitializationSettings` في `lib/main.dart:15-16`) ويعتمد على حزم Android/iOS (`google_mlkit_face_detection`, `camera`).
-
----
-
-## 2. مطابقة الملفات الفعلية مع عناصر خطة إعادة التصميم
-
-في الحالة الحالية للمستودع، التطبيق مقتصر على مسار تحفيظ القرآن الكريم (`غرس - رفيق الحفظ`)، ولا يحتوي بعد على شاشات الأقسام الأخرى أو شريط التنقل السفلي:
-
-- **الشاشات الموجودة فعليًا**: 6 شاشات فقط (`PathSelectionScreen` داخل `lib/main.dart` + 5 شاشات داخل `lib/screens/`).
-- **عناصر غير موجودة في الكود بعد (بيانات ناقصة مقارنة بوصف الخطة)**:
-  - شريط التنقّل السفلي (`BottomNavigationBar` / `NavigationBar`).
-  - شاشات: الأذكار، المسبحة، المواقيت، القبلة، القصص، الحلقات، وشاشة مستقلة لتقدّم الولي.
-  - ملف أو كلاس مركزي مخصّص لتخزين إعدادات المستخدم.
-- **الأصول الموجودة غير المربوطة بعد**: مجلد `assets/` يحتوي حاليًا على `assets/icon.png` (مسجّل في `pubspec.yaml`) بالإضافة إلى ملفات صور غير مسجّلة في `pubspec.yaml` بعد داخل `assets/nav/` (`home.png`, `misbaha.png`, `qibla.png`, `quran.png`, `times.png`) و`assets/icons/settings_gear.png`.
-
----
-
-## 3. جدول شاشات المشروع الحالية
-
-| الشاشة (الكلاس) | مسار الملف | ما تعرضه في سطر واحد | الحالة |
-|---|---|---|---|
-| `PathSelectionScreen` | `lib/main.dart` | تعرض ترويسة الترحيب وبطاقة حديقة غَرْس التفاعلية والإحصائيات وأزرار الثيم والتذكير ومسارات الحفظ الثلاثة (الأطفال/الكبار/مخصص). | مجمّدة (تحفيظ — الألوان فقط) |
-| ~~`RegistrationScreen`~~ | ~~`lib/screens/registration_screen.dart`~~ | اتشالت خالص في v7: التطبيق مبقى فيه تسجيل ولا حساب ولا اسم مستخدم. | محذوفة |
-| `SessionSetupScreen` | `lib/screens/session_setup_screen.dart` | تعرض إعدادات جلسة الحفظ من اختيار السورة والقارئ ومقدار الحفظ وعدد التكرارات وخيار مراقبة التركيز. | مجمّدة (تحفيظ — الألوان فقط) |
-| `MemorizationScreen` | `lib/screens/memorization_screen.dart` | تعرض آيات الجلسة مع البسملة والاستماع المتصل والتكرار والترديد وتحميل الصوت والتفسير الميسر. | مجمّدة (تحفيظ — الألوان فقط) |
-| `RecitationScreen` | `lib/screens/recitation_screen.dart` | تعرض واجهة التسميع الصوتي بالمايك وتصحيح الكلمات ومراقبة التركيز بالكاميرا وإرسال النتيجة لولي الأمر عبر واتساب. | مجمّدة (تحفيظ — الألوان فقط) |
-| `ProgressScreen` | `lib/screens/progress_screen.dart` | تعرض تقدّم الطالب (مرحلة الشجرة والنجوم والحصص وقائمة السور المحفوظة وتنبيه المراجعة الدورية كل 10 حصص). | **مجمّدة** (تقدّم الطفل — الألوان فقط) |
-
-&gt; **حالة الشاشات المذكورة في خطة التجميد ولم تُنشأ بعد**:
-&gt; - تقدّم الولي المستقل: غير موجود كشاشة مستقلة (بيانات ولي الأمر تُسجَّل في `RegistrationScreen` والتقرير يُرسل عبر واتساب من `RecitationScreen`).
-&gt; - القصص: غير موجودة في المشروع حاليًا (**مجمّدة** عند وجودها — الألوان فقط).
-&gt; - الحلقات: غير موجودة في المشروع حاليًا (**مجمّدة** عند وجودها — الألوان فقط).
-
----
-
-## 4. شريط التنقّل السفلي، التوجيه، وتخزين الإعدادات
-
-### أ. شريط التنقّل السفلي الحالي
-- **غير موجود حاليًا** في المشروع (لا يوجد `BottomNavigationBar` أو `NavigationBar` أو `IndexedStack` في أي ملف).
-
-### ب. آلية التوجيه الحالية بين الشاشات
-يتم التوجيه عبر `MaterialApp.home` ثم `Navigator.push` و`Navigator.pushReplacement` باستخدام `MaterialPageRoute`:
-1. **نقطة البداية (`GharsApp` في `lib/main.dart`)**:
-   - إذا كان `is_registered == false` → `RegistrationScreen`
-   - إذا كان `is_registered == true` → `PathSelectionScreen`
-2. **من `RegistrationScreen` (`lib/screens/registration_screen.dart`)**:
-   - عند الحفظ والمتابعة → `Navigator.pushReplacement` إلى `PathSelectionScreen`
-3. **من `PathSelectionScreen` (`lib/main.dart`)**:
-   - الضغط على بطاقة «حديقة غَرْسك التفاعلية» → `Navigator.push` إلى `ProgressScreen`
-   - اختيار أحد المسارات (`LearningPath.kids`, `LearningPath.adults`, `LearningPath.custom`) → `Navigator.push` إلى `SessionSetupScreen(path: ...)`
-4. **من `ProgressScreen` (`lib/screens/progress_screen.dart`)**:
-   - الضغط على «ابدأ جلسة المراجعة الآن» (عند استحقاق المراجعة) → `Navigator.push` إلى `SessionSetupScreen(path: LearningPath.custom)`
-5. **من `SessionSetupScreen` (`lib/screens/session_setup_screen.dart`)**:
-   - الضغط على «ابدأ جلسة الحفظ» → `Navigator.push` إلى `MemorizationScreen(...)`
-6. **من `MemorizationScreen` (`lib/screens/memorization_screen.dart`)**:
-   - الضغط على «سمّع الآن» → `Navigator.push` إلى `RecitationScreen(...)`
-
-### ج. تخزين إعدادات المستخدم وبياناته
-- **لا يوجد كلاس أو ملف مخصّص للإعدادات**؛ يُستخدم `SharedPreferences.getInstance()` مباشرة داخل الحالات (`State`) والتابع `main()`، مع `ValueNotifier&lt;ThemeMode&gt;` عام باسم `themeNotifier` في `lib/main.dart:11`.
-- **أماكن القراءة والكتابة ومفاتيح التخزين الحالية**:
-  - `lib/main.dart` (`main`, `_PathSelectionScreenState`):
-    - `is_registered` (`bool`)
-    - `is_dark_mode` (`bool`) — مرتبطة بـ `themeNotifier`
-    - `student_name` (`String`)
-    - `saved_surahs` (`List&lt;String&gt;`)
-    - `total_stars` (`int`)
-    - `total_sessions` (`int`)
-  - `lib/screens/registration_screen.dart` (`_RegistrationScreenState`):
-    - `is_registered` (`bool`), `user_type` (`String`: `&#x27;kid&#x27;` أو `&#x27;adult&#x27;`), `student_name` (`String`), `parent_name` (`String`), `parent_phone` (`String`)
-  - `lib/screens/session_setup_screen.dart` (`_SessionSetupScreenState`):
-    - `kids_unlocked_surah` (`int`)
-  - `lib/screens/memorization_screen.dart` (`_MemorizationScreenState`):
-    - `bookmark_&lt;surahNumber&gt;` (`int`)
-    - تخزين ملفات الصوت والتفسير محليًا عبر `getApplicationDocumentsDirectory()`
-  - `lib/screens/recitation_screen.dart` (`_RecitationScreenState`):
-    - `student_name`, `parent_phone`, `total_sessions`, `total_stars`, `bookmark_&lt;surahNumber&gt;`, `saved_surahs`, `kids_unlocked_surah`
-  - `lib/screens/progress_screen.dart` (`_ProgressScreenState`):
-    - `student_name`, `total_sessions`, `total_stars`, `saved_surahs`
-
----
-
-## 5. المرجع المعتمد للألوان والقياسات (للمراحل التالية)
-
-| العنصر | القيمة المعتمدة |
-|---|---|
-| **الخلفية الداكنة** | تدرّج من `#1B0E30` إلى `#25123E` إلى `#2B1149` إلى `#140A22` |
-| **الخلفية الفاتحة** | تدرّج من `#FBF8FF` إلى `#F1EAFF` إلى `#EDE6FF` إلى `#FFF6FB` |
-| **حبر النص (الفاتح)** | `#241A38` |
-| **الزجاج — التعبئة** | تعبئة بيضاء من `.145` إلى `.045` إلى `.075` |
-| **الزجاج — الحدّ** | حدّ أبيض `.17` |
-| **الزجاج — الضبابية** | `26px` |
-| **الزجاج — التشبّع** | `165%` |
-| **الزجاج — نصف القطر** | `26` |
-| **الخط** | `Cairo` في كل مكان (أوزان `400` و `600` و `700` و `800`) |
-
-### ألوان الأقسام المعتمدة
-
-| القسم | الداكن | الفاتح (أغمق للتباين) |
-|---|---|---|
-| **أذكار** | `#2CE0A5` | `#0E8F66` |
-| **مسبحة** | `#F5B942` | `#B4791A` |
-| **مواقيت** | `#4F8DFF` | `#2F63D6` |
-| **قبلة** | `#BB7BFF` | `#7B3FD4` |
-| **تحفيظ** | `#FF6E8A` | `#D63A5E` |
-</code></pre></details>
-</div>
-<div class="file" id="f7">
-  <div class="fhead">
-    <div class="ftitle">
-      <span class="path">docs/redesign/V6-CHANGES.md</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٨ سطر · ١٠ ك.ب</span></div>
-    </div>
-    <button class="copy" data-copy="c7">نسخ الكود كامل</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7"># غرس v6 — التعديلات
-
-## ١) الرقية الشرعية
-- ملف الرقية الواحد اسمه بقى `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (نفس ملف العفاسي المعتمد، ٥٩:٢٣، والمصدر archive.org والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي) — الاسم الجديد عشان مفيش أي نسخة قديمة تقدر تفضل في البناء وتشتغل مكانه.
-- `assets/ruqyah/audio.json` بيشير للاسم الجديد، والتلات برامج بتشغّل نفس الملف.
-- اختبار جديد `the bundled recitation is one long continuous file, not a short clip` بيفشل لو الملف اللي في مجلد الرقية أصغر من ١٥ ميجا أو لو ظهر أي ملف صوتي تاني جوه المجلد — يعني مستحيل يتشحن أذان أو مقطع مكان الرقية من غير ما البناء يوقف.
-
-## ٢) تنبيه الصلاة
-- الافتراضي بقى **التنبيه الخفيف** (`AdhanMode.LIGHT`)، يعني أول ما المستخدم يفتح التطبيق من غير أي إعداد بيسمع «حان الآن موعد صلاة …» باسم الصلاة.
-- الصوت الافتراضي للأذان الكامل بقى أذان المسجد النبوي بدل «نغمة وقت الصلاة» (١.٦٦ ثانية) — ده كان سبب إن المستخدم بيسمع نغمة قصيرة ومفيش إعلان صوتي.
-- مستوى «واطي» بقى 0.32 بدل 0.18 عشان الجملة المنطوقة تتسمع.
-- شاشة الإعدادات: قسم واحد اسمه «تنبيه الصلاة» فيه بالترتيب: التنبيه الخفيف (أول اختيار) ← الأذانات الأربعة ← اختيار صوت من التليفون ← مستوى الصوت (عالي/متوسط/واطي). اختيار أي أذان بينقل تلقائيًا لوضع الأذان الكامل، واختيار التنبيه الخفيف بيرجّع للوضع الخفيف. علامة الاختيار واحدة بس في أي وقت.
-- قسم «المصادر والتراخيص» اتشال، وبدله سطر صغير تحت قايمة الأصوات فيه نسبة أذان المدينة (CC BY 3.0) ولينك «التفاصيل في سياسة الخصوصية».
-
-## ٣) الشاشة الرئيسية
-- اتشال عنوان «أقسام التطبيق».
-- شبكة الأقسام بقت ٤ بس: القرآن، الأذكار، الرقية الشرعية، الأحاديث. القبلة والمسبحة والمواقيت والتحفيظ موجودين في الشريط السفلي فأتكرروا.
-- «القرآن والذكر» بقت سطر صغير جنب «غرس» في نفس السطر.
-- الترتيب النهائي: الهيدر (غرس + القرآن والذكر + التاريخ) ← كارت المواقيت ← آية اليوم ← الأقسام الأربعة ← ورد اليوم ← الشريط السفلي.
-- كل المقاسات (الهيدر، الكارت الكحلي، الأيقونات، الآية، الورد) اتصغّرت، والصفحة بتتوزّع على ارتفاع الشاشة من غير سكرول. متأكد باختبار على ٣٦٠×٧٨٠ و٤٣٢×٩٣٦ إن `maxScrollExtent = 0`.
-
-## ٤) المسبحة
-- الشاشة اتقلبت: التحكم (الذكر / الهدف / مجموع اليوم) بقى فوق، وكارت الخرزة بقى تحت في متناول الإبهام.
-- الخرزة نفسها هي منطقة اللمس الوحيدة (`Key(&#x27;misbaha_tap_area&#x27;)`) بتلميح «المس الخرزة عشان تسبّح» — شريط اللمس المؤقت اللي كان تحت اتشال.
-
-## ٥) الرئيسية
-- الترتيب من فوق لتحت: الهيدر والتاريخ ← كارت المواقيت ← «آية اليوم» ← «حديث اليوم» ← شبكة الأقسام الأربعة (القرآن، الأذكار، الرقية الشرعية، الأحاديث) ← ورد اليوم. عنوان «أقسام التطبيق» اتشال، والقبلة والمسبحة موجودين في الشريط السفلي بس.
-- الشاشة مليانة: كلمة «غرس» ٣٢، التاريخ ١٣، اسم الصلاة والوقت ٢٩، نص الآية والحديث ١٧، أيقونات الأقسام ٥٤، عناوين الأقسام ١٨، والوصف ١٣.٥، والمسافات بين العناصر ٤–٥.
-- عامل `fill` = ارتفاع الشاشة ÷ ٨٥١ (بحد أقصى ١.١٦) بيكبّر الخطوط والعناصر على الشاشات الأكبر عشان الرئيسية تفضل مليانة، و`maxScrollExtent = 0` على 393×851 و432×936 و1080×2340.
-- كارتَي «آية اليوم» و«حديث اليوم» بنفس الشكل والمقاس، والاتنين قابلين للضغط:
-  - آية اليوم بتفتح نفس الآية اللي ظاهرة النهاردة جوه قارئ القرآن (`QuranReadingScreen(initialRef: ref)`).
-  - حديث اليوم بيفتح شاشة الأحاديث، والحديث المعروض هو نفسه «حديث اليوم» اللي فوق فيها.
-- آية اليوم بتتغير يوميًا من قائمة مختارة فيها ٣٧ آية قصيرة (`lib/data/daily_ayahs.dart`)، بمعادلة: عدد الأيام من ١ يناير ٢٠٢٦ (بتاريخ الجهاز المحلي) مود ٣٧.
-- حديث اليوم بيتغير بنفس المعادلة من الأحاديث القصيرة في `allHadith` (`hadithOfTheDay`).
-- الاتنين بيتقلبوا في نفس اللحظة: منتصف الليل **بتوقيت الجهاز المحلي**، مفيش UTC ولا منطقة ثابتة. اختبارات `test/daily_cards_test.dart` و`test/home_cards_test.dart` بتغطي ده.
-
-## ٦) الإعدادات
-- زي نسخة `ghars-v6-settings-adhan` — قسم واحد «تنبيه الصلاة» بالترتيب الموصوف فوق، وقسم التراخيص اتقصر لسطر ورابط لسياسة الخصوصية.
-
-## ٧) التفسير في قارئ المصحف (تفسير الجلالين)
-- كل آية في قارئ المصحف جنبها زرار تفسير (أيقونة كتاب)، والضغط على نص الآية نفسه بيفتح نفس الشيت، بنفس طريقة شاشة التحفيظ.
-- الشيت بيعرض اسم السورة ورقم الآية، والتفسير مقسم فقرات.
-- المصدر: `assets/tafsir/jalalayn.json` — مفتاح كل آية `&quot;سورة:آية&quot;`، ٦٢٣٦ آية كلها موجودة.
-- الترخيص: تفسير الجلالين (جلال الدين المحلي ٨٦٤هـ وجلال الدين السيوطي ٩١١هـ) نصه في الملك العام لانتهاء حقوق مؤلفيه؛ النسخة الرقمية من حزمة `spa5k/tafsir_api` (طبعة `ar-tafsir-al-jalalayn`).
-- أربع آيات (٤٢:١، ٨٤:١، ١٠٦:١، ١٠٩:١) مدمجة في المصدر مع أول تفسير للسورة، فبتاخد نص أول مدخل في سورتها.
-- الملف بيتقرأ أوفلاين من الأصول (`lib/data/tafsir_store.dart`) ويتحمل مرة واحدة ويبقى في الذاكرة. مفيش أي اتصال بالإنترنت.
-- الملف مش جوه نسخة المصدر من غير الصوت؛ بيتحط في `assets/tafsir/jalalayn.json` جنب `README.md` اللي في نفس المجلد.
-
-## ٨) إصلاحات v7
-- **الأذان:** كان في مفتاحين بنفس الاسم `madinah` (النغمة القصيرة وأذان المدينة)، فـ`adhanSoundByKey(&#x27;madinah&#x27;)` كان بيرجع النغمة، والقائمة البيضاء في `AdhanAudio.kt` مكانتش بتشمل `adhan_notice.mp3` فالمعاينة كانت بترجع للأذان الافتراضي (المدينة). النغمة بقى مفتاحها `tone`، و`adhan_notice.mp3` اتضاف للقائمة البيضاء. اختبار `test/audio_paths_test.dart` بيمنع أي مفتاح أو ملف مكرر، وبيتأكد إن كل ملف في `adhanSounds` مذكور في `bundledSounds`، وإن الرقية بتقرأ من `assets/ruqyah/audio` بس.
-- **الرقية:** مرجع الآية بقى بيتعرض «سورة البقرة · الآية ٢٥٥» / «سورة البقرة · الآيات ١-٥» بالأرقام زي ما هي في `content.json` من غير أي تحويل أو طرح (`splitAyahReference`)، وفيه مساحة فوق أول عنصر تحت التابات. اختبار `test/ruqyah_reference_test.dart` بيتأكد إن الأرقام المعروضة هي نفسها المكتوبة في البيانات.
-- **إعدادات الأذان:** النص بقى دقيق: الحجز ٣٠ يوم قدام وبيتجدد مع كل فتح للتطبيق، ولو التطبيق قعد مقفول أكتر من ٣٠ يوم المواعيد بتخلص، والريستارت بيرجّع المواعيد، وتوفير الطاقة ممكن يأخر الإشعار.
-
-## ٩) شاشة الفتح (السبلاش)
-- صورة المصحف بقت بتتعرض كاملة من غير قص ولا تشويه على كل المقاسات:
-  - `drawable-nodpi/ghars_splash_art.png` اتولدت من جديد على كانفس مربع ١٠٢٤ والمحتوى بياخد ٨٦٪ من الارتفاع بنسبة محفوظة، فـ`gravity=&quot;fill&quot;` جوه مربع ٢٦٠dp بيعمل تكبير منتظم مش تشويه.
-  - `drawable-nodpi/ghars_splash_icon.png` نسخة تانية محتواها محصور جوه دايرة بقطر ٢/٣ الكانفس، و`ghars_splash_mark.xml` (أندرويد ١٢+) بقى ١٩٢dp — نفس قطر الدايرة اللي النظام بيقص عليها، فمفيش أي جزء من المصحف بيتقطع.
-- الفحص اتعمل بمحاكاة القص الدائري على ٣٦٠×٧٨٠ و٣٩٣×٨٥١ و٤٣٢×٩٣٦ و١٠٨٠×٢٣٤٠.
-</code></pre></details>
-</div>
-<div class="file" id="f8">
-  <div class="fhead">
-    <div class="ftitle">
-      <span class="path">lib/adhan_scheduler.dart</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٤٢٨ سطر · ١٦ ك.ب</span></div>
-    </div>
-    <button class="copy" data-copy="c8">نسخ الكود كامل</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;package:flutter/foundation.dart&#x27; show ValueNotifier;
-import &#x27;package:flutter/services.dart&#x27;
-    show MethodChannel, MissingPluginException, PlatformException;
-import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
-import &#x27;package:flutter_timezone/flutter_timezone.dart&#x27;;
-import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
-import &#x27;package:timezone/data/latest.dart&#x27; as tzdata;
-import &#x27;package:timezone/timezone.dart&#x27; as tz;
-
-import &#x27;main.dart&#x27; show notificationsPlugin;
-import &#x27;screens/prayer_times_screen.dart&#x27;
-    show PrayerDayTimes, PrayerTimesService;
-
-/// مفاتيح التخزين بتاعة الأذان.
-const String adhanOnKey = &#x27;ghars_adhan_on&#x27;;
-const String adhanSoundKey = &#x27;ghars_adhan_sound&#x27;;
-
-/// أرقام الأذان محجوزة من [_adhanIdBase] وطالعة — بعيدة عن التذكير اليومي (0).
-const int _adhanIdBase = 1000;
-const int _adhanDays = 30;
-
-/// القناة اللي بتكلّم كود أندرويد: هو اللي بيحجز المواعيد وبيشغّل الصوت نفسه.
-const MethodChannel _channel = MethodChannel(&#x27;ghars/adhan&#x27;);
-
-enum AdhanPlaybackVolume {
-  low(&#x27;واطي&#x27;),
-  medium(&#x27;متوسط&#x27;),
-  high(&#x27;عالي&#x27;);
-
-  const AdhanPlaybackVolume(this.label);
-  final String label;
-}
-
-Future&lt;AdhanPlaybackVolume&gt; readAdhanVolume() async {
-  try {
-    final saved = await _channel.invokeMethod&lt;String&gt;(&#x27;getAdhanVolume&#x27;);
-    return AdhanPlaybackVolume.values.firstWhere(
-      (volume) =&gt; volume.name == saved,
-      orElse: () =&gt; AdhanPlaybackVolume.low,
-    );
-  } catch (_) {
-    return AdhanPlaybackVolume.low;
-  }
-}
-
-Future&lt;bool&gt; saveAdhanVolume(AdhanPlaybackVolume volume) async {
-  try {
-    return await _channel.invokeMethod&lt;bool&gt;(&#x27;setAdhanVolume&#x27;, {
-          &#x27;level&#x27;: volume.name,
-        }) ??
-        false;
-  } catch (_) {
-    return false;
-  }
-}
-
-enum AdhanAlertMode {
-  full(&#x27;أذان كامل&#x27;),
-  light(&#x27;تنبيه خفيف&#x27;);
-
-  const AdhanAlertMode(this.label);
-  final String label;
-}
-
-Future&lt;AdhanAlertMode&gt; readAdhanAlertMode() async {
-  try {
-    // v6: الافتراضي تنبيه خفيف باسم الصلاة. لو القناة مش متاحة، نفس الافتراضي.
-    return await _channel.invokeMethod&lt;String&gt;(&#x27;getAdhanMode&#x27;) == &#x27;full&#x27;
-        ? AdhanAlertMode.full
-        : AdhanAlertMode.light;
-  } catch (_) {
-    return AdhanAlertMode.light;
-  }
-}
-
-Future&lt;bool&gt; saveAdhanAlertMode(AdhanAlertMode mode) async {
-  try {
-    return await _channel.invokeMethod&lt;bool&gt;(&#x27;setAdhanMode&#x27;, {
-          &#x27;mode&#x27;: mode.name,
-        }) ??
-        false;
-  } catch (_) {
-    return false;
-  }
-}
-
-Future&lt;bool&gt; previewLightAdhan() async {
-  try {
-    return await _channel.invokeMethod&lt;bool&gt;(&#x27;testLightAdhan&#x27;) ?? false;
-  } catch (_) {
-    return false;
-  }
-}
-
-/// صوت أذان واحد: مفتاحه في التخزين، واسم ملف الصوت في assets/adhan،
-/// وبيانات الإسناد والرخصة.
-class AdhanSound {
-  final String key;
-  final String raw;
-  final String title;
-  final String credit;
-  final String licence;
-  final String licenceUrl;
-  final String sourceUrl;
-  final String changes;
-  final String recordingType;
-
-  const AdhanSound({
-    required this.key,
-    required this.raw,
-    required this.title,
-    required this.credit,
-    required this.licence,
-    required this.licenceUrl,
-    required this.sourceUrl,
-    required this.changes,
-    this.recordingType = &#x27;&#x27;,
-  });
-
-  /// مسار الملف جوه الـassets: assets/adhan/&lt;الاسم&gt;.mp3
-  String get assetPath =&gt; &#x27;assets/adhan/$raw.mp3&#x27;;
-}
-
-/// الأصوات المتاحة — نفس أسماء الملفات اللي في assets/adhan.
-const String defaultAdhanSoundKey = &#x27;madinah&#x27;;
-const String toneAdhanSoundKey = &#x27;tone&#x27;;
-const String customAdhanSoundKey = &#x27;custom&#x27;;
-
-const List&lt;AdhanSound&gt; adhanSounds = &lt;AdhanSound&gt;[
-  AdhanSound(
-    key: toneAdhanSoundKey,
-    raw: &#x27;adhan_notice&#x27;,
-    title: &#x27;نغمة وقت الصلاة&#x27;,
-    credit: &#x27;نغمة غرس الأصلية، قصيرة ومن غير أذان مسجّل&#x27;,
-    licence: &#x27;إنتاج غرس&#x27;,
-    licenceUrl: &#x27;&#x27;,
-    sourceUrl: &#x27;&#x27;,
-    changes: &#x27;نغمة قصيرة مولّدة داخل المشروع، من غير تسجيلات أو عينات خارجية.&#x27;,
-  ),
-  AdhanSound(
-    key: &#x27;madinah&#x27;,
-    raw: &#x27;adhan_madinah&#x27;,
-    title: &#x27;أذان المسجد النبوي&#x27;,
-    credit: &#x27;ejaz215&#x27;,
-    recordingType: &#x27;تسجيل مرخّص · CC BY 3.0&#x27;,
-    licence: &#x27;CC BY 3.0&#x27;,
-    licenceUrl: &#x27;https://creativecommons.org/licenses/by/3.0/&#x27;,
-    sourceUrl: &#x27;https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg&#x27;,
-    changes: &#x27;اتحوّل من OGG لـMP3 واتعدّل مستوى صوته، من غير أي قص في التسجيل.&#x27;,
-  ),
-  AdhanSound(
-    key: &#x27;minshawi&#x27;,
-    raw: &#x27;adhan_minshawi&#x27;,
-    title: &#x27;أذان الشيخ محمد صديق المنشاوي&#x27;,
-    credit: &#x27;ضمن أرشيف غرس&#x27;,
-    recordingType: &#x27;تسجيل أرشيفي · الترخيص غير موثّق&#x27;,
-    licence: &#x27;ترخيص إعادة التوزيع غير موثّق&#x27;,
-    licenceUrl: &#x27;&#x27;,
-    sourceUrl: &#x27;https://archive.org/details/Athanlelmenshawy&#x27;,
-    changes: &#x27;الملف نفسه من أرشيف غرس الأصلي، من غير إعادة ترميز في النسخة دي.&#x27;,
-  ),
-  AdhanSound(
-    key: &#x27;abdulbasit&#x27;,
-    raw: &#x27;adhan_abdulbasit&#x27;,
-    title: &#x27;أذان الشيخ عبد الباسط عبد الصمد&#x27;,
-    credit: &#x27;ضمن أرشيف غرس&#x27;,
-    recordingType: &#x27;تسجيل أرشيفي · الترخيص غير موثّق&#x27;,
-    licence: &#x27;ترخيص إعادة التوزيع غير موثّق&#x27;,
-    licenceUrl: &#x27;&#x27;,
-    sourceUrl: &#x27;https://archive.org/details/azaan-of-world-mosques_202608&#x27;,
-    changes: &#x27;الملف نفسه من أرشيف غرس الأصلي، من غير إعادة ترميز في النسخة دي.&#x27;,
-  ),
-];
-
-const customAdhanSound = AdhanSound(
-  key: customAdhanSoundKey,
-  raw: &#x27;adhan_custom&#x27;,
-  title: &#x27;صوتك المختار من التليفون&#x27;,
-  credit: &#x27;ملف شخصي محفوظ على الجهاز&#x27;,
-  licence: &#x27;&#x27;,
-  licenceUrl: &#x27;&#x27;,
-  sourceUrl: &#x27;&#x27;,
-  changes: &#x27;&#x27;,
-);
-
-Future&lt;bool&gt; hasCustomAdhanAudio() async {
-  try {
-    return await _channel.invokeMethod&lt;bool&gt;(&#x27;hasCustomAudio&#x27;) ?? false;
-  } catch (_) {
-    return false;
-  }
-}
-
-/// Returns false when the Android picker was cancelled. Invalid audio throws.
-Future&lt;bool&gt; chooseCustomAdhanAudio() async =&gt;
-    await _channel.invokeMethod&lt;bool&gt;(&#x27;chooseCustomAudio&#x27;) ?? false;
-
-/// بيرجع الصوت المطابق للمفتاح، ولو مش موجود بيرجع أول صوت.
-AdhanSound adhanSoundByKey(String? key) {
-  if (key == customAdhanSoundKey) return customAdhanSound;
-  for (final AdhanSound sound in adhanSounds) {
-    if (sound.key == key) return sound;
-  }
-  for (final AdhanSound sound in adhanSounds) {
-    if (sound.key == defaultAdhanSoundKey) return sound;
-  }
-  return adhanSounds.first;
-}
-
-AndroidFlutterLocalNotificationsPlugin? _android() =&gt; notificationsPlugin
-    .resolvePlatformSpecificImplementation&lt;
-      AndroidFlutterLocalNotificationsPlugin
-    &gt;();
-
-/// هل إشعارات التطبيق مفعّلة على مستوى النظام؟
-Future&lt;bool&gt; adhanNotificationsEnabled() async {
-  if (!notificationsReady) return true;
-  final AndroidFlutterLocalNotificationsPlugin? android = _android();
-  if (android == null) return true;
-  try {
-    return (await android.areNotificationsEnabled()) ?? true;
-  } catch (_) {
-    return true;
-  }
-}
-
-/// بيطلب إذن الإشعارات، وبيرجع هل الإذن ممنوح فعلًا.
-Future&lt;bool&gt; requestAdhanNotificationPermission() async {
-  if (!notificationsReady) return false;
-  final AndroidFlutterLocalNotificationsPlugin? android = _android();
-  if (android == null) return true;
-  try {
-    final bool? granted = await android.requestNotificationsPermission();
-    if (granted == true) return true;
-    return (await android.areNotificationsEnabled()) ?? false;
-  } catch (_) {
-    return false;
-  }
-}
-
-/// هل النظام سامح بمواعيد دقيقة (exact) في المعاد بالظبط؟
-Future&lt;bool&gt; adhanExactAlarmsAllowed() async {
-  try {
-    final bool? allowed = await _channel.invokeMethod&lt;bool&gt;(&#x27;exactAllowed&#x27;);
-    return allowed ?? false;
-  } catch (_) {
-    return false;
-  }
-}
-
-/// بيفتح شاشة السماح بالمواعيد الدقيقة، وبيرجع هل بقى ممنوح.
-Future&lt;bool&gt; requestAdhanExactAlarms() async {
-  try {
-    await _channel.invokeMethod&lt;bool&gt;(&#x27;requestExact&#x27;);
-  } catch (_) {
-    // مفيش إذن دقيق على النسخة دي من أندرويد — بنكمل بالمواعيد العادية.
-  }
-  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 400));
-  return adhanExactAlarmsAllowed();
-}
-
-/// بيفتح شاشة إعدادات إشعارات التطبيق في النظام.
-Future&lt;bool&gt; openAdhanNotificationSettings() async {
-  if (!notificationsReady) return false;
-  final AndroidFlutterLocalNotificationsPlugin? android = _android();
-  if (android == null) return false;
-  try {
-    return (await android.openAppNotificationSettings()) ?? false;
-  } catch (_) {
-    return false;
-  }
-}
-
-/// تهيئة بيانات المناطق الزمنية، وضبط منطقة الموبايل عشان المواعيد تتحسب صح.
-Future&lt;void&gt; initLocalTimeZone() async {
-  tzdata.initializeTimeZones();
-  String name = &#x27;Africa/Cairo&#x27;;
-  try {
-    final TimezoneInfo info = await FlutterTimezone.getLocalTimezone();
-    if (info.identifier.isNotEmpty) name = info.identifier;
-  } catch (_) {
-    // مش قادرين نجيب اسم المنطقة، بنكمل بالافتراضي.
-  }
-  try {
-    tz.setLocalLocation(tz.getLocation(name));
-    return;
-  } catch (_) {
-    // الاسم مش موجود في قاعدة البيانات، بندور على منطقة بنفس فارق التوقيت.
-  }
-  try {
-    final int offset = DateTime.now().timeZoneOffset.inMilliseconds;
-    for (final tz.Location location in tz.timeZoneDatabase.locations.values) {
-      if (location.currentTimeZone.offset.inMilliseconds == offset) {
-        tz.setLocalLocation(location);
-        return;
-      }
-    }
-  } catch (_) {
-    // آخر محاولة: القاهرة.
-  }
-  tz.setLocalLocation(tz.getLocation(&#x27;Africa/Cairo&#x27;));
-}
-
-/// أيقونة الإشعار الصغيرة للتذكير اليومي (بتتظبط من main).
-String notificationIcon = &#x27;ic_stat_ghars&#x27;;
-
-/// هل تهيئة الإشعارات نجحت؟ بتتظبط من main بعد التهيئة.
-bool notificationsReady = false;
-
-/// آخر حالة للأذان، عشان شاشة الإعدادات تعرض أي مشكلة بالعربي.
-final ValueNotifier&lt;String?&gt; adhanStatus = ValueNotifier&lt;String?&gt;(null);
-
-/// سايبينها للتوافق مع الشاشات القديمة — مبقى ليها معنى بعد ما الصوت
-/// بقى من assets، مش من res/raw.
-bool adhanSoundFallback = false;
-
-/// بيحوّل أي خطأ جاي من كود أندرويد لجملة عربية مفهومة.
-String _adhanErrorText(Object error) {
-  if (error is PlatformException) {
-    switch (error.code) {
-      case &#x27;asset_missing&#x27;:
-        return &#x27;ملف الصوت مش موجود في التطبيق — اتأكد إن الأربع ملفات في assets/adhan بنفس الأسماء&#x27;;
-      case &#x27;service_blocked&#x27;:
-        return &#x27;الموبايل منع تشغيل الأذان في الخلفية — افتح التطبيق مرة وجرّب تاني&#x27;;
-      case &#x27;playback_failed&#x27;:
-        return &#x27;تشغيل الصوت فشل على الموبايل ده — جرّب صوت تاني&#x27;;
-      case &#x27;schedule_failed&#x27;:
-        return &#x27;ضبط مواعيد الأذان فشل — اقفل الأذان وافتحه تاني&#x27;;
-    }
-    return &#x27;حصل خطأ في الأذان (${error.code})&#x27;;
-  }
-  return &#x27;حصل خطأ في الأذان&#x27;;
-}
-
-/// بيلغي كل مواعيد الأذان المحجوزة.
-Future&lt;void&gt; cancelAdhan() async {
-  try {
-    await _channel.invokeMethod&lt;bool&gt;(&#x27;cancel&#x27;);
-  } catch (_) {
-    // مفيش حاجة محجوزة أصلًا.
-  }
-}
-
-/// بيوقف الأذان لو شغال دلوقتي.
-Future&lt;void&gt; stopAdhanPlayback() async {
-  try {
-    await _channel.invokeMethod&lt;bool&gt;(&#x27;stop&#x27;);
-  } catch (_) {
-    // مفيش أذان شغال.
-  }
-}
-
-/// بيحجز أذان ٣٠ يوم جاية × ٥ صلوات بالصوت المختار، أو بيلغي كل حاجة لو الأذان مقفول.
-///
-/// الحجز بيتم في كود أندرويد (AlarmManager) عشان يفضل شغال والتطبيق مقفول،
-/// والصوت بيتشغل من التطبيق نفسه في خدمة أندرويد — مش من إشعار.
-Future&lt;void&gt; scheduleAdhan() async {
-  final SharedPreferences prefs = await SharedPreferences.getInstance();
-  if (!(prefs.getBool(adhanOnKey) ?? false)) {
-    await cancelAdhan();
-    adhanStatus.value = null;
-    return;
-  }
-  final AdhanSound sound = adhanSoundByKey(prefs.getString(adhanSoundKey));
-  try {
-    final DateTime now = DateTime.now();
-    final List&lt;Map&lt;String, Object&gt;&gt; alarms = &lt;Map&lt;String, Object&gt;&gt;[];
-    for (int day = 0; day &lt; _adhanDays; day++) {
-      final PrayerDayTimes times = await PrayerTimesService.forDay(
-        now.add(Duration(days: day)),
-      );
-      final List&lt;({String name, DateTime time})&gt; five = times.five;
-      for (int i = 0; i &lt; five.length; i++) {
-        final DateTime at = five[i].time;
-        if (!at.isAfter(now)) continue;
-        alarms.add(&lt;String, Object&gt;{
-          &#x27;id&#x27;: _adhanIdBase + day * 5 + i,
-          &#x27;at&#x27;: at.millisecondsSinceEpoch,
-          &#x27;title&#x27;: &#x27;أذان ${five[i].name}&#x27;,
-          &#x27;body&#x27;: &#x27;حان وقت صلاة ${five[i].name} — الله أكبر، حي على الصلاة&#x27;,
-        });
-      }
-    }
-    final Map&lt;Object?, Object?&gt;? result = await _channel
-        .invokeMapMethod&lt;Object?, Object?&gt;(&#x27;schedule&#x27;, &lt;String, Object&gt;{
-          &#x27;sound&#x27;: &#x27;${sound.raw}.mp3&#x27;,
-          &#x27;alarms&#x27;: alarms,
-        });
-    final int scheduled = (result?[&#x27;scheduled&#x27;] as num?)?.toInt() ?? 0;
-    final bool exact = (result?[&#x27;exact&#x27;] as bool?) ?? false;
-    final String? nextTitle = result?[&#x27;nextTitle&#x27;] as String?;
-    if (scheduled == 0) {
-      adhanStatus.value = &#x27;مفيش صلوات جاية اتظبطت — اقفل الأذان وافتحه تاني&#x27;;
-      return;
-    }
-    final String base =
-        &#x27;الأذان متظبط على $scheduled صلاة بالصوت «${sound.title}»&#x27;
-        &#x27;${nextTitle == null ? &#x27;&#x27; : &#x27; — أقربها $nextTitle&#x27;}&#x27;;
-    adhanStatus.value = exact
-        ? base
-        : &#x27;$base\nالموبايل مش سامح بمواعيد دقيقة، فممكن الأذان يتأخر دقيقة أو دقيقتين.&#x27;;
-  } on MissingPluginException {
-    adhanStatus.value = &#x27;ملفات أندرويد الجديدة لسه مش مضافة للتطبيق — الأذان مش هيشتغل غير لما تضيفها&#x27;;
-  } on PlatformException catch (error) {
-    adhanStatus.value = _adhanErrorText(error);
-  } catch (_) {
-    adhanStatus.value = &#x27;حصل خطأ في ضبط الأذان — جرّب تقفل الأذان وتفتحه تاني&#x27;;
-  }
-}
-
-/// تجربة الصوت: بيشغّل نفس ملف الأذان اللي هيشتغل عند الصلاة، بنفس الطريقة.
-/// بترجّع null لو نجح، أو رسالة الخطأ بالعربي.
-Future&lt;String?&gt; testAdhanSound(AdhanSound sound) async {
-  try {
-    await _channel.invokeMethod&lt;bool&gt;(&#x27;test&#x27;, &lt;String, Object&gt;{
-      &#x27;sound&#x27;: &#x27;${sound.raw}.mp3&#x27;,
-      &#x27;title&#x27;: &#x27;معاينة صوت الأذان&#x27;,
-      &#x27;body&#x27;: &#x27;ده صوت «${sound.title}» — هو نفسه اللي هيشتغل عند الصلاة&#x27;,
-    });
-    return null;
-  } on MissingPluginException {
-    return &#x27;ملفات أندرويد الجديدة لسه مش مضافة للتطبيق&#x27;;
-  } on PlatformException catch (error) {
-    return _adhanErrorText(error);
-  } catch (_) {
-    return &#x27;حصل خطأ في تشغيل الصوت&#x27;;
-  }
-}
-</code></pre></details>
-</div>
-<div class="file" id="f9">
-  <div class="fhead">
-    <div class="ftitle">
-      <span class="path">lib/screens/home_screen.dart</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٤١٩ سطر · ٤٤ ك.ب</span></div>
-    </div>
-    <button class="copy" data-copy="c9">نسخ الكود كامل</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">import &#x27;dart:async&#x27;;
 import &#x27;dart:math&#x27; as math;
 import &#x27;dart:ui&#x27; show ImageFilter;
 
@@ -1144,6 +860,7 @@ import &#x27;../data/hadith_data.dart&#x27;;
 import &#x27;../data/prayer_location.dart&#x27;;
 import &#x27;../data/quran_reading_data.dart&#x27;;
 import &#x27;../data/wird_progress.dart&#x27;;
+import &#x27;../theme/home_emerald.dart&#x27;;
 import &#x27;../theme/light_palette.dart&#x27;;
 import &#x27;../theme/numerals.dart&#x27;;
 import &#x27;../widgets/app_bottom_nav.dart&#x27;;
@@ -1459,11 +1176,11 @@ class _HomePalette {
       dark ? const Color(0xFF2E5647) : const Color(0xFFBDB395);
   Color get ink =&gt; dark ? const Color(0xFFEDF2EA) : const Color(0xFF16241F);
   Color get muted =&gt; dark ? const Color(0xFF9DB2A6) : const Color(0xFF6B7A70);
-  Color get brand =&gt; dark ? const Color(0xFF6FD8C9) : const Color(0xFF0E6E6A);
-  Color get navy =&gt; dark ? const Color(0xFF0A2A3D) : const Color(0xFF0F3D57);
-  Color get navySoft =&gt;
-      dark ? const Color(0xFF123A50) : const Color(0xFF1B5573);
-  Color get gold =&gt; dark ? const Color(0xFFEBCB80) : const Color(0xFFC8A24A);
+  Color get brand =&gt; dark ? homeEmeraldLight : homeEmerald;
+  Color get prayerSurface =&gt; dark ? const Color(0xFF103D37) : homeEmerald;
+  Color get prayerGradientEnd =&gt;
+      dark ? homeEmerald : const Color(0xFF21685D);
+  Color get prayerHighlight =&gt; const Color(0xFFABF1D8);
   Color get glass =&gt; dark
       ? Colors.white.withValues(alpha: 0.055)
       : Colors.white.withValues(alpha: 0.58);
@@ -1785,7 +1502,7 @@ class _NextPrayerPanel extends StatelessWidget {
     final current = next;
     final five = prayers?.five ?? const &lt;({String name, DateTime time})&gt;[];
     return Material(
-      color: palette.navy,
+      color: palette.prayerSurface,
       borderRadius: BorderRadius.circular(26),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -1795,7 +1512,7 @@ class _NextPrayerPanel extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topRight,
               end: Alignment.bottomLeft,
-              colors: [palette.navy, palette.navySoft],
+              colors: [palette.prayerSurface, palette.prayerGradientEnd],
             ),
             borderRadius: BorderRadius.circular(26),
           ),
@@ -1808,13 +1525,13 @@ class _NextPrayerPanel extends StatelessWidget {
                   const Icon(
                     Icons.notifications_none_rounded,
                     size: 18,
-                    color: Color(0xFFBFD4DE),
+                    color: Color(0xFFD5EFE6),
                   ),
                   const SizedBox(width: 6),
                   Text(
                     &#x27;الصلاة القادمة&#x27;,
                     style: TextStyle(
-                      color: const Color(0xFFBFD4DE),
+                      color: const Color(0xFFD5EFE6),
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
@@ -1826,7 +1543,7 @@ class _NextPrayerPanel extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Color(0xFFBFD4DE),
+                        color: Color(0xFFD5EFE6),
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1860,7 +1577,7 @@ class _NextPrayerPanel extends StatelessWidget {
                             Text(
                               current == null ? &#x27;—&#x27; : _clock(current.time),
                               style: TextStyle(
-                                color: palette.gold,
+                                color: palette.prayerHighlight,
                                 fontSize: 29,
                                 height: 1.0,
                                 fontWeight: FontWeight.w900,
@@ -1874,7 +1591,7 @@ class _NextPrayerPanel extends StatelessWidget {
                                     ? &#x27;&#x27;
                                     : (current.time.hour &lt; 12 ? &#x27;ص&#x27; : &#x27;م&#x27;),
                                 style: TextStyle(
-                                  color: palette.gold,
+                                  color: palette.prayerHighlight,
                                   fontSize: 19,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -1962,7 +1679,7 @@ class _PrayerSlot extends StatelessWidget {
         Text(
           name,
           style: TextStyle(
-            color: active ? palette.gold : const Color(0xFFC3D5DD),
+            color: active ? palette.prayerHighlight : const Color(0xFFD5EFE6),
             fontSize: 11.5,
             fontWeight: FontWeight.w800,
           ),
@@ -1971,7 +1688,7 @@ class _PrayerSlot extends StatelessWidget {
         Text(
           time,
           style: TextStyle(
-            color: active ? Colors.white : const Color(0xFFAEC3CC),
+            color: active ? Colors.white : const Color(0xFFCAE9DF),
             fontSize: 12.5,
             fontWeight: FontWeight.w800,
           ),
@@ -1981,7 +1698,7 @@ class _PrayerSlot extends StatelessWidget {
           height: 2.5,
           width: active ? 26 : 0,
           decoration: BoxDecoration(
-            color: palette.gold,
+            color: palette.prayerHighlight,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
@@ -2010,7 +1727,6 @@ class _SectionGrid extends StatelessWidget {
         asset: &#x27;mushaf&#x27;,
         title: &#x27;القرآن&#x27;,
         subtitle: &#x27;متابعة الورد&#x27;,
-        tint: const Color(0xFF12796B),
         onTap: () =&gt; onOpen(const QuranReadingScreen()),
       ),
       _SectionTile(
@@ -2019,7 +1735,6 @@ class _SectionGrid extends StatelessWidget {
         asset: &#x27;adhkar&#x27;,
         title: &#x27;الأذكار&#x27;,
         subtitle: &#x27;صباح ومساء&#x27;,
-        tint: const Color(0xFF2C7FA6),
         onTap: () =&gt; onOpen(const AdhkarScreen()),
       ),
       _SectionTile(
@@ -2028,7 +1743,6 @@ class _SectionGrid extends StatelessWidget {
         asset: &#x27;ruqyah&#x27;,
         title: &#x27;الرقية الشرعية&#x27;,
         subtitle: &#x27;آيات وأدعية&#x27;,
-        tint: const Color(0xFF6B4EA8),
         onTap: () =&gt; onOpen(const RuqyahScreen()),
       ),
       _SectionTile(
@@ -2037,7 +1751,6 @@ class _SectionGrid extends StatelessWidget {
         asset: &#x27;hadith&#x27;,
         title: &#x27;الأحاديث&#x27;,
         subtitle: &#x27;تصفّح المجموعة&#x27;,
-        tint: const Color(0xFFA6543B),
         onTap: () =&gt; onOpen(const HadithScreen()),
       ),
     ];
@@ -2066,7 +1779,6 @@ class _SectionTile extends StatelessWidget {
     required this.asset,
     required this.title,
     required this.subtitle,
-    required this.tint,
     required this.onTap,
   });
 
@@ -2075,14 +1787,11 @@ class _SectionTile extends StatelessWidget {
   final String asset;
   final String title;
   final String subtitle;
-  final Color tint;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final titleColor = palette.dark
-        ? Color.lerp(tint, Colors.white, 0.45)!
-        : tint;
+    final tint = palette.brand;
     return _Glass(
       palette: palette,
       radius: 18,
@@ -2122,7 +1831,7 @@ class _SectionTile extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: titleColor,
+              color: tint,
               fontSize: 18,
               height: 1.25,
               fontWeight: FontWeight.w800,
@@ -2550,15 +2259,15 @@ class _TahfeezPaths extends StatelessWidget {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f10">
+<div class="file" id="f5">
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/screens/ruqyah_screen.dart</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٢٣ سطر · ١٧ ك.ب</span></div>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٥٣٦ سطر · ١٨ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c10">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c5">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">import &#x27;dart:async&#x27;;
 
 import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -2601,6 +2310,7 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt; {
   String? _programId;
   String? _reciterId;
   String _phase = &#x27;idle&#x27;;
+  String _playbackError = &#x27;&#x27;;
   String _active = &#x27;&#x27;;
   String _current = &#x27;&#x27;;
   int _index = 0;
@@ -2616,6 +2326,7 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt; {
         if (!mounted || event is! Map) return;
         setState(() {
           _phase = event[&#x27;phase&#x27;] as String? ?? &#x27;idle&#x27;;
+          _playbackError = event[&#x27;error&#x27;] as String? ?? &#x27;&#x27;;
           _active = event[&#x27;program&#x27;] as String? ?? &#x27;&#x27;;
           _current = event[&#x27;track&#x27;] as String? ?? &#x27;&#x27;;
           _index = event[&#x27;index&#x27;] as int? ?? 0;
@@ -2649,7 +2360,13 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt; {
       // Reported through the visible message below.
     }
     if (!mounted) return;
-    setState(() =&gt; _working = false);
+    setState(() {
+      _working = false;
+      if (!ok &amp;&amp; action == &#x27;play&#x27;) {
+        _phase = &#x27;error&#x27;;
+        _playbackError = &#x27;service&#x27;;
+      }
+    });
     if (!ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -3020,7 +2737,12 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt; {
       &#x27;paused&#x27; =&gt; &#x27;التشغيل موقوف مؤقتًا&#x27;,
       &#x27;playing&#x27; =&gt;
         &#x27;شغّال: $_active · $_current (${formatNumber(_index)} من ${formatNumber(_total)})&#x27;,
-      &#x27;error&#x27; =&gt; &#x27;تعذّر تشغيل الصوت&#x27;,
+      &#x27;error&#x27; =&gt; switch (_playbackError) {
+        &#x27;asset&#x27; =&gt; &#x27;ملف صوت الرقية مش موجود في النسخة دي. النصوص متاحة من غير نت.&#x27;,
+        &#x27;focus&#x27; =&gt; &#x27;تعذّر تشغيل الرقية. وقّف أي صوت تاني وجرّب مرة تانية.&#x27;,
+        &#x27;service&#x27; =&gt; &#x27;أندرويد ما قدرش يبدأ تشغيل الرقية. افتح الشاشة وجرّب تاني.&#x27;,
+        _ =&gt; &#x27;تعذّر تشغيل ملف الرقية. جرّب مرة تانية؛ النصوص متاحة من غير نت.&#x27;,
+      },
       &#x27;complete&#x27; =&gt; &#x27;البرنامج خلص&#x27;,
       _ =&gt;
         program == null
@@ -3083,1079 +2805,162 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f11">
+<div class="file" id="f6">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">lib/screens/settings_screen.dart</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٠٧١ سطر · ٤٥ ك.ب</span></div>
+      <span class="path">lib/widgets/app_bottom_nav.dart</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٥٤ سطر · ٥ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c11">نسخ الكود كامل</button>
+    <button class="copy" data-copy="c6">نسخ الكود كامل</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6">import &#x27;package:material_ui/material_ui.dart&#x27;;
 
-import &#x27;package:material_ui/material_ui.dart&#x27;;
-import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
-import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
-import &#x27;package:timezone/timezone.dart&#x27; as tz;
-import &#x27;package:url_launcher/url_launcher.dart&#x27;;
-
-import &#x27;../adhan_scheduler.dart&#x27;;
-import &#x27;../main.dart&#x27; show notificationsPlugin, themeNotifier;
-import &#x27;../theme/app_colors.dart&#x27;;
+import &#x27;../theme/home_emerald.dart&#x27;;
+import &#x27;../theme/app_theme.dart&#x27;;
 import &#x27;../theme/glass.dart&#x27;;
-import &#x27;../theme/numerals.dart&#x27;;
-import &#x27;about_screen.dart&#x27;;
-import &#x27;prayer_times_screen.dart&#x27;;
-import &#x27;../theme/light_palette.dart&#x27;;
 
-/// شاشة الإعدادات: المظهر، التذكير اليومي، الأذان، شكل الأرقام، والمصادر.
-class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+/// Descriptor for a single tab in [AppBottomNav].
+class AppBottomNavItem {
+  /// Localized Arabic label displayed beneath the icon.
+  final String label;
 
-  @override
-  State&lt;SettingsScreen&gt; createState() =&gt; _SettingsScreenState();
+  /// Line icon shown for the tab (no background tile).
+  final IconData icon;
+
+  const AppBottomNavItem({required this.label, required this.icon});
 }
 
-class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
-  static const String _reminderKey = &#x27;ghars_reminder_time&#x27;;
-  static const int _reminderId = 0;
+/// Glassmorphism bottom navigation bar with the five user-drawn icons.
+///
+/// Order from right to left:
+/// 0. المسبحة (`misbaha.png`)
+/// 1. القبلة (`qibla.png`)
+/// 2. الرئيسية (`home.png`) — middle tab, active on home
+/// 3. المواقيت (`times.png`)
+/// 4. التحفيظ (`quran.png`)
+class AppBottomNav extends StatelessWidget {
+  /// Currently selected tab index (0..4). Defaults to `2` (الرئيسية).
+  final int currentIndex;
 
-  int? _reminderMinutes;
-  bool _reminderLoaded = false;
-  bool _adhanOn = false;
-  String _adhanSound = adhanSounds.first.key;
-  bool _adhanLoaded = false;
-  bool _notificationsBlocked = false;
-  String? _soundError;
-  bool _customAudioReady = false;
-  bool _pickingAudio = false;
-  AdhanPlaybackVolume _adhanVolume = AdhanPlaybackVolume.low;
-  bool _savingVolume = false;
-  AdhanAlertMode _adhanAlertMode = AdhanAlertMode.full;
-  bool _savingAdhanMode = false;
+  /// Called when the user taps one of the 5 navigation items.
+  final ValueChanged&lt;int&gt; onTap;
 
-  @override
-  void initState() {
-    super.initState();
-    _loadSettings();
-  }
+  /// Icon size fixed to 28dp as specified.
+  static const double iconSize = 24.0;
 
-  Future&lt;void&gt; _loadSettings() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final bool notificationsOn = await adhanNotificationsEnabled();
-    final bool customAudioReady = await hasCustomAdhanAudio();
-    final volume = await readAdhanVolume();
-    final adhanMode = await readAdhanAlertMode();
-    if (!mounted) return;
-    setState(() {
-      _reminderMinutes = prefs.getInt(_reminderKey);
-      _reminderLoaded = true;
-      _adhanOn = prefs.getBool(adhanOnKey) ?? false;
-      final selected = adhanSoundByKey(prefs.getString(adhanSoundKey));
-      _customAudioReady = customAudioReady;
-      _adhanVolume = volume;
-      _adhanAlertMode = adhanMode;
-      _adhanSound = selected.key == customAdhanSoundKey &amp;&amp; !customAudioReady
-          ? defaultAdhanSoundKey
-          : selected.key;
-      _adhanLoaded = true;
-      _notificationsBlocked = !notificationsOn;
-    });
-  }
+  /// Corner radius fixed to 30 as specified.
+  static const double navBorderRadius = 30.0;
 
-  /// الوضع: &#x27;system&#x27; يتبع الموبايل، أو &#x27;light&#x27; / &#x27;dark&#x27; مثبّت.
-  Future&lt;void&gt; _setTheme(String mode) async {
-    final ThemeMode value = mode == &#x27;dark&#x27;
-        ? ThemeMode.dark
-        : mode == &#x27;light&#x27;
-        ? ThemeMode.light
-        : ThemeMode.system;
-    themeNotifier.value = value;
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(&#x27;theme_mode&#x27;, mode);
-    // بنسيبه متزامن مع القديم كمان عشان أي نسخة قديمة تقراه.
-    await prefs.setBool(&#x27;is_dark_mode&#x27;, value == ThemeMode.dark);
-  }
+  /// Official ordered items from right to left.
+  static final List&lt;AppBottomNavItem&gt; items = [
+    AppBottomNavItem(label: &#x27;المسبحة&#x27;, icon: Icons.blur_circular_rounded),
+    AppBottomNavItem(label: &#x27;القبلة&#x27;, icon: Icons.explore_outlined),
+    AppBottomNavItem(label: &#x27;الرئيسية&#x27;, icon: Icons.home_rounded),
+    AppBottomNavItem(label: &#x27;المواقيت&#x27;, icon: Icons.schedule_rounded),
+    AppBottomNavItem(label: &#x27;التحفيظ&#x27;, icon: Icons.menu_book_outlined),
+  ];
 
-  /// تذكير يومي بموعد يختاره المستخدم — إشعار متكرر على الساعة المختارة.
-  Future&lt;void&gt; _pickReminder(BuildContext context) async {
-    if (!notificationsReady) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            &#x27;الإشعارات مش متاحة على الجهاز ده — التذكير مش هينفع يتظبط&#x27;,
-          ),
-        ),
-      );
-      return;
-    }
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final int stored = prefs.getInt(_reminderKey) ?? (16 * 60);
-    if (!context.mounted) return;
-    final TimeOfDay? picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: stored ~/ 60, minute: stored % 60),
-    );
-    if (picked == null) return;
-    await notificationsPlugin
-        .resolvePlatformSpecificImplementation&lt;
-          AndroidFlutterLocalNotificationsPlugin
-        &gt;()
-        ?.requestNotificationsPermission();
-    await initLocalTimeZone();
-    final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
-    tz.TZDateTime next = tz.TZDateTime(
-      tz.local,
-      now.year,
-      now.month,
-      now.day,
-      picked.hour,
-      picked.minute,
-    );
-    if (!next.isAfter(now)) next = next.add(const Duration(days: 1));
-    // قناة مستقلة للتذكير اليومي، باسم ووصف عربي وأيقونة أحادية اللون،
-    // ونص طويل بيتعرض لو الرسالة أطول من سطر.
-    final AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
-          &#x27;ghars_daily&#x27;,
-          &#x27;تذكير غرس اليومي&#x27;,
-          channelDescription:
-              &#x27;تنبيه واحد كل يوم في الوقت اللي تختاره لورد الحفظ&#x27;,
-          importance: Importance.max,
-          priority: Priority.high,
-          icon: notificationIcon,
-          styleInformation: BigTextStyleInformation(
-            &#x27;افتح تطبيق غرس واحفظ آيات جديدة من كتاب الله. التذكير بييجي كل يوم في نفس الوقت، &#x27;
-            &#x27;وتقدر تغيّره أو تقفله من شاشة الإعدادات.&#x27;,
-          ),
-        );
-    // بنلغي القديم الأول عشان ما يبقاش فيه تذكيرين شغالين.
-    await notificationsPlugin.cancel(id: _reminderId);
-    await notificationsPlugin.zonedSchedule(
-      id: _reminderId,
-      title: &#x27;حان وقت ورد غرس النهارده 🌱&#x27;,
-      body: &#x27;افتح غرس واحفظ آيات جديدة&#x27;,
-      scheduledDate: next,
-      notificationDetails: NotificationDetails(android: androidDetails),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.time,
-    );
-    await prefs.setInt(_reminderKey, picked.hour * 60 + picked.minute);
-    if (!mounted) return;
-    setState(() =&gt; _reminderMinutes = picked.hour * 60 + picked.minute);
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          &#x27;تم ضبط التذكير اليومي الساعة ${picked.format(context)} 🔔&#x27;,
-        ),
-        backgroundColor: Colors.green.shade700,
-      ),
-    );
-  }
-
-  /// تشغيل/إيقاف الأذان — بنطلب إذن الإشعارات الأول، وأي تغيير بيعيد الجدولة على طول.
-  Future&lt;void&gt; _setAdhanOn(bool value) async {
-    if (value) {
-      final bool granted = await requestAdhanNotificationPermission();
-      if (!mounted) return;
-      if (!granted) {
-        setState(() =&gt; _notificationsBlocked = true);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              &#x27;الإشعارات مقفولة — افتح إعدادات النظام وفعّل إشعارات غرس الأول&#x27;,
-            ),
-          ),
-        );
-        return;
-      }
-      setState(() =&gt; _notificationsBlocked = false);
-      // إذن الإشعارات الدقيقة: لو المستخدم رفض بنكمل بالإشعارات غير الدقيقة بدل ما نقفل الأذان.
-      await requestAdhanExactAlarms();
-    }
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(adhanOnKey, value);
-    if (!mounted) return;
-    setState(() =&gt; _adhanOn = value);
-    await scheduleAdhan();
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          value ? &#x27;الأذان شغال — هيأذن عند كل صلاة 🔊&#x27; : &#x27;الأذان مقفول&#x27;,
-        ),
-        backgroundColor: Colors.green.shade700,
-      ),
-    );
-  }
-
-  /// بيفتح إعدادات إشعارات التطبيق في النظام وبيراجع الحالة لما يرجع.
-  Future&lt;void&gt; _openNotificationSettings() async {
-    await openAdhanNotificationSettings();
-    final bool enabled = await adhanNotificationsEnabled();
-    if (!mounted) return;
-    setState(() =&gt; _notificationsBlocked = !enabled);
-    if (enabled) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(&#x27;الإشعارات اتفعّلت — تقدر تشغّل الأذان دلوقتي&#x27;),
-          backgroundColor: Colors.green.shade700,
-        ),
-      );
-    }
-  }
-
-  Future&lt;void&gt; _openUrl(String url) async {
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-  }
-
-  ButtonStyle _linkStyle(Color accent) =&gt; TextButton.styleFrom(
-    foregroundColor: accent,
-    overlayColor: Colors.transparent,
-    padding: const EdgeInsets.symmetric(horizontal: 6),
-    minimumSize: const Size(0, 30),
-    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-  );
-
-  /// اختيار صوت الأذان — بيعيد الجدولة لو الأذان شغال.
-  Future&lt;void&gt; _setAdhanSound(String key) async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(adhanSoundKey, key);
-    if (!mounted) return;
-    setState(() =&gt; _adhanSound = key);
-    // اختيار أذان معناه إن المستخدم عايز الأذان الكامل مش التنبيه الخفيف.
-    if (_adhanAlertMode != AdhanAlertMode.full) {
-      await _setAlertMode(AdhanAlertMode.full);
-    }
-    if (_adhanOn) await scheduleAdhan();
-  }
-
-  Future&lt;void&gt; _setAlertMode(AdhanAlertMode mode) async {
-    if (_savingAdhanMode || _adhanAlertMode == mode) return;
-    setState(() =&gt; _savingAdhanMode = true);
-    final saved = await saveAdhanAlertMode(mode);
-    if (!mounted) return;
-    setState(() {
-      _savingAdhanMode = false;
-      if (saved) _adhanAlertMode = mode;
-    });
-    if (!saved) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(&#x27;تعذّر حفظ نوع تنبيه الصلاة أو تشغيل ملفاته&#x27;),
-        ),
-      );
-    }
-  }
-
-  Future&lt;void&gt; _previewLight() async {
-    final allowed = await requestAdhanNotificationPermission();
-    if (!mounted) return;
-    if (!allowed) {
-      setState(() =&gt; _notificationsBlocked = true);
-      return;
-    }
-    final started = await previewLightAdhan();
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          started
-              ? &#x27;تم طلب معاينة تنبيه الفجر&#x27;
-              : &#x27;تعذّرت معاينة التنبيه الخفيف&#x27;,
-        ),
-      ),
-    );
-  }
-
-  Future&lt;void&gt; _setVolume(AdhanPlaybackVolume volume) async {
-    if (_savingVolume || volume == _adhanVolume) return;
-    setState(() =&gt; _savingVolume = true);
-    final saved = await saveAdhanVolume(volume);
-    if (!mounted) return;
-    setState(() {
-      _savingVolume = false;
-      if (saved) _adhanVolume = volume;
-    });
-    if (!saved) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text(&#x27;تعذّر حفظ مستوى صوت الأذان&#x27;)),
-      );
-    }
-  }
-
-  Future&lt;void&gt; _chooseAdhanAudio() async {
-    if (_pickingAudio) return;
-    setState(() =&gt; _pickingAudio = true);
-    try {
-      final picked = await chooseCustomAdhanAudio();
-      if (!mounted || !picked) return;
-      setState(() {
-        _customAudioReady = true;
-        _soundError = null;
-      });
-      await _setAdhanSound(customAdhanSoundKey);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text(&#x27;تم اختيار الصوت من التليفون&#x27;)),
-        );
-      }
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              &#x27;تعذّر استيراد الملف. اختار ملف صوت أقل من ٢٥ ميجابايت ومدته لا تزيد على ١٠ دقايق.&#x27;,
-            ),
-          ),
-        );
-      }
-    } finally {
-      if (mounted) setState(() =&gt; _pickingAudio = false);
-    }
-  }
-
-  /// تجربة الصوت: إشعار فوري بنفس قناة الأذان ونفس ملف الـraw — من غير إنترنت.
-  Future&lt;void&gt; _testSound(AdhanSound sound) async {
-    final bool granted = await requestAdhanNotificationPermission();
-    if (!mounted) return;
-    if (!granted) {
-      setState(() =&gt; _notificationsBlocked = true);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            &#x27;الإشعارات مقفولة — افتح إعدادات النظام وفعّل إشعارات غرس الأول&#x27;,
-          ),
-        ),
-      );
-      return;
-    }
-    final String? error = await testAdhanSound(sound);
-    if (!mounted) return;
-    setState(() =&gt; _soundError = error);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(error ?? &#x27;تم طلب معاينة «${sound.title}»&#x27;),
-        backgroundColor: error == null
-            ? Colors.green.shade700
-            : Colors.red.shade700,
-      ),
-    );
-  }
-
-  /// أول اختيار في القائمة: التنبيه الخفيف المنطوق باسم كل صلاة.
-  Widget _lightAlertRow(Color ink, Color accent) {
-    final bool selected = _adhanAlertMode == AdhanAlertMode.light;
-    return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: !_adhanLoaded || _savingAdhanMode
-          ? null
-          : () =&gt; _setAlertMode(AdhanAlertMode.light),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
-        child: Row(
-          children: [
-            Icon(
-              selected ? Icons.check_circle_rounded : Icons.circle_outlined,
-              size: 20,
-              color: selected ? accent : ink.withValues(alpha: 0.45),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    &#x27;التنبيه الخفيف — «حان الآن موعد صلاة …»&#x27;,
-                    key: const ValueKey(&#x27;adhan-mode-light&#x27;),
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-                      color: ink,
-                    ),
-                  ),
-                  Text(
-                    &#x27;جملة قصيرة باسم كل صلاة، من غير أذان كامل. الاختيار الافتراضي.&#x27;,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      height: 1.35,
-                      color: ink.withValues(alpha: 0.55),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            TextButton(
-              onPressed: _previewLight,
-              style: TextButton.styleFrom(
-                foregroundColor: accent,
-                overlayColor: Colors.transparent,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                minimumSize: const Size(0, 34),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: const Text(
-                &#x27;جرّب&#x27;,
-                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _adhanRow(AdhanSound sound, Color ink, Color accent) {
-    final bool selected =
-        _adhanAlertMode == AdhanAlertMode.full &amp;&amp; _adhanSound == sound.key;
-    return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: () =&gt; _setAdhanSound(sound.key),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-        child: Row(
-          children: [
-            Icon(
-              selected ? Icons.check_circle_rounded : Icons.circle_outlined,
-              size: 20,
-              color: selected ? accent : ink.withValues(alpha: 0.45),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    sound.title,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                      color: ink,
-                    ),
-                  ),
-                  Text(
-                    sound.recordingType.isEmpty
-                        ? sound.credit
-                        : sound.recordingType,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      color: ink.withValues(alpha: 0.55),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            TextButton(
-              onPressed: () =&gt; _testSound(sound),
-              style: TextButton.styleFrom(
-                foregroundColor: accent,
-                overlayColor: Colors.transparent,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                minimumSize: const Size(0, 34),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: const Text(
-                &#x27;جرّب الصوت&#x27;,
-                style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _optionPill({
-    required String label,
-    required bool selected,
-    required Color accent,
-    required Color ink,
-    required VoidCallback onTap,
-  }) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 3),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(18),
-          child: Material(
-            color: selected ? accent : Colors.white.withValues(alpha: 0.10),
-            child: InkWell(
-              onTap: onTap,
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.17),
-                  ),
-                ),
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: selected ? Colors.black : ink,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _sectionTitle(String text, Color ink) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 18, bottom: 8),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w700,
-          color: ink.withValues(alpha: 0.92),
-        ),
-      ),
-    );
-  }
+  const AppBottomNav({super.key, this.currentIndex = 2, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    // الوضع الداكن بيتحدد من اختيار المستخدم أو من الثيم الموروث — أيهم يقول
-    // داكن، عشان شاشة الإعدادات ما تطلعش فاتحة والتطبيق كله داكن.
-    final bool darkMode =
-        themeNotifier.value == ThemeMode.dark ||
-        Theme.of(context).brightness == Brightness.dark;
-    final Brightness brightness = darkMode ? Brightness.dark : Brightness.light;
-    final GharsColorScheme scheme = GharsColors.of(context);
-    final Color ink = scheme.textInk;
-    final Color accent = scheme.tahfeez;
+    final inactiveInk = Theme.of(context).brightness == Brightness.dark
+        ? homeEmeraldLight
+        : homeEmerald;
 
-    // بنثبّت نفس الوضع على الشجرة كلها، عشان ألوان الكروت والنص تطلع من
-    // نفس الوضع اللي طلعت منه الخلفية.
-    final ThemeData base = Theme.of(context);
-    final ThemeData scopedTheme = base.brightness == brightness
-        ? base
-        : ThemeData(
-            brightness: brightness,
-            fontFamily: &#x27;Cairo&#x27;,
-            useMaterial3: true,
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: darkMode
-                  ? const Color(0xFF4CAF50)
-                  : const Color(0xFF1B5E20),
-              brightness: brightness,
-            ),
-          );
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        child: GlassCard(
+          borderRadius: navBorderRadius,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          accentColor: homeEmerald,
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Row(
+              children: List&lt;Widget&gt;.generate(items.length, (index) {
+                final item = items[index];
+                final isActive = index == currentIndex;
 
-    // نفس ترتيب الشاشة الرئيسية: الخلفية المتدرجة برّه الـScaffold عشان
-    // تغطي الشاشة كلها، والـScaffold شفاف.
-    return Theme(
-      data: scopedTheme,
-      child: Container(
-        decoration: BoxDecoration(color: gharsScreenBackground(brightness)),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 6, 18, 6),
-                  child: Row(
-                    children: [
-                      IconButton(
-                        icon: Icon(Icons.arrow_forward_rounded, color: ink),
-                        tooltip: &#x27;رجوع&#x27;,
-                        onPressed: () =&gt; goBackToGharsHome(context),
-                      ),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: Text(
-                          &#x27;الإعدادات&#x27;,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                            color: ink,
-                          ),
-                        ),
-                      ),
-                      Image.asset(
-                        &#x27;assets/icons/settings_gear.png&#x27;,
-                        width: 28,
-                        height: 28,
-                        excludeFromSemantics: true,
-                      ),
-                    ],
+                return Expanded(
+                  child: _NavButton(
+                    item: item,
+                    isActive: isActive,
+                    inactiveColor: inactiveInk,
+                    onTap: () =&gt; onTap(index),
                   ),
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _sectionTitle(&#x27;المظهر&#x27;, ink),
-                        GlassCard(
-                          accentColor: accent,
-                          padding: const EdgeInsets.all(10),
-                          child: ValueListenableBuilder&lt;ThemeMode&gt;(
-                            valueListenable: themeNotifier,
-                            builder: (_, mode, _) {
-                              return Row(
-                                children: [
-                                  _optionPill(
-                                    label: &#x27;تلقائي&#x27;,
-                                    selected: mode == ThemeMode.system,
-                                    accent: accent,
-                                    ink: ink,
-                                    onTap: () =&gt; _setTheme(&#x27;system&#x27;),
-                                  ),
-                                  _optionPill(
-                                    label: &#x27;فاتح&#x27;,
-                                    selected: mode == ThemeMode.light,
-                                    accent: accent,
-                                    ink: ink,
-                                    onTap: () =&gt; _setTheme(&#x27;light&#x27;),
-                                  ),
-                                  _optionPill(
-                                    label: &#x27;داكن&#x27;,
-                                    selected: mode == ThemeMode.dark,
-                                    accent: accent,
-                                    ink: ink,
-                                    onTap: () =&gt; _setTheme(&#x27;dark&#x27;),
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
-                        ),
-                        _sectionTitle(&#x27;التذكير&#x27;, ink),
-                        GlassCard(
-                          accentColor: accent,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 12,
-                          ),
-                          onTap: () =&gt; _pickReminder(context),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.notifications_active_outlined,
-                                color: ink,
-                                size: 20,
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      &#x27;التذكير اليومي&#x27;,
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w700,
-                                        color: ink,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      !_reminderLoaded
-                                          ? &#x27;بنجهّز الإعداد…&#x27;
-                                          : _reminderMinutes == null
-                                          ? &#x27;مش مظبوط — اضغط تختار الوقت&#x27;
-                                          : &#x27;كل يوم الساعة ${TimeOfDay(hour: _reminderMinutes! ~/ 60, minute: _reminderMinutes! % 60).format(context)}&#x27;,
-                                      style: TextStyle(
-                                        fontSize: 11.5,
-                                        color: ink.withValues(alpha: 0.65),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Icon(
-                                Icons.arrow_forward_ios_rounded,
-                                color: accent,
-                                size: 16,
-                              ),
-                            ],
-                          ),
-                        ),
-                        _sectionTitle(&#x27;الأذان&#x27;, ink),
-                        GlassCard(
-                          accentColor: accent,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 6,
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.volume_up_rounded,
-                                color: ink,
-                                size: 20,
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      &#x27;الأذان عند وقت الصلاة&#x27;,
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w700,
-                                        color: ink,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      !_adhanLoaded
-                                          ? &#x27;بنجهّز الإعداد…&#x27;
-                                          : (_adhanOn ? &#x27;شغال&#x27; : &#x27;مقفول&#x27;),
-                                      style: TextStyle(
-                                        fontSize: 11.5,
-                                        color: ink.withValues(alpha: 0.65),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Switch(
-                                value: _adhanOn,
-                                onChanged: _adhanLoaded ? _setAdhanOn : null,
-                                activeTrackColor: accent,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                          child: Text(
-                            &#x27;غرس بيحجز مواعيد الأذان على الموبايل ٣٠ يوم قدام، وكل مرة تفتح التطبيق بيتجدد تلقائي. &#x27;
-                            &#x27;لو التطبيق فضل مقفول أكتر من ٣٠ يوم، المواعيد بتخلص ومش هيرن غير لما تفتحه تاني. &#x27;
-                            &#x27;ولو الموبايل عمل ريستارت، المواعيد بترجع لوحدها. وضع توفير الطاقة ممكن يأخر الإشعار دقايق.&#x27;,
-                            style: TextStyle(
-                              fontSize: 11,
-                              height: 1.55,
-                              color: ink.withValues(alpha: 0.6),
-                            ),
-                          ),
-                        ),
-                        ValueListenableBuilder&lt;String?&gt;(
-                          valueListenable: adhanStatus,
-                          builder: (_, status, _) {
-                            if (status == null || status.isEmpty) {
-                              return const SizedBox.shrink();
-                            }
-                            return Padding(
-                              padding: const EdgeInsets.only(
-                                top: 6,
-                                left: 8,
-                                right: 8,
-                              ),
-                              child: Text(
-                                status,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  height: 1.5,
-                                  color: accent,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                        if (_soundError != null)
-                          Padding(
-                            padding: const EdgeInsets.only(
-                              top: 4,
-                              left: 8,
-                              right: 8,
-                            ),
-                            child: Text(
-                              &#x27;$_soundError&#x27;,
-                              style: TextStyle(
-                                fontSize: 11,
-                                height: 1.5,
-                                color: Colors.red.shade400,
-                              ),
-                            ),
-                          ),
-                        if (_notificationsBlocked) ...[
-                          const SizedBox(height: 8),
-                          GlassCard(
-                            accentColor: accent,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 10,
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.notifications_off_outlined,
-                                  color: accent,
-                                  size: 20,
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    &#x27;الإشعارات مقفولة — افتح إعدادات النظام وفعّل إشعارات غرس.&#x27;,
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      height: 1.45,
-                                      color: ink,
-                                    ),
-                                  ),
-                                ),
-                                TextButton(
-                                  onPressed: _openNotificationSettings,
-                                  style: _linkStyle(accent),
-                                  child: const Text(
-                                    &#x27;افتح الإعدادات&#x27;,
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 8),
-                        _sectionTitle(&#x27;تنبيه الصلاة&#x27;, ink),
-                        GlassCard(
-                          accentColor: accent,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _lightAlertRow(ink, accent),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 2,
-                                ),
-                                child: Divider(
-                                  height: 1,
-                                  color: ink.withValues(alpha: 0.08),
-                                ),
-                              ),
-                              for (final AdhanSound sound in adhanSounds)
-                                _adhanRow(sound, ink, accent),
-                              if (_customAudioReady)
-                                _adhanRow(customAdhanSound, ink, accent),
-                              TextButton.icon(
-                                onPressed: _adhanLoaded &amp;&amp; !_pickingAudio
-                                    ? _chooseAdhanAudio
-                                    : null,
-                                icon: const Icon(Icons.audio_file_outlined),
-                                label: const Text(
-                                  &#x27;اختار صوت الأذان من تليفونك&#x27;,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 2,
-                                ),
-                                child: Divider(
-                                  height: 1,
-                                  color: ink.withValues(alpha: 0.08),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.fromLTRB(4, 4, 4, 2),
-                                child: Text(
-                                  &#x27;مستوى الصوت&#x27;,
-                                  style: TextStyle(
-                                    color: ink,
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 4,
-                                ),
-                                child: Wrap(
-                                  runSpacing: 4,
-                                  spacing: 8,
-                                  children: [
-                                    for (final volume
-                                        in AdhanPlaybackVolume.values)
-                                      ChoiceChip(
-                                        key: ValueKey(
-                                          &#x27;adhan-volume-${volume.name}&#x27;,
-                                        ),
-                                        label: Text(volume.label),
-                                        selected: _adhanVolume == volume,
-                                        onSelected:
-                                            !_adhanLoaded || _savingVolume
-                                            ? null
-                                            : (_) =&gt; _setVolume(volume),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.fromLTRB(4, 2, 4, 6),
-                                child: Text(
-                                  &#x27;ينطبق على التنبيه الخفيف والأذان. المستوى الواطي هو الافتراضي.&#x27;,
-                                  style: TextStyle(
-                                    color: ink.withValues(alpha: .72),
-                                    fontSize: 11,
-                                    height: 1.35,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        _sectionTitle(&#x27;الأرقام&#x27;, ink),
-                        GlassCard(
-                          accentColor: accent,
-                          padding: const EdgeInsets.all(10),
-                          child: ValueListenableBuilder&lt;NumeralStyle&gt;(
-                            valueListenable: numeralsNotifier,
-                            builder: (_, style, _) {
-                              return Row(
-                                children: [
-                                  _optionPill(
-                                    label: &#x27;عربية ١٢٣&#x27;,
-                                    selected: style == NumeralStyle.arabicIndic,
-                                    accent: accent,
-                                    ink: ink,
-                                    onTap: () =&gt; NumeralSettings.setStyle(
-                                      NumeralStyle.arabicIndic,
-                                    ),
-                                  ),
-                                  _optionPill(
-                                    label: &#x27;إنجليزية 123&#x27;,
-                                    selected: style == NumeralStyle.western,
-                                    accent: accent,
-                                    ink: ink,
-                                    onTap: () =&gt; NumeralSettings.setStyle(
-                                      NumeralStyle.western,
-                                    ),
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
-                        ),
-                        _sectionTitle(&#x27;حساب المواقيت&#x27;, ink),
-                        GlassCard(
-                          accentColor: accent,
-                          padding: EdgeInsets.zero,
-                          child: ListTile(
-                            leading: Image.asset(
-                              &#x27;assets/icons/prayer.png&#x27;,
-                              width: 27,
-                              height: 27,
-                            ),
-                            title: const Text(&#x27;إعدادات حساب المواقيت&#x27;),
-                            subtitle: const Text(
-                              &#x27;الموقع وطريقة الحساب ومذهب العصر&#x27;,
-                            ),
-                            onTap: () =&gt; Navigator.of(context).push(
-                              GharsPageRoute&lt;void&gt;(
-                                builder: (_) =&gt;
-                                    const PrayerTimesScreen(settingsOnly: true),
-                              ),
-                            ),
-                          ),
-                        ),
-                        // v6: التراخيص مش قسم كامل — سطر صغير، والتفاصيل في صفحة الخصوصية.
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
-                          child: Wrap(
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Text(
-                                &#x27;مصادر أصوات الأذان: نغمة غرس · أذان المسجد النبوي (ejaz215 · CC BY 3.0) · أرشيف غرس. &#x27;,
-                                style: TextStyle(
-                                  fontSize: 10.5,
-                                  height: 1.5,
-                                  color: ink.withValues(alpha: 0.62),
-                                ),
-                              ),
-                              TextButton(
-                                onPressed: () =&gt; _openUrl(gharsPrivacyUrl),
-                                style: _linkStyle(accent),
-                                child: const Text(
-                                  &#x27;التفاصيل في سياسة الخصوصية&#x27;,
-                                  style: TextStyle(
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        _sectionTitle(&#x27;حول التطبيق&#x27;, ink),
-                        GlassCard(
-                          accentColor: accent,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 13,
-                          ),
-                          onTap: () =&gt; Navigator.push(
-                            context,
-                            GharsPageRoute(builder: (_) =&gt; const AboutScreen()),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.info_outline_rounded,
-                                size: 20,
-                                color: accent,
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      &#x27;حول التطبيق&#x27;,
-                                      style: TextStyle(
-                                        fontSize: 14.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: ink,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      &#x27;سياسة الخصوصية · مشاركة · تقييم&#x27;,
-                                      style: TextStyle(
-                                        fontSize: 11.5,
-                                        color: ink.withValues(alpha: 0.6),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Icon(
-                                Icons.arrow_forward_ios_rounded,
-                                size: 13,
-                                color: ink.withValues(alpha: 0.45),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                );
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavButton extends StatelessWidget {
+  final AppBottomNavItem item;
+  final bool isActive;
+  final Color inactiveColor;
+  final VoidCallback onTap;
+
+  const _NavButton({
+    required this.item,
+    required this.isActive,
+    required this.inactiveColor,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(22),
+        splashColor: homeEmerald.withValues(alpha: 0.16),
+        highlightColor: homeEmerald.withValues(alpha: 0.08),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            color: isActive ? homeEmerald : Colors.transparent,
+            boxShadow: isActive
+                ? [
+                    BoxShadow(
+                      color: homeEmerald.withValues(alpha: 0.28),
+                      blurRadius: 16,
+                      spreadRadius: 0,
                     ),
-                  ),
+                  ]
+                : null,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                item.icon,
+                size: AppBottomNav.iconSize,
+                color: isActive ? Colors.white : inactiveColor,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                item.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: GharsTheme.fontFamily,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  height: 1.2,
+                  color: isActive ? Colors.white : inactiveColor,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -4164,14 +2969,397 @@ class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="card"><h2 style="font-size:14px;margin:0 0 6px;color:var(--mint-dark)">ملفات بيانات معدّلة (جوه الـzip)</h2>
-<div class="dlrow"><div class="dlinfo"><b>ghars_splash_art.png</b><code>android/app/src/main/res/drawable-nodpi/ghars_splash_art.png</code></div><div class="lines" style="white-space:nowrap"><span class="tag rep">معدّل</span> · ٥٦٥ ك.ب · جوه الـzip</div></div>
+<div class="file" id="f7">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">pubspec.yaml</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٧١ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c7">نسخ الكود كامل</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">name: ghars
+description: &quot;تطبيق غرس لحفظ القرآن الكريم للأطفال والكبار.&quot;
+publish_to: &#x27;none&#x27;
+version: 8.0.0+2
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  quran: ^1.3.3
+  hijri: 3.0.1
+  shared_preferences: ^2.3.2
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  speech_to_text: ^7.5.0
+  camera: ^0.12.2
+  google_mlkit_face_detection: ^1.0.3
+  url_launcher: ^6.3.3
+  audioplayers: ^6.8.1
+  http: ^1.6.0
+  path_provider: ^2.1.6
+  flutter_tts: ^4.2.5
+  flutter_local_notifications: ^23.0.3
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  geolocator: ^14.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: &quot;assets/icon.png&quot;
+  adaptive_icon_background: &quot;#195C56&quot;
+  adaptive_icon_foreground: &quot;assets/branding/icon-adaptive-foreground.png&quot;
+  adaptive_icon_foreground_inset: 0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon.png
+    - assets/nav/
+    - assets/icons/
+    - assets/adhan/
+    - assets/quran/
+    - assets/tafsir/
+    - assets/ruqyah/content.json
+    - assets/ruqyah/audio.json
+    - assets/ruqyah/audio/ruqyah_afasy_full.mp3
+    - assets/fonts/NotoNaskhArabic-OFL.txt
+  fonts:
+    - family: NotoNaskhArabic
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic.ttf
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+          weight: 800
+</code></pre></details>
 </div>
-<h2 class="sec">ملفات اتشالت <small>(٢)</small></h2>
-<div class="card note">الملفات دي مابقتش موجودة في النسخة ٧. لو فكّيت الـzip فوق المجلد القديم، امسحهم بإيدك:<ul class="newlist">
-<li><code>lib/screens/registration_screen.dart</code></li>
-<li><code>lib/widgets/registration/glass_registration_field.dart</code></li>
-</ul></div>
+<div class="file" id="f8">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/ruqyah_test.dart</span>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٣٠٠ سطر · ١٠ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c8">نسخ الكود كامل</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;dart:convert&#x27;;
+import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/ruqyah_data.dart&#x27;;
+import &#x27;package:ghars/screens/ruqyah_screen.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+
+const _manifest = &#x27;&#x27;&#x27;
+{&quot;reciters&quot;:[{&quot;id&quot;:&quot;sudais&quot;,&quot;name&quot;:&quot;عبدالرحمن السديس&quot;,&quot;programs&quot;:{
+ &quot;full&quot;:[{&quot;file&quot;:&quot;full_01.mp3&quot;,&quot;title&quot;:&quot;الفاتحة&quot;},{&quot;file&quot;:&quot;full_02.mp3&quot;,&quot;title&quot;:&quot;أوائل البقرة&quot;}]}},
+ {&quot;id&quot;:&quot;ajmi&quot;,&quot;name&quot;:&quot;أحمد العجمي&quot;,&quot;programs&quot;:{
+ &quot;full&quot;:[{&quot;file&quot;:&quot;ajmi_01.mp3&quot;,&quot;title&quot;:&quot;الفاتحة&quot;}]}}]}
+&#x27;&#x27;&#x27;;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final bundled = File(&#x27;assets/ruqyah/content.json&#x27;).readAsStringSync();
+
+  test(&#x27;bundled Ruqyah content has the agreed sections and programs&#x27;, () {
+    final data = RuqyahData.parse(bundled);
+    expect(data.verses, hasLength(13));
+    expect(data.hadiths, hasLength(14));
+    expect(data.duas, hasLength(8));
+    expect(data.programs.map((program) =&gt; program.id), [
+      &#x27;full&#x27;,
+      &#x27;children&#x27;,
+      &#x27;protection&#x27;,
+    ]);
+    expect(data.programs.first.title, &#x27;رقية كاملة&#x27;);
+    expect(data.programs[1].title, &#x27;رقية قصيرة للأطفال&#x27;);
+    expect(data.programs[2].title, &#x27;رقية للحفظ والتحصين&#x27;);
+    expect(
+      data.verses.every((entry) =&gt; entry.source.trim().isNotEmpty),
+      isTrue,
+    );
+    expect(data.reciters, isEmpty);
+    expect(data.hasAudio, isFalse);
+  });
+
+  test(
+    &#x27;the bundled recitation is one long continuous file, not a short clip&#x27;,
+    () {
+      final file = File(&#x27;assets/ruqyah/audio/ruqyah_afasy_full.mp3&#x27;);
+      expect(
+        file.existsSync(),
+        isTrue,
+        reason: &#x27;اسم الملف الواحد المعتمد هو ruqyah_afasy_full.mp3&#x27;,
+      );
+      // الأذان قصير (دقايق). الرقية الكاملة ٥٩ دقيقة ≈ ١٦ ميجا، فأي ملف صغير
+      // هنا معناه إن حاجة اتلغبطت واتحط أذان أو مقطع مكان الرقية.
+      expect(file.lengthSync(), greaterThan(15 * 1024 * 1024));
+      final manifest = jsonDecode(
+        File(&#x27;assets/ruqyah/audio.json&#x27;).readAsStringSync(),
+      ) as Map&lt;String, Object?&gt;;
+      final reciters = (manifest[&#x27;reciters&#x27;]! as List&lt;Object?&gt;)
+          .cast&lt;Map&lt;String, Object?&gt;&gt;();
+      expect(reciters, hasLength(1));
+      final programs = reciters.single[&#x27;programs&#x27;]! as Map&lt;String, Object?&gt;;
+      for (final entry in programs.values) {
+        final tracks = (entry! as List&lt;Object?&gt;).cast&lt;Map&lt;String, Object?&gt;&gt;();
+        expect(tracks, hasLength(1));
+        expect(tracks.single[&#x27;file&#x27;], &#x27;ruqyah_afasy_full.mp3&#x27;);
+      }
+      // ملف صوتي واحد بس في مجلد الرقية، ومفيش أي أذان جواه.
+      final audioDir = Directory(&#x27;assets/ruqyah/audio&#x27;);
+      final audioFiles = audioDir
+          .listSync()
+          .whereType&lt;File&gt;()
+          .map((f) =&gt; f.uri.pathSegments.last)
+          .toList();
+      expect(audioFiles, [&#x27;ruqyah_afasy_full.mp3&#x27;]);
+    },
+  );
+
+  test(&#x27;Flutter asset manifest contains the selected Ruqyah audio&#x27;, () async {
+    final data = await RuqyahData.load();
+    expect(data.hasAudio, isTrue);
+    for (final program in data.programs) {
+      expect(
+        data.reciters.single.tracksFor(program.id).single.file,
+        &#x27;ruqyah_afasy_full.mp3&#x27;,
+      );
+    }
+  });
+
+  test(&#x27;program items resolve to the exact verse or dua text&#x27;, () {
+    final data = RuqyahData.parse(bundled);
+    final items = data.programs
+        .expand((program) =&gt; program.steps)
+        .expand((step) =&gt; step.items);
+    expect(items, isNotEmpty);
+    for (final item in items) {
+      expect(data.readingFor(item), isNotNull, reason: item);
+    }
+  });
+
+  test(&#x27;audio manifest keeps program order and rejects unsafe file names&#x27;, () {
+    final data = RuqyahData.parse(bundled, audioManifest: _manifest);
+    expect(data.reciters.map((reciter) =&gt; reciter.id), [&#x27;sudais&#x27;, &#x27;ajmi&#x27;]);
+    expect(data.reciters.first.tracksFor(&#x27;full&#x27;).map((track) =&gt; track.file), [
+      &#x27;full_01.mp3&#x27;,
+      &#x27;full_02.mp3&#x27;,
+    ]);
+    expect(data.reciters.first.tracksFor(&#x27;children&#x27;), isEmpty);
+    expect(data.hasAudio, isTrue);
+
+    for (final bad in [
+      &#x27;../secret.mp3&#x27;,
+      &#x27;folder/track.mp3&#x27;,
+      &#x27;track.exe&#x27;,
+      &#x27;track.mp3.exe&#x27;,
+      &#x27;&#x27;,
+    ]) {
+      final manifest = jsonEncode({
+        &#x27;reciters&#x27;: [
+          {
+            &#x27;id&#x27;: &#x27;x&#x27;,
+            &#x27;name&#x27;: &#x27;x&#x27;,
+            &#x27;programs&#x27;: {
+              &#x27;full&#x27;: [
+                {&#x27;file&#x27;: bad, &#x27;title&#x27;: &#x27;x&#x27;},
+              ],
+            },
+          },
+        ],
+      });
+      expect(
+        () =&gt; RuqyahData.parse(bundled, audioManifest: manifest),
+        throwsFormatException,
+        reason: bad,
+      );
+    }
+  });
+
+  test(&#x27;content validation rejects missing text, sources and repeated ids&#x27;, () {
+    final root = jsonDecode(bundled) as Map&lt;String, dynamic&gt;;
+    for (final broken in &lt;Map&lt;String, dynamic&gt;&gt;[
+      {&#x27;text&#x27;: &#x27;&#x27;, &#x27;source&#x27;: &#x27;الفاتحة: ١&#x27;},
+      {&#x27;text&#x27;: &#x27;نص&#x27;, &#x27;source&#x27;: &#x27; &#x27;},
+    ]) {
+      final copy = jsonDecode(jsonEncode(root)) as Map&lt;String, dynamic&gt;;
+      (copy[&#x27;verses&#x27;] as List).add(broken);
+      expect(() =&gt; RuqyahData.parse(jsonEncode(copy)), throwsFormatException);
+    }
+    final repeated = jsonDecode(jsonEncode(root)) as Map&lt;String, dynamic&gt;;
+    (repeated[&#x27;programs&#x27;] as List).add(
+      Map&lt;String, dynamic&gt;.from((repeated[&#x27;programs&#x27;] as List).first as Map),
+    );
+    expect(() =&gt; RuqyahData.parse(jsonEncode(repeated)), throwsFormatException);
+  });
+
+  test(
+    &#x27;printed references keep their range order inside right-to-left text&#x27;,
+    () {
+      expect(formatReference(&#x27;البقرة: ٢٨٥-٢٨٦&#x27;), &#x27;البقرة: \u2066٢٨٥-٢٨٦\u2069&#x27;);
+      expect(formatReference(&#x27;صحيح مسلم: ٢١٨٦&#x27;), &#x27;صحيح مسلم: ٢١٨٦&#x27;);
+    },
+  );
+
+  testWidgets(&#x27;four tabs, three programs, and the ordered play request&#x27;, (
+    tester,
+  ) async {
+    final calls = &lt;MethodCall&gt;[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel(&#x27;ghars/ruqyah&#x27;),
+      (call) async {
+        calls.add(call);
+        return true;
+      },
+    );
+    tester.binding.defaultBinaryMessenger.setMockStreamHandler(
+      const EventChannel(&#x27;ghars/ruqyah_state&#x27;),
+      MockStreamHandler.inline(
+        onListen: (arguments, sink) =&gt; sink.success({&#x27;phase&#x27;: &#x27;idle&#x27;}),
+      ),
+    );
+    final data = RuqyahData.parse(bundled, audioManifest: _manifest);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: RuqyahScreen(data: data),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;آيات&#x27;), findsOneWidget);
+    expect(find.text(&#x27;أحاديث&#x27;), findsOneWidget);
+    expect(find.text(&#x27;أدعية&#x27;), findsOneWidget);
+    expect(find.text(&#x27;برامج رقية&#x27;), findsOneWidget);
+    await tester.tap(find.text(&#x27;برامج رقية&#x27;));
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;رقية كاملة&#x27;), findsWidgets);
+    expect(find.text(&#x27;رقية قصيرة للأطفال&#x27;), findsOneWidget);
+    expect(find.text(&#x27;رقية للحفظ والتحصين&#x27;), findsOneWidget);
+    await tester.tap(find.text(&#x27;تشغيل الرقية&#x27;));
+    await tester.pumpAndSettle();
+    expect(calls, hasLength(1));
+    expect(calls.single.method, &#x27;play&#x27;);
+    final args = calls.single.arguments as Map;
+    expect(args[&#x27;title&#x27;], &#x27;عبدالرحمن السديس · رقية كاملة&#x27;);
+    expect((args[&#x27;tracks&#x27;] as List).map((track) =&gt; (track as Map)[&#x27;file&#x27;]), [
+      &#x27;full_01.mp3&#x27;,
+      &#x27;full_02.mp3&#x27;,
+    ]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(&#x27;play stays disabled and stop is offered while a program runs&#x27;, (
+    tester,
+  ) async {
+    final calls = &lt;MethodCall&gt;[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel(&#x27;ghars/ruqyah&#x27;),
+      (call) async {
+        calls.add(call);
+        return true;
+      },
+    );
+    final sinkBox = &lt;dynamic&gt;[];
+    tester.binding.defaultBinaryMessenger.setMockStreamHandler(
+      const EventChannel(&#x27;ghars/ruqyah_state&#x27;),
+      MockStreamHandler.inline(
+        onListen: (arguments, sink) {
+          sinkBox.add(sink);
+          sink.success({&#x27;phase&#x27;: &#x27;idle&#x27;});
+        },
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: RuqyahScreen(data: RuqyahData.parse(bundled)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(&#x27;برامج رقية&#x27;));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(&#x27;الصوت لسه مش مضمن. النصوص كاملة وتشتغل أوفلاين.&#x27;),
+      findsWidgets,
+    );
+    await tester.tap(find.text(&#x27;تشغيل الرقية&#x27;));
+    await tester.pumpAndSettle();
+    expect(calls, isEmpty);
+
+    (sinkBox.single as dynamic).success({
+      &#x27;phase&#x27;: &#x27;playing&#x27;,
+      &#x27;program&#x27;: &#x27;عبدالرحمن السديس · رقية كاملة&#x27;,
+      &#x27;track&#x27;: &#x27;الفاتحة&#x27;,
+      &#x27;index&#x27;: 1,
+      &#x27;total&#x27;: 2,
+    });
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(&#x27;إيقاف&#x27;));
+    await tester.pumpAndSettle();
+    expect(calls.single.method, &#x27;stop&#x27;);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(&#x27;native playback failures explain the problem and allow retry&#x27;, (
+    tester,
+  ) async {
+    MockStreamHandlerEventSink? eventSink;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockStreamHandler(
+      const EventChannel(&#x27;ghars/ruqyah_state&#x27;),
+      MockStreamHandler.inline(
+        onListen: (_, sink) {
+          eventSink = sink;
+          sink.success({&#x27;phase&#x27;: &#x27;idle&#x27;});
+        },
+      ),
+    );
+    messenger.setMockMethodCallHandler(const MethodChannel(&#x27;ghars/ruqyah&#x27;), (
+      call,
+    ) async {
+      eventSink!.success({&#x27;phase&#x27;: &#x27;error&#x27;, &#x27;error&#x27;: &#x27;decode&#x27;});
+      return true;
+    });
+    final manifest = File(ruqyahAudioManifestAsset).readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: RuqyahScreen(
+          data: RuqyahData.parse(bundled, audioManifest: manifest),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final play = find.widgetWithText(FilledButton, &#x27;تشغيل الرقية&#x27;);
+    await tester.tap(play);
+    await tester.pumpAndSettle();
+    expect(find.textContaining(&#x27;تعذّر تشغيل ملف الرقية&#x27;), findsOneWidget);
+    expect(tester.widget&lt;FilledButton&gt;(play).onPressed, isNotNull);
+  });
+}
+</code></pre></details>
+</div>
 <div class="card note">صفحة الخصوصية: <a href="/ghars/privacy/">/ghars/privacy/</a> — ونص السياسة الكامل جوه الـzip في <code style="direction:ltr;display:inline-block">docs/redesign/PRIVACY-v5.md</code>.</div>
 
 </div>
