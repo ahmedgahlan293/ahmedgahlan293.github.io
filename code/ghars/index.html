@@ -121,8 +121,8 @@
 <div class="card dlcard">
   <a class="bigdl" href="assets/ghars-v6.zip" download="ghars-v6.zip">حمّل المشروع كامل (ghars-v6.zip)</a>
   <p class="dlver">نسخة ٦ · ١٨ ديسمبر ٢٠٢٦</p>
-  <p class="dlnote">٣٤.١ ميجا (٣٤٬١٢٩٬٥٨٤ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 5e838605271d1e2c785809479b250e3b</p>
+  <p class="dlnote">٣٤.١ ميجا (٣٤٬١٢٩٬٧٧١ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 3ee1008a492c829ccaa9d66deacbf1e1</p>
 </div>
 <div class="card note"><b>جديد في النسخة ٦:</b>
 <ul class="newlist">
@@ -216,14 +216,14 @@ flutter run</code></pre>
   <div class="fhead">
     <div class="ftitle">
       <span class="path">docs/redesign/V6-CHANGES.md</span>
-      <div class="meta"><span class="tag new">جديد</span><span class="lines">٤٧ سطر · ٧ ك.ب</span></div>
+      <div class="meta"><span class="tag new">جديد</span><span class="lines">٤٧ سطر · ٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c2">نسخ الكود كامل</button>
   </div>
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2"># غرس v6 — التعديلات
 
 ## ١) الرقية الشرعية
-- ملف الرقية الواحد اسمه بقى `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (نفس ملف العفاسي المعتمد، ٥٩:٢٣، CC0 من archive.org) — الاسم الجديد عشان مفيش أي نسخة قديمة تقدر تفضل في البناء وتشتغل مكانه.
+- ملف الرقية الواحد اسمه بقى `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (نفس ملف العفاسي المعتمد، ٥٩:٢٣، والمصدر archive.org والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي) — الاسم الجديد عشان مفيش أي نسخة قديمة تقدر تفضل في البناء وتشتغل مكانه.
 - `assets/ruqyah/audio.json` بيشير للاسم الجديد، والتلات برامج بتشغّل نفس الملف.
 - اختبار جديد `the bundled recitation is one long continuous file, not a short clip` بيفشل لو الملف اللي في مجلد الرقية أصغر من ١٥ ميجا أو لو ظهر أي ملف صوتي تاني جوه المجلد — يعني مستحيل يتشحن أذان أو مقطع مكان الرقية من غير ما البناء يوقف.
 
@@ -875,33 +875,7 @@ internal enum class AdhanVolume(val key: String, val gain: Float, val label: Str
 
 ## صوت الرقية
 
-الملف المعتمد للرقية `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (تسجيل متواصل واحد، ٥٩:٢٣، مونو 96 kbps) بصوت الشيخ مشاري راشد العفاسي. المصدر archive.org، والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي. والسطر ده مكتوب في «حول التطبيق». البرامج التلاتة كلها بتشغّل نفس الملف بدون أي تجميع آية آية.
-
-## التنبيه الخفيف
-
-ملفات `adhan_alert_fajr.mp3` و`adhan_alert_dhuhr.mp3` و`adhan_alert_asr.mp3` و`adhan_alert_maghrib.mp3` و`adhan_alert_isha.mp3` تنبيهات منطوقة أُعدّت خصيصًا لغرس. ملفات MP3 الأصلية محفوظة دون تغيير؛ نسخ WAV في `res/raw` مخصّصة لنغمة إشعارات أندرويد عند تعذّر تشغيل الخدمة، مع خفض المستوى للواطي والمتوسط فقط.
-
-ملفا المنشاوي وعبد الباسط مطابقان بايتًا لملفي [حزمة الأذان الأصلية لغرس](https://ahmedgahlan293.github.io/code/ghars-adhan/). اسم القارئ من الفهرس الأصلي. كلمة «أرشيفي» لا تمنح حق إعادة التوزيع؛ راجع حقوق أصحاب التسجيلات قبل أي إصدار أو توزيع عام.
-
-«اختار صوت الأذان من تليفونك» ينسخ ملف المستخدم إلى تخزين غرس الخاص على الجهاز فقط. لا يُرفع الملف ولا يوضع في حزمة التوزيع.
-</code></pre></details>
-</div>
-    </div>
-    <button class="copy" data-copy="c13">نسخ الكود كامل</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13"># غرس: ملفات صوت الأذان ومصادرها
-
-النغمة `assets/adhan/adhan_notice.mp3` نغمة قصيرة من إنتاج غرس، بلا أصوات أشخاص أو عينات خارجية. هي النغمة الافتراضية وليست تسجيل أذان. نغمات الإشعار الاحتياطي (`android/app/src/main/res/raw/adhan_fallback_*.wav`) مشتقة من نفس النغمة، من غير رفع لمستوى التسجيل.
-
-| الملف | التسجيل | المصدر والحقوق |
-| --- | --- | --- |
-| `adhan_madinah.mp3` | أذان المسجد النبوي، تسجيل **ejaz215** | [المصدر على ويكيميديا كومنز](https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg)، [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). حُوّلت النسخة الأصلية من OGG إلى MP3 وعُدّل مستواها. |
-| `adhan_minshawi.mp3` | محمد صديق المنشاوي | [الإحالة في أرشيف غرس](https://archive.org/details/Athanlelmenshawy). تسجيل أرشيفي؛ ترخيص إعادة التوزيع غير موثّق. |
-| `adhan_abdulbasit.mp3` | عبد الباسط عبد الصمد | [الإحالة في أرشيف غرس](https://archive.org/details/azaan-of-world-mosques_202608). تسجيل أرشيفي؛ ترخيص إعادة التوزيع غير موثّق. |
-
-## صوت الرقية
-
-الملف المعتمد للرقية `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (تسجيل متواصل واحد، ٥٩:٢٣، مونو 96 kbps) بصوت الشيخ مشاري راشد العفاسي. المصدر archive.org والترخيص CC0 (ملك عام)، والسطر ده مكتوب في «حول التطبيق». البرامج التلاتة كلها بتشغّل نفس الملف بدون أي تجميع آية آية.
+الملف المعتمد للرقية `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (تسجيل متواصل واحد، ٥٩:٢٣، مونو 96 kbps) بصوت الشيخ مشاري راشد العفاسي. المصدر archive.org، والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي؛ وده نص السطر المكتوب في «حول التطبيق». البرامج التلاتة كلها بتشغّل نفس الملف بدون أي تجميع آية آية.
 
 ## التنبيه الخفيف
 
@@ -916,7 +890,7 @@ internal enum class AdhanVolume(val key: String, val gain: Float, val label: Str
   <div class="fhead">
     <div class="ftitle">
       <span class="path">docs/redesign/V5-RUQYAH.md</span>
-      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٠ سطر · ٢ ك.ب</span></div>
+      <div class="meta"><span class="tag rep">معدّل</span><span class="lines">١٠ سطر · ٣ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c14">نسخ الكود كامل</button>
   </div>
@@ -926,7 +900,7 @@ internal enum class AdhanVolume(val key: String, val gain: Float, val label: Str
 - أربعة تبويبات: آيات (١٣)، أحاديث (١٤)، أدعية (٨)، برامج رقية (٣).
 - النصوص كلها في `assets/ruqyah/content.json` كما وردت من أحمد، من غير تعديل. الآيات بالنص الإملائي المبسط، والأحاديث برقم إنجليزي ومرجع عربي في `source`. التطبيق لا يولّد نصًا دينيًا ولا يضيف وعود شفاء.
 - البرامج: رقية كاملة / رقية قصيرة للأطفال / رقية للحفظ والتحصين. خطوات كل برنامج مرتبطة بنص الآية أو الدعاء المطابق بالحرف، وتُعرض داخل البرنامج.
-- الصوت: ملف واحد متواصل `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (٥٩:٢٣، مونو) بصوت الشيخ مشاري راشد العفاسي، والمصدر archive.org بترخيص CC0، وده مكتوب في «حول التطبيق». التلات برامج بيشغّلوا نفس الملف بدون أي تجميع آية آية. `assets/ruqyah/audio.json` هو بيان التشغيل، ولو الملف مش موجود الشاشة بتعرض النصوص وبتعطّل التشغيل.
+- الصوت: ملف واحد متواصل `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (٥٩:٢٣، مونو) بصوت الشيخ مشاري راشد العفاسي، والمصدر archive.org، والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي، وده مكتوب في «حول التطبيق». التلات برامج بيشغّلوا نفس الملف بدون أي تجميع آية آية. `assets/ruqyah/audio.json` هو بيان التشغيل، ولو الملف مش موجود الشاشة بتعرض النصوص وبتعطّل التشغيل.
 - المشغل خدمة أمامية مستقلة (`RuqyahPlaybackService`) بنوع `mediaPlayback`، إشعار ثابت فيه زر «إيقاف»، wake lock، وتركيز صوت الميديا. لا يلمس جدولة الأذان ولا يستهلك تركيز الصوت وهو واقف. يبدأ فقط بعد ضغط المستخدم «تشغيل الرقية».
 - كل حاجة أوفلاين: لا طلبات شبكة في الرقية ولا في المصحف ولا في الأذكار ولا في الأحاديث ولا في الأذان. المواقيت هي الوحيدة اللي بتستخدم الشبكة، ولو مفيش نت بتفضل آخر مواقيت محفوظة.
 - سطر النسبة في «حول التطبيق»: تسجيلات الرقية بصوت الشيخ أحمد بن علي العجمي، المصدر Islamic Network (alquran.cloud). يتحدّث لو الملف المعتمد النهائي لقارئ تاني.
@@ -2051,7 +2025,7 @@ class _AboutScreenState extends State&lt;AboutScreen&gt; {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          &#x27;الرقية الشرعية بصوت الشيخ مشاري راشد العفاسي — المصدر archive.org، ترخيص CC0 (ملك عام).&#x27;,
+                          &#x27;الرقية الشرعية بصوت الشيخ مشاري راشد العفاسي — المصدر archive.org، وموسوم من رافعه إنه CC0/ملك عام، ولم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي.&#x27;,
                           style: TextStyle(
                             fontSize: 11.5,
                             height: 1.6,
