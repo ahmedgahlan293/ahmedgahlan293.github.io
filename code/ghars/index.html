@@ -121,8 +121,8 @@
 <div class="card dlcard">
   <a class="bigdl" href="assets/ghars-v6.zip" download="ghars-v6.zip">حمّل المشروع كامل (ghars-v6.zip)</a>
   <p class="dlver">نسخة ٦ · ١٨ ديسمبر ٢٠٢٦</p>
-  <p class="dlnote">٣٤.١ ميجا (٣٤٬١٢٩٬٥٣٧ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 293db81cf7de7eae2cab48ab43d0612e</p>
+  <p class="dlnote">٣٤.١ ميجا (٣٤٬١٢٩٬٥٨٤ بايت) · المشروع كامل + صوت الرقية + تفسير الجلالين. فك الضغط جوه مجلد ghars واستبدل.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 5e838605271d1e2c785809479b250e3b</p>
 </div>
 <div class="card note"><b>جديد في النسخة ٦:</b>
 <ul class="newlist">
@@ -860,6 +860,32 @@ internal enum class AdhanVolume(val key: String, val gain: Float, val label: Str
     <div class="ftitle">
       <span class="path">docs/AUDIO-CREDITS.md</span>
       <div class="meta"><span class="tag rep">معدّل</span><span class="lines">٢١ سطر · ٣ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c13">نسخ الكود كامل</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13"># غرس: ملفات صوت الأذان ومصادرها
+
+النغمة `assets/adhan/adhan_notice.mp3` نغمة قصيرة من إنتاج غرس، بلا أصوات أشخاص أو عينات خارجية. هي النغمة الافتراضية وليست تسجيل أذان. نغمات الإشعار الاحتياطي (`android/app/src/main/res/raw/adhan_fallback_*.wav`) مشتقة من نفس النغمة، من غير رفع لمستوى التسجيل.
+
+| الملف | التسجيل | المصدر والحقوق |
+| --- | --- | --- |
+| `adhan_madinah.mp3` | أذان المسجد النبوي، تسجيل **ejaz215** | [المصدر على ويكيميديا كومنز](https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg)، [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). حُوّلت النسخة الأصلية من OGG إلى MP3 وعُدّل مستواها. |
+| `adhan_minshawi.mp3` | محمد صديق المنشاوي | [الإحالة في أرشيف غرس](https://archive.org/details/Athanlelmenshawy). تسجيل أرشيفي؛ ترخيص إعادة التوزيع غير موثّق. |
+| `adhan_abdulbasit.mp3` | عبد الباسط عبد الصمد | [الإحالة في أرشيف غرس](https://archive.org/details/azaan-of-world-mosques_202608). تسجيل أرشيفي؛ ترخيص إعادة التوزيع غير موثّق. |
+
+## صوت الرقية
+
+الملف المعتمد للرقية `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (تسجيل متواصل واحد، ٥٩:٢٣، مونو 96 kbps) بصوت الشيخ مشاري راشد العفاسي. المصدر archive.org، والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي. والسطر ده مكتوب في «حول التطبيق». البرامج التلاتة كلها بتشغّل نفس الملف بدون أي تجميع آية آية.
+
+## التنبيه الخفيف
+
+ملفات `adhan_alert_fajr.mp3` و`adhan_alert_dhuhr.mp3` و`adhan_alert_asr.mp3` و`adhan_alert_maghrib.mp3` و`adhan_alert_isha.mp3` تنبيهات منطوقة أُعدّت خصيصًا لغرس. ملفات MP3 الأصلية محفوظة دون تغيير؛ نسخ WAV في `res/raw` مخصّصة لنغمة إشعارات أندرويد عند تعذّر تشغيل الخدمة، مع خفض المستوى للواطي والمتوسط فقط.
+
+ملفا المنشاوي وعبد الباسط مطابقان بايتًا لملفي [حزمة الأذان الأصلية لغرس](https://ahmedgahlan293.github.io/code/ghars-adhan/). اسم القارئ من الفهرس الأصلي. كلمة «أرشيفي» لا تمنح حق إعادة التوزيع؛ راجع حقوق أصحاب التسجيلات قبل أي إصدار أو توزيع عام.
+
+«اختار صوت الأذان من تليفونك» ينسخ ملف المستخدم إلى تخزين غرس الخاص على الجهاز فقط. لا يُرفع الملف ولا يوضع في حزمة التوزيع.
+</code></pre></details>
+</div>
     </div>
     <button class="copy" data-copy="c13">نسخ الكود كامل</button>
   </div>
