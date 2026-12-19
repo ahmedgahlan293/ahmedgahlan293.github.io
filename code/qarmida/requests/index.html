@@ -31,6 +31,7 @@
   .pill.done { background:var(--green-bg); color:var(--green); }
   .pill.doing { background:var(--amber-bg); color:var(--amber); }
   .pill.todo { background:var(--grey-bg); color:var(--grey); }
+  .pill.canceled { background:#F2EFEF; color:#8A5A5A; }
   h2 { font-size:17px; font-weight:800; margin:26px 0 4px; color:var(--mint-dark); }
   .h2sub { font-size:13px; color:var(--ink-soft); margin:0 0 10px; }
   ul.reqs { list-style:none; margin:0; padding:0; }
@@ -40,6 +41,8 @@
   .st.done { background:var(--green-bg); color:var(--green); }
   .st.doing { background:var(--amber-bg); color:var(--amber); }
   .st.todo { background:var(--grey-bg); color:var(--grey); }
+  .st.canceled { background:#F2EFEF; color:#8A5A5A; }
+  li.req.canceled .t { text-decoration:line-through; color:var(--ink-soft); }
   .rb { flex:1 1 auto; min-width:0; }
   .t { margin:0; font-size:14.5px; font-weight:600; }
   .d { margin:2px 0 0; font-size:12px; color:var(--mint-dark); font-weight:700; }
@@ -54,18 +57,37 @@
 <body>
 <div class="wrap">
 <h1>طلبات أحمد على قرميدة</h1>
-<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>١٩ ديسمبر ٢٠٢٦، ٣:٣٠ م</b>.</p>
+<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>١٩ ديسمبر ٢٠٢٦، ٣:٣٦ م</b>.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
   <span class="pill done">تم: 24</span>
-  <span class="pill doing">شغال عليه: 0</span>
+  <span class="pill doing">شغال عليه: 1</span>
   <span class="pill todo">لسه: 5</span>
+  <span class="pill canceled">اتلغى: 1</span>
 </div>
 
 <h2>المرحلة الأولى</h2>
 <p class="h2sub">معرض واحد كامل: حسابات وصلاحيات، أصناف ومخزن، بيع وفاتورة، وخزنة ومصروفات. مرتبة من الأحدث للأقدم.</p>
 <ul class="reqs">
+  <li class="req canceled">
+    <span class="st canceled">اتلغى</span>
+    <div class="rb">
+      <p class="t">مسح بيانات التجربة والبدء من جديد</p>
+      <p class="d">١٩ ديسمبر ٢٠٢٦</p>
+      <p class="q">ما تعملش حكاية المسح دي خلاص</p>
+      <p class="n">اتلغى بقرار أحمد — هيعمل حساب جديد للمعرض الحقيقي من الأول بدل مسح بيانات التجربة</p>
+    </div>
+  </li>
+  <li class="req doing">
+    <span class="st doing">شغال عليه</span>
+    <div class="rb">
+      <p class="t">إنشاء حساب ومعرض جديد من الأول — معرض فاضي ومستقل تمامًا عن اللي قبله</p>
+      <p class="d">١٩ ديسمبر ٢٠٢٦</p>
+      
+      <p class="n">محتاج نتأكد إن شاشة إنشاء معرض جديد بتطلع معرض فاضي ومستقل</p>
+    </div>
+  </li>
   <li class="req done">
     <span class="st done">تم</span>
     <div class="rb">
