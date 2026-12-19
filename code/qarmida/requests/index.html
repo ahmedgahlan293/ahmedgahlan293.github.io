@@ -43,7 +43,7 @@
   .rb { flex:1 1 auto; min-width:0; }
   .t { margin:0; font-size:14.5px; font-weight:600; }
   .d { margin:2px 0 0; font-size:12px; color:var(--mint-dark); font-weight:700; }
-  .q { margin:5px 0 0; font-size:13px; color:var(--ink-soft); background:var(--mint-pale);
+  .q { display:inline-block; margin:5px 0 0; font-size:13px; color:var(--ink-soft); background:var(--mint-pale);
     border-radius:10px; padding:5px 10px; }
   .n { margin:5px 0 0; font-size:12.5px; color:var(--ink-soft); }
   .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:12px 15px; margin:16px 0 0; font-size:13.5px; color:var(--ink-soft); }
@@ -102,38 +102,11 @@
       <p class="n">مرتجع بيع مربوط بالفاتورة الأصلية، ومرتجع شراء بسعر الأصل ومن غير تجاوز الكمية</p>
     </div>
   </li>
-  <li class="req todo">
-    <span class="st todo">لسه</span>
-    <div class="rb">
-      <p class="t">إدخال فاتورة PDF للقراءة</p>
-      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٤:١٤ ص</p>
-      <p class="q">بي دي اف ممكن</p>
-      <p class="n">محتاج فحص على جهازه الأول (file_selector)</p>
-    </div>
-  </li>
-  <li class="req done">
-    <span class="st done">تم</span>
-    <div class="rb">
-      <p class="t">إصلاح ثغرة الاستعادة: الملف الناقص أو القديم يترفض قبل أي تغيير في البيانات</p>
-      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٧:١٩ ص</p>
-      
-      <p class="n">ومعاه نسخة أمان تلقائية قبل كل استعادة</p>
-    </div>
-  </li>
-  <li class="req done">
-    <span class="st done">تم</span>
-    <div class="rb">
-      <p class="t">نسخة احتياطية واستعادة من التليفون، ونسخة أمان قبل كل استعادة ترجعها بضغطة، ونسخ يومية ٧ أيام</p>
-      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٣:١٦ ص</p>
-      <p class="q">لعملي ملف اعمل استعادة من التليفون — مش عايزة تتحفظ</p>
-      
-    </div>
-  </li>
   <li class="req done">
     <span class="st done">تم</span>
     <div class="rb">
       <p class="t">«اطلب كل النواقص» في فاتورة واحدة متعبّية، و«اطلب» لكل صنف على حدة</p>
-      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٧:٢٦–٧:٣١ ص</p>
+      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٧:٣١ ص</p>
       
       <p class="n">ولو سعر صنف ناقص، الحفظ بيقف ويقول اسم الصنف</p>
     </div>
@@ -150,10 +123,28 @@
   <li class="req done">
     <span class="st done">تم</span>
     <div class="rb">
+      <p class="t">إصلاح ثغرة الاستعادة: الملف الناقص أو القديم يترفض قبل أي تغيير في البيانات</p>
+      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٧:١٩ ص</p>
+      
+      <p class="n">ومعاه نسخة أمان تلقائية قبل كل استعادة</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
       <p class="t">سجل الحركات: كل حركة باسم الطرف والعملية</p>
-      <p class="d">١٩ ديسمبر ٢٠٢٦</p>
+      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٤:١٨ ص</p>
       
       
+    </div>
+  </li>
+  <li class="req todo">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t">إدخال فاتورة PDF للقراءة</p>
+      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٤:١٤ ص</p>
+      <p class="q">بي دي اف ممكن</p>
+      <p class="n">محتاج فحص على جهازه الأول (file_selector)</p>
     </div>
   </li>
   <li class="req done">
@@ -186,10 +177,28 @@
   <li class="req done">
     <span class="st done">تم</span>
     <div class="rb">
-      <p class="t">مستخدمين وصلاحيات: مدير وعامل — وأكتر من مدير، وصاحب المعرض هو اللي يحدد وظيفة كل واحد</p>
-      <p class="d">١٨ ديسمبر ٢٠٢٦ · ١٠:٣٣ م</p>
+      <p class="t">نسخة احتياطية واستعادة من التليفون، ونسخة أمان قبل كل استعادة ترجعها بضغطة، ونسخ يومية ٧ أيام</p>
+      <p class="d">١٩ ديسمبر ٢٠٢٦ · ٣:١٦ ص</p>
+      <p class="q">لعملي ملف اعمل استعادة من التليفون — مش عايزة تتحفظ</p>
       
-      <p class="n">١٠ حسابات في النسخة التجريبية</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">الأيقونة: مربعات زجاج بثلاث مربعات، والمربع التالت رملي</p>
+      <p class="d">١٨ ديسمبر ٢٠٢٦ · ١١:٠١ م</p>
+      <p class="q">دي مع اضافة مربع ثالث بلون مختلف وتكبير المربعات</p>
+      
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">المتاح في المخزن يبان تحت كل صنف في شاشة البيع، ويتحدّث أول ما تضيفه للفاتورة</p>
+      <p class="d">١٨ ديسمبر ٢٠٢٦ · ١٠:٥٢ م</p>
+      
+      <p class="n">ولو الطلب أكبر من المتاح السطر بيبقى تحذير</p>
     </div>
   </li>
   <li class="req done">
@@ -213,24 +222,6 @@
   <li class="req done">
     <span class="st done">تم</span>
     <div class="rb">
-      <p class="t">المتاح في المخزن يبان تحت كل صنف في شاشة البيع، ويتحدّث أول ما تضيفه للفاتورة</p>
-      <p class="d">١٨ ديسمبر ٢٠٢٦ · ١٠:٥٢ م</p>
-      
-      <p class="n">ولو الطلب أكبر من المتاح السطر بيبقى تحذير</p>
-    </div>
-  </li>
-  <li class="req done">
-    <span class="st done">تم</span>
-    <div class="rb">
-      <p class="t">أصناف ومخزن وبيع وفاتورة — أول طلب في المشروع</p>
-      <p class="d">١٨ ديسمبر ٢٠٢٦ · ١٠:٢٦ م</p>
-      
-      <p class="n">ابتدى بمرحلة واحدة كاملة: معرض واحد، مدير وعامل، أصناف ومخزن وبيع وفاتورة</p>
-    </div>
-  </li>
-  <li class="req done">
-    <span class="st done">تم</span>
-    <div class="rb">
       <p class="t">الموكب واللون: كحلي بلمسة تركواز (D) — التركواز في الأزرار والأرقام المهمة</p>
       <p class="d">١٨ ديسمبر ٢٠٢٦ · ١٠:٤٦ م</p>
       
@@ -240,10 +231,19 @@
   <li class="req done">
     <span class="st done">تم</span>
     <div class="rb">
-      <p class="t">الأيقونة: مربعات زجاج بثلاث مربعات، والمربع التالت رملي</p>
-      <p class="d">١٨ ديسمبر ٢٠٢٦ · ١١:٠١ م</p>
-      <p class="q">دي مع اضافة مربع ثالث بلون مختلف وتكبير المربعات</p>
+      <p class="t">مستخدمين وصلاحيات: مدير وعامل — وأكتر من مدير، وصاحب المعرض هو اللي يحدد وظيفة كل واحد</p>
+      <p class="d">١٨ ديسمبر ٢٠٢٦ · ١٠:٣٣ م</p>
       
+      <p class="n">١٠ حسابات في النسخة التجريبية</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">أصناف ومخزن وبيع وفاتورة — أول طلب في المشروع</p>
+      <p class="d">١٨ ديسمبر ٢٠٢٦ · ١٠:٢٦ م</p>
+      
+      <p class="n">ابتدى بمرحلة واحدة كاملة: معرض واحد، مدير وعامل، أصناف ومخزن وبيع وفاتورة</p>
     </div>
   </li>
 </ul>
