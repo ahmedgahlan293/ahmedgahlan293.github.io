@@ -63,7 +63,7 @@
 <main class="wrap">
   <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a> / <a href="/code/ghars/">غرس</a></div>
   <div class="qwrap">
-  <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">إصلاح المانيفست — شيل <span dir="ltr">USE_EXACT_ALARM</span></h1>
+  <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">إصلاح المانيفست — شيل إذن <span dir="ltr" style="unicode-bidi:isolate">USE_EXACT_ALARM</span></h1>
   <p class="qintro">Play رفض الرفع وطلب توضيح «الوظيفة الأساسية: ساعة منبه أو تقويم»، ومعناها إن إذن <span dir="ltr">USE_EXACT_ALARM</span> لسه موجود في المانيفست المدموج. الإذن ده في مانيفست التطبيق نفسه (سطر ٢٠)، ومش تابع لأي مكتبة. الحل: نشيله من المانيفست الرئيسي نهائيًا — وبكده مش محتاج أي property وقت البناء.</p>
   <p class="qstamp">آخر تحديث: ٢١ ديسمبر ٢٠٢٦ · ١:٠٥ ص (القاهرة) · الملف مبني على كود غرس ١٨٫١</p>
 
@@ -246,8 +246,8 @@
       if(!el) return;
       var text=el.innerText;
       var settled=false;
-      function ok(){ if(settled) return; settled=true; btn.classList.add('done'); btn.textContent='اتنسخ ✓'; toast('اتنسخ ✓');
-        setTimeout(function(){ btn.classList.remove('done'); btn.textContent='انسخ'; },1900); }
+      function ok(){ if(settled) return; settled=true; var orig=btn.getAttribute('data-label')||btn.textContent; btn.setAttribute('data-label',orig); btn.classList.add('done'); btn.textContent='اتنسخ ✓'; toast('اتنسخ ✓');
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent=btn.getAttribute('data-label')||'انسخ'; },1900); }
       function no(){ if(settled) return; settled=true;
         if(legacyCopy(text)){ ok(); } else { toast('مقدرناش ننسخ — حدّد النص وانسخه يدويًا'); } }
       if(navigator.clipboard && navigator.clipboard.writeText){
