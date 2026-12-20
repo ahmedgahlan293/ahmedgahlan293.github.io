@@ -81,16 +81,16 @@
   <div class="qwrap">
   <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">حوار — كود المشروع كامل</h1>
   <p class="qintro">مشروع حوار كامل في زيب واحد: ٨٦ ملف — الكود في lib، ومجلد android، وملفات الترجمة في l10n، وpubspec، وREADME. الصفحة دي للتحميل بس، ومفيش هنا بلوكات كود منفصلة.</p>
-  <p class="qstamp">آخر تحديث: ٢٠ ديسمبر ٢٠٢٦ · ٨:٣٨ م (القاهرة) · كوميت <code dir="ltr">b5e2c90</code></p>
+  <p class="qstamp">آخر تحديث: ٢٠ ديسمبر ٢٠٢٦ · ١١:١٥ م (القاهرة) · كوميت <code dir="ltr">PENDINGHASH</code></p>
 
   <div class="qbox" id="download" style="margin:18px 0 6px;border-color:#22375c">
-    <h2 style="margin:0 0 6px">تحميل آخر دفعة — حوار v1 (٢٠ ديسمبر ٢٠٢٦ · ٨:٣٨ م)</h2>
+    <h2 style="margin:0 0 6px">تحميل آخر دفعة — حوار v2 (٢٠ ديسمبر ٢٠٢٦ · ١١:١٥ م)</h2>
     <p class="qnote" style="margin:0 0 10px">الملف ده المشروع كامل (٨٦ ملف) — فك الضغط وحطه فوق مجلد المشروع، مش محتاج تنزّل حاجة تانية.</p>
-    <p style="margin:0 0 10px"><a class="qbtn" href="assets/hiwar-v1-2026-12-20.zip" download="hiwar-v1-2026-12-20.zip" style="display:inline-block;text-decoration:none">حمّل الدفعة (hiwar-v1-2026-12-20.zip)</a></p>
-    <p class="qmeta" dir="ltr" style="margin:0 0 4px">4,158,118 bytes · 86 files · version 1.0.0+1</p>
-    <p class="qmeta" dir="ltr" style="word-break:break-all;margin:0 0 12px">sha256: 97526a98f0e5923ee0cdbb4fae5686d2ad3fabaf97f443319f94d4f65a4b1edd</p>
+    <p style="margin:0 0 10px"><a class="qbtn" href="assets/hiwar-v2-2026-12-20.zip" download="hiwar-v2-2026-12-20.zip" style="display:inline-block;text-decoration:none">حمّل الدفعة (hiwar-v2-2026-12-20.zip)</a></p>
+    <p class="qmeta" dir="ltr" style="margin:0 0 4px">4,158,413 bytes · 86 files · version 1.0.0+1</p>
+    <p class="qmeta" dir="ltr" style="word-break:break-all;margin:0 0 12px">sha256: becc926740b0eb0c4b764339e9b983c7e971735d2e37cb467552a2eb3310284c</p>
     <ul class="flist" style="margin:0">
-      <li><span class="inum">١</span><span class="ititle">اللغة العربية بقت تنزل لوحدها أول ما التطبيق يفتح، من غير زرار تنزيل — شريط تقدم صغير بيظهر ويختفي لوحده.</span><span class="ibadge">جديد</span></li>
+      <li><span class="inum">١</span><span class="ititle">العربية بتنزل لوحدها أول ما تفتح التطبيق على الواي فاي — مفيش تنزيل على الداتا، والزرار اليدوي زي ما هو.</span><span class="ibadge">جديد</span></li>
       <li><span class="inum">٢</span><span class="ititle">الموديل مش جوه التطبيق: جوجل بتنزّله مرة واحدة (حوالي ٣٠ ميجا) وبعدها بيشتغل أوفلاين.</span><span class="ibadge">جديد</span></li>
       <li><span class="inum">٣</span><span class="ititle">مفيش أي تغيير تاني: لا تصميم ولا نصوص ولا أيقونة.</span><span class="ibadge exist">زي ما هو</span></li>
     </ul>
@@ -107,7 +107,7 @@
       <pre class="qcode"><code>flutter pub get</code></pre></div>
     <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٣</span><span class="cmdtitle">شغّل التطبيق</span><button class="qbtn" type="button" data-cmd="flutter run">نسخ الأمر</button></div>
       <pre class="qcode"><code>flutter run</code></pre>
-      <p class="qnote">أول فتح محتاج نت: موديل الترجمة العربي بينزل لوحده (حوالي ٣٠ ميجا)، وبعدها التطبيق بيشتغل أوفلاين.</p></div>
+      <p class="qnote">أول فتح على الواي فاي: موديل الترجمة العربي بينزل لوحده (حوالي ٣٠ ميجا)، وبعدها التطبيق بيشتغل أوفلاين.</p></div>
   </div>
 
   <div class="qbox" id="buildfix">
@@ -121,7 +121,7 @@
     <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٣</span><span class="cmdtitle">خطأ minSdk</span></div>
       <p class="qnote">المشروع على <code dir="ltr">minSdk = 24</code> في <code dir="ltr">android/app/build.gradle.kts</code>. لو ظهر خطأ بيطلب رقم أعلى، ارفعه؛ ومتنزّلوش عن ٢٤ عشان موديل الترجمة على الجهاز.</p></div>
     <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٤</span><span class="cmdtitle">الموديل مش بينزل أول فتح</span></div>
-      <p class="qnote">التنزيل بيحتاج نت أول مرة بس (حوالي ٣٠ ميجا من جوجل). لو الشبكة مقفولة، جرّب Wi-Fi وأعد فتح التطبيق — هو بيحاول تاني لوحده أول ما النت يرجع.</p></div>
+      <p class="qnote">التنزيل التلقائي على الواي فاي بس (حوالي ٣٠ ميجا من جوجل). لو إنت على الداتا، وصّل واي فاي — التطبيق بيحاول تاني لوحده أول ما الواي فاي يرجع — أو استخدم الزرار اليدوي في شاشة إدارة اللغات.</p></div>
   </div>
   </div>
 </main>
