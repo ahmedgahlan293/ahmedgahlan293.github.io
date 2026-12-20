@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حوار — مشروع كامل للتحميل (٨٦ ملف) | تطبيقاتي</title>
+<meta name="description" content="مشروع تطبيق حوار كامل في زيب واحد — ٨٦ ملف: الكود وandroid والترجمة وpubspec، مع خطوات التشغيل وحل أخطاء البناء.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/hiwar/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.qwrap{max-width:900px;margin:0 auto}
+.qintro{color:var(--muted);font-size:15px;line-height:1.9;margin:0 0 10px}
+.qstamp{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.qstamp code{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
+.qbox h2{margin:0 0 12px;font-size:18px;font-weight:800}
+.flist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.flist li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.inum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px}
+.ipath{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9fd3ff;direction:ltr;text-align:left;word-break:break-all}
+.ititle{flex:1 1 160px;font-size:13px;color:var(--muted)}
+.ibadge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.45);color:#6ee7b7}
+.ibadge.rep{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.5);color:#fcd34d}
+.ibadge.exist{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.5);color:#93c5fd}
+.warnbox{display:block;margin:0 0 8px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.55);color:#fcd34d;font-weight:800;font-size:12.5px;line-height:1.8}
+.qbox a.jump{display:inline-block;margin-inline-start:8px;font-size:12.5px;font-weight:800;color:#9fd3ff;text-decoration:none;border-bottom:1px dashed rgba(159,211,255,.5)}
+.repnote{color:#fcd34d;font-weight:700}
+.steps{margin:0;padding-inline-start:20px;line-height:2.1;font-size:14.5px}
+.steps li{margin:0 0 4px}
+.cmdrow{margin:0 0 18px}
+.cmdhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.cmdnum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px}
+.cmdtitle{flex:1 1 180px;font-weight:800;font-size:14.5px}
+.qblock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin:0 0 18px}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.qnum{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.qtitles{flex:1 1 200px;min-width:0}
+.qtitles h2{margin:0;font-size:17px;font-weight:800;line-height:1.4}
+.qpath{margin:4px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9fd3ff;word-break:break-all}
+.qnote{margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.qbtn{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:800;font-size:14px;background:var(--g);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.qbtn.done{background:#34d399;color:#06281c}
+.qbtn.err{background:#f87171;color:#2a0a0a}
+.qcode{margin:0;padding:14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);overflow-x:auto;max-height:520px;overflow-y:auto}
+.qcode code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;color:#dbe7f5;white-space:pre;direction:ltr;text-align:left;display:block}
+.qmeta{margin:8px 0 0;font-size:11px;color:var(--muted);opacity:.7;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left}
+#qtoast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#0f172a;border:1px solid var(--line);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;z-index:99}
+#qtoast.on{opacity:1;transform:translateY(0)}
+@media(max-width:520px){
+  .qblock{padding:13px 12px 12px;border-radius:16px}
+  .qtitles h2{font-size:15.5px}
+  .qbtn{padding:10px 18px;font-size:13.5px;flex:1 1 auto}
+  .qcode code{font-size:11.5px}
+  .qmeta{font-size:10px}
+}
+.secfix{margin:36px 0 14px;padding:13px 16px;border-radius:14px;background:linear-gradient(135deg,#12203a,#0d1526);border:1px solid #22375c;font-size:clamp(17px,3vw,21px);font-weight:800}
+</style>
+<style>
+.qwrap{max-width:900px;margin:0 auto}
+.cmdrow{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+.cmdhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.cmdnum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px}
+.cmdtitle{flex:1 1 180px;font-size:13.5px;font-weight:700}
+.qcode{margin:0;background:#070c16;border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-x:auto;direction:ltr;text-align:left}
+.qcode code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#bfe3ff;white-space:pre}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body><header class="top"><div class="wrap bar">
+  <a class="brand" href="/">ت<b>طبيقاتي</b></a>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <div class="qwrap">
+  <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">حوار — كود المشروع كامل</h1>
+  <p class="qintro">مشروع حوار كامل في زيب واحد: ٨٦ ملف — الكود في lib، ومجلد android، وملفات الترجمة في l10n، وpubspec، وREADME. الصفحة دي للتحميل بس، ومفيش هنا بلوكات كود منفصلة.</p>
+  <p class="qstamp">آخر تحديث: ٢٠ ديسمبر ٢٠٢٦ · ٨:٣٨ م (القاهرة) · كوميت <code dir="ltr">PENDINGHASH</code></p>
+
+  <div class="qbox" id="download" style="margin:18px 0 6px;border-color:#22375c">
+    <h2 style="margin:0 0 6px">تحميل آخر دفعة — حوار v1 (٢٠ ديسمبر ٢٠٢٦ · ٨:٣٨ م)</h2>
+    <p class="qnote" style="margin:0 0 10px">الملف ده المشروع كامل (٨٦ ملف) — فك الضغط وحطه فوق مجلد المشروع، مش محتاج تنزّل حاجة تانية.</p>
+    <p style="margin:0 0 10px"><a class="qbtn" href="assets/hiwar-v1-2026-12-20.zip" download="hiwar-v1-2026-12-20.zip" style="display:inline-block;text-decoration:none">حمّل الدفعة (hiwar-v1-2026-12-20.zip)</a></p>
+    <p class="qmeta" dir="ltr" style="margin:0 0 4px">4,158,118 bytes · 86 files · version 1.0.0+1</p>
+    <p class="qmeta" dir="ltr" style="word-break:break-all;margin:0 0 12px">sha256: 97526a98f0e5923ee0cdbb4fae5686d2ad3fabaf97f443319f94d4f65a4b1edd</p>
+    <ul class="flist" style="margin:0">
+      <li><span class="inum">١</span><span class="ititle">اللغة العربية بقت تنزل لوحدها أول ما التطبيق يفتح، من غير زرار تنزيل — شريط تقدم صغير بيظهر ويختفي لوحده.</span><span class="ibadge">جديد</span></li>
+      <li><span class="inum">٢</span><span class="ititle">الموديل مش جوه التطبيق: جوجل بتنزّله مرة واحدة (حوالي ٣٠ ميجا) وبعدها بيشتغل أوفلاين.</span><span class="ibadge">جديد</span></li>
+      <li><span class="inum">٣</span><span class="ititle">مفيش أي تغيير تاني: لا تصميم ولا نصوص ولا أيقونة.</span><span class="ibadge exist">زي ما هو</span></li>
+    </ul>
+    <p class="qnote" style="margin:12px 0 0;background:#0f1a2b;border:1px solid #22375c;border-radius:12px;padding:10px 12px;color:#bcd6f5">
+      <b>ملاحظة:</b> الزيب جاي زي ما هو من المشروع، وفيه مجلدات بناء مؤقتة جوه <code dir="ltr">android/.gradle</code> — مش محتاجها ومش بتأثر على أي حاجة، ولو حبيت امسحها بعد فك الضغط.
+    </p>
+  </div>
+
+  <div class="qbox" id="steps">
+    <h2>خطوات التشغيل</h2>
+    <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">١</span><span class="cmdtitle">فك الزيب فوق مجلد المشروع</span></div>
+      <p class="qnote">فك الضغط فوق <code dir="ltr">D:\FlutterProjects\hiwar</code>، وامسح حوار من الموبايل الأول عشان تبقى زي أول تثبيت.</p></div>
+    <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٢</span><span class="cmdtitle">نزّل الباكدجات</span><button class="qbtn" type="button" data-cmd="flutter pub get">نسخ الأمر</button></div>
+      <pre class="qcode"><code>flutter pub get</code></pre></div>
+    <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٣</span><span class="cmdtitle">شغّل التطبيق</span><button class="qbtn" type="button" data-cmd="flutter run">نسخ الأمر</button></div>
+      <pre class="qcode"><code>flutter run</code></pre>
+      <p class="qnote">أول فتح محتاج نت: موديل الترجمة العربي بينزل لوحده (حوالي ٣٠ ميجا)، وبعدها التطبيق بيشتغل أوفلاين.</p></div>
+  </div>
+
+  <div class="qbox" id="buildfix">
+    <h2>لو ظهر خطأ في البناء</h2>
+    <p class="qnote">الأخطاء دي هي اللي بتتكرر مع مشاريع Flutter على نسخ حديثة. جرّب بالترتيب.</p>
+    <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">١</span><span class="cmdtitle">pub get واقف أو نسخ الباكدجات مش متوافقة</span><button class="qbtn" type="button" data-cmd="flutter clean">نسخ الأمر</button></div>
+      <pre class="qcode"><code>flutter clean</code></pre>
+      <p class="qnote">بعدها <code dir="ltr">flutter pub get</code> تاني. لو لسه، اتأكد إن Flutter عندك حديث (المشروع محتاج SDK ^3.13.7).</p></div>
+    <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٢</span><span class="cmdtitle">خطأ AGP أو Gradle مش متوافق</span></div>
+      <p class="qnote">لو البناء وقف وبيقول إن نسخة AGP أو Gradle مش مدعومة مع Flutter اللي عندك: نزّل نسخة Gradle المطلوبة في <code dir="ltr">android/gradle/wrapper/gradle-wrapper.properties</code>، وبعدها <code dir="ltr">flutter clean</code> وابنِ تاني.</p></div>
+    <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٣</span><span class="cmdtitle">خطأ minSdk</span></div>
+      <p class="qnote">المشروع على <code dir="ltr">minSdk = 24</code> في <code dir="ltr">android/app/build.gradle.kts</code>. لو ظهر خطأ بيطلب رقم أعلى، ارفعه؛ ومتنزّلوش عن ٢٤ عشان موديل الترجمة على الجهاز.</p></div>
+    <div class="cmdrow"><div class="cmdhead"><span class="cmdnum">٤</span><span class="cmdtitle">الموديل مش بينزل أول فتح</span></div>
+      <p class="qnote">التنزيل بيحتاج نت أول مرة بس (حوالي ٣٠ ميجا من جوجل). لو الشبكة مقفولة، جرّب Wi-Fi وأعد فتح التطبيق — هو بيحاول تاني لوحده أول ما النت يرجع.</p></div>
+  </div>
+  </div>
+</main>
+<div id="qtoast"></div>
+<script>
+(function(){
+  document.querySelectorAll('button[data-cmd]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.getAttribute('data-cmd'), label = btn.textContent, done=false;
+      function ok(){ if(done) return; done=true; btn.textContent='تم النسخ ✓'; setTimeout(function(){btn.textContent=label;},1800); }
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try{ document.execCommand('copy'); ok(); }catch(e){ btn.textContent='حدّد وانسخ يدويًا'; setTimeout(function(){btn.textContent=label;},1800); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        try { navigator.clipboard.writeText(t).then(ok).catch(fallback); } catch(e){ fallback(); }
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
