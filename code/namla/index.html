@@ -71,7 +71,23 @@
   <div class="qwrap">
   <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">رحلة نملة — كود المشروع كامل</h1>
   <p class="qintro">١١٢ ملف: كل ملف في بلوك لوحده، المسار فوقه بالظبط زي ما لازم يتحط في المشروع، وزرار «نسخ» بينسخ الكود كامل بالحرف من غير أي زيادة. الملفات اللي عليها شارة «بديل لـ #رقم» بتحل محل ملف من الدفعة الأولى — استبدلها كلها.</p>
-  <p class="qstamp">آخر تحديث: ١٥ ديسمبر ٢٠٢٦ · ٤:0٣ م (القاهرة) · كوميت <code dir="ltr">70bed26</code></p>
+  <p class="qstamp">آخر تحديث: ٢٠ ديسمبر ٢٠٢٦ · ٦:٤٨ م (القاهرة) · كوميت <code dir="ltr">70bed26</code></p>
+  <div class="qbox" id="notif-fix" style="margin:18px 0 6px;border-color:#22375c">
+    <h2 style="margin:0 0 6px">تحميل آخر دفعة — إصلاح الإشعارات (٢٠ ديسمبر ٢٠٢٦ · ٦:٤٨ م)</h2>
+    <p class="qnote" style="margin:0 0 10px">الملف ده فيه الملفات المتغيرة بس (مانيفست، pubspec، أصول الخط، الأيقونات، S.t، مسار الإشعارات، الإعدادات، وأيقونة الإشعار PNG) — فك الضغط وحط كل ملف في مساره فوق الملفات القديمة.</p>
+    <p style="margin:0 0 10px"><a class="qbtn" href="assets/namla-notif-fix.zip" download="namla-notif-fix.zip" style="display:inline-block;text-decoration:none">حمّل الدفعة (namla-notif-fix.zip)</a></p>
+    <p class="qmeta" dir="ltr" style="margin:0 0 4px">524,018 bytes</p>
+    <p class="qmeta" dir="ltr" style="word-break:break-all;margin:0 0 12px">sha256: 0661be5fffac3670779fc513e2d6a0e35a79bc706a94a9826e4994bd52585d5c</p>
+    <ul class="flist" style="margin:0">
+      <li><span class="inum">١</span><span class="ititle">زرار «جرّب الإشعار» جوه الإعدادات، وسبب واضح لو الإشعارات مقفولة (بدل ما يبان كأنه شغال وهو مش شغال).</span><span class="ibadge">جديد</span></li>
+      <li><span class="inum">٢</span><span class="ititle">إصلاحات: قفل الوضع الرأسي، الأيقونة، الخط المضمّن (Cairo جوه التطبيق مش من النت)، وحماية النصوص (S.t) من الكراش لما مفتاح ناقص.</span><span class="ibadge">إصلاح</span></li>
+      <li><span class="inum">٣</span><span class="ititle">أيقونة الإشعار بقت PNG في كل الكثافات (ic_stat_namla.png).</span><span class="ibadge">جديد</span></li>
+    </ul>
+    <p class="qnote" style="margin:12px 0 0;background:#2a1d0b;border:1px solid #5c421a;border-radius:12px;padding:10px 12px;color:#ffd79a">
+      <b>خطوة لازمة قبل البناء:</b> امسح الملف القديم <code dir="ltr">android/app/src/main/res/drawable/ic_stat_namla.xml</code> لو موجود عندك — الإصدار الجديد بيستخدم <code dir="ltr">ic_stat_namla.png</code> في مجلدات الكثافات، ووجود الاتنين مع بعض بيلخبط أيقونة الإشعار.
+    </p>
+  </div>
+
 
   <div class="qbox">
     <h2>محتوى الصفحة — بالترتيب</h2>
