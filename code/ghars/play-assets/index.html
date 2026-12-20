@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حزمة الرفع على Google Play — غرس | تطبيقاتي</title>
+<meta name="description" content="كل حقول Google Play لتطبيق غرس جاهزة: أمان البيانات، تصنيف المحتوى، الجمهور المستهدف، الإعلانات، وخطوات الرفع بالعربي — متطابقة مع كود النسخة 18.1.0.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/ghars/play-assets/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.qwrap{max-width:900px;margin:0 auto}
+.qintro{color:var(--muted);font-size:15px;line-height:1.9;margin:0 0 10px}
+.qstamp{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.qstamp code{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px}
+.qblock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin:0 0 18px}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.qnum{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.qtitles{flex:1 1 200px;min-width:0}
+.qtitles h2{margin:0;font-size:17px;font-weight:800;line-height:1.4}
+.qpath{margin:4px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9fd3ff;word-break:break-all}
+.qnote{margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.qbtn{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:800;font-size:14px;background:var(--g);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.qbtn.done{background:#34d399;color:#06281c}
+.tcard{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.tcard h3{margin:0 0 4px;font-size:15.5px;font-weight:800}
+.tcard .hint{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.75}
+.txt{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:14px;line-height:2;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext;max-height:340px;overflow:auto}
+.txt.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;direction:ltr;text-align:left;unicode-bidi:isolate}
+.tfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.tfoot .cnt{color:var(--muted);font-size:12.5px}
+.tfoot .qbtn{padding:9px 20px;font-size:13px;border-radius:11px}
+.tag{display:inline-block;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-inline-start:8px}
+.ok{color:#34d399;font-weight:800}
+.bad{color:#f87171;font-weight:800}
+.fld{display:grid;gap:4px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.fld:last-child{border-bottom:0}
+.fld .k{font-size:13px;font-weight:800}
+.fld .v{font-size:13.5px;color:var(--muted);line-height:1.9}
+.fld .v b{color:var(--text)}
+.fld .v code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.steps{margin:0;padding-inline-start:22px;line-height:2.05;font-size:14px}
+.steps li{margin:0 0 4px}
+.warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9;color:#fcd34d;margin:0 0 14px}
+.warn a{color:#fcd34d}
+.evidence{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.95}
+.evidence li{padding:5px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.evidence li:last-child{border-bottom:0}
+.evidence b{color:var(--text)}
+.qa{display:grid;gap:2px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.qa:last-child{border-bottom:0}
+.qa .q{font-size:13.5px;font-weight:800}
+.qa .a{font-size:13.5px;color:var(--muted);line-height:1.9}
+.qa .a b{color:#34d399}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.nav a{font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.nav a:hover{color:var(--text);border-color:var(--c2)}
+#toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#0f172a;border:1px solid var(--line);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateY(0)}
+@media(max-width:520px){.txt{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/">ت<b>طبيقاتي</b></a>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a> / <a href="/code/ghars/">غرس</a></div>
+  <div class="qwrap">
+  <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">حزمة الرفع على Google Play — غرس</h1>
+  <p class="qintro">الصفحة دي فيها كل اللي Play Console بيطلبه منك غير الصور: أمان البيانات، تصنيف المحتوى، الجمهور المستهدف، الإعلانات، إقرارات المحتوى، وخطوات الرفع سطر لكل خطوة. كل إجابة في بلوك لوحدها وبزر «انسخ» جنبها.</p>
+  <p class="qstamp">الإجابات دي متطابقة مع كود غرس <b>18.1.0 (build 16)</b> — الصلاحيات في <code>AndroidManifest.xml</code>، والمكتبات في <code>pubspec.lock</code>، والسلوك في ملفات <code>lib/</code>. آخر تحديث: ٢١ ديسمبر ٢٠٢٦ · ١٢:٣٠ ص (القاهرة)</p>
+
+  <div class="warn">
+    <b>الأصول معاك إنت.</b> الأيقونة ٥١٢ والفيتشر جرافيك ١٠٢٤×٥٠٠ ولقطات الشاشة والأوصاف مش متكررة هنا — انت اللي جهزتهم. الصفحة دي للحقول اللي جوجل بتسألها في «محتوى التطبيق» ولخطوات الرفع.
+  </div>
+
+  <div class="nav"><a href="#info">معلومات التطبيق</a><a href="#data">أمان البيانات</a><a href="#rating">تصنيف المحتوى</a><a href="#audience">الجمهور</a><a href="#ads">الإعلانات</a><a href="#decl">إقرارات</a><a href="#build">بناء الـAAB</a><a href="#steps">خطوات الرفع</a><a href="#policy">تنبيه السياسة</a><a href="#need">المطلوب منك</a></div>
+
+<section class="qblock" id="info">
+  <div class="qhead"><div class="qnum">١</div><div class="qtitles"><h2>معلومات التطبيق الثابتة</h2><p class="qnote">دي القيم اللي مش بتتغير، واللي بتحتاجها في أول شاشة في Play Console</p></div></div>
+  <div class="fld"><div class="k">اسم الحزمة (Package name)</div><div class="v"><code>com.ahmed.ghars</code> — ثابت، ومش بيتغير بعد أول رفع خالص.</div></div>
+  <div class="fld"><div class="k">الإصدار</div><div class="v">اسم الإصدار <code>18.1.0</code> · رقم البناء <code>16</code>. أول رفع على Play يقبل أي رقم بناء؛ أي رفع بعده لازم يكون رقم أكبر.</div></div>
+  <div class="fld"><div class="k">نوع التطبيق والسعر</div><div class="v"><b>تطبيق (App)</b> مش لعبة · <b>مجاني</b> · مفيش مشتريات داخلية ولا اشتراكات.</div></div>
+  <div class="fld"><div class="k">الفئة (Category)</div><div class="v"><b>نمط الحياة (Lifestyle)</b> — دي فئة تطبيقات الصلاة والأذكار والمواقيت، والناس بتتصفحها. البديل لو حبيت: <b>كتب ومراجع (Books &amp; Reference)</b> لأن القرآن والحديث والتفسير محتوى مرجعي. متختارش «تعليم» — التطبيق مش منهج دراسي.</div></div>
+  <div class="fld"><div class="k">الوسوم (Tags)</div><div class="v">اختار من القايمة اللي بتظهر بعد الفئة، أقرب حاجة لـ: <b>Prayer</b> · <b>Quran</b> · <b>Religion</b> · <b>Lifestyle</b> (٥ وسوم كحد أقصى).</div></div>
+  <div class="fld"><div class="k">بيانات الاتصال (Contact details)</div><div class="v">البريد: <b>phahmed842@gmail.com</b><br>الموقع: <code>https://ahmedgahlan293.github.io/ghars/</code><br>الهاتف: اختياري.</div></div>
+  <div class="fld"><div class="k">سياسة الخصوصية (Privacy policy)</div><div class="v"><code>https://ahmedgahlan293.github.io/ghars/privacy/</code> — الصفحة لايف، بس فيها بندين قديمين لازم يتصلحوا قبل الرفع (شوف <a href="#policy">تنبيه السياسة</a> تحت).</div></div>
+  <div class="fld"><div class="k">الوصول للتطبيق (App access)</div><div class="v"><b>كل الوظائف متاحة من غير أي قيود</b> — مفيش حساب ولا تسجيل دخول ولا كود. (اتأكدنا من الكود: شاشة التسجيل اتشالت خلاص.)</div></div>
+  <div class="fld"><div class="k">الإصدار المستهدف (targetSdk)</div><div class="v"><code>36</code> و<code>compileSdk 37</code> — يعني جاهز لمتطلبات جوجل الحالية.</div></div>
+</section>
+
+<section class="qblock" id="data">
+  <div class="qhead"><div class="qnum">٢</div><div class="qtitles"><h2>أمان البيانات (Data safety)</h2><p class="qpath">السياسة ← محتوى التطبيق ← أمان البيانات</p></div></div>
+
+  <p class="qnote">الخلاصة في سطر واحد: <b>غرس مش بيجمع أي بيانات مستخدمين ومش بيشاركها.</b> الإجابة على أول سؤال «لا»، وبكده Play بيعدّي على باقي الأقسام (أسئلة التشفير والحذف بتظهر بس لو اخترت «نعم»).</p>
+
+  <div class="tcard"><h3>السؤال الأول والأهم <span class="tag">إجباري</span></h3>
+  <p class="hint">ده أول سؤال في النموذج، وبعديه مفيش أسئلة تانية.</p>
+  <div class="txt" id="ds-q1">هل يجمع تطبيقك أيًا من أنواع بيانات المستخدم المطلوبة أو يشاركها؟
+الإجابة: لا</div>
+  <div class="tfoot"><span class="cnt">سؤال واحد + إجابة</span><button class="qbtn copy" data-target="ds-q1" type="button">انسخ النص</button></div>
+  </div>
+
+  <div class="tcard"><h3>اللي بعده في النموذج <span class="tag">مفيش إجابات</span></h3>
+  <div class="txt" id="ds-rest">أنواع البيانات: مفيش أي نوع مختار (الشاشة بتفضل فاضية).
+استخدام البيانات ومعالجتها: بيتعدّى لوحده.
+معاينة بطاقة بيانات المتجر: راجعها وبعدين «حفظ» ثم «إرسال».
+ملاحظة: أسئلة «تشفير البيانات أثناء النقل» و«طلب حذف البيانات» مش هتظهر أصلاً، لأنها بتظهر بس لما تختار «نعم» في السؤال الأول.</div>
+  <div class="tfoot"><span class="cnt">٤ أسطر</span><button class="qbtn copy" data-target="ds-rest" type="button">انسخ النص</button></div>
+  </div>
+
+  <div class="tcard"><h3>الدليل من الكود <span class="tag">لو حد سأل ليه «لا»</span></h3>
+  <ul class="evidence">
+    <li><b>مفيش إعلانات ولا تتبّع:</b> مشروع غرس مفيهوش AdMob ولا أي شبكة إعلانات، ولا Firebase ولا Analytics ولا Crashlytics ولا أي SDK تحليلات — <code>pubspec.yaml</code> و<code>pubspec.lock</code> نضيفين من كل ده.</li>
+    <li><b>مفيش حساب ولا خادم:</b> مفيش تسجيل دخول ولا قاعدة بيانات سحابية، ومفيش سيرفر خاص بينا بنستقبل عليه أي حاجة.</li>
+    <li><b>الموقع:</b> التطبيق بيطلب إذن الموقع (<code>ACCESS_FINE_LOCATION</code>) ويقرأ إحداثيات الجهاز <b>عشان يحسب مواقيت الصلاة واتجاه القبلة</b>، والإحداثيات بتتحفظ على الجهاز نفسه بس. مفيش إرسال لأي خادم.</li>
+    <li><b>اسم المكان:</b> بييجي من خدمة تحديد الموقع المدمجة في الموبايل نفسه (<code>ghars/geocode</code> ← Geocoder بتاع أندرويد). دي خدمة نظام، والتطبيق مش بيستقبل ولا بيخزّن أي حاجة منها غير الاسم المعروض.</li>
+    <li><b>الميكروفون:</b> التسميع بيفتح محرك التعرّف على الكلام <b>على الجهاز</b> (<code>onDevice: true</code>)، ومفيش تسجيل صوت ولا رفع لأي مكان.</li>
+    <li><b>الكاميرا:</b> كشف الوجه بـ Google ML Kit بيشتغل على الجهاز، ومفيش صور ولا فيديو بتتحفظ أو بتترفع.</li>
+    <li><b>المحتوى كله جوّه التطبيق:</b> القرآن والتفسير والأذان والتلاوة من ملفات مضمّنة في التطبيق — الكود مبيعملش أي طلب تحميل من الإنترنت.</li>
+    <li><b>الإنترنت:</b> مستخدم بس في فتح الروابط اللي انت بتدوس عليها (واتساب، صفحة التطبيق على Play) — مفيش نقل بيانات عن المستخدم.</li>
+  </ul>
+  </div>
+
+  <div class="tcard"><h3>لو جوجل راجعت وقالت «التطبيق بيطلب إذن موقع»</h3>
+  <p class="hint">الرد الرسمي موجود في صفحة مساعدة Play نفسها، وده نصه:</p>
+  <div class="txt" id="ds-faq">«ليس عليك الإفصاح عن جمع البيانات أو مشاركتها ما لم يكن يتم جمع البيانات و/أو مشاركتها فعليًا.» — مساعدة Play Console، قسم «أمان البيانات».
+المصدر: https://support.google.com/googleplay/android-developer/answer/10787469?hl=ar</div>
+  <div class="tfoot"><span class="cnt">اقتباس + لينك المصدر</span><button class="qbtn copy" data-target="ds-faq" type="button">انسخ النص</button></div>
+  <p class="qnote" style="margin:10px 0 0">يعني: طلب الإذن لوحده مش «جمع بيانات». الجمع عند جوجل = نقل البيانات بره جهاز المستخدم، وغرس مابيعملش ده.</p>
+  </div>
+</section>
+
+<section class="qblock" id="rating">
+  <div class="qhead"><div class="qnum">٣</div><div class="qtitles"><h2>تصنيف المحتوى (Content rating)</h2><p class="qpath">السياسة ← محتوى التطبيق ← تصنيف المحتوى ← بدء</p></div></div>
+  <p class="qnote">استبيان IARC. اختار الفئة الأول، وبعدها الإجابات دي كلها «لا».</p>
+
+  <div class="tcard"><h3>الفئة في الاستبيان</h3>
+  <div class="txt" id="cr-cat">مراجع أو أخبار أو تعليمي (Reference, News, or Educational)</div>
+  <div class="tfoot"><span class="cnt">الفئة</span><button class="qbtn copy" data-target="cr-cat" type="button">انسخ النص</button></div>
+  <p class="qnote" style="margin:10px 0 0">بديل مقبول: «أدوات أو إنتاجية أو اتصالات أو غير ذلك» (Utility, Productivity, Communication or Other) — نفس الإجابات ونفس النتيجة. الفئة دي بس بتغيّر شكل الاستبيان مش التصنيف النهائي.</p>
+  </div>
+
+  <div class="tcard"><h3>الإجابات</h3>
+  <div class="txt" id="cr-ans">العنف: لا
+الدم أو العنف الواقعي: لا
+الجنس أو الإيحاءات الجنسية: لا
+اللغة البذيئة: لا
+الكحول أو التبغ أو المخدرات: لا
+المقامرة أو المراهنات: لا
+الرعب أو الأجواء المخيفة: لا
+تفاعل بين المستخدمين أو محتوى من المستخدمين: لا
+مشاركة الموقع مع مستخدمين آخرين: لا
+شراء سلع رقمية: لا
+عرض إعلانات: لا
+النتيجة المتوقعة: Everyone / 3+ (مناسب لكل الأعمار)</div>
+  <div class="tfoot"><span class="cnt">١١ سؤال + النتيجة</span><button class="qbtn copy" data-target="cr-ans" type="button">انسخ النص</button></div>
+  <p class="qnote" style="margin:10px 0 0">«مشاركة الموقع: لا» صح هنا: غرس بيستخدم الموقع على الجهاز عشان القبلة والمواقيت، ومش بيبعته ولا بيشاركه مع حد.</p>
+  </div>
+</section>
+
+<section class="qblock" id="audience">
+  <div class="qhead"><div class="qnum">٤</div><div class="qtitles"><h2>الجمهور المستهدف والمحتوى</h2><p class="qpath">السياسة ← محتوى التطبيق ← الجمهور المستهدف والمحتوى ← بدء</p></div></div>
+
+  <div class="tcard"><h3>الفئات العمرية</h3>
+  <div class="txt" id="ta-ages">13-15
+16-17
+18 وأكبر</div>
+  <div class="tfoot"><span class="cnt">٣ فئات = ١٣ سنة وأكبر</span><button class="qbtn copy" data-target="ta-ages" type="button">انسخ النص</button></div>
+  </div>
+
+  <div class="tcard"><h3>«هل التطبيق معمول للأطفال؟»</h3>
+  <div class="txt" id="ta-kids">لا — التطبيق مش موجّه للأطفال كجمهور أساسي.</div>
+  <div class="tfoot"><span class="cnt">إجابة واحدة</span><button class="qbtn copy" data-target="ta-kids" type="button">انسخ النص</button></div>
+  <p class="qnote" style="margin:10px 0 0">السبب: غرس تطبيق يومي لكل البيت (أذكار، مواقيت، قبلة، أحاديث، قرآن وتفسير)، وفيه <b>مسار أطفال</b> للحفظ بيستخدمه الطفل مع ولي أمره. اختيار ١٣+ بيفضّلك بره «سياسة العائلات»، ومفيش أي ميزة في التطبيق محتاجة منها حاجة.</p>
+  <p class="qnote" style="margin:6px 0 0">لو اخترت فئات أقل من ١٣: هتدخل برنامج العائلات، ومحتاج سياسة خصوصية مطابقة له، وميزة إرسال نتيجة التسميع على واتساب هتتراجع كميزة اجتماعية للطفل — مش مستحيل، بس شغل زيادة ومخاطرة مش محتاجها.</p>
+  </div>
+
+  <div class="tcard"><h3>بقية أسئلة القسم</h3>
+  <div class="txt" id="ta-rest">هل التطبيق بيجمع معلومات شخصية؟ لا
+هل التطبيق فيه إعلانات؟ لا
+هل التطبيق بيسمح للمستخدمين بإنشاء محتوى أو مشاركته؟ لا
+هل التطبيق مخصّص للأطفال؟ لا</div>
+  <div class="tfoot"><span class="cnt">٤ أسطر</span><button class="qbtn copy" data-target="ta-rest" type="button">انسخ النص</button></div>
+  </div>
+</section>
+
+<section class="qblock" id="ads">
+  <div class="qhead"><div class="qnum">٥</div><div class="qtitles"><h2>الإعلانات (Ads)</h2><p class="qpath">السياسة ← محتوى التطبيق ← الإعلانات</p></div></div>
+  <div class="tcard"><h3>الإجابة</h3>
+  <div class="txt" id="ads-a">هل يحتوي تطبيقك على إعلانات؟
+لا — التطبيق لا يحتوي على إعلانات.</div>
+  <div class="tfoot"><span class="cnt">سؤال + إجابة</span><button class="qbtn copy" data-target="ads-a" type="button">انسخ النص</button></div>
+  <p class="qnote" style="margin:10px 0 0"><b>مفيش AdMob في غرس خالص</b> — اتأكدنا من الكود: مفيش حزمة إعلانات ولا معرّف AdMob ولا وحدات إعلانية، ومفيش حاجة تتربط في AdMob ولا هتستنى «Requires review».</p>
+  </div>
+</section>
+
+<section class="qblock" id="decl">
+  <div class="qhead"><div class="qnum">٦</div><div class="qtitles"><h2>باقي إقرارات «محتوى التطبيق»</h2><p class="qnote">كلهم «لا» غير أول واحد</p></div></div>
+  <div class="tcard"><h3>الإقرارات</h3>
+  <div class="txt" id="decl-a">الوصول للتطبيق: كل الوظائف متاحة من غير قيود (مفيش تسجيل دخول).
+تطبيق حكومي: لا
+تطبيق أخبار: لا
+تطبيق صحة: لا
+خدمات مالية: لا
+تطبيق COVID-19: لا
+الأذونات الحساسة: مفيش إقرار مطلوب — الموقع أمامي بس (مش في الخلفية)، والإشعارات والمنبه الدقيق بياخدهم المستخدم من إعدادات الموبايل.</div>
+  <div class="tfoot"><span class="cnt">٧ أسطر</span><button class="qbtn copy" data-target="decl-a" type="button">انسخ النص</button></div>
+  </div>
+  <div class="fld"><div class="k">الصلاحيات اللي التطبيق بيطلبها فعلًا</div><div class="v">الإشعارات · الموقع (للمواقيت والقبلة) · الميكروفون (التسميع) · الكاميرا (التنبيه إن الطفل بيبص للشاشة) · تنبيه دقيق للصلاة · إعادة الجدولة بعد ريستارت الموبايل. مفيش جهات اتصال ولا رسائل ولا تخزين خارجي.</div></div>
+  <div class="fld"><div class="k">الأجهزة المدعومة</div><div class="v">موبايل بورتريه. لقطات التابلت اختيارية (من ٢ لـ ٨ لقطات، النسبة 9:16، كل ضلع من ٣٢٠ لـ ٣٨٤٠ بكسل).</div></div>
+</section>
+
+<section class="qblock" id="build">
+  <div class="qhead"><div class="qnum">٧</div><div class="qtitles"><h2>بناء ملف الـAAB للرفع</h2><p class="qnote">خطوة واحدة قبل أي رفع — من غيرها جوجل هترفض إذن <code>USE_EXACT_ALARM</code></p></div></div>
+  <p class="qnote">في PowerShell على اللابتوب، جوّه مجلد المشروع <code>D:\FlutterProjects\ghars</code>:</p>
+  <div class="txt mono" id="build-cmd">$env:ORG_GRADLE_PROJECT_gharsPlay = 'true'
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+Remove-Item Env:\ORG_GRADLE_PROJECT_gharsPlay</div>
+  <div class="tfoot"><span class="cnt">٣ أوامر — واحد ورا التاني</span><button class="qbtn copy" data-target="build-cmd" type="button">انسخ الأمر</button></div>
+  <p class="qnote" style="margin:10px 0 0">الملف بيطلع في <code>build\app\outputs\bundle\release\app-release.aab</code>. مجلد <code>build\symbols</code> لازم يتحفظ — بيفك أسماء الأخطاء لو النسخة المشفّرة وقعت.</p>
+</section>
+
+<section class="qblock" id="steps">
+  <div class="qhead"><div class="qnum">٨</div><div class="qtitles"><h2>خطوات الرفع</h2><p class="qnote">سطر لكل خطوة، بأسماء القوائم زي ما هي في Play Console بالعربي</p></div></div>
+  <div class="txt" id="steps-txt">١. افتح Play Console واختار تطبيق غرس.
+٢. زيادة المستخدمين ← حضور المتجر ← القائمة الرئيسية للمتجر: الصق اسم التطبيق والوصف المختصر والوصف الكامل.
+٣. نفس الصفحة ← الصور: ارفع أيقونة ٥١٢×٥١٢، والرسم المميّز ١٠٢٤×٥٠٠، ولقطات الشاشة بالترتيب.
+٤. نفس الصفحة ← بيانات المتجر: الفئة نمط الحياة، والوسوم، وبيانات الاتصال، ولينك سياسة الخصوصية.
+٥. السياسة ← محتوى التطبيق ← الوصول للتطبيق: «كل الوظائف متاحة من غير قيود».
+٦. السياسة ← محتوى التطبيق ← الإعلانات: «لا».
+٧. السياسة ← محتوى التطبيق ← تصنيف المحتوى ← بدء: اختار الفئة والإجابات اللي فوق، وبعدها «إرسال».
+٨. السياسة ← محتوى التطبيق ← الجمهور المستهدف والمحتوى ← بدء: ١٣ سنة وأكبر، ومش معمول للأطفال.
+٩. السياسة ← محتوى التطبيق ← أمان البيانات ← إدارة: «لا» وحفظ، وبعدها «إرسال».
+١٠. الإصدار ← الإنتاج ← إنشاء إصدار جديد: ارفع ملف app-release.aab.
+١١. في نفس صفحة الإصدار: اكتب «ملاحظات الإصدار»، وبعدها «التالي».
+١٢. راجع الإصدار ← «بدء الطرح»، وبعدها استنى نتيجة المراجعة على الإيميل.
+١٣. لو هتبدأ باختبار مغلق بدل الإنتاج: الإصدار ← الاختبار المغلق ← إنشاء إصدار جديد — ولازم ١٢ مختبِر موافقين ١٤ يوم متواصلين قبل ما تطلب إذن الإصدار العلني.</div>
+  <div class="tfoot"><span class="cnt">١٣ خطوة</span><button class="qbtn copy" data-target="steps-txt" type="button">انسخ الخطوات</button></div>
+</section>
+
+<section class="qblock" id="notes">
+  <div class="qhead"><div class="qnum">٩</div><div class="qtitles"><h2>ملاحظات الإصدار — أول إصدار <span class="tag">اختياري، جاهز للنسخ</span></h2><p class="qnote">ده اللي بيتكتب في صفحة الإصدار نفسه (مش بيانات المتجر)</p></div></div>
+  <div class="tcard"><h3>What's new <span class="tag">حد أقصى ٥٠٠ حرف</span></h3>
+  <div class="txt" id="rel-notes">أول إصدار من غرس: مصحف للحفظ بمسار أطفال ومسار كبار ومخصص، أذكار الصباح والمساء، مسبحة، مواقيت صلاة بحساب أوفلاين وأذان بأصوات مختارة، قبلة بالبوصلة، قرآن وتفسير، وأحاديث يومية، وورد يومي. مفيش حساب ولا تسجيل دخول، وكل بياناتك على جهازك.</div>
+  <div class="tfoot"><span class="cnt">قابل للتعديل</span><button class="qbtn copy" data-target="rel-notes" type="button">انسخ النص</button></div>
+  </div>
+</section>
+
+<section class="qblock" id="policy">
+  <div class="qhead"><div class="qnum">١٠</div><div class="qtitles"><h2>تنبيه: سياسة الخصوصية محتاجة تعديل قبل الرفع</h2><p class="qpath">https://ahmedgahlan293.github.io/ghars/privacy/</p></div></div>
+  <div class="warn">السياسة المنشورة مكتوبة ١١ ديسمبر، ومن ساعتها التطبيق اتغير. جوجل بتقارن سياسة الخصوصية بنموذج «أمان البيانات» وبسلوك التطبيق — والبندين دول بقت معلوماتهم قديمة ومخالفة للكود.</div>
+  <div class="fld"><div class="k">البند ٩ — الموقع</div><div class="v">مكتوب فيها: «التطبيق لا يطلب إذن الموقع». <span class="bad">ده مش صح دلوقتي.</span> التطبيق بيطلب إذن الموقع ويقرأ إحداثيات الجهاز لحساب المواقيت والقبلة، والاسم بيتاخد من خدمة الموبايل. لازم البند يتكتب من الأول: موقع على الجهاز بس، مفيش إرسال، والإحداثيات بتتحفظ محليًا وتتمسح مع بيانات التطبيق.</div></div>
+  <div class="fld"><div class="k">البند ١٤ — حقوق صوت الأذان</div><div class="v">مكتوب فيها ٤ أصوات «مرخّصة» بأسمائها القديمة. <span class="bad">الأصوات اتغيرت.</span> الموجود في النسخة دي: أذان المسجد النبوي (CC BY 3.0 — موثّق)، ونغمة غرس الأصلية، وصوت المنشاوي وصوت عبد الباسط من أرشيفات <code>archive.org</code> بترخيص إعادة توزيع غير موثّق (ومكتوب جوّه التطبيق في «المصادر والتراخيص» كده بصراحة)، وصوت المستخدم من تليفونه. البند لازم يوصف الموجود فعلًا.</div></div>
+  <div class="fld"><div class="k">البند ١٠ — الإنترنت</div><div class="v">مكتوب إن التطبيق بينزّل التلاوة من everyayah والتفسير من api.alquran.cloud. <span class="bad">الكود مبيعملش ده خلاص:</span> التلاوة والتفسير والقرآن من ملفات مضمّنة، ومفيش أي طلب تحميل. البند يتشال أو يتكتب صح.</div></div>
+  <div class="fld"><div class="k">البند ١٥ — خصوصية الأطفال</div><div class="v">مكتوب «التطبيق موجّه للأطفال… مناسب من سن ٦». ده بيتعارض مع اختيار «الجمهور المستهدف: ١٣+». لازم يتكتب: التطبيق لكل أفراد البيت، وفيه مسار أطفال بيستخدمه الطفل بإشراف ولي أمره.</div></div>
+</section>
+
+<section class="qblock" id="need">
+  <div class="qhead"><div class="qnum">١١</div><div class="qtitles"><h2>المطلوب منك</h2><p class="qnote">سطر واحد</p></div></div>
+  <p class="qintro" style="margin:0">مفيش حاجة تبعتها — كل الحقول جاهزة فوق؛ بس موافقتك على تعديل بندين في سياسة الخصوصية (الموقع وحقوق صوت الأذان) قبل الرفع، وأنا أعدّلها وأرفعها في دقايق.</p>
+</section>
+
+  <p class="qnote" style="margin:22px 0 0">كود المشروع كامل على <a href="/code/ghars/">صفحة غرس</a> — ونسخة ١٨٫١ نفسها في الأرشيف هناك لو احتجت تراجع أي حاجة.</p>
+  </div>
+</main>
+<div id="toast">اتنسخ ✓</div>
+<script>
+(function(){
+  function legacyCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta); return ok;
+  }
+  var toastEl=document.getElementById('toast'), tt=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('on'); clearTimeout(tt);
+    tt=setTimeout(function(){ toastEl.classList.remove('on'); },1700); }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el=document.getElementById(btn.getAttribute('data-target'));
+      if(!el) return;
+      var text=el.innerText;
+      var settled=false;
+      function ok(){ if(settled) return; settled=true; btn.classList.add('done'); btn.textContent='اتنسخ ✓'; toast('اتنسخ ✓');
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent='انسخ النص'; },1900); }
+      function no(){ if(settled) return; settled=true;
+        if(legacyCopy(text)){ ok(); } else { toast('مقدرناش ننسخ — حدّد النص وانسخه يدويًا'); } }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        try{ navigator.clipboard.writeText(text).then(ok).catch(no); }catch(e){ no(); }
+        setTimeout(function(){ if(!settled) no(); },1200);
+      } else { no(); }
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
