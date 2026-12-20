@@ -82,7 +82,7 @@
     <b>الأصول معاك إنت.</b> الأيقونة ٥١٢ والفيتشر جرافيك ١٠٢٤×٥٠٠ ولقطات الشاشة والأوصاف مش متكررة هنا — انت اللي جهزتهم. الصفحة دي للحقول اللي جوجل بتسألها في «محتوى التطبيق» ولخطوات الرفع.
   </div>
 
-  <div class="nav"><a href="#info">معلومات التطبيق</a><a href="#data">أمان البيانات</a><a href="#rating">تصنيف المحتوى</a><a href="#audience">الجمهور</a><a href="#ads">الإعلانات</a><a href="#decl">إقرارات</a><a href="#build">بناء الـAAB</a><a href="#steps">خطوات الرفع</a><a href="#policy">سياسة الخصوصية</a><a href="#need">المطلوب منك</a></div>
+  <div class="nav"><a href="#info">معلومات التطبيق</a><a href="#data">أمان البيانات</a><a href="#rating">تصنيف المحتوى</a><a href="#audience">الجمهور</a><a href="#ads">الإعلانات</a><a href="#decl">إقرارات</a><a href="#build">بناء الـAAB</a><a href="#steps">خطوات الرفع</a><a href="#policy">سياسة الخصوصية</a><a href="#store">وصف المتجر</a><a href="#desc">الوصف النهائي</a><a href="#need">المطلوب منك</a></div>
 
 <section class="qblock" id="info">
   <div class="qhead"><div class="qnum">١</div><div class="qtitles"><h2>معلومات التطبيق الثابتة</h2><p class="qnote">دي القيم اللي مش بتتغير، واللي بتحتاجها في أول شاشة في Play Console</p></div></div>
@@ -265,9 +265,159 @@ Remove-Item Env:\ORG_GRADLE_PROJECT_gharsPlay</div>
   <div class="fld"><div class="k">باقي البنود</div><div class="v">مفيش إعلانات ولا تحليلات ولا تتبّع ولا Firebase ولا تقارير أعطال — مكتوبة صريحة في بند «ما لا يجمعه التطبيق».</div></div>
 </section>
 
+<section class="qblock" id="store">
+  <div class="qhead"><div class="qnum">١١</div><div class="qtitles"><h2>وصف المتجر — مراجعة بند بند</h2><p class="qnote">الوصف اللي بعته اتقارن على كود ١٨٫١ سطر بسطر، والجدول بيقول إيه اللي موجود فعلًا وإيه اللي لازم يتشال</p></div></div>
+
+  <style>
+  .tbl{width:100%;border-collapse:collapse;font-size:12.8px;line-height:1.8;margin:6px 0 4px}
+  .tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:right}
+  .tbl th{background:rgba(255,255,255,.05);font-weight:800;font-size:12.5px}
+  .tbl code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;direction:ltr;display:inline-block;word-break:break-all}
+  .yes{color:#34d399;font-weight:800;white-space:nowrap}
+  .no{color:#f87171;font-weight:800;white-space:nowrap}
+  .part{color:#fcd34d;font-weight:800;white-space:nowrap}
+  </style>
+
+  <div style="overflow-x:auto">
+  <table class="tbl">
+    <thead><tr><th style="width:34%">البند في وصفك</th><th style="width:12%">في الكود؟</th><th>المصدر في الكود / التصحيح</th></tr></thead>
+    <tbody>
+    <tr><td>المصحف كامل ٦٠٤ صفحات و١١٤ سورة</td><td class="yes">أيوه</td><td>نص القرآن كامل في <code>assets/quran/tanzil-uthmani-1.1.txt</code> (٦٢٣٦ آية · ١١٤ سورة)، وتقسيم الصفحات في <code>lib/data/quran_reading_metadata.dart</code> = ٦٠٤ صفحة.</td></tr>
+    <tr><td>بحث عن آية بكلمة منها</td><td class="yes">أيوه</td><td><code>lib/screens/quran_reading_screen.dart</code> — خانة «ابحث بكلمة أو عبارة من الآية» + <code>searchVerses</code> مع تطبيع للحروف.</td></tr>
+    <tr><td>مسار حفظ للأطفال + إرسال نتيجة التسميع لولي الأمر على واتساب</td><td class="yes">أيوه</td><td><code>home_screen.dart</code> (مسار الأطفال/الكبار/المخصص) و<code>recitation_screen.dart</code> (فتح واتساب برسالة جاهزة عبر <code>wa.me</code>).</td></tr>
+    <tr><td>أذكار الصباح والمساء من حصن المسلم</td><td class="yes">أيوه</td><td><code>lib/data/adhkar_data.dart</code> — ٨٣ ذكرًا في ٦ أقسام (صباح، مساء، نوم، بعد الصلاة، عامة، استيقاظ/بيت/طعام)، وكل قسم مكتوب فيه «حصن المسلم · باب …».</td></tr>
+    <tr><td>مسبحة بأهداف ٣٣ و٩٩ و١٠٠ أو هدف تختاره</td><td class="yes">أيوه</td><td><code>lib/screens/misbaha_screen.dart</code> — <code>_targets = [33, 99, 100]</code> + هدف مفتوح وعدّاد يومي.</td></tr>
+    <tr><td>تاريخ هجري محدّث</td><td class="yes">أيوه</td><td><code>home_screen.dart</code> — التاريخ الهجري بجانب الميلادي مع أسماء الشهور الهجرية.</td></tr>
+    <tr><td>مواقيت على جهازك</td><td class="yes">أيوه</td><td><code>prayer_times_screen.dart</code> — حساب محلي بالكامل (الهيئة المصرية / رابطة العالم الإسلامي / أم القرى + مذهب العصر).</td></tr>
+    <tr><td>تعديل دقائق لكل صلاة</td><td class="no">لأ</td><td><b>مش موجود في ١٨٫١.</b> إعدادات المواقيت فيها طريقة الحساب والمذهب بس (<code>settings_screen.dart</code> ← «إعدادات حساب المواقيت»). شيلها من الوصف، أو نضيفها في تحديث بعد الرفع.</td></tr>
+    <tr><td>بوصلة قبلة</td><td class="yes">أيوه</td><td><code>qibla_screen.dart</code> + <code>QiblaSensors.kt</code> — سهم للكعبة وزاوية القبلة والمسافة.</td></tr>
+    <tr><td>٣٦٠ حديث من صحيح البخاري برقمه وكتابه</td><td class="part">جزئيًا</td><td>العدد ٣٦٠ ✓، بس مش كلهم البخاري: <b>٣٣٥ من صحيح البخاري و٢٥ من كتب تانية</b> (مسلم ١١، الترمذي ٨، النسائي ٤، ابن ماجه ١، أبو داود ١) — <code>hadith_data.dart</code> + <code>hadith_bukhari_expansion.dart</code>. ورقم الحديث واسم الكتاب موجودين ✓، لكن رقم الباب داخل البخاري مش موجود.</td></tr>
+    <tr><td>الرقية الشرعية</td><td class="yes">أيوه</td><td><code>assets/ruqyah/content.json</code> — ١٣ آية و١٤ حديثًا و٨ أدعية، و٣ برامج: رقية كاملة، رقية قصيرة للأطفال، رقية للحفظ والتحصين.</td></tr>
+    <tr><td>تسجيل كامل بصوت مشاري العفاسي</td><td class="yes">أيوه</td><td><code>assets/ruqyah/audio/ruqyah_afasy_full.mp3</code> — ١٦٫٧ ميجا (حوالي ٥٥ دقيقة) في النسخة الكاملة من المشروع.</td></tr>
+    <tr><td>رقية قصيرة للأطفال (كصوت منفصل)</td><td class="no">لأ</td><td>البرنامج النصي موجود ✓، لكن الثلاثة برامج بيشغّلوا <b>نفس الملف الكامل</b> (<code>assets/ruqyah/audio.json</code>). فمتكتبش إن ليها تسجيل منفصل.</td></tr>
+    <tr><td>أربعة أصوات أذان: نغمة الجهاز، أذان المدينة، المنشاوي، عبد الباسط</td><td class="part">بالأسماء</td><td>العدد ٤ ✓ لكن الأسماء مش دقيقة: <b>نغمة وقت الصلاة</b> (من إنتاج غرس، مش نغمة الجهاز) · <b>أذان المسجد النبوي</b> (مش «أذان المدينة») · المنشاوي · عبد الباسط — وفيه كمان خيار «صوتك المختار من التليفون» (<code>adhan_scheduler.dart</code>).</td></tr>
+    <tr><td>خمسة تنبيهات منطوقة قبل الأذان بثلاث درجات صوت</td><td class="part">جزئيًا</td><td>فيه فعلًا ٥ تنبيهات منطوقة (جملة قصيرة باسم كل صلاة) × ٣ درجات صوت (واطي/متوسط/عالي) = ١٥ مقطع (<code>AdhanLightClip.kt</code> + <code>res/raw/adhan_alert_*.wav</code>). بس بتشتغل <b>وقت الأذان</b> كبديل للأذان الكامل (وضع «تنبيه خفيف»)، مش قبله — فكلمة «قبل الأذان» تتشال.</td></tr>
+    <tr><td>بدون إعلانات، بدون حساب، بدون اشتراكات، بدون إنترنت إلا اسم المكان</td><td class="yes">أيوه</td><td>مفيش AdMob ولا حساب ولا اشتراكات في المشروع، والإنترنت بيتستخدم في اسم المكان من Geocoder النظام بس.</td></tr>
+    <tr><td><b>مش في وصفك ومتحقق:</b> تفسير الجلالين أوفلاين</td><td class="yes">أيوه</td><td><code>assets/tafsir/jalalayn.json</code> (٢٫٩ ميجا) — تفسير لكل آية يعمل بدون إنترنت. يستاهل يتضاف للوصف.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="qnote" style="margin:12px 0 0">الخلاصة: <b>٣ بنود تتشال أو تتعدّل</b> (تعديل دقائق لكل صلاة · رقية أطفال بصوت منفصل · كلمة «قبل الأذان»)، و<b>بندان يتصحّحوا</b> (٣٦٠ حديث «من البخاري» ← البخاري وغيره · أسماء أصوات الأذان)، والباقي متحقق.</p>
+</section>
+
+<section class="qblock" id="desc">
+  <div class="qhead"><div class="qnum">١٢</div><div class="qtitles"><h2>الوصف النهائي — جاهز للنسخ</h2><p class="qnote">فيه بس اللي متحقق من الكود، بنفس كلمات البحث اللي الناس بتدوّر بيها</p></div></div>
+
+  <div class="tcard"><h3>اسم التطبيق <span class="tag">حد أقصى ٣٠ حرف</span></h3>
+  <div class="txt" id="name-ar">غرس - قرآن وأذكار ومواقيت</div>
+  <div class="tfoot"><span class="cnt">25 / 30 حرف</span><button class="qbtn copy" data-target="name-ar" type="button">انسخ النص</button></div>
+  </div>
+
+  <div class="tcard"><h3>الوصف المختصر (عربي) <span class="tag">حد أقصى ٨٠ حرف</span></h3>
+  <div class="txt" id="short-ar">قرآن وأذكار ومواقيت صلاة وقبلة ومسبحة ومسار حفظ — رفيقك اليومي.</div>
+  <div class="tfoot"><span class="cnt">63 / 80 حرف</span><button class="qbtn copy" data-target="short-ar" type="button">انسخ النص</button></div>
+  </div>
+
+  <div class="tcard"><h3>الوصف الكامل (عربي) <span class="tag">حد أقصى ٤٠٠٠ حرف</span></h3>
+  <div class="txt tall" id="full-ar">غرس تطبيق يومي للمسلم: مصحف كامل للقراءة والتفسير، ومسار حفظ للكبار والأطفال، وأذكار الصباح والمساء، ومسبحة، ومواقيت صلاة محسوبة على جهازك، وقبلة بالبوصلة، وأحاديث يومية، ورقية شرعية.
+
+القرآن:
+• المصحف كامل: ١١٤ سورة و٦٠٤ صفحات بترتيب المصحف.
+• بحث بكلمة أو عبارة من الآية.
+• تفسير الجلالين لكل آية، محفوظ داخل التطبيق ويعمل بدون إنترنت.
+• ورد يومي: خمس صفحات كل يوم والتطبيق يتابع معاك.
+
+حفظ القرآن:
+• مسار للأطفال (تصاعدي) ومسار للكبار (تنازلي) ومسار مخصص تختاره بنفسك.
+• شاشة تسميع: الطفل يقرأ والتطبيق يسمع، ويتابع إنه بيبص على الشاشة.
+• بعد التسميع يفتح التطبيق واتساب برسالة جاهزة فيها اسم الطالب والسورة والدرجة، تبعتها لولي الأمر.
+• صفحة تقدّم الحفظ.
+
+الأذكار والمسبحة:
+• ٨٣ ذكرًا من حصن المسلم: أذكار الصباح والمساء، وأذكار النوم، وأذكار بعد الصلاة، وأذكار عامة، بعدّاد لكل ذكر.
+• مسبحة بأهداف ٣٣ و٩٩ و١٠٠ أو هدف مفتوح تختاره، مع عدّاد يومي.
+
+المواقيت والقبلة:
+• مواقيت الصلاة تُحسب على جهازك بدون إنترنت، بطريقة الهيئة المصرية أو رابطة العالم الإسلامي أو أم القرى، ومذهب العصر شافعي أو حنفي.
+• قبلة بالبوصلة: سهم للكعبة مع زاوية القبلة والمسافة.
+• أذان في وقته بأصوات تختارها (المسجد النبوي، المنشاوي، عبد الباسط، أو نغمة قصيرة، أو صوت من تليفونك)، أو «تنبيه خفيف» بجملة قصيرة باسم الصلاة، بثلاث درجات صوت.
+
+الأحاديث والرقية:
+• ٣٦٠ حديثًا من صحيح البخاري وغيره، برقم الحديث واسم الكتاب، مقسّمة على أقسام.
+• رقية شرعية: ١٣ آية و١٤ حديثًا و٨ أدعية، وثلاثة برامج (كاملة، قصيرة للأطفال، للحفظ والتحصين)، مع تسجيل كامل بصوت الشيخ مشاري العفاسي.
+
+مزايا:
+• تاريخ هجري مع الميلادي.
+• وضع فاتح وداكن، وأرقام عربية (١٢٣) أو إنجليزية (123).
+• مفيش حساب ولا تسجيل دخول، وكل حاجة محفوظة على جهازك.
+• مفيش إعلانات ولا اشتراكات.
+• معظم التطبيق شغال بدون إنترنت، والإنترنت بيتستخدم بس في اسم المكان.
+
+الخصوصية: التطبيق لا يجمع أي بيانات ولا يرسلها لأي خادم. الموقع والميكروفون والكاميرا بيشتغلوا على الجهاز فقط، وتفاصيلهم كاملة في سياسة الخصوصية.
+
+من تطوير أحمد عبدالوهاب — تطبيقاتي.</div>
+  <div class="tfoot"><span class="cnt">1877 / 4000 حرف</span><button class="qbtn copy" data-target="full-ar" type="button">انسخ النص</button></div>
+  </div>
+</section>
+
+<section class="qblock" id="desc-en">
+  <div class="qhead"><div class="qnum">١٣</div><div class="qtitles"><h2>Store texts — English</h2><p class="qnote">نفس المحتوى المتحقق، بالإنجليزي</p></div></div>
+
+  <div class="tcard"><h3>App name <span class="tag">max 30 characters</span></h3>
+  <div class="txt" id="name-en">Ghars - Quran, Adhkar, Prayer</div>
+  <div class="tfoot"><span class="cnt">29 / 30 حرف</span><button class="qbtn copy" data-target="name-en" type="button">انسخ النص</button></div>
+  </div>
+
+  <div class="tcard"><h3>Short description <span class="tag">max 80 characters</span></h3>
+  <div class="txt" id="short-en">Quran, adhkar, prayer times, qibla, tasbih and a memorization path.</div>
+  <div class="tfoot"><span class="cnt">67 / 80 حرف</span><button class="qbtn copy" data-target="short-en" type="button">انسخ النص</button></div>
+  </div>
+
+  <div class="tcard"><h3>Full description <span class="tag">max 4000 characters</span></h3>
+  <div class="txt tall" id="full-en">Ghars is a daily companion for Muslims: a complete Quran with tafsir, a memorization path for adults and children, morning and evening adhkar, a tasbih counter, prayer times calculated on your device, a qibla compass, daily hadith, and ruqyah.
+
+Quran
+- The complete mushaf: 114 surahs, 604 pages, in mushaf order.
+- Search by a word or phrase from a verse.
+- Jalalayn tafsir for every verse, bundled in the app and working offline.
+- A daily wird: five pages a day, tracked for you.
+
+Quran memorization
+- A children's path (ascending), an adults' path (descending), and a custom path you choose yourself.
+- A recitation screen: the child recites and the app listens, and checks that they are looking at the screen.
+- After recitation the app opens WhatsApp with a ready message containing the student's name, the surah and the score, to send to the parent.
+- A memorization progress page.
+
+Adhkar and tasbih
+- 83 adhkar from Hisn al-Muslim: morning and evening, sleep, after prayer, and general adhkar, each with its own counter.
+- A tasbih counter with targets of 33, 99, 100 or an open target you choose, plus a daily total.
+
+Prayer times and qibla
+- Prayer times are calculated on your device with no internet, using the Egyptian General Authority, Muslim World League or Umm al-Qura method, with Shafi'i or Hanafi Asr.
+- A qibla compass: an arrow to the Kaaba with the qibla angle and distance.
+- The adhan at its time in a voice you choose (Prophet's Mosque, El-Minshawi, Abdul Basit, a short tone, or a voice from your own phone), or a light spoken alert naming the prayer, at three volume levels.
+
+Hadith and ruqyah
+- 360 hadith from Sahih al-Bukhari and other collections, with the hadith number and book name, arranged in sections.
+- Ruqyah: 13 verses, 14 hadith and 8 supplications, in three programs (full, a short one for children, and one for protection), with a complete recording by Sheikh Mishary Alafasy.
+
+Features
+- Hijri date alongside the Gregorian date.
+- Light and dark themes, Arabic (١٢٣) or Western (123) digits.
+- No account, no sign-in, and everything stays on your device.
+- No ads and no subscriptions.
+- Most of the app works offline; the internet is used only for the place name.
+
+Privacy: the app collects no data and sends none to any server. Location, microphone and camera are processed on the device only; full details are in the privacy policy.
+
+Made by Ahmed Abdelwahab - Tatbiqati.</div>
+  <div class="tfoot"><span class="cnt">2420 / 4000 حرف</span><button class="qbtn copy" data-target="full-en" type="button">انسخ النص</button></div>
+  </div>
+</section>
+
 <section class="qblock" id="need">
-  <div class="qhead"><div class="qnum">١١</div><div class="qtitles"><h2>المطلوب منك</h2><p class="qnote">سطر واحد</p></div></div>
-  <p class="qintro" style="margin:0">مفيش حاجة تتبعت ولا تتعدّل: كل الحقول جاهزة فوق، وسياسة الخصوصية اتحدّثت. الباقي عندك: ابني الـAAB بالأمر في خطوة ٧، وارفعه بالخطوات في خطوة ٨.</p>
+  <div class="qhead"><div class="qnum">١٤</div><div class="qtitles"><h2>المطلوب منك</h2><p class="qnote">سطر واحد</p></div></div>
+  <p class="qintro" style="margin:0">مفيش حاجة تتبعت: الحقول جاهزة، وسياسة الخصوصية اتحدّثت، والوصف اتراجع واتظبط. الباقي عندك: انسخ الوصف النهائي في بيانات المتجر، وابني الـAAB بالأمر في خطوة ٧، وارفعه بالخطوات في خطوة ٨.</p>
 </section>
 
   <p class="qnote" style="margin:22px 0 0">كود المشروع كامل على <a href="/code/ghars/">صفحة غرس</a> — ونسخة ١٨٫١ نفسها في الأرشيف هناك لو احتجت تراجع أي حاجة.</p>
