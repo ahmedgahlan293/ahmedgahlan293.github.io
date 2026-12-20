@@ -17,9 +17,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
-    <!-- المواعيد الدقيقة: بنطلبها من المستخدم (SCHEDULE_EXACT_ALARM) ولو مش ممنوحة
-         الكود بيحجز موعد عادي setAndAllowWhileIdle. USE_EXACT_ALARM مرفوضة من Play
-         لأنها لساعات المنبه والتقويم، فبنشيلها من المانيفست المدموج نهائيًا. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove"/>
 
