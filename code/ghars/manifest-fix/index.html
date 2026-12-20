@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إصلاح المانيفست — غرس | تطبيقاتي</title>
+<meta name="description" content="إزالة إذن USE_EXACT_ALARM من مانيفست غرس عشان Google Play يقبل الرفع: الملف المعدّل كامل، وخطوات البناء والتأكيد.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/ghars/manifest-fix/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.qwrap{max-width:900px;margin:0 auto}
+.qintro{color:var(--muted);font-size:15px;line-height:1.9;margin:0 0 10px}
+.qstamp{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.qblock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin:0 0 18px}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.qnum{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.qtitles{flex:1 1 200px;min-width:0}
+.qtitles h2{margin:0;font-size:17px;font-weight:800;line-height:1.4}
+.qpath{margin:4px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#9fd3ff;word-break:break-all;direction:ltr;text-align:right}
+.qnote{margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.qbtn{border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:800;font-size:14px;background:var(--g);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.qbtn.done{background:#34d399;color:#06281c}
+.code{background:rgba(0,0,0,.34);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;direction:ltr;text-align:left;white-space:pre;overflow:auto;max-height:420px;unicode-bidi:isolate;tab-size:2}
+.cmd{background:rgba(0,0,0,.34);border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;unicode-bidi:isolate}
+.tfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.tfoot .cnt{color:var(--muted);font-size:12.5px}
+.tfoot .qbtn{padding:9px 20px;font-size:13px;border-radius:11px}
+.warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9;color:#fcd34d;margin:0 0 14px}
+.okbox{background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.4);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9;color:#6ee7b7;margin:0 0 14px}
+.okbox b{color:#a7f3d0}
+.steps{margin:0;padding-inline-start:22px;line-height:2.05;font-size:14px}
+.steps li{margin:0 0 6px}
+.errbox{width:100%;min-height:120px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.32);color:var(--text);font-family:inherit;font-size:13px;line-height:1.8;padding:11px 13px;resize:vertical;direction:ltr;text-align:left}
+.errrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.errrow label{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.errrow input{background:rgba(0,0,0,.32);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:13px;width:150px}
+.sendbtn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:10px 24px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;margin-inline-start:auto}
+.sendbtn[disabled]{opacity:.55}
+.sendmsg{margin:10px 0 0;font-size:13px;font-weight:700}
+.sendmsg.ok{color:#34d399}
+.sendmsg.err{color:#f87171}
+.sentwrap{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.sentwrap h3{font-size:12.5px;margin:0 0 6px;color:var(--muted);font-weight:700}
+.sentlist{list-style:none;margin:0;padding:0;font-size:12px;color:var(--muted)}
+.sentlist li{display:flex;gap:8px;padding:3px 0}
+.sentlist .d{flex:0 0 auto;font-weight:700;direction:ltr}
+.sentlist .f{flex:1 1 auto;min-width:0;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:#0f172a;border:1px solid var(--line);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/">ت<b>طبيقاتي</b></a>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a> / <a href="/code/ghars/">غرس</a></div>
+  <div class="qwrap">
+  <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">إصلاح المانيفست — شيل <span dir="ltr">USE_EXACT_ALARM</span></h1>
+  <p class="qintro">Play رفض الرفع وطلب توضيح «الوظيفة الأساسية: ساعة منبه أو تقويم»، ومعناها إن إذن <span dir="ltr">USE_EXACT_ALARM</span> لسه موجود في المانيفست المدموج. الإذن ده في مانيفست التطبيق نفسه (سطر ٢٠)، ومش تابع لأي مكتبة. الحل: نشيله من المانيفست الرئيسي نهائيًا — وبكده مش محتاج أي property وقت البناء.</p>
+  <p class="qstamp">آخر تحديث: ٢١ ديسمبر ٢٠٢٦ · ١:٠٥ ص (القاهرة) · الملف مبني على كود غرس ١٨٫١</p>
+
+  <div class="warn"><b>مش محتاج <span dir="ltr">ORG_GRADLE_PROJECT_gharsPlay</span> بعد كده.</b> الإزالة بقت جوّه المانيفست نفسه، فبتشتغل مع أي بناء — من VS Code أو من التيرمينال، ومن غير أي متغير بيئة.</div>
+
+<section class="qblock">
+  <div class="qhead"><div class="qnum">١</div><div class="qtitles"><h2>الملف المعدّل كامل</h2><p class="qpath">android/app/src/main/AndroidManifest.xml</p></div></div>
+  <p class="qnote">استبدل محتوى الملف كله بالكود ده. التغيير الوحيد عن الأصلي: سطر <span dir="ltr">xmlns:tools</span> في أول الملف، وسطر إزالة الإذن <span dir="ltr">tools:node="remove"</span> بعد <span dir="ltr">SCHEDULE_EXACT_ALARM</span>.</p>
+  <div class="code" id="manifest">&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"&gt;
+    &lt;uses-permission android:name="android.permission.INTERNET"/&gt;
+    &lt;uses-permission android:name="android.permission.RECORD_AUDIO"/&gt;
+    &lt;uses-permission android:name="android.permission.CAMERA"/&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/&gt;
+    &lt;uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/&gt;
+    &lt;uses-permission android:name="android.permission.POST_NOTIFICATIONS"/&gt;
+    &lt;uses-permission android:name="android.permission.FOREGROUND_SERVICE"/&gt;
+    &lt;uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/&gt;
+    &lt;uses-permission android:name="android.permission.WAKE_LOCK"/&gt;
+    &lt;uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/&gt;
+    &lt;uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove"/&gt;
+
+    &lt;application
+        android:label="غرس"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"&gt;
+        &lt;activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"&gt;
+            &lt;meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              /&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN"/&gt;
+                &lt;category android:name="android.intent.category.LAUNCHER"/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+        &lt;meta-data
+            android:name="flutterEmbedding"
+            android:value="2" /&gt;
+
+        &lt;receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" /&gt;
+        &lt;receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.BOOT_COMPLETED"/&gt;
+                &lt;action android:name="android.intent.action.MY_PACKAGE_REPLACED"/&gt;
+                &lt;action android:name="android.intent.action.QUICKBOOT_POWERON" /&gt;
+                &lt;action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/receiver&gt;
+
+        &lt;service
+            android:name=".AdhanService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"/&gt;
+        &lt;service
+            android:name=".RuqyahPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"/&gt;
+        &lt;receiver
+            android:name=".AdhanAlarmReceiver"
+            android:exported="false"/&gt;
+        &lt;receiver
+            android:name=".AdhanBootReceiver"
+            android:exported="true"&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.BOOT_COMPLETED"/&gt;
+                &lt;action android:name="android.intent.action.MY_PACKAGE_REPLACED"/&gt;
+                &lt;action android:name="android.intent.action.QUICKBOOT_POWERON" /&gt;
+                &lt;action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/receiver&gt;
+    &lt;/application&gt;
+
+    &lt;queries&gt;
+        &lt;intent&gt;
+            &lt;action android:name="android.intent.action.VIEW"/&gt;
+            &lt;data android:scheme="whatsapp"/&gt;
+        &lt;/intent&gt;
+        &lt;intent&gt;
+            &lt;action android:name="android.intent.action.VIEW"/&gt;
+            &lt;data android:scheme="https"/&gt;
+        &lt;/intent&gt;
+        &lt;package android:name="com.whatsapp"/&gt;
+        &lt;intent&gt;
+            &lt;action android:name="android.intent.action.PROCESS_TEXT"/&gt;
+            &lt;data android:mimeType="text/plain"/&gt;
+        &lt;/intent&gt;
+    &lt;/queries&gt;
+&lt;/manifest&gt;</div>
+  <div class="tfoot"><span class="cnt">الملف كامل</span><button class="qbtn copy" data-target="manifest" type="button">انسخ الكود</button><a class="qbtn" style="text-decoration:none;background:rgba(255,255,255,.08)" href="AndroidManifest.xml" download="AndroidManifest.xml">نزّل الملف</a></div>
+</section>
+
+<section class="qblock">
+  <div class="qhead"><div class="qnum">٢</div><div class="qtitles"><h2>الخطوات بالترتيب</h2><p class="qnote">كل أمر في بلوك لوحده — انسخ ونفّذ</p></div></div>
+  <ol class="steps">
+    <li>استبدل الملف اللي فوق في <span dir="ltr">android/app/src/main/AndroidManifest.xml</span>.</li>
+    <li>في <span dir="ltr">pubspec.yaml</span> غيّر رقم الإصدار (لازم رقم بناء أكبر من اللي اترفع قبل كده):</li>
+  </ol>
+  <div class="cmd" id="cmd-version">version: 18.1.1+17</div>
+  <div class="tfoot"><span class="cnt">سطر واحد</span><button class="qbtn copy" data-target="cmd-version" type="button">انسخ</button></div>
+
+  <ol class="steps" start="3" style="margin-top:14px">
+    <li>نضّف المشروع:</li>
+  </ol>
+  <div class="cmd" id="cmd-clean">flutter clean</div>
+  <div class="tfoot"><span class="cnt">أمر</span><button class="qbtn copy" data-target="cmd-clean" type="button">انسخ</button></div>
+
+  <ol class="steps" start="4" style="margin-top:14px">
+    <li>نزّل الحزم:</li>
+  </ol>
+  <div class="cmd" id="cmd-pubget">flutter pub get</div>
+  <div class="tfoot"><span class="cnt">أمر</span><button class="qbtn copy" data-target="cmd-pubget" type="button">انسخ</button></div>
+
+  <ol class="steps" start="5" style="margin-top:14px">
+    <li>ابني ملف المتجر (من غير أي property):</li>
+  </ol>
+  <div class="cmd" id="cmd-build">flutter build appbundle --release --obfuscate --split-debug-info=build/symbols</div>
+  <div class="tfoot"><span class="cnt">أمر</span><button class="qbtn copy" data-target="cmd-build" type="button">انسخ</button></div>
+
+  <ol class="steps" start="6" style="margin-top:14px">
+    <li>اتأكد إن الإذن اتشال من المانيفست المدموج قبل الرفع (PowerShell):</li>
+  </ol>
+  <div class="cmd" id="cmd-check">Select-String -Path (Get-ChildItem -Recurse -Filter AndroidManifest.xml build\app\intermediates).FullName -Pattern 'USE_EXACT_ALARM' | Select-Object Path,Line</div>
+  <div class="tfoot"><span class="cnt">أمر التحقق</span><button class="qbtn copy" data-target="cmd-check" type="button">انسخ</button></div>
+  <p class="qnote" style="margin:12px 0 0">مفيش نتيجة؟ يعني الإذن مش في المانيفست المدموج — ارفع. ظهر سطر فيه <span dir="ltr">tools:node="remove"</span> في ملف قبل الدمج؟ ده طبيعي، المهم الملف المدموج اللي اسمه فيه <span dir="ltr">merged_manifest</span>.</p>
+</section>
+
+<section class="qblock">
+  <div class="qhead"><div class="qnum">٣</div><div class="qtitles"><h2>الأذان مش هيتأثر</h2></div></div>
+  <div class="okbox">
+    <b>الأذان هيشتغل عادي.</b> الكود أصلًا بيسأل المستخدم على إذن «المنبهات والتذكيرات»، ولو مش ممنوح بيحجز موعد عادي (<span dir="ltr">setAndAllowWhileIdle</span>) فممكن يتأخر دقيقة أو دقيقتين. ولو المستخدم فعّل «المنبهات والتذكيرات» يبقى الأذان في المعاد بالثانية (<span dir="ltr">setAlarmClock</span>).<br>
+    المصدر: <span dir="ltr">AdhanScheduler.kt</span> سطر ١٣٥ و١٤١ (طلب الإذن) و١٥٧–١٥٩ (البديل العادي) · التذكير اليومي أصلًا غير دقيق: <span dir="ltr">settings_screen.dart</span> سطر ١٤٦ <span dir="ltr">inexactAllowWhileIdle</span> · مفيش أي <span dir="ltr">exactAllowWhileIdle</span> في المشروع.
+  </div>
+  <p class="qnote" style="margin:0">الإذن اللي بيفضل في المانيفست هو <span dir="ltr">SCHEDULE_EXACT_ALARM</span> — ده مسموح في Play ومحتاجش أي إقرار، وهو اللي بيخلي التطبيق يطلب من المستخدم المواعيد الدقيقة.</p>
+</section>
+
+<section class="qblock">
+  <div class="qhead"><div class="qnum">٤</div><div class="qtitles"><h2>لو ظهر أي خطأ</h2><p class="qnote">الصق نص الخطأ وابعته — بيوصلني مع اسم التطبيق والوقت</p></div></div>
+  <textarea class="errbox" id="errbox" placeholder="الصق رسالة الخطأ هنا…"></textarea>
+  <div class="errrow">
+    <label>التطبيق <input id="appname" type="text" value="غرس" maxlength="40"></label>
+    <button id="sendbtn" class="sendbtn" type="button">ابعت</button>
+  </div>
+  <p id="sendmsg" class="sendmsg" hidden></p>
+  <div id="sentwrap" class="sentwrap" hidden>
+    <h3>آخر اللي بعتّه</h3>
+    <ul id="sentlist" class="sentlist"></ul>
+  </div>
+</section>
+
+  <p class="qnote" style="margin:22px 0 0">باقي حقول الرفع على <a href="/code/ghars/play-assets/">صفحة حزمة الرفع</a>.</p>
+  </div>
+</main>
+<div id="toast">اتنسخ ✓</div>
+<script>
+(function(){
+  function legacyCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta); return ok;
+  }
+  var toastEl=document.getElementById('toast'), tt=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('on'); clearTimeout(tt);
+    tt=setTimeout(function(){ toastEl.classList.remove('on'); },1700); }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el=document.getElementById(btn.getAttribute('data-target'));
+      if(!el) return;
+      var text=el.innerText;
+      var settled=false;
+      function ok(){ if(settled) return; settled=true; btn.classList.add('done'); btn.textContent='اتنسخ ✓'; toast('اتنسخ ✓');
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent='انسخ'; },1900); }
+      function no(){ if(settled) return; settled=true;
+        if(legacyCopy(text)){ ok(); } else { toast('مقدرناش ننسخ — حدّد النص وانسخه يدويًا'); } }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        try{ navigator.clipboard.writeText(text).then(ok).catch(no); }catch(e){ no(); }
+        setTimeout(function(){ if(!settled) no(); },1200);
+      } else { no(); }
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('errbox'), btn=document.getElementById('sendbtn'),
+      msg=document.getElementById('sendmsg'), app=document.getElementById('appname'),
+      wrap=document.getElementById('sentwrap'), list=document.getElementById('sentlist');
+  var KEY='ghars_sent_v1';
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function render(){
+    var a=read();
+    if(!a.length){ wrap.hidden=true; list.innerHTML=''; return; }
+    wrap.hidden=false; list.innerHTML='';
+    a.slice(0,2).forEach(function(it){
+      var li=document.createElement('li');
+      var d=document.createElement('span'); d.className='d'; d.textContent=it.d;
+      var f=document.createElement('span'); f.className='f'; f.textContent=it.f;
+      li.appendChild(d); li.appendChild(f); list.appendChild(li);
+    });
+  }
+  function stamp(){
+    var d=new Date(), p=function(n){ return (n<10?'0':'')+n; };
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  btn.addEventListener('click', function(){
+    var text=box.value;
+    msg.hidden=false;
+    if(!text.trim()){ msg.className='sendmsg err'; msg.textContent='مفيش نص — الصق الخطأ الأول.'; return; }
+    var d=stamp();
+    var appName=app.value.trim()||'غرس';
+    var body=new URLSearchParams();
+    body.append('_subject','تقرير خطأ — '+appName+' — '+d);
+    body.append('الوقت', d);
+    body.append('التطبيق', appName);
+    body.append('النص', text);
+    body.append('message', text);
+    btn.disabled=true; msg.className='sendmsg'; msg.textContent='بيتبعت... (ممكن ياخد شوية)';
+    fetch('https://formspree.io/f/mnpvbqdv', { method:'POST', headers:{'Accept':'application/json'}, body: body })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){
+        if (j && String(j.success)==='false') throw new Error(j.message||'الخدمة رفضت الإرسال');
+        msg.className='sendmsg ok'; msg.textContent='تم — قول له بعت';
+        box.value='';
+        var first=(text.trim().split('\n')[0]||'').slice(0,90);
+        var a=read(); a.unshift({d:d, f:first});
+        try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,5))); }catch(e){}
+        render();
+      })
+      .catch(function(e){
+        msg.className='sendmsg err'; msg.textContent='ماحصلش الإرسال ('+e.message+') — جرّب تاني والنص زي ما هو.';
+      })
+      .then(function(){ btn.disabled=false; });
+  });
+  render();
+})();
+</script>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
