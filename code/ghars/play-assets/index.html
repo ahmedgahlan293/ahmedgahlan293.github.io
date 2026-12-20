@@ -30,6 +30,7 @@
 .tcard h3{margin:0 0 4px;font-size:15.5px;font-weight:800}
 .tcard .hint{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.75}
 .txt{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:14px;line-height:2;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext;max-height:340px;overflow:auto}
+.txt.tall{max-height:none}
 .txt.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;direction:ltr;text-align:left;unicode-bidi:isolate}
 .tfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
 .tfoot .cnt{color:var(--muted);font-size:12.5px}
@@ -75,7 +76,7 @@
   <div class="qwrap">
   <h1 style="margin:0 0 10px;font-size:clamp(22px,4.5vw,30px);line-height:1.35">حزمة الرفع على Google Play — غرس</h1>
   <p class="qintro">الصفحة دي فيها كل اللي Play Console بيطلبه منك غير الصور: أمان البيانات، تصنيف المحتوى، الجمهور المستهدف، الإعلانات، إقرارات المحتوى، وخطوات الرفع سطر لكل خطوة. كل إجابة في بلوك لوحدها وبزر «انسخ» جنبها.</p>
-  <p class="qstamp">الإجابات دي متطابقة مع كود غرس <b>18.1.0 (build 16)</b> — الصلاحيات في <code>AndroidManifest.xml</code>، والمكتبات في <code>pubspec.lock</code>، والسلوك في ملفات <code>lib/</code>. آخر تحديث: ٢١ ديسمبر ٢٠٢٦ · ١٢:٣٠ ص (القاهرة)</p>
+  <p class="qstamp">الإجابات دي متطابقة مع كود غرس <b>18.1.0 (build 16)</b> — الصلاحيات في <code>AndroidManifest.xml</code>، والمكتبات في <code>pubspec.lock</code>، والسلوك في ملفات <code>lib/</code>. آخر تحديث: ٢٠ ديسمبر ٢٠٢٦ · ١١:٥٨ م (القاهرة)</p>
 
   <div class="warn">
     <b>الأصول معاك إنت.</b> الأيقونة ٥١٢ والفيتشر جرافيك ١٠٢٤×٥٠٠ ولقطات الشاشة والأوصاف مش متكررة هنا — انت اللي جهزتهم. الصفحة دي للحقول اللي جوجل بتسألها في «محتوى التطبيق» ولخطوات الرفع.
@@ -230,7 +231,7 @@ Remove-Item Env:\ORG_GRADLE_PROJECT_gharsPlay</div>
 
 <section class="qblock" id="steps">
   <div class="qhead"><div class="qnum">٨</div><div class="qtitles"><h2>خطوات الرفع</h2><p class="qnote">سطر لكل خطوة، بأسماء القوائم زي ما هي في Play Console بالعربي</p></div></div>
-  <div class="txt" id="steps-txt">١. افتح Play Console واختار تطبيق غرس.
+  <div class="txt tall" id="steps-txt">١. افتح Play Console واختار تطبيق غرس.
 ٢. زيادة المستخدمين ← حضور المتجر ← القائمة الرئيسية للمتجر: الصق اسم التطبيق والوصف المختصر والوصف الكامل.
 ٣. نفس الصفحة ← الصور: ارفع أيقونة ٥١٢×٥١٢، والرسم المميّز ١٠٢٤×٥٠٠، ولقطات الشاشة بالترتيب.
 ٤. نفس الصفحة ← بيانات المتجر: الفئة نمط الحياة، والوسوم، وبيانات الاتصال، ولينك سياسة الخصوصية.
