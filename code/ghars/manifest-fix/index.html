@@ -71,104 +71,144 @@
 
 <section class="qblock">
   <div class="qhead"><div class="qnum">١</div><div class="qtitles"><h2>الملف المعدّل كامل</h2><p class="qpath">android/app/src/main/AndroidManifest.xml</p></div></div>
-  <p class="qnote">استبدل محتوى الملف كله بالكود ده. التغيير الوحيد عن الأصلي: سطر <span dir="ltr">xmlns:tools</span> في أول الملف، وسطر إزالة الإذن <span dir="ltr">tools:node="remove"</span> بعد <span dir="ltr">SCHEDULE_EXACT_ALARM</span>.</p>
-  <div class="code" id="manifest">&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"&gt;
-    &lt;uses-permission android:name="android.permission.INTERNET"/&gt;
-    &lt;uses-permission android:name="android.permission.RECORD_AUDIO"/&gt;
-    &lt;uses-permission android:name="android.permission.CAMERA"/&gt;
-    &lt;uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/&gt;
-    &lt;uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/&gt;
-    &lt;uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/&gt;
-    &lt;uses-permission android:name="android.permission.POST_NOTIFICATIONS"/&gt;
-    &lt;uses-permission android:name="android.permission.FOREGROUND_SERVICE"/&gt;
-    &lt;uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/&gt;
-    &lt;uses-permission android:name="android.permission.WAKE_LOCK"/&gt;
-    &lt;uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/&gt;
-    &lt;uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove"/&gt;
+  <p class="qnote"><b>الفرق عن ملفك سطرين بس — مفيش أي حاجة اتشالت.</b> الكود ده هو ملفك الأصلي من نسخة ١٨٫١ بالحرف، والتغيير فيه: (١) <span dir="ltr">xmlns:tools</span> في وسم <span dir="ltr">&lt;manifest&gt;</span>، (٢) نفس سطر <span dir="ltr">USE_EXACT_ALARM</span> بقى فيه <span dir="ltr">tools:node="remove"</span>. ولا سطر تاني اتلمس.</p>
+  <div class="code" id="manifest">&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;&gt;
+    &lt;!-- الاستخدام الوحيد للإنترنت: جلب اسم المكان (reverse geocoding) وقت حساب
+         المواقيت. كل حاجة تانية أوفلاين، ولو مفيش نت بنستخدم آخر اسم محفوظ. --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.RECORD_AUDIO&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.CAMERA&quot;/&gt;
+    &lt;!-- Location for Qibla only while the screen is open. --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_COARSE_LOCATION&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_FINE_LOCATION&quot;/&gt;
+
+    &lt;!-- تذكير غرس اليومي: لازم يكون معلوم للموبايل إن التطبيق بيرجع يظبط الإشعارات بعد الريستارت --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.RECEIVE_BOOT_COMPLETED&quot;/&gt;
+
+    &lt;!-- الأذان: إشعار + خدمة بتشغّل الصوت في الخلفية + مواعيد في المعاد بالظبط --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.WAKE_LOCK&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.SCHEDULE_EXACT_ALARM&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.USE_EXACT_ALARM&quot; tools:node=&quot;remove&quot;/&gt;
 
     &lt;application
-        android:label="غرس"
-        android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"&gt;
+        android:label=&quot;غرس&quot;
+        android:name=&quot;${applicationName}&quot;
+        android:icon=&quot;@mipmap/ic_launcher&quot;&gt;
         &lt;activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:launchMode="singleTop"
-            android:taskAffinity=""
-            android:theme="@style/LaunchTheme"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            android:hardwareAccelerated="true"
-            android:windowSoftInputMode="adjustResize"&gt;
+            android:name=&quot;.MainActivity&quot;
+            android:exported=&quot;true&quot;
+            android:launchMode=&quot;singleTop&quot;
+            android:taskAffinity=&quot;&quot;
+            android:theme=&quot;@style/LaunchTheme&quot;
+            android:configChanges=&quot;orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode&quot;
+            android:hardwareAccelerated=&quot;true&quot;
+            android:windowSoftInputMode=&quot;adjustResize&quot;&gt;
+            &lt;!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. --&gt;
             &lt;meta-data
-              android:name="io.flutter.embedding.android.NormalTheme"
-              android:resource="@style/NormalTheme"
+              android:name=&quot;io.flutter.embedding.android.NormalTheme&quot;
+              android:resource=&quot;@style/NormalTheme&quot;
               /&gt;
             &lt;intent-filter&gt;
-                &lt;action android:name="android.intent.action.MAIN"/&gt;
-                &lt;category android:name="android.intent.category.LAUNCHER"/&gt;
+                &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+                &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
             &lt;/intent-filter&gt;
         &lt;/activity&gt;
+        &lt;!-- Don&#x27;t delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java --&gt;
         &lt;meta-data
-            android:name="flutterEmbedding"
-            android:value="2" /&gt;
+            android:name=&quot;flutterEmbedding&quot;
+            android:value=&quot;2&quot; /&gt;
 
-        &lt;receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" /&gt;
-        &lt;receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"&gt;
+        &lt;!-- تذكير غرس اليومي: استقبال الإشعار المجدول وإعادة جدولته بعد ريستارت الموبايل --&gt;
+        &lt;receiver android:exported=&quot;false&quot; android:name=&quot;com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver&quot; /&gt;
+        &lt;receiver android:exported=&quot;false&quot; android:name=&quot;com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver&quot;&gt;
             &lt;intent-filter&gt;
-                &lt;action android:name="android.intent.action.BOOT_COMPLETED"/&gt;
-                &lt;action android:name="android.intent.action.MY_PACKAGE_REPLACED"/&gt;
-                &lt;action android:name="android.intent.action.QUICKBOOT_POWERON" /&gt;
-                &lt;action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/&gt;
+                &lt;action android:name=&quot;android.intent.action.BOOT_COMPLETED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.MY_PACKAGE_REPLACED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.QUICKBOOT_POWERON&quot; /&gt;
+                &lt;action android:name=&quot;com.htc.intent.action.QUICKBOOT_POWERON&quot;/&gt;
             &lt;/intent-filter&gt;
         &lt;/receiver&gt;
 
+        &lt;!-- الأذان: الخدمة اللي بتشغّل الصوت --&gt;
         &lt;service
-            android:name=".AdhanService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback"/&gt;
+            android:name=&quot;.AdhanService&quot;
+            android:exported=&quot;false&quot;
+            android:foregroundServiceType=&quot;mediaPlayback&quot;/&gt;
+
         &lt;service
-            android:name=".RuqyahPlaybackService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback"/&gt;
+            android:name=&quot;.RuqyahPlaybackService&quot;
+            android:exported=&quot;false&quot;
+            android:foregroundServiceType=&quot;mediaPlayback&quot;/&gt;
+
+        &lt;!-- الأذان: استقبال معاد الصلاة --&gt;
         &lt;receiver
-            android:name=".AdhanAlarmReceiver"
-            android:exported="false"/&gt;
+            android:name=&quot;.AdhanAlarmReceiver&quot;
+            android:exported=&quot;false&quot;/&gt;
+
+        &lt;!-- الأذان: إعادة حجز المواعيد بعد ريستارت الموبايل أو تحديث التطبيق --&gt;
         &lt;receiver
-            android:name=".AdhanBootReceiver"
-            android:exported="true"&gt;
+            android:name=&quot;.AdhanBootReceiver&quot;
+            android:exported=&quot;true&quot;&gt;
             &lt;intent-filter&gt;
-                &lt;action android:name="android.intent.action.BOOT_COMPLETED"/&gt;
-                &lt;action android:name="android.intent.action.MY_PACKAGE_REPLACED"/&gt;
-                &lt;action android:name="android.intent.action.QUICKBOOT_POWERON" /&gt;
-                &lt;action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/&gt;
+                &lt;action android:name=&quot;android.intent.action.BOOT_COMPLETED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.MY_PACKAGE_REPLACED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.QUICKBOOT_POWERON&quot; /&gt;
+                &lt;action android:name=&quot;com.htc.intent.action.QUICKBOOT_POWERON&quot;/&gt;
             &lt;/intent-filter&gt;
         &lt;/receiver&gt;
     &lt;/application&gt;
 
+    &lt;!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin.
+         (البلوكين اللي كانوا مكررين اندمجوا هنا في بلوك واحد) --&gt;
     &lt;queries&gt;
         &lt;intent&gt;
-            &lt;action android:name="android.intent.action.VIEW"/&gt;
-            &lt;data android:scheme="whatsapp"/&gt;
+            &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+            &lt;data android:scheme=&quot;whatsapp&quot;/&gt;
         &lt;/intent&gt;
         &lt;intent&gt;
-            &lt;action android:name="android.intent.action.VIEW"/&gt;
-            &lt;data android:scheme="https"/&gt;
+            &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+            &lt;data android:scheme=&quot;https&quot;/&gt;
         &lt;/intent&gt;
-        &lt;package android:name="com.whatsapp"/&gt;
+        &lt;package android:name=&quot;com.whatsapp&quot;/&gt;
         &lt;intent&gt;
-            &lt;action android:name="android.intent.action.PROCESS_TEXT"/&gt;
-            &lt;data android:mimeType="text/plain"/&gt;
+            &lt;action android:name=&quot;android.intent.action.PROCESS_TEXT&quot;/&gt;
+            &lt;data android:mimeType=&quot;text/plain&quot;/&gt;
         &lt;/intent&gt;
     &lt;/queries&gt;
 &lt;/manifest&gt;</div>
   <div class="tfoot"><span class="cnt">الملف كامل</span><button class="qbtn copy" data-target="manifest" type="button">انسخ الكود</button><a class="qbtn" style="text-decoration:none;background:rgba(255,255,255,.08)" href="AndroidManifest.xml" download="AndroidManifest.xml">نزّل الملف</a></div>
+  <p class="qnote" style="margin:16px 0 6px">الفرق (diff) بين الأصل والجديد — سطرين بس:</p>
+  <div class="code" id="manifest-diff" style="max-height:200px">--- الأصلي
++++ المعدّل
+@@ -1,2 +1,3 @@
+-&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
++&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
++    xmlns:tools=&quot;http://schemas.android.com/tools&quot;&gt;
+     &lt;!-- الاستخدام الوحيد للإنترنت: جلب اسم المكان (reverse geocoding) وقت حساب
+@@ -19,3 +20,3 @@
+     &lt;uses-permission android:name=&quot;android.permission.SCHEDULE_EXACT_ALARM&quot;/&gt;
+-    &lt;uses-permission android:name=&quot;android.permission.USE_EXACT_ALARM&quot;/&gt;
++    &lt;uses-permission android:name=&quot;android.permission.USE_EXACT_ALARM&quot; tools:node=&quot;remove&quot;/&gt;
+ </div>
+  <div class="tfoot"><span class="cnt">diff</span><button class="qbtn copy" data-target="manifest-diff" type="button">انسخ الـdiff</button></div>
 </section>
 
 <section class="qblock">
   <div class="qhead"><div class="qnum">٢</div><div class="qtitles"><h2>الخطوات بالترتيب</h2><p class="qnote">كل أمر في بلوك لوحده — انسخ ونفّذ</p></div></div>
   <ol class="steps">
-    <li>استبدل الملف اللي فوق في <span dir="ltr">android/app/src/main/AndroidManifest.xml</span>.</li>
+    <li>عدّل ملفك <span dir="ltr">android/app/src/main/AndroidManifest.xml</span> بالتعديلين اللي فوق (أو استبدله بالكود لو ملفك هو نفس نسخة ١٨٫١).</li>
     <li>في <span dir="ltr">pubspec.yaml</span> غيّر رقم الإصدار (لازم رقم بناء أكبر من اللي اترفع قبل كده):</li>
   </ol>
   <div class="cmd" id="cmd-version">version: 18.1.1+17</div>
