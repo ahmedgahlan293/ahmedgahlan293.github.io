@@ -119,12 +119,13 @@
 <p class="sub">تطبيق <b>قرميدة</b> لإدارة معارض السيراميك والأدوات الصحية — Flutter لأندرويد، المعرّف <code style="direction:ltr;display:inline-block">com.ahmed.qarmida</code>، ومجلد المشروع <code style="direction:ltr;display:inline-block">qarmida</code>. الصفحة فيها كل ملفات الكود كاملة بترتيب البناء، وكل ملف مكتوب زي ما هو في المشروع — مفيش جزء ناقص — وجنبه زرار «انسخ الكود».</p>
 <div class="card dlcard">
   <a class="bigdl" href="assets/qarmida-phase1.zip" download="qarmida-phase1.zip">حمّل المشروع كامل (qarmida-phase1.zip)</a>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م</p>
-  <p class="dlnote">١٠٫٢٠ ميجا (١٤٬٨٢١٬٧٥٥ بايت) · المشروع كامل زي ما اتبعت: ٣٣٠ مدخل في الـzip، منهم ١٦٦ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٢ ديسمبر ٢٠٢٦</p>
+  <p class="dlnote">١٤٫١١ ميجا (١٤٬٨٠١٬٩٦٢ بايت) · المشروع كامل بعد تحديث ٢٢ ديسمبر: ٣٣٣ ملف في الـzip، منهم ١٦٦ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
   <p class="dlnote" style="margin-top:8px">النسخة دي فيها قراءة النص على الجهاز (<code style="direction:ltr;display:inline-block">tesseract_ocr</code>) ومعاها موديلات عربي وإنجليزي جوه التطبيق بحجم حوالي ٥ ميجا — اعمل <code style="direction:ltr;display:inline-block">flutter pub get</code> قبل ما تشغّل.</p>
   <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-sample-backup.zip" download="qarmida-sample-backup.zip">ملف نسخة تجريبية للتجربة</a> — نفس العيّنة اللي زرار «جرّب ببيانات تجريبية» بيستخدمها، نزّل الـzip وفك الضغط لو عايز تشوفها على الكمبيوتر.</p>
   <p class="dlnote" style="margin-top:8px">الحزمة فيها ملفات الاختبارات بتاعة المشروع كمان، عشان مفيش حاجة في مشروعك تفضل على نسخة قديمة؛ الحاجة الوحيدة اللي برّه هي صور فروق الاختبارات (test/failures).</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: efd82e11a67ec1a3b063661ae699525c<br>sha256: <span style="word-break:break-all">3f7bce21c70e024c24da1bc03d93940d584449e75c630de71f16a134d7872c39</span></p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 905f9ec636a5e87ab7676f1bd2be4772<br>sha256: <span style="word-break:break-all">e040125dd1f393e14e88dc0c209d8cfdb50cb0e7d912e96da95e749edeb4b679</span></p>
+  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-update-2026-12-22.zip" download="qarmida-update-2026-12-22.zip"><b>تحديث ٢٢ ديسمبر — ٤ ملفات بس (qarmida-update-2026-12-22.zip)</b></a> — بيفك على مجلد المشروع ويستبدل ٤ ملفات: <code style="direction:ltr;display:inline-block">lib/data/local/local_database.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/items/add_item_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/items/items_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/purchases/purchase_screen.dart</code>.</p>
 </div>
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
@@ -3403,18 +3404,18 @@ class Showroom {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/data/local/local_database.dart</span>
-      <div class="meta"><span class="lines">٢٠٠ سطر · ٧ ك.ب</span></div>
+      <div class="meta"><span class="lines">٢٢٦ سطر · ٩ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c23">انسخ الكود</button>
   </div>
   <p class="fdesc">ملف JSON واحد على الجهاز (مع كتابة آمنة)</p>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c23">import &#x27;dart:convert&#x27;;
-import &#x27;dart:io&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c23">import 'dart:convert';
+import 'dart:io';
 
-import &#x27;package:path_provider/path_provider.dart&#x27;;
+import 'package:path_provider/path_provider.dart';
 
-import &#x27;../../services/restore_points.dart&#x27;;
-import &#x27;backup_snapshot.dart&#x27;;
+import '../../services/restore_points.dart';
+import 'backup_snapshot.dart';
 
 /// مخزن البيانات المحلي: ملف JSON واحد على الموبايل.
 ///
@@ -3443,7 +3444,7 @@ class LocalDatabase {
 
   static Future&lt;LocalDatabase&gt; open() async {
     final Directory directory = await getApplicationDocumentsDirectory();
-    final File file = File(&#x27;${directory.path}/showroom_data.json&#x27;);
+    final File file = File('${directory.path}/showroom_data.json');
     Map&lt;String, dynamic&gt; data = &lt;String, dynamic&gt;{};
     if (await file.exists()) {
       try {
@@ -3467,27 +3468,31 @@ class LocalDatabase {
 
   /// المعرض اللي البيانات دي بتاعته. كل معرض ليه بياناته لوحده —
   /// معرض جديد بيبدأ نضيف ومش شايف أي حاجة من اللي قبله.
-  String _scope = &#x27;&#x27;;
+  String _scope = '';
 
   String get scope =&gt; _scope;
 
   /// المفاتيح اللي بتتقسم على المعارض (بيانات الشغل). المعرض نفسه والحسابات
   /// والإعدادات بتفضل مشتركة على الجهاز.
   static const List&lt;String&gt; scopedKeys = &lt;String&gt;[
-    &#x27;items&#x27;,
-    &#x27;invoices&#x27;,
-    &#x27;catalog&#x27;,
-    &#x27;parties&#x27;,
-    &#x27;payments&#x27;,
-    &#x27;cashEntries&#x27;,
-    &#x27;expenses&#x27;,
-    &#x27;activity&#x27;,
-    &#x27;nextInvoiceSerial&#x27;,
-    &#x27;nextPurchaseSerial&#x27;,
-    &#x27;openingCash&#x27;,
+    'items',
+    'invoices',
+    'catalog',
+    'parties',
+    'payments',
+    'cashEntries',
+    'expenses',
+    'activity',
+    'nextInvoiceSerial',
+    'nextPurchaseSerial',
+    'openingCash',
   ];
 
-  String _key(String key) =&gt; _scope.isEmpty ? key : &#x27;$key@$_scope&#x27;;
+  /// بيانات الشغل بس هي اللي بتاخد اسم المعرض في مفتاحها. المعرض والحسابات
+  /// والإعدادات بتفضل بمفتاحها الأصلي عشان تتقرأ صح في أول التشغيل
+  /// (قبل ما نعرف المعرض بتاع مين).
+  String _key(String key) =&gt;
+      _scope.isEmpty || !scopedKeys.contains(key) ? key : '$key@$_scope';
 
   /// بتحدد بيانات أنهي معرض. أول مرة: البيانات القديمة (اللي قبل التقسيم)
   /// بتتنقل لمعرضها الحالي عشان ما تضيعش، وبعدها كل معرض بيشوف حاجته بس.
@@ -3495,11 +3500,25 @@ class LocalDatabase {
     if (showroomId.isEmpty || showroomId == _scope) return;
     _scope = showroomId;
     bool changed = false;
-    final String migratedKey = &#x27;scopeMigrated@$showroomId&#x27;;
+    // ترحيل عكسي: مفاتيح مش من بيانات الشغل اتكتبت زمان باسم المعرض
+    // (showroom@shop-…، accounts@shop-…) بترجع لمفتاحها الأصلي، والأحدث بيكسب.
+    final List&lt;String&gt; sharedKeys = &lt;String&gt;[
+      for (final String key in _data.keys.toList())
+        if (key.contains('@') &amp;&amp;
+            !scopedKeys.contains(key.substring(0, key.indexOf('@'))))
+          key,
+    ];
+    for (final String key in sharedKeys) {
+      final String base = key.substring(0, key.indexOf('@'));
+      final Object? value = _data.remove(key);
+      if (value != null) _data[base] = value;
+      changed = true;
+    }
+    final String migratedKey = 'scopeMigrated@$showroomId';
     if (_data[migratedKey] != true) {
       for (final String key in scopedKeys) {
-        if (_data.containsKey(key) &amp;&amp; !_data.containsKey(&#x27;$key@$showroomId&#x27;)) {
-          _data[&#x27;$key@$showroomId&#x27;] = _data[key];
+        if (_data.containsKey(key) &amp;&amp; !_data.containsKey('$key@$showroomId')) {
+          _data['$key@$showroomId'] = _data[key];
           _data.remove(key);
           changed = true;
         }
@@ -3563,8 +3582,8 @@ class LocalDatabase {
     };
     for (final MapEntry&lt;String, dynamic&gt; entry in _data.entries) {
       // بنصدّر بيانات المعرض الحالي بس، وبأسماء مفاتيح نضيفة.
-      if (entry.key.contains(&#x27;@&#x27;)) {
-        final int at = entry.key.indexOf(&#x27;@&#x27;);
+      if (entry.key.contains('@')) {
+        final int at = entry.key.indexOf('@');
         final String name = entry.key.substring(0, at);
         final String scope = entry.key.substring(at + 1);
         if (scope == _scope) out[name] = entry.value;
@@ -3573,7 +3592,7 @@ class LocalDatabase {
       out[entry.key] = entry.value;
     }
     out[BackupSnapshot.versionKey] = BackupSnapshot.currentVersion;
-    return const JsonEncoder.withIndent(&#x27;  &#x27;).convert(out);
+    return const JsonEncoder.withIndent('  ').convert(out);
   }
 
   /// استعادة نسخة احتياطية: بتستبدل كل البيانات باللي في الملف — بعد ما
@@ -3597,13 +3616,21 @@ class LocalDatabase {
     _data
       ..clear()
       ..addAll(snapshot.data);
+    // النسخة جاية بمفاتيح من غير اسم معرض — بنكتبها في معرضها الحالي
+    // عشان تظهر على طول بعد الاستعادة (بدل ما تقعد مخفية في مفتاح تاني).
+    for (final String key in scopedKeys) {
+      if (_data.containsKey(key) &amp;&amp; _scope.isNotEmpty) {
+        final Object? value = _data.remove(key);
+        if (value != null) _data[_key(key)] = value;
+      }
+    }
     _data[BackupSnapshot.versionKey] = BackupSnapshot.currentVersion;
     await _flush();
     return snapshot.counts;
   }
 
   Future&lt;void&gt; _flush() async {
-    final File temporary = File(&#x27;${_file.path}.tmp&#x27;);
+    final File temporary = File('${_file.path}.tmp');
     await temporary.writeAsString(jsonEncode(_data), flush: true);
     await temporary.rename(_file.path);
   }
@@ -12831,37 +12858,37 @@ class _PriceItemFormState extends State&lt;PriceItemForm&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/purchases/purchase_screen.dart</span>
-      <div class="meta"><span class="lines">٩١٩ سطر · ٣٤ ك.ب</span></div>
+      <div class="meta"><span class="lines">٩٤٩ سطر · ٣٥ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c59">انسخ الكود</button>
   </div>
   <p class="fdesc">فاتورة شراء: بنود بسعر الشراء وتزويد المخزون</p>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c59">import &#x27;package:flutter/material.dart&#x27;;
-import &#x27;package:provider/provider.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c59">import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import &#x27;../../core/format/num_fmt.dart&#x27;;
-import &#x27;../../core/money.dart&#x27;;
-import &#x27;../../core/format/units_fmt.dart&#x27;;
-import &#x27;../../core/theme/app_colors.dart&#x27;;
-import &#x27;../../core/widgets/app_button.dart&#x27;;
-import &#x27;../../core/widgets/app_field.dart&#x27;;
-import &#x27;../../core/widgets/choice_pill.dart&#x27;;
-import &#x27;../../core/widgets/app_snack.dart&#x27;;
-import &#x27;../../core/widgets/dashed_box.dart&#x27;;
-import &#x27;../../core/widgets/screen_header.dart&#x27;;
-import &#x27;../../core/widgets/section_card.dart&#x27;;
-import &#x27;../../core/widgets/totals_card.dart&#x27;;
-import &#x27;../../models/invoice.dart&#x27;;
-import &#x27;../../models/party.dart&#x27;;
-import &#x27;../../models/payment_method.dart&#x27;;
-import &#x27;../../models/measurement.dart&#x27;;
-import &#x27;../../models/item.dart&#x27;;
-import &#x27;../../models/price_item.dart&#x27;;
-import &#x27;../../state/app_state.dart&#x27;;
-import &#x27;../accounting/payment_split_sheet.dart&#x27;;
-import &#x27;../sales/add_line_sheet.dart&#x27;;
-import &#x27;../sales/invoice_preview_screen.dart&#x27;;
-import &#x27;catalog_screen.dart&#x27;;
+import '../../core/format/num_fmt.dart';
+import '../../core/money.dart';
+import '../../core/format/units_fmt.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/app_button.dart';
+import '../../core/widgets/app_field.dart';
+import '../../core/widgets/choice_pill.dart';
+import '../../core/widgets/app_snack.dart';
+import '../../core/widgets/dashed_box.dart';
+import '../../core/widgets/screen_header.dart';
+import '../../core/widgets/section_card.dart';
+import '../../core/widgets/totals_card.dart';
+import '../../models/invoice.dart';
+import '../../models/party.dart';
+import '../../models/payment_method.dart';
+import '../../models/measurement.dart';
+import '../../models/item.dart';
+import '../../models/price_item.dart';
+import '../../state/app_state.dart';
+import '../accounting/payment_split_sheet.dart';
+import '../sales/add_line_sheet.dart';
+import '../sales/invoice_preview_screen.dart';
+import 'catalog_screen.dart';
 
 /// بند مبدئي في فاتورة شراء: الصنف والكمية اللي تبدأ بيها.
 class PurchaseSeed {
@@ -12909,13 +12936,13 @@ class PurchaseScreen extends StatefulWidget {
 class _PurchaseLine {
   _PurchaseLine(this.item, {Qty? initialQuantity, Money? initialPrice}) {
     quantity = TextEditingController(
-      text: initialQuantity == null ? NumFmt.digits(&#x27;1&#x27;) : NumFmt.quantity(initialQuantity),
+      text: initialQuantity == null ? NumFmt.digits('1') : NumFmt.quantity(initialQuantity),
     );
     // سعر الشراء لو معروف؛ لو مش معروف بنسيبه فاضي عشان يكتبه هو —
     // التطبيق ما بيخترعش سعر.
     final Money chosen = initialPrice ?? item.purchasePrice;
     price = TextEditingController(
-      text: chosen.isPositive ? NumFmt.digits(chosen.plain) : &#x27;&#x27;,
+      text: chosen.isPositive ? NumFmt.digits(chosen.plain) : '',
     );
   }
 
@@ -13001,7 +13028,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
   }
 
   String get _title {
-    if (_lines.isEmpty) return &#x27;فاتورة شراء جديدة&#x27;;
+    if (_lines.isEmpty) return 'فاتورة شراء جديدة';
     return PurchaseGroup.titleFor(_lines.map((_PurchaseLine line) =&gt; line.item.category));
   }
 
@@ -13013,11 +13040,31 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
     final List&lt;PriceItem&gt; pool = group == null
         ? state.activeCatalog
         : state.activeCatalog.where((PriceItem item) =&gt; item.group == group).toList();
-    if (pool.isEmpty) {
+    // أصناف المخزن بتظهر هنا كمان — أي صنف يتضاف من «الأصناف» يبقى متاح
+    // للشراء فورًا من غير خطوة زيادة، والكتالوج يفضل مساعد لإضافة صنف جديد.
+    final List&lt;AddLineItem&gt; sheetItems = &lt;AddLineItem&gt;[
+      for (final PriceItem item in pool) AddLineItem.fromPriceItem(item),
+      for (final Item item in state.items)
+        if (!pool.any((PriceItem row) =&gt;
+            row.name.trim() == item.name.trim() &amp;&amp; row.category == item.category))
+          AddLineItem(
+            id: item.id,
+            name: item.name,
+            code: item.code,
+            kind: item.kind,
+            price: state.costSource.costForItem(item) ?? Money.zero,
+            category: item.category,
+            brand: item.brand,
+            widthCm: item.widthCm,
+            lengthCm: item.lengthCm,
+            piecesPerCarton: item.piecesPerCarton,
+          ),
+    ];
+    if (sheetItems.isEmpty) {
       final PriceItem? picked = await CatalogScreen.pick(context, group: group);
       if (picked == null || !mounted) return;
       if (_lines.any((_PurchaseLine line) =&gt; line.item.id == picked.id)) {
-        showSnack(context, &#x27;الصنف ده موجود في الفاتورة.&#x27;);
+        showSnack(context, 'الصنف ده موجود في الفاتورة.');
         return;
       }
       setState(() =&gt; _lines.add(_PurchaseLine(picked)));
@@ -13025,12 +13072,10 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
     }
     await AddLineSheet.open(
       context,
-      items: &lt;AddLineItem&gt;[
-        for (final PriceItem item in pool) AddLineItem.fromPriceItem(item),
-      ],
+      items: sheetItems,
       blockedIds: _lines.map((_PurchaseLine line) =&gt; line.item.id).toSet(),
-      title: &#x27;إضافة صنف للفاتورة&#x27;,
-      priceLabel: &#x27;سعر الشراء&#x27;,
+      title: 'إضافة صنف للفاتورة',
+      priceLabel: 'سعر الشراء',
       onAdd: (AddLinePick pick) {
         PriceItem? found;
         for (final PriceItem row in pool) {
@@ -13039,7 +13084,19 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
             break;
           }
         }
-        final PriceItem item = found!;
+        // صنف من المخزن مش من الكتالوج: بناخده زي ما هو عشان الفاتورة
+        // تزوّد نفس الصنف في المخزن بدل ما تعمل صنف جديد بنفس الاسم.
+        if (found == null) {
+          final Item? stockItem = state.itemById(pick.item.id);
+          if (stockItem != null) {
+            found = PriceItem.fromItem(
+              stockItem,
+              purchasePrice: state.costSource.costForItem(stockItem) ?? Money.zero,
+            );
+          }
+        }
+        final PriceItem? item = found;
+        if (item == null) return;
         setState(() {
           _lines.add(
             _PurchaseLine(item, initialQuantity: pick.quantity, initialPrice: pick.price),
@@ -13060,27 +13117,27 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
 
   Future&lt;void&gt; _save() async {
     if (_lines.isEmpty) {
-      showSnack(context, &#x27;ضيف صنف واحد على الأقل.&#x27;, error: true);
+      showSnack(context, 'ضيف صنف واحد على الأقل.', error: true);
       return;
     }
     for (final _PurchaseLine line in _lines) {
       if (!line.quantityValue.isPositive) {
-        showSnack(context, &#x27;كمية «${line.item.name}» صفر. عدّل الكمية.&#x27;, error: true);
+        showSnack(context, 'كمية «${line.item.name}» صفر. عدّل الكمية.', error: true);
         return;
       }
       if (!line.priceValue.isPositive) {
         showSnack(
           context,
-          &#x27;سعر شراء «${line.item.name}» فاضي. اكتب السعر الأول.&#x27;,
+          'سعر شراء «${line.item.name}» فاضي. اكتب السعر الأول.',
           error: true,
         );
         return;
       }
     }
     // اسم مورد مطابق لسجل موجود (من غير ربط)؟ القرار للي بيعمل الفاتورة.
-    String supplierId = _supplier?.id ?? &#x27;&#x27;;
+    String supplierId = _supplier?.id ?? '';
     final AppState state = context.read&lt;AppState&gt;();
-    final String supplierName = (_supplier?.name ?? &#x27;&#x27;).trim();
+    final String supplierName = (_supplier?.name ?? '').trim();
     if (supplierId.isEmpty &amp;&amp; supplierName.isNotEmpty) {
       final Party? sameName = state.partyWithSameName(
         kind: PartyKind.supplier,
@@ -13090,19 +13147,19 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
         final bool? same = await showDialog&lt;bool&gt;(
           context: context,
           builder: (BuildContext context) =&gt; AlertDialog(
-            title: const Text(&#x27;مورد بنفس الاسم&#x27;),
+            title: const Text('مورد بنفس الاسم'),
             content: Text(
-              &#x27;فيه مورد مسجل اسمه «${sameName.name}». ده نفس المورد ولا مورد جديد؟&#x27;,
-              style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 12.5, height: 1.7),
+              'فيه مورد مسجل اسمه «${sameName.name}». ده نفس المورد ولا مورد جديد؟',
+              style: TextStyle(fontFamily: 'Almarai', fontSize: 12.5, height: 1.7),
             ),
             actions: &lt;Widget&gt;[
               TextButton(
                 onPressed: () =&gt; Navigator.of(context).pop(true),
-                child: const Text(&#x27;نفس المورد&#x27;),
+                child: const Text('نفس المورد'),
               ),
               TextButton(
                 onPressed: () =&gt; Navigator.of(context).pop(false),
-                child: const Text(&#x27;مورد جديد&#x27;),
+                child: const Text('مورد جديد'),
               ),
             ],
           ),
@@ -13119,7 +13176,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
             : const &lt;PaymentPart&gt;[]);
     final Invoice invoice = await state.createPurchase(
       supplierId: supplierId,
-      supplierName: _supplier?.name ?? &#x27;&#x27;,
+      supplierName: _supplier?.name ?? '',
       paymentParts: parts,
       extraCosts: List&lt;ExtraCost&gt;.of(_extras),
       extrasMethod: _extrasMethod,
@@ -13144,7 +13201,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
     setState(() =&gt; _busy = false);
     showSnack(
       context,
-      &#x27;فاتورة الشراء اتحفظت — رقم ${NumFmt.integer(invoice.serial)} · المخزون اتزوّد.&#x27;,
+      'فاتورة الشراء اتحفظت — رقم ${NumFmt.integer(invoice.serial)} · المخزون اتزوّد.',
     );
     // نفتح الفاتورة على طول: يشوفها ويطبعها أو يبعتها للمورد.
     await Navigator.of(context).pushReplacement(
@@ -13168,9 +13225,9 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  &#x27;مصاريف على الفاتورة&#x27;,
+                  'مصاريف على الفاتورة',
                   style: TextStyle(
-                    fontFamily: &#x27;Almarai&#x27;,
+                    fontFamily: 'Almarai',
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color: AppColors.ink,
@@ -13180,7 +13237,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
               Text(
                 NumFmt.money(_extrasTotal),
                 style: TextStyle(
-                  fontFamily: &#x27;Almarai&#x27;,
+                  fontFamily: 'Almarai',
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                   color: AppColors.turquoiseDark,
@@ -13190,10 +13247,10 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
           ),
           const SizedBox(height: 2),
           Text(
-            &#x27;نولون تنزيل وتحميل، نثريات، إكراميات — بتتضاف على تكلفة الأصناف &#x27;
-            &#x27;وبتتخصم من الخزنة، ومش على حساب المورد.&#x27;,
+            'نولون تنزيل وتحميل، نثريات، إكراميات — بتتضاف على تكلفة الأصناف '
+            'وبتتخصم من الخزنة، ومش على حساب المورد.',
             style: TextStyle(
-              fontFamily: &#x27;Almarai&#x27;,
+              fontFamily: 'Almarai',
               fontSize: 10.5,
               height: 1.6,
               color: AppColors.inkFaint,
@@ -13208,7 +13265,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                     child: Text(
                       extra.title,
                       style: TextStyle(
-                        fontFamily: &#x27;Almarai&#x27;,
+                        fontFamily: 'Almarai',
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink,
@@ -13218,7 +13275,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                   Text(
                     NumFmt.money(extra.amount),
                     style: TextStyle(
-                      fontFamily: &#x27;Almarai&#x27;,
+                      fontFamily: 'Almarai',
                       fontSize: 12.5,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
@@ -13232,13 +13289,13 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
               ),
             ),
           const SizedBox(height: 8),
-          DashedButton(label: &#x27;إضافة مصروف&#x27;, onPressed: _addExtra),
+          DashedButton(label: 'إضافة مصروف', onPressed: _addExtra),
           if (_extras.isNotEmpty) ...&lt;Widget&gt;[
             const SizedBox(height: 10),
             Text(
-              &#x27;المصاريف خرجت من&#x27;,
+              'المصاريف خرجت من',
               style: TextStyle(
-                fontFamily: &#x27;Almarai&#x27;,
+                fontFamily: 'Almarai',
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 color: AppColors.inkSoft,
@@ -13289,9 +13346,9 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
           children: &lt;Widget&gt;[
             Text(
-              &#x27;اختار المورد&#x27;,
+              'اختار المورد',
               style: TextStyle(
-                fontFamily: &#x27;Almarai&#x27;,
+                fontFamily: 'Almarai',
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
                 color: AppColors.ink,
@@ -13301,8 +13358,8 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(
-                  &#x27;مفيش موردين مسجلين. ضيفهم من الرئيسية ← الموردين.&#x27;,
-                  style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 12, color: AppColors.inkSoft),
+                  'مفيش موردين مسجلين. ضيفهم من الرئيسية ← الموردين.',
+                  style: TextStyle(fontFamily: 'Almarai', fontSize: 12, color: AppColors.inkSoft),
                 ),
               ),
             for (final Party party in suppliers)
@@ -13311,7 +13368,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                 title: Text(
                   party.name,
                   style: TextStyle(
-                    fontFamily: &#x27;Almarai&#x27;,
+                    fontFamily: 'Almarai',
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.ink,
@@ -13321,7 +13378,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                     ? null
                     : Text(
                         party.phone,
-                        style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 11, color: AppColors.inkSoft),
+                        style: TextStyle(fontFamily: 'Almarai', fontSize: 11, color: AppColors.inkSoft),
                       ),
                 onTap: () =&gt; Navigator.of(sheetContext).pop(party),
               ),
@@ -13336,7 +13393,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
   Future&lt;void&gt; _splitPayment() async {
     final List&lt;PaymentPart&gt;? parts = await showPaymentSplitSheet(
       context,
-      title: &#x27;دفعة للمورد&#x27;,
+      title: 'دفعة للمورد',
       target: _total,
       initial: _parts,
     );
@@ -13356,8 +13413,8 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
           ScreenHeader(
             title: _title,
             subtitle: _lines.isEmpty
-                ? &#x27;اختار من الكتالوج&#x27;
-                : &#x27;${NumFmt.integer(_lines.length)} بند · ${NumFmt.money(_total)}&#x27;,
+                ? 'اختار من الكتالوج'
+                : '${NumFmt.integer(_lines.length)} بند · ${NumFmt.money(_total)}',
             leading: HeaderSquareButton(
               icon: Icons.close_rounded,
               onTap: () =&gt; Navigator.of(context).maybePop(),
@@ -13384,9 +13441,9 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                             size: 30, color: AppColors.turquoiseDark),
                         const SizedBox(height: 8),
                         Text(
-                          &#x27;اختار صنف من الكتالوج&#x27;,
+                          'اختار صنف من الكتالوج',
                           style: TextStyle(
-                            fontFamily: &#x27;Almarai&#x27;,
+                            fontFamily: 'Almarai',
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                             color: AppColors.ink,
@@ -13394,17 +13451,17 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          &#x27;السعر بييجي جاهز من الكتالوج، وتقدر تعدّله في الفاتورة.&#x27;,
+                          'السعر بييجي جاهز من الكتالوج، وتقدر تعدّله في الفاتورة.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontFamily: &#x27;Almarai&#x27;,
+                            fontFamily: 'Almarai',
                             fontSize: 11.5,
                             color: AppColors.inkSoft,
                           ),
                         ),
                         const SizedBox(height: 12),
                         OutlineButton(
-                          label: &#x27;افتح الكتالوج&#x27;,
+                          label: 'افتح الكتالوج',
                           icon: Icons.price_change_outlined,
                           onPressed: _addItem,
                           height: 46,
@@ -13420,7 +13477,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                     ),
                 if (_lines.isNotEmpty) ...&lt;Widget&gt;[
                   const SizedBox(height: 2),
-                  DashedButton(label: &#x27;إضافة صنف للفاتورة&#x27;, onPressed: _addItem),
+                  DashedButton(label: 'إضافة صنف للفاتورة', onPressed: _addItem),
                   const SizedBox(height: 12),
                   SectionCard(
                     padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -13433,17 +13490,17 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: &lt;Widget&gt;[
                               Text(
-                                &#x27;المورد&#x27;,
+                                'المورد',
                                 style: TextStyle(
-                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontFamily: 'Almarai',
                                   fontSize: 10.5,
                                   color: AppColors.inkSoft,
                                 ),
                               ),
                               Text(
-                                _supplier?.name ?? &#x27;مورد غير مسجل&#x27;,
+                                _supplier?.name ?? 'مورد غير مسجل',
                                 style: TextStyle(
-                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontFamily: 'Almarai',
                                   fontSize: 13,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.ink,
@@ -13455,9 +13512,9 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                         TextButton(
                           onPressed: _pickSupplier,
                           child: Text(
-                            _supplier == null ? &#x27;اختار&#x27; : &#x27;تغيير&#x27;,
+                            _supplier == null ? 'اختار' : 'تغيير',
                             style: TextStyle(
-                              fontFamily: &#x27;Almarai&#x27;,
+                              fontFamily: 'Almarai',
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
                               color: AppColors.turquoiseDark,
@@ -13471,16 +13528,16 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                   _extrasCard(),
                   const SizedBox(height: 16),
                   TotalsCard(
-                    title: &#x27;إجمالي الشراء&#x27;,
+                    title: 'إجمالي الشراء',
                     value: NumFmt.money(_invoiceTotal),
-                    secondaryTitle: &#x27;عدد البنود&#x27;,
+                    secondaryTitle: 'عدد البنود',
                     secondaryValue: NumFmt.integer(_lines.length),
                   ),
                   const SizedBox(height: 12),
                   AppField(
-                    label: &#x27;المدفوع للمورد نقدي (اختياري)&#x27;,
+                    label: 'المدفوع للمورد نقدي (اختياري)',
                     controller: _paid,
-                    hint: &#x27;0&#x27;,
+                    hint: '0',
                     icon: Icons.payments_outlined,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     onChanged: (String value) =&gt; setState(() {
@@ -13489,7 +13546,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                   ),
                   const SizedBox(height: 8),
                   OutlineButton(
-                    label: _parts.isEmpty ? &#x27;تقسيم الدفع على أكتر من طريقة&#x27; : &#x27;الدفعة متقسمة&#x27;,
+                    label: _parts.isEmpty ? 'تقسيم الدفع على أكتر من طريقة' : 'الدفعة متقسمة',
                     icon: Icons.call_split_rounded,
                     height: 46,
                     onPressed: _splitPayment,
@@ -13500,10 +13557,10 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                       &lt;String&gt;[
                         for (final PayMethod method in PayMethod.values)
                           if (sumOfParts(_parts, method).isPositive)
-                            &#x27;${method.shortLabel} ${NumFmt.money(sumOfParts(_parts, method))}&#x27;,
-                      ].join(&#x27; · &#x27;),
+                            '${method.shortLabel} ${NumFmt.money(sumOfParts(_parts, method))}',
+                      ].join(' · '),
                       style: TextStyle(
-                        fontFamily: &#x27;Almarai&#x27;,
+                        fontFamily: 'Almarai',
                         fontSize: 10.5,
                         color: AppColors.inkSoft,
                       ),
@@ -13514,12 +13571,12 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(
                       !_paidValue.isPositive
-                          ? &#x27;لو مادفعتش حاجة، الفاتورة هتتسجل على إنها غير مدفوعة.&#x27;
+                          ? 'لو مادفعتش حاجة، الفاتورة هتتسجل على إنها غير مدفوعة.'
                           : _paidValue &gt;= _total
-                              ? &#x27;مدفوعة بالكامل.&#x27;
-                              : &#x27;الباقي للمورد ${NumFmt.money(_total - _paidValue)}&#x27;,
+                              ? 'مدفوعة بالكامل.'
+                              : 'الباقي للمورد ${NumFmt.money(_total - _paidValue)}',
                       style: TextStyle(
-                        fontFamily: &#x27;Almarai&#x27;,
+                        fontFamily: 'Almarai',
                         fontSize: 11,
                         color: AppColors.inkSoft,
                       ),
@@ -13527,7 +13584,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                   ),
                   const SizedBox(height: 16),
                   PrimaryButton(
-                    label: _busy ? &#x27;بيتحفظ...&#x27; : &#x27;حفظ فاتورة الشراء&#x27;,
+                    label: _busy ? 'بيتحفظ...' : 'حفظ فاتورة الشراء',
                     icon: Icons.check_rounded,
                     onPressed: _busy ? null : _save,
                   ),
@@ -13556,7 +13613,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: &#x27;Almarai&#x27;,
+                    fontFamily: 'Almarai',
                     fontSize: 13.5,
                     height: 1.45,
                     fontWeight: FontWeight.w800,
@@ -13576,16 +13633,16 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
             &lt;String&gt;[
               if (item.brand.trim().isNotEmpty) item.brand.trim(),
               if (item.sizeLabel.isNotEmpty) item.sizeLabel,
-              item.isPiece ? &#x27;بالقطعة&#x27; : &#x27;بالمتر&#x27;,
-            ].join(&#x27; · &#x27;),
-            style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 10.5, color: AppColors.inkSoft),
+              item.isPiece ? 'بالقطعة' : 'بالمتر',
+            ].join(' · '),
+            style: TextStyle(fontFamily: 'Almarai', fontSize: 10.5, color: AppColors.inkSoft),
           ),
           const SizedBox(height: 10),
           Row(
             children: &lt;Widget&gt;[
               Expanded(
                 child: AppField(
-                  label: item.isPiece ? &#x27;الكمية (قطعة)&#x27; : &#x27;الكمية (م²)&#x27;,
+                  label: item.isPiece ? 'الكمية (قطعة)' : 'الكمية (م²)',
                   controller: line.quantity,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   onChanged: (String value) =&gt; setState(() {}),
@@ -13595,7 +13652,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
               const SizedBox(width: 8),
               Expanded(
                 child: AppField(
-                  label: item.isPiece ? &#x27;سعر الشراء للقطعة&#x27; : &#x27;سعر الشراء للمتر&#x27;,
+                  label: item.isPiece ? 'سعر الشراء للقطعة' : 'سعر الشراء للمتر',
                   controller: line.price,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   onChanged: (String value) =&gt; setState(() {}),
@@ -13607,8 +13664,8 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
           if (breakdown != null) ...&lt;Widget&gt;[
             const SizedBox(height: 6),
             Text(
-              &#x27;${UnitsFmt.breakdown(breakdown)} — الكسر بيتحسب لصالح المعرض&#x27;,
-              style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 10.5, color: AppColors.inkSoft),
+              '${UnitsFmt.breakdown(breakdown)} — الكسر بيتحسب لصالح المعرض',
+              style: TextStyle(fontFamily: 'Almarai', fontSize: 10.5, color: AppColors.inkSoft),
             ),
           ],
           // سعر الشراء مش معروف للصنف ده — بنقوله صريح بدل حقل فاضي من غير سبب.
@@ -13620,9 +13677,9 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                 const SizedBox(width: 5),
                 Expanded(
                   child: Text(
-                    &#x27;سعر الشراء مش معروف — اكتبه عشان الفاتورة تتحفظ.&#x27;,
+                    'سعر الشراء مش معروف — اكتبه عشان الفاتورة تتحفظ.',
                     style: TextStyle(
-                      fontFamily: &#x27;Almarai&#x27;,
+                      fontFamily: 'Almarai',
                       fontSize: 10.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.danger,
@@ -13636,9 +13693,9 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
           Row(
             children: &lt;Widget&gt;[
               Text(
-                &#x27;الإجمالي&#x27;,
+                'الإجمالي',
                 style: TextStyle(
-                  fontFamily: &#x27;Almarai&#x27;,
+                  fontFamily: 'Almarai',
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: AppColors.inkSoft,
@@ -13648,7 +13705,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
               Text(
                 NumFmt.money(line.total),
                 style: TextStyle(
-                  fontFamily: &#x27;Almarai&#x27;,
+                  fontFamily: 'Almarai',
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                   color: AppColors.turquoiseDark,
@@ -13674,7 +13731,7 @@ class _AddExtraDialog extends StatefulWidget {
 class _AddExtraDialogState extends State&lt;_AddExtraDialog&gt; {
   final TextEditingController _title = TextEditingController();
   final TextEditingController _amount = TextEditingController();
-  String _quick = &#x27;نولون تنزيل وتحميل&#x27;;
+  String _quick = 'نولون تنزيل وتحميل';
 
   @override
   void dispose() {
@@ -13688,8 +13745,8 @@ class _AddExtraDialogState extends State&lt;_AddExtraDialog&gt; {
     return AlertDialog(
       backgroundColor: AppColors.card,
       title: Text(
-        &#x27;مصروف على الفاتورة&#x27;,
-        style: const TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 15),
+        'مصروف على الفاتورة',
+        style: const TextStyle(fontFamily: 'Almarai', fontSize: 15),
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -13700,10 +13757,10 @@ class _AddExtraDialogState extends State&lt;_AddExtraDialog&gt; {
             runSpacing: 6,
             children: &lt;Widget&gt;[
               for (final String label in &lt;String&gt;[
-                &#x27;نولون تنزيل وتحميل&#x27;,
-                &#x27;نثريات&#x27;,
-                &#x27;إكراميات&#x27;,
-                &#x27;نقل&#x27;,
+                'نولون تنزيل وتحميل',
+                'نثريات',
+                'إكراميات',
+                'نقل',
               ])
                 ChoicePill(
                   label: label,
@@ -13718,16 +13775,16 @@ class _AddExtraDialogState extends State&lt;_AddExtraDialog&gt; {
           ),
           const SizedBox(height: 10),
           AppField(
-            label: &#x27;البيان&#x27;,
+            label: 'البيان',
             controller: _title,
-            hint: &#x27;نولون تنزيل وتحميل&#x27;,
+            hint: 'نولون تنزيل وتحميل',
             icon: Icons.edit_note_rounded,
           ),
           const SizedBox(height: 8),
           AppField(
-            label: &#x27;المبلغ&#x27;,
+            label: 'المبلغ',
             controller: _amount,
-            hint: &#x27;0&#x27;,
+            hint: '0',
             icon: Icons.payments_outlined,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
           ),
@@ -13736,7 +13793,7 @@ class _AddExtraDialogState extends State&lt;_AddExtraDialog&gt; {
       actions: &lt;Widget&gt;[
         TextButton(
           onPressed: () =&gt; Navigator.of(context).pop(),
-          child: const Text(&#x27;إلغاء&#x27;),
+          child: const Text('إلغاء'),
         ),
         TextButton(
           onPressed: () {
@@ -13749,7 +13806,7 @@ class _AddExtraDialogState extends State&lt;_AddExtraDialog&gt; {
               ),
             );
           },
-          child: const Text(&#x27;إضافة&#x27;),
+          child: const Text('إضافة'),
         ),
       ],
     );
@@ -15256,28 +15313,29 @@ class _ShortagesScreenState extends State&lt;ShortagesScreen&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/items/items_screen.dart</span>
-      <div class="meta"><span class="lines">٢٠٥ سطر · ٧ ك.ب</span></div>
+      <div class="meta"><span class="lines">٢١٢ سطر · ٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c63">انسخ الكود</button>
   </div>
   <p class="fdesc">قائمة الأصناف بالبحث والقراءة والإضافة</p>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c63">import &#x27;package:flutter/material.dart&#x27;;
-import &#x27;package:provider/provider.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c63">import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import &#x27;../../core/format/num_fmt.dart&#x27;;
-import &#x27;../../core/theme/app_colors.dart&#x27;;
-import &#x27;../../core/utils/item_search.dart&#x27;;
-import &#x27;../../core/widgets/app_button.dart&#x27;;
-import &#x27;../../core/widgets/app_field.dart&#x27;;
-import &#x27;../../core/widgets/app_snack.dart&#x27;;
-import &#x27;../../core/widgets/empty_state.dart&#x27;;
-import &#x27;../../core/widgets/screen_header.dart&#x27;;
-import &#x27;../../core/widgets/section_card.dart&#x27;;
-import &#x27;../../models/item.dart&#x27;;
-import &#x27;../../models/permission.dart&#x27;;
-import &#x27;../../state/app_state.dart&#x27;;
-import &#x27;../items/add_item_screen.dart&#x27;;
-import &#x27;../items/scan_screen.dart&#x27;;
+import '../../core/format/num_fmt.dart';
+import '../../core/money.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/utils/item_search.dart';
+import '../../core/widgets/app_button.dart';
+import '../../core/widgets/app_field.dart';
+import '../../core/widgets/app_snack.dart';
+import '../../core/widgets/empty_state.dart';
+import '../../core/widgets/screen_header.dart';
+import '../../core/widgets/section_card.dart';
+import '../../models/item.dart';
+import '../../models/permission.dart';
+import '../../state/app_state.dart';
+import '../items/add_item_screen.dart';
+import '../items/scan_screen.dart';
 
 /// صفحة الأصناف: قايمة الأصناف وإضافة صنف من هنا.
 class ItemsScreen extends StatefulWidget {
@@ -15289,7 +15347,7 @@ class ItemsScreen extends StatefulWidget {
 
 class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
   final TextEditingController _search = TextEditingController();
-  String _query = &#x27;&#x27;;
+  String _query = '';
 
   @override
   void dispose() {
@@ -15317,8 +15375,8 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
       body: Column(
         children: &lt;Widget&gt;[
           ScreenHeader(
-            title: &#x27;الأصناف&#x27;,
-            subtitle: &#x27;${NumFmt.integer(state.items.length)} صنف · ${NumFmt.integer(state.categories.length)} أقسام&#x27;,
+            title: 'الأصناف',
+            subtitle: '${NumFmt.integer(state.items.length)} صنف · ${NumFmt.integer(state.categories.length)} أقسام',
             leading: HeaderSquareButton(
               icon: Icons.arrow_forward_rounded,
               onTap: () =&gt; Navigator.of(context).maybePop(),
@@ -15341,7 +15399,7 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
               children: &lt;Widget&gt;[
                 SearchBox(
                   controller: _search,
-                  hint: &#x27;اسم الصنف، الشركة، المقاس، أو الكود...&#x27;,
+                  hint: 'اسم الصنف، الشركة، المقاس، أو الكود...',
                   onChanged: (String value) =&gt; setState(() =&gt; _query = value),
                   trailing: &lt;Widget&gt;[
                     IconButton(
@@ -15354,10 +15412,10 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
                 const SizedBox(height: 14),
                 if (items.isEmpty)
                   EmptyState(
-                    title: state.items.isEmpty ? &#x27;مفيش أصناف لسه&#x27; : &#x27;مفيش نتايج&#x27;,
+                    title: state.items.isEmpty ? 'مفيش أصناف لسه' : 'مفيش نتايج',
                     subtitle: state.items.isEmpty
-                        ? &#x27;ضيف أول صنف: الاسم، الشركة، المقاس، وعدد القطع في الكرتونة.&#x27;
-                        : &#x27;جرّب اسم أو شركة أو مقاس تاني.&#x27;,
+                        ? 'ضيف أول صنف: الاسم، الشركة، المقاس، وعدد القطع في الكرتونة.'
+                        : 'جرّب اسم أو شركة أو مقاس تاني.',
                   )
                 else
                   for (final Item item in items)
@@ -15368,7 +15426,7 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
                 if (canAdd) ...&lt;Widget&gt;[
                   const SizedBox(height: 6),
                   DashedButton(
-                    label: &#x27;إضافة صنف جديد&#x27;,
+                    label: 'إضافة صنف جديد',
                     onPressed: () =&gt; Navigator.of(context).push(
                       MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const AddItemScreen()),
                     ),
@@ -15383,19 +15441,21 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
   }
 
   Widget _itemTile(BuildContext context, AppState state, Item item) {
+    // سعر الشراء المعروف للصنف (آخر فاتورة شراء أو الكتالوج) — يظهر جنب سعر البيع.
+    final Money? buyPrice = state.costSource.costForItem(item);
     final String specs = &lt;String&gt;[
       if (item.brand.trim().isNotEmpty) item.brand.trim(),
       if (item.isPiece)
-        &#x27;بالقطعة&#x27;
+        'بالقطعة'
       else
-        &#x27;${NumFmt.integer(item.piecesPerCarton)} قطع/كرتونة · ${NumFmt.metres(item.cartonAreaM2)}&#x27;,
-    ].join(&#x27; · &#x27;);
+        '${NumFmt.integer(item.piecesPerCarton)} قطع/كرتونة · ${NumFmt.metres(item.cartonAreaM2)}',
+    ].join(' · ');
 
     return SectionCard(
       padding: const EdgeInsets.all(14),
       onTap: () async {
         if (!state.can(Permission.itemsManage)) {
-          showSnack(context, &#x27;مش مسموح لك تعدّل الأصناف على حسابك.&#x27;);
+          showSnack(context, 'مش مسموح لك تعدّل الأصناف على حسابك.');
           return;
         }
         await Navigator.of(context).push(
@@ -15427,7 +15487,7 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: &#x27;Almarai&#x27;,
+                    fontFamily: 'Almarai',
                     fontSize: 14,
                     height: 1.45,
                     fontWeight: FontWeight.w800,
@@ -15436,8 +15496,8 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  &#x27;كود ${NumFmt.digits(item.code)} · $specs&#x27;,
-                  style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 10.5, color: AppColors.inkSoft),
+                  'كود ${NumFmt.digits(item.code)} · $specs',
+                  style: TextStyle(fontFamily: 'Almarai', fontSize: 10.5, color: AppColors.inkSoft),
                 ),
               ],
             ),
@@ -15449,15 +15509,19 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
               Text(
                 NumFmt.money(item.pricePerUnit),
                 style: TextStyle(
-                  fontFamily: &#x27;Almarai&#x27;,
+                  fontFamily: 'Almarai',
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                   color: AppColors.turquoiseDark,
                 ),
               ),
               Text(
-                item.isPiece ? &#x27;للقطعة&#x27; : &#x27;للمتر&#x27;,
-                style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 10, color: AppColors.inkSoft),
+                item.isPiece ? 'للقطعة' : 'للمتر',
+                style: TextStyle(fontFamily: 'Almarai', fontSize: 10, color: AppColors.inkSoft),
+              ),
+              Text(
+                buyPrice == null ? 'شراء —' : 'شراء ${NumFmt.money(buyPrice)}',
+                style: TextStyle(fontFamily: 'Almarai', fontSize: 10, color: AppColors.inkSoft),
               ),
             ],
           ),
@@ -15471,33 +15535,33 @@ class _ItemsScreenState extends State&lt;ItemsScreen&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/items/add_item_screen.dart</span>
-      <div class="meta"><span class="lines">٥٩٣ سطر · ٢٥ ك.ب</span><span class="tag rep">معدّل</span></div>
+      <div class="meta"><span class="lines">٦١٦ سطر · ٢٦ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c64">انسخ الكود</button>
   </div>
   <p class="fdesc">إضافة/تعديل صنف بحساب مساحة الكرتونة</p>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c64">import &#x27;package:flutter/material.dart&#x27;;
-import &#x27;package:flutter/services.dart&#x27;;
-import &#x27;package:provider/provider.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c64">import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
-import &#x27;../../core/format/num_fmt.dart&#x27;;
-import &#x27;../../core/money.dart&#x27;;
-import &#x27;../../core/theme/app_colors.dart&#x27;;
-import &#x27;../../core/utils/ids.dart&#x27;;
-import &#x27;../../core/utils/voice_line.dart&#x27;;
-import &#x27;../../core/widgets/app_button.dart&#x27;;
-import &#x27;../../core/widgets/app_field.dart&#x27;;
-import &#x27;../../core/widgets/app_snack.dart&#x27;;
-import &#x27;../../core/widgets/choice_pill.dart&#x27;;
-import &#x27;../../core/widgets/dashed_box.dart&#x27;;
-import &#x27;../../core/widgets/screen_header.dart&#x27;;
-import &#x27;../../core/widgets/section_card.dart&#x27;;
-import &#x27;spoken_item_sheet.dart&#x27;;
-import &#x27;../../models/item.dart&#x27;;
-import &#x27;../../models/measurement.dart&#x27;;
-import &#x27;../../models/price_item.dart&#x27;;
-import &#x27;../../services/voice_search.dart&#x27;;
-import &#x27;../../state/app_state.dart&#x27;;
+import '../../core/format/num_fmt.dart';
+import '../../core/money.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/utils/ids.dart';
+import '../../core/utils/voice_line.dart';
+import '../../core/widgets/app_button.dart';
+import '../../core/widgets/app_field.dart';
+import '../../core/widgets/app_snack.dart';
+import '../../core/widgets/choice_pill.dart';
+import '../../core/widgets/dashed_box.dart';
+import '../../core/widgets/screen_header.dart';
+import '../../core/widgets/section_card.dart';
+import 'spoken_item_sheet.dart';
+import '../../models/item.dart';
+import '../../models/measurement.dart';
+import '../../models/price_item.dart';
+import '../../services/voice_search.dart';
+import '../../state/app_state.dart';
 
 class AddItemScreen extends StatefulWidget {
   const AddItemScreen({super.key, this.item});
@@ -15522,7 +15586,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
 
   final VoiceSearchService _voice = VoiceSearchService();
 
-  String _category = &#x27;&#x27;;
+  String _category = '';
   ItemKind _kind = ItemKind.area;
   TileDimensions? _dimensions;
   bool _busy = false;
@@ -15534,29 +15598,31 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
     super.initState();
     final Item? item = widget.item;
     final List&lt;String&gt; categories = context.read&lt;AppState&gt;().categories;
-    _category = categories.isEmpty ? &#x27;&#x27; : categories.first;
-    _name = TextEditingController(text: item?.name ?? &#x27;&#x27;);
-    _code = TextEditingController(text: item == null ? &#x27;&#x27; : item.code);
-    _brand = TextEditingController(text: item?.brand ?? &#x27;&#x27;);
-    _itemNumber = TextEditingController(text: item?.itemNumber ?? &#x27;&#x27;);
+    _category = categories.isEmpty ? '' : categories.first;
+    _name = TextEditingController(text: item?.name ?? '');
+    _code = TextEditingController(
+      text: item == null ? _nextCode(context.read&lt;AppState&gt;()) : item.code,
+    );
+    _brand = TextEditingController(text: item?.brand ?? '');
+    _itemNumber = TextEditingController(text: item?.itemNumber ?? '');
     _size = TextEditingController(
       text: item == null || item.isPiece
-          ? &#x27;&#x27;
-          : &#x27;${NumFmt.integer(item.widthCm)}×${NumFmt.integer(item.lengthCm)}&#x27;,
+          ? ''
+          : '${NumFmt.integer(item.widthCm)}×${NumFmt.integer(item.lengthCm)}',
     );
     _pieces = TextEditingController(
-      text: item == null || item.isPiece ? &#x27;&#x27; : NumFmt.integer(item.piecesPerCarton),
+      text: item == null || item.isPiece ? '' : NumFmt.integer(item.piecesPerCarton),
     );
     _wholesale = TextEditingController(
       text: item == null || item.wholesalePrice.isZero
-          ? &#x27;&#x27;
+          ? ''
           : NumFmt.digits(item.wholesalePrice.plain),
     );
     _price = TextEditingController(
-      text: item == null ? &#x27;&#x27; : NumFmt.digits(item.pricePerUnit.plain),
+      text: item == null ? '' : NumFmt.digits(item.pricePerUnit.plain),
     );
     _threshold = TextEditingController(
-      text: item == null ? &#x27;&#x27; : NumFmt.quantity(item.lowStockThreshold),
+      text: item == null ? '' : NumFmt.quantity(item.lowStockThreshold),
     );
     _opening = TextEditingController();
     if (item != null) {
@@ -15583,9 +15649,22 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
     super.dispose();
   }
 
+  /// المقاس الحالي — بيتقرا من الحقل نفسه، مش من آخر ضغطة مفتاح بس.
+  TileDimensions? get _sizeValue =&gt; _dimensions ?? parseDimensions(_size.text);
+
+  /// كود الصنف الجاي: أكبر كود رقمي في المخزن + 1 (1024 ← 1025).
+  String _nextCode(AppState state) {
+    int max = 0;
+    for (final Item item in state.items) {
+      final int? value = int.tryParse(item.code.trim());
+      if (value != null &amp;&amp; value &gt; max) max = value;
+    }
+    return (max + 1).toString();
+  }
+
   /// مساحة الكرتونة: المقاس × عدد القطع (محسوبة، مش متخزنة).
   Qty get _cartonArea {
-    final TileDimensions? dimensions = _dimensions;
+    final TileDimensions? dimensions = _sizeValue;
     if (dimensions == null) return Qty.zero;
     final int pieces = parseScaled(_pieces.text, 0) ?? 0;
     if (pieces &lt;= 0) return Qty.zero;
@@ -15620,7 +15699,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
   Future&lt;void&gt; _reviewSpokenItem(String words) async {
     final SpokenItem? spoken = parseSpokenItem(words);
     if (spoken == null) {
-      showSnack(context, &#x27;مش سمعت اسم صنف — قول الاسم الأول وجرّب تاني.&#x27;, error: true);
+      showSnack(context, 'مش سمعت اسم صنف — قول الاسم الأول وجرّب تاني.', error: true);
       return;
     }
     final bool? fill = await showModalBottomSheet&lt;bool&gt;(
@@ -15634,7 +15713,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
       _name.text = spoken.name;
       if (spoken.hasSize) {
         _size.text =
-            &#x27;${_spokenNumber(spoken.widthCm!)}×${_spokenNumber(spoken.lengthCm!)}&#x27;;
+            '${_spokenNumber(spoken.widthCm!)}×${_spokenNumber(spoken.lengthCm!)}';
         _dimensions = parseDimensions(_size.text);
         _kind = ItemKind.area;
       }
@@ -15656,31 +15735,31 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
   Future&lt;void&gt; _save() async {
     final AppState state = context.read&lt;AppState&gt;();
     if (_name.text.trim().isEmpty) {
-      showSnack(context, &#x27;اكتب اسم الصنف.&#x27;, error: true);
+      showSnack(context, 'اكتب اسم الصنف.', error: true);
       return;
     }
     final Money price = NumFmt.parseMoney(_price.text) ?? Money.zero;
     if (!price.isPositive) {
-      showSnack(context, &#x27;اكتب سعر أكبر من صفر.&#x27;, error: true);
+      showSnack(context, 'اكتب سعر أكبر من صفر.', error: true);
       return;
     }
     if (_kind == ItemKind.area) {
-      if (_dimensions == null) {
-        showSnack(context, &#x27;اكتب المقاس زي 60×60.&#x27;, error: true);
+      if (_sizeValue == null) {
+        showSnack(context, 'اكتب المقاس زي 60×60.', error: true);
         return;
       }
       if ((parseScaled(_pieces.text, 0) ?? 0) &lt;= 0) {
-        showSnack(context, &#x27;اكتب عدد القطع في الكرتونة.&#x27;, error: true);
+        showSnack(context, 'اكتب عدد القطع في الكرتونة.', error: true);
         return;
       }
     }
     setState(() =&gt; _busy = true);
     final DateTime now = DateTime.now();
     final Item item = Item(
-      id: widget.item?.id ?? Ids.next(&#x27;itm-&#x27;),
+      id: widget.item?.id ?? Ids.next('itm-'),
       name: _name.text.trim(),
       code: _code.text.trim().isEmpty
-          ? (widget.item?.code ?? Ids.next().substring(0, 4))
+          ? (widget.item?.code ?? _nextCode(state))
           : _code.text.trim(),
       category: _category,
       brand: _brand.text.trim(),
@@ -15692,11 +15771,19 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
       stock: widget.item?.stock ?? (NumFmt.parseQty(_opening.text) ?? Qty.zero),
       createdAt: widget.item?.createdAt ?? now,
       updatedAt: now,
-      widthCm: _kind == ItemKind.area ? (_dimensions?.widthCm ?? 0) : 0,
-      lengthCm: _kind == ItemKind.area ? (_dimensions?.lengthCm ?? 0) : 0,
+      widthCm: _kind == ItemKind.area ? (_sizeValue?.widthCm ?? 0) : 0,
+      lengthCm: _kind == ItemKind.area ? (_sizeValue?.lengthCm ?? 0) : 0,
       piecesPerCarton: _kind == ItemKind.area ? (parseScaled(_pieces.text, 0) ?? 0) : 0,
     );
-    await state.saveItem(item);
+    try {
+      await state.saveItem(item);
+    } catch (_) {
+      // لو الحفظ وقع (تخزين مثلًا) لازم يبان للمستخدم بدل ما الشاشة تسكت.
+      if (!mounted) return;
+      setState(() =&gt; _busy = false);
+      showSnack(context, 'الصنف ما اتحفظش — جرّب تاني.', error: true);
+      return;
+    }
     // سعر الشراء اللي اتقال بالصوت بيتحفظ في كتالوج الأسعار (هو اللي
     // بيحسب التكلفة والمكسب) — مش في صنف المخزن.
     final double? purchase = _spokenPurchasePrice;
@@ -15709,7 +15796,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
     if (!mounted) return;
     setState(() =&gt; _busy = false);
     Navigator.of(context).pop();
-    showSnack(context, _isEdit ? &#x27;الصنف اتعدّل.&#x27; : &#x27;الصنف اتضاف للمخزن.&#x27;);
+    showSnack(context, _isEdit ? 'الصنف اتعدّل.' : 'الصنف اتضاف للمخزن.');
   }
 
   @override
@@ -15719,8 +15806,8 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
       body: Column(
         children: &lt;Widget&gt;[
           ScreenHeader(
-            title: _isEdit ? &#x27;تعديل صنف&#x27; : &#x27;إضافة صنف&#x27;,
-            subtitle: &#x27;الصنف لازم يتعمل الأول قبل ما يتباع&#x27;,
+            title: _isEdit ? 'تعديل صنف' : 'إضافة صنف',
+            subtitle: 'الصنف لازم يتعمل الأول قبل ما يتباع',
             leading: HeaderSquareButton(
               icon: Icons.close_rounded,
               onTap: () =&gt; Navigator.of(context).maybePop(),
@@ -15731,7 +15818,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
               children: &lt;Widget&gt;[
                 GestureDetector(
-                  key: const Key(&#x27;voice-item-button&#x27;),
+                  key: const Key('voice-item-button'),
                   onTap: _voiceFill,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -15749,19 +15836,19 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: &lt;Widget&gt;[
                               Text(
-                                &#x27;اكتب بالصوت&#x27;,
+                                'اكتب بالصوت',
                                 style: TextStyle(
-                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontFamily: 'Almarai',
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.ink,
                                 ),
                               ),
                               Text(
-                                &#x27;قول: «سيراميك أرضيات كريستال بيج ١٨٠» — الاسم والسعر يتملّوا&#x27;,
+                                'قول: «سيراميك أرضيات كريستال بيج ١٨٠» — الاسم والسعر يتملّوا',
                                 maxLines: 2,
                                 style: TextStyle(
-                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontFamily: 'Almarai',
                                   fontSize: 10.5,
                                   color: AppColors.inkSoft,
                                 ),
@@ -15775,34 +15862,34 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                 ),
                 const SizedBox(height: 12),
                 AppField(
-                  label: &#x27;اسم الصنف&#x27;,
+                  label: 'اسم الصنف',
                   controller: _name,
-                  hint: &#x27;سيراميك أرضيات 60×60 كريستال بيج&#x27;,
+                  hint: 'سيراميك أرضيات 60×60 كريستال بيج',
                   icon: Icons.inventory_2_outlined,
                 ),
                 const SizedBox(height: 12),
                 AppField(
-                  label: &#x27;الكود&#x27;,
+                  label: 'الكود',
                   controller: _code,
-                  hint: &#x27;1024&#x27;,
+                  hint: '1024',
                   icon: Icons.qr_code_2_rounded,
                 ),
                 const SizedBox(height: 12),
                 AppField(
-                  label: &#x27;الشركة&#x27;,
+                  label: 'الشركة',
                   controller: _brand,
-                  hint: &#x27;كليوباترا، ليسيكو، السلاب...&#x27;,
+                  hint: 'كليوباترا، ليسيكو، السلاب...',
                   icon: Icons.factory_outlined,
                 ),
                 const SizedBox(height: 12),
                 AppField(
-                  label: &#x27;رقم الصنف (اختياري)&#x27;,
+                  label: 'رقم الصنف (اختياري)',
                   controller: _itemNumber,
-                  hint: &#x27;رقم المورد أو الكتالوج&#x27;,
+                  hint: 'رقم المورد أو الكتالوج',
                   icon: Icons.tag_rounded,
                 ),
                 const SizedBox(height: 16),
-                const SectionLabel(&#x27;القسم&#x27;),
+                const SectionLabel('القسم'),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -15817,9 +15904,9 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                   ],
                 ),
                 const SizedBox(height: 16),
-                const SectionLabel(&#x27;طريقة البيع&#x27;),
+                const SectionLabel('طريقة البيع'),
                 SegmentedControl(
-                  options: const &lt;String&gt;[&#x27;بالمتر&#x27;, &#x27;بالقطعة&#x27;],
+                  options: const &lt;String&gt;['بالمتر', 'بالقطعة'],
                   index: _kind == ItemKind.area ? 0 : 1,
                   onChanged: (int index) =&gt; setState(() {
                     _kind = index == 0 ? ItemKind.area : ItemKind.piece;
@@ -15831,9 +15918,9 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                     children: &lt;Widget&gt;[
                       Expanded(
                         child: AppField(
-                          label: &#x27;المقاس (سم)&#x27;,
+                          label: 'المقاس (سم)',
                           controller: _size,
-                          hint: &#x27;60×60&#x27;,
+                          hint: '60×60',
                           icon: Icons.crop_free_rounded,
                           onChanged: (String value) =&gt; setState(() {
                             _dimensions = parseDimensions(value);
@@ -15843,13 +15930,13 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                       const SizedBox(width: 10),
                       Expanded(
                         child: AppField(
-                          label: &#x27;قطع في الكرتونة&#x27;,
+                          label: 'قطع في الكرتونة',
                           controller: _pieces,
-                          hint: &#x27;4&#x27;,
+                          hint: '4',
                           icon: Icons.grid_view_rounded,
                           keyboardType: TextInputType.number,
                           inputFormatters: &lt;TextInputFormatter&gt;[
-                            FilteringTextInputFormatter.allow(RegExp(r&#x27;[0-90-9]&#x27;)),
+                            FilteringTextInputFormatter.allow(RegExp(r'[0-90-9]')),
                           ],
                           onChanged: (String value) =&gt; setState(() {}),
                         ),
@@ -15869,11 +15956,11 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                                 children: &lt;Widget&gt;[
                                   Flexible(
                                     child: Text(
-                                      &#x27;مساحة الكرتونة&#x27;,
+                                      'مساحة الكرتونة',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        fontFamily: &#x27;Almarai&#x27;,
+                                        fontFamily: 'Almarai',
                                         fontSize: 11.5,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.inkSoft,
@@ -15888,9 +15975,9 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
-                                      &#x27;محسوبة&#x27;,
+                                      'محسوبة',
                                       style: TextStyle(
-                                        fontFamily: &#x27;Almarai&#x27;,
+                                        fontFamily: 'Almarai',
                                         fontSize: 9.5,
                                         fontWeight: FontWeight.w800,
                                         color: AppColors.turquoiseDark,
@@ -15901,9 +15988,9 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                &#x27;المقاس × عدد القطع — مش محتاج تحسبها بنفسك&#x27;,
+                                'المقاس × عدد القطع — مش محتاج تحسبها بنفسك',
                                 style: TextStyle(
-                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontFamily: 'Almarai',
                                   fontSize: 11,
                                   color: AppColors.inkSoft,
                                 ),
@@ -15914,7 +16001,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                         Text(
                           NumFmt.metres(_cartonArea),
                           style: TextStyle(
-                            fontFamily: &#x27;Almarai&#x27;,
+                            fontFamily: 'Almarai',
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                             color: AppColors.turquoiseDark,
@@ -15928,9 +16015,9 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                     children: &lt;Widget&gt;[
                       Expanded(
                         child: AppField(
-                          label: &#x27;سعر المتر&#x27;,
+                          label: 'سعر المتر',
                           controller: _price,
-                          hint: &#x27;180&#x27;,
+                          hint: '180',
                           icon: Icons.payments_outlined,
                           keyboardType: const TextInputType.numberWithOptions(decimal: true),
                           onChanged: (String value) =&gt; setState(() {}),
@@ -15949,9 +16036,9 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: &lt;Widget&gt;[
                               Text(
-                                &#x27;سعر الكرتونة (محسوب)&#x27;,
+                                'سعر الكرتونة (محسوب)',
                                 style: TextStyle(
-                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontFamily: 'Almarai',
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.inkSoft,
@@ -15961,7 +16048,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                               Text(
                                 NumFmt.money(_cartonPrice),
                                 style: TextStyle(
-                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontFamily: 'Almarai',
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.ink,
@@ -15975,9 +16062,9 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                   ),
                 ] else ...&lt;Widget&gt;[
                   AppField(
-                    label: &#x27;سعر القطعة&#x27;,
+                    label: 'سعر القطعة',
                     controller: _price,
-                    hint: &#x27;180&#x27;,
+                    hint: '180',
                     icon: Icons.payments_outlined,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   ),
@@ -15985,27 +16072,27 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                 const SizedBox(height: 12),
                 AppField(
                   label: _kind == ItemKind.area
-                      ? &#x27;سعر الجملة للمتر (اختياري)&#x27;
-                      : &#x27;سعر الجملة للقطعة (اختياري)&#x27;,
+                      ? 'سعر الجملة للمتر (اختياري)'
+                      : 'سعر الجملة للقطعة (اختياري)',
                   controller: _wholesale,
-                  hint: &#x27;سيبها فاضية لو مفيش سعر جملة&#x27;,
+                  hint: 'سيبها فاضية لو مفيش سعر جملة',
                   icon: Icons.local_offer_outlined,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 ),
                 const SizedBox(height: 12),
                 AppField(
-                  label: _kind == ItemKind.area ? &#x27;الحد الأدنى في المخزن (م²)&#x27; : &#x27;الحد الأدنى (قطعة)&#x27;,
+                  label: _kind == ItemKind.area ? 'الحد الأدنى في المخزن (م²)' : 'الحد الأدنى (قطعة)',
                   controller: _threshold,
-                  hint: _kind == ItemKind.area ? &#x27;20&#x27; : &#x27;5&#x27;,
+                  hint: _kind == ItemKind.area ? '20' : '5',
                   icon: Icons.notifications_none_rounded,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 ),
                 if (!_isEdit) ...&lt;Widget&gt;[
                   const SizedBox(height: 12),
                   AppField(
-                    label: _kind == ItemKind.area ? &#x27;الكمية الافتتاحية في المخزن (م²)&#x27; : &#x27;الكمية الافتتاحية (قطعة)&#x27;,
+                    label: _kind == ItemKind.area ? 'الكمية الافتتاحية في المخزن (م²)' : 'الكمية الافتتاحية (قطعة)',
                     controller: _opening,
-                    hint: &#x27;246.24&#x27;,
+                    hint: '246.24',
                     icon: Icons.warehouse_outlined,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   ),
@@ -16017,9 +16104,9 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: &lt;Widget&gt;[
                       Text(
-                        &#x27;الصنف الواحد ينفع يتباع بالمتر أو بالكرتونة أو بالقطعة&#x27;,
+                        'الصنف الواحد ينفع يتباع بالمتر أو بالكرتونة أو بالقطعة',
                         style: TextStyle(
-                          fontFamily: &#x27;Almarai&#x27;,
+                          fontFamily: 'Almarai',
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
                           color: AppColors.ink,
@@ -16029,7 +16116,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                       Wrap(
                         spacing: 6,
                         children: &lt;Widget&gt;[
-                          for (final String unit in const &lt;String&gt;[&#x27;متر&#x27;, &#x27;كرتونة&#x27;, &#x27;قطعة&#x27;])
+                          for (final String unit in const &lt;String&gt;['متر', 'كرتونة', 'قطعة'])
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
@@ -16039,7 +16126,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                               child: Text(
                                 unit,
                                 style: TextStyle(
-                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontFamily: 'Almarai',
                                   fontSize: 11,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.turquoiseDark,
@@ -16050,15 +16137,15 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        &#x27;السعر بيتحوّل لوحده على الوحدة اللي تختارها وقت البيع.&#x27;,
-                        style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 11, color: AppColors.inkSoft),
+                        'السعر بيتحوّل لوحده على الوحدة اللي تختارها وقت البيع.',
+                        style: TextStyle(fontFamily: 'Almarai', fontSize: 11, color: AppColors.inkSoft),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 18),
                 PrimaryButton(
-                  label: _busy ? &#x27;لحظة...&#x27; : &#x27;حفظ الصنف&#x27;,
+                  label: _busy ? 'لحظة...' : 'حفظ الصنف',
                   onPressed: _busy ? null : _save,
                 ),
               ],
