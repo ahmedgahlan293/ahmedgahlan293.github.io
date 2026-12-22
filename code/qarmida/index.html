@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة v5.9</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة v5.10</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,6 +116,10 @@
 .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-inline-end:6px;vertical-align:middle}
 .badge.v56{background:#fde68a;color:#7c4a03;border:1px solid #f0c25c}
 .badge.v59{background:#d7f0d9;color:#1d6b2f;border:1px solid #9fd6a8}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-inline-end:6px;vertical-align:middle}
+.badge.v56{background:#fde68a;color:#7c4a03;border:1px solid #f0c25c}
+.badge.v59{background:#d7f0d9;color:#1d6b2f;border:1px solid #9fd6a8}
+.badge.v510{background:#dbe7fb;color:#1b4f9c;border:1px solid #a8c3ee}
 </style>
 </head>
 <body>
@@ -1697,22 +1701,22 @@ void main() {
 </code></pre></details>
 </div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/qarmida-fix-v5-9.zip" download="qarmida-fix-v5-9.zip">حمّل المشروع كامل (qarmida-fix-v5-9.zip)</a>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٣ ديسمبر ٢٠٢٦ · ١٢:٢٢ ص — نسخة v5.9</p>
-  <p class="dlnote">١٣٫٧٣ ميجا (14398530 بايت) · المشروع كامل بعد تحديث ٢٣ ديسمبر ٢٠٢٦: ٣٤٢ ملف في الـzip جوه فولدر qarmida، منهم ٢٠٢ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
-  <p class="dlnote" style="margin-top:8px"><b>جديد في v5.9:</b> «سعر الشراء للمتر» جنب «سعر البيع للمتر» في شاشة إضافة/تعديل صنف (بيتحفظ في سعر الشراء الموجود)، وقسم «ترتيب الكروت» في الإعدادات — تسحب كروت الرئيسية بالترتيب اللي يعجبك ويتحفظ لكل معرض لوحده، وفيه «رجّع الترتيب الأصلي»؛ وإصلاحات الاستعادة: الاستعادة بترجع السجلات تحت معرّف المعرض اللي جوه ملف النسخة (مرة واحدة، من غير مفاتيح يتيمة)، ونسخة الأمان اللي بتتحفظ قبل الاستعادة بقت نسخة بايت من ملف البيانات نفسه عشان ما تفوّتش سجلات معرض تاني.</p>
+  <a class="bigdl" href="assets/qarmida-fix-v5-10.zip" download="qarmida-fix-v5-10.zip">حمّل المشروع كامل (qarmida-fix-v5-10.zip)</a>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٣ ديسمبر ٢٠٢٦ · ١٢:٥٦ ص — نسخة v5.10</p>
+  <p class="dlnote">١٣٫٧٣ ميجا (14399370 بايت) · المشروع كامل بعد تحديث ٢٣ ديسمبر ٢٠٢٦: ٣٤٢ ملف في الـzip جوه فولدر qarmida، منهم ٢٠٢ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlnote" style="margin-top:8px"><b>جديد في v5.10:</b> شريط «المتاح في المخزن» تحت الكمية في شيت بند فاتورة البيع — بيوريك المتاح بالوحدة اللي مختارة (متر / كرتونة / قطعة)، وبيتحوّل مع المفتاح، وهو للعرض بس: مش بيغيّر الكمية ولا الفاتورة. التغيير كله في add_line_sheet + new_sale_screen، ومحدش لمس حاجة تانية.</p>
   <p class="dlnote" style="margin-top:8px">قراءة نص صورة الفاتورة بتحصل على الجهاز بـ ML Kit (نص لاتيني وأرقام) — مفيش قراءة عربي. اعمل <code style="direction:ltr;display:inline-block">flutter pub get</code> قبل ما تشغّل.</p>
   <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-sample-backup.zip" download="qarmida-sample-backup.zip">ملف نسخة تجريبية للتجربة</a> — نفس العيّنة اللي زرار «جرّب ببيانات تجريبية» بيستخدمها.</p>
   <p class="dlnote" style="margin-top:8px">الحزمة فيها ملفات الاختبارات بتاعة المشروع كمان، عشان مفيش حاجة في مشروعك تفضل على نسخة قديمة؛ الحاجة الوحيدة اللي برّه هي صور فروق الاختبارات (test/failures).</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 458856408a2bec2958704da58b875b47<br>sha256: <span style="word-break:break-all">bcac9e73931f718763e42f5ce5f596912fd5ee96df56576b3f4b9840fae0f1cb</span></p>
-  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-fix-v5-9.zip" download="qarmida-fix-v5-9.zip"><b>النسخة الكاملة (qarmida-fix-v5-9.zip)</b></a> — المشروع كله بعد كل تعديلات ٢٣ ديسمبر ٢٠٢٦، بيفك على مجلد المشروع ويستبدل.</p>
-  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-changed-2026-12-23-v5-9.zip" download="qarmida-changed-2026-12-23-v5-9.zip"><b>الملفات المتغيرة بس (qarmida-changed-2026-12-23-v5-9.zip)</b></a> — ١٠ ملفات بنفس المسارات (١٧٦ ك.ب، md5: 128b8cef067f6bc30b0614b0a2f11c91) لو حب يحدّث الملفات اللي اتغيرت بس.</p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 863a77592584ab3b4c5f5eafc5f8cd21<br>sha256: <span style="word-break:break-all">54ac4e01b7e288c512df01559004e8e7761f06b5bfad9fcdd13409ebfe5f5a4b</span></p>
+  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-fix-v5-10.zip" download="qarmida-fix-v5-10.zip"><b>النسخة الكاملة (qarmida-fix-v5-10.zip)</b></a> — المشروع كله بعد كل تعديلات ٢٣ ديسمبر ٢٠٢٦، بيفك على مجلد المشروع ويستبدل.</p>
+  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-changed-2026-12-23-v5-10.zip" download="qarmida-changed-2026-12-23-v5-10.zip"><b>الملفات المتغيرة بس (qarmida-changed-2026-12-23-v5-10.zip)</b></a> — ٣ ملفات بنفس المسارات (٢٠ ك.ب، md5: c27be349909098c9109b8856b1fecb39) لو حب يحدّث الملفات اللي اتغيرت بس.</p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
 </div>
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
 <ul class="newlist">
-<li>إجمالي <b>٢٠٢</b> ملف على الصفحة: <b>١١</b> ملف اتعدّل في تحديث v5.9، و<b>٢</b> ملفات جديدة اتضافوا (اختبار ترتيب الكروت واختبار حماية المعرض).</li>
+<li>إجمالي <b>٢٠٢</b> ملف على الصفحة: <b>٣</b> ملفات اتعدّلوا في تحديث v5.10، ومفيش ملفات جديدة اتضافت في التحديث ده.</li>
 <li>صفحة الخصوصية: <a href="/qarmida/privacy/">/qarmida/privacy/</a> — ونص السياسة كامل فيها بالعربي والإنجليزي.</li>
 <li>الحزمة فيها ملفات الاختبارات (test/) وصور الشاشات المرجعية (test/goldens/*.png — ٦٦ صورة، مش معروضة ككروت لأنها صور مش كود).</li>
 <li>وملفات تانية جوه الحزمة مش معروضة كروت لأنها مش كود: <code style="direction:ltr;display:inline-block">assets/samples/sample_invoice.pdf</code><br><code style="direction:ltr;display:inline-block">test/fonts/MaterialIcons-Regular.otf</code>. وفي v5.9 اتغيّر كمان (مش كود، مش معروض كارت): <code style="direction:ltr;display:inline-block">test/goldens/06-add-item.png</code> (الصورة المرجعية لشاشة الصنف)، <code style="direction:ltr;display:inline-block">assets/samples/sample_backup.json</code>، <code style="direction:ltr;display:inline-block">android/local.properties</code> (مسار Flutter SDK على الجهاز اللي اتبنى عليه، مش مهم لمشروعك).</li>
@@ -11825,7 +11829,7 @@ class _PasswordDialogState extends State&lt;_PasswordDialog&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/sales/new_sale_screen.dart</span>
-      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">٨٨٥ سطر · ٣١ ك.ب</span></div>
+      <div class="meta"><span class="badge v510">متغير في v5.10</span><span class="lines">٨٨٧ سطر · ٣١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c52">انسخ الكود</button>
   </div>
@@ -11950,6 +11954,8 @@ class _NewSaleScreenState extends State&lt;NewSaleScreen&gt; {
       backLabel: &#x27;رجوع للفاتورة&#x27;,
       priceLabel: &#x27;سعر البيع&#x27;,
       allowWholesale: true,
+      // «المتاح في المخزن» جنب الكمية في فاتورة البيع.
+      showStock: true,
       allowFreeLine: true,
       allowPriceEdit: state.can(Permission.priceEdit),
       onAdd: (AddLinePick pick) {
@@ -31441,7 +31447,7 @@ class _ExpenseSheetState extends State&lt;_ExpenseSheet&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/sales/add_line_sheet.dart</span>
-      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">١٤٩٦ سطر · ٥٢ ك.ب</span></div>
+      <div class="meta"><span class="badge v510">متغير في v5.10</span><span class="lines">١٥٦٠ سطر · ٥٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c125">انسخ الكود</button>
   </div>
@@ -31606,6 +31612,7 @@ class AddLineSheet extends StatefulWidget {
     this.backLabel,
     this.secondPriceLabel,
     this.onNewItem,
+    this.showStock = false,
   });
 
   final List&lt;AddLineItem&gt; items;
@@ -31637,6 +31644,9 @@ class AddLineSheet extends StatefulWidget {
   /// «صنف جديد» من جوه الفاتورة — ظاهر حتى لو القايمة فيها أصناف.
   final VoidCallback? onNewItem;
 
+  /// يظهر «المتاح في المخزن» جنب الكمية (فاتورة البيع). للعرض بس.
+  final bool showStock;
+
   static Future&lt;void&gt; open(
     BuildContext context, {
     required List&lt;AddLineItem&gt; items,
@@ -31653,6 +31663,7 @@ class AddLineSheet extends StatefulWidget {
     String? backLabel,
     String? secondPriceLabel,
     VoidCallback? onNewItem,
+    bool showStock = false,
   }) {
     return showModalBottomSheet&lt;void&gt;(
       context: context,
@@ -31673,6 +31684,7 @@ class AddLineSheet extends StatefulWidget {
         backLabel: backLabel,
         secondPriceLabel: secondPriceLabel,
         onNewItem: onNewItem,
+        showStock: showStock,
       ),
     );
   }
@@ -31825,6 +31837,23 @@ class _AddLineSheetState extends State&lt;AddLineSheet&gt; {
   Money get _secondPriceValue =&gt; NumFmt.parseMoney(_secondPrice.text) ?? Money.zero;
 
   Money get _lineTotal =&gt; _unitPrice.multiply(_base);
+
+  /// المتاح في المخزن بالوحدة المختارة — للعرض بس: مابيغيّرش الكمية ولا
+  /// الفاتورة، وبيتحوّل بنفس حساب الكرتونة والبلاطة اللي الشيت شغّال بيه.
+  String get _availableText {
+    final AddLineItem? item = _picked;
+    if (item == null) return &#x27;—&#x27;;
+    final Qty qty = _fromBase(item.stock);
+    if (!qty.isPositive) return &#x27;صفر&#x27;;
+    switch (_unit) {
+      case LineUnit.metres:
+        return NumFmt.metres(qty);
+      case LineUnit.cartons:
+        return UnitsFmt.cartons(qty.micro ~/ Qty.microPerUnit);
+      case LineUnit.pieces:
+        return UnitsFmt.pieces(qty.micro ~/ Qty.microPerUnit);
+    }
+  }
 
   void _pick(AddLineItem item) {
     setState(() {
@@ -32815,6 +32844,47 @@ class _AddLineSheetState extends State&lt;AddLineSheet&gt; {
             ),
           ],
         ),
+        if (widget.showStock &amp;&amp; _picked != null) ...&lt;Widget&gt;[
+          const SizedBox(height: 8),
+          Container(
+            key: const Key(&#x27;add-line-available&#x27;),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.field,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.line),
+            ),
+            child: Row(
+              children: &lt;Widget&gt;[
+                Icon(Icons.inventory_2_outlined, size: 16, color: AppColors.inkSoft),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    &#x27;المتاح في المخزن&#x27;,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: &#x27;Almarai&#x27;,
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.inkSoft,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  _availableText,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.ink,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
         if (widget.secondPriceLabel != null) ...&lt;Widget&gt;[
           const SizedBox(height: 10),
           AppField(
@@ -41900,7 +41970,7 @@ void main() {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">test/add_line_sheet_test.dart</span>
-      <div class="meta"><span class="lines">٩٣ سطر · ٤ ك.ب</span><span class="tag rep">معدّل</span></div>
+      <div class="meta"><span class="badge v510">متغير في v5.10</span><span class="lines">١٤٧ سطر · ٦ ك.ب</span><span class="tag rep">معدّل</span></div>
     </div>
     <button class="copy" data-copy="c153">انسخ الكود</button>
   </div>
@@ -41910,6 +41980,7 @@ import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:qarmida/features/sales/add_line_sheet.dart&#x27;;
 import &#x27;package:qarmida/core/widgets/app_field.dart&#x27;;
 import &#x27;package:qarmida/features/sales/new_sale_screen.dart&#x27;;
+import &#x27;package:qarmida/core/money.dart&#x27;;
 import &#x27;package:qarmida/state/app_state.dart&#x27;;
 
 import &#x27;screens_golden_test.dart&#x27; as golden;
@@ -41996,6 +42067,59 @@ void main() {
     await tester.tap(find.text(state.items.first.name).last);
     await tester.pumpAndSettle();
     expect(find.text(&#x27;في الفاتورة&#x27;), findsOneWidget);
+  });
+
+  /// فتح الشيت واختيار أول صنف (سيراميك 60×60، 4 قطع/كرتونة، مخزون 246.24 م²).
+  Future&lt;void&gt; openAndPickFirst(WidgetTester tester, AppState state) async {
+    tester.view.physicalSize = const Size(780, 1688);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(golden.wrap(state, const NewSaleScreen()));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.ensureVisible(find.text(&#x27;إضافة صنف&#x27;));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text(&#x27;إضافة صنف&#x27;));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(state.items.first.name).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(&#x27;المتاح في المخزن بيتغيّر مع وحدة الكمية&#x27;, (WidgetTester tester) async {
+    final AppState state = await golden.seededWithData();
+    await openAndPickFirst(tester, state);
+
+    // الوحدة الافتراضية متر: المتاح = مخزون الصنف بالمتر.
+    expect(find.text(&#x27;المتاح في المخزن&#x27;), findsOneWidget);
+    expect(find.text(&#x27;246.24 م²&#x27;), findsOneWidget);
+
+    // كرتونة: 246.24 ÷ 1.44 = 171 كرتونة.
+    await tester.tap(find.descendant(
+      of: find.byType(AddLineSheet),
+      matching: find.text(&#x27;كرتونة&#x27;),
+    ));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text(&#x27;171 كرتونة&#x27;), findsOneWidget);
+
+    // قطعة: 246.24 ÷ 0.36 = 684 قطعة.
+    await tester.tap(find.descendant(
+      of: find.byType(AddLineSheet),
+      matching: find.text(&#x27;قطعة&#x27;),
+    ));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text(&#x27;684 قطعة&#x27;), findsOneWidget);
+
+    // العرض للقراءة بس: مفيش بند اتضاف والفاتورة زي ما هي.
+    expect(find.text(&#x27;الفاتورة فاضية&#x27;), findsOneWidget);
+  });
+
+  testWidgets(&#x27;صنف مخزونه صفر بيكتب «صفر»&#x27;, (WidgetTester tester) async {
+    final AppState state = await golden.seededWithData();
+    await state.saveItem(state.items.first.copyWith(stock: Qty.zero));
+
+    await openAndPickFirst(tester, state);
+    expect(find.text(&#x27;المتاح في المخزن&#x27;), findsOneWidget);
+    expect(find.text(&#x27;صفر&#x27;), findsOneWidget);
+    expect(find.text(&#x27;0 م²&#x27;), findsNothing);
   });
 }
 </code></pre></details>
