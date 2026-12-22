@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة v5.10</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة v5.11</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +120,12 @@
 .badge.v56{background:#fde68a;color:#7c4a03;border:1px solid #f0c25c}
 .badge.v59{background:#d7f0d9;color:#1d6b2f;border:1px solid #9fd6a8}
 .badge.v510{background:#dbe7fb;color:#1b4f9c;border:1px solid #a8c3ee}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-inline-end:6px;vertical-align:middle}
+.badge.v56{background:#fde68a;color:#7c4a03;border:1px solid #f0c25c}
+.badge.v59{background:#d7f0d9;color:#1d6b2f;border:1px solid #9fd6a8}
+.badge.v510{background:#dbe7fb;color:#1b4f9c;border:1px solid #a8c3ee}
+.badge.v511{background:#f6dfd0;color:#8a3b12;border:1px solid #e0a884}
+.dlcard .bigdl2{display:inline-block;margin-top:10px;background:rgba(255,255,255,.14);color:#fff;border:2px solid #fff;font-weight:800;font-size:14px;padding:9px 20px;border-radius:14px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -1700,23 +1706,320 @@ void main() {
 }
 </code></pre></details>
 </div>
+<h2 class="sec">جديد في v5.11 <small>(٢ ملف)</small></h2>
+<div class="file" id="f203">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/expense_form_test.dart</span>
+      <div class="meta"><span class="badge v511">جديد</span><span class="lines">١٧٠ سطر · ٧ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c203">انسخ الكود</button>
+  </div>
+  <p class="fdesc">اختبار جديد: شاشة المصروف بشكلها الجديد — النوع خانة واحدة بتفتح قايمة، اسم المورد/الموظف حسب النوع، «الفلوس خرجت من» والدرج افتراضي، والملاحظة اختيارية.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c203">import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/core/money.dart&#x27;;
+import &#x27;package:qarmida/core/widgets/app_field.dart&#x27;;
+import &#x27;package:qarmida/features/expenses/expenses_screen.dart&#x27;;
+import &#x27;package:qarmida/models/expense.dart&#x27;;
+import &#x27;package:qarmida/models/party.dart&#x27;;
+import &#x27;package:qarmida/models/payment_method.dart&#x27;;
+import &#x27;package:qarmida/state/app_state.dart&#x27;;
+
+import &#x27;screens_golden_test.dart&#x27; as golden;
+
+/// شاشة المصروف الجديدة (D2): الخزنة فوق، النوع هو المفتاح، الاسم بيتختار
+/// من قايمة الموردين/الموظفين أو يتكتب، والبيان بيتكتب لوحده، ومفيش تاريخ.
+
+Future&lt;AppState&gt; _seeded() async {
+  final AppState state = await golden.seededWithData();
+  await golden.seedAccounting(state);
+  await state.saveParty(Party(
+    id: &#x27;pty-mtw&#x27;,
+    kind: PartyKind.supplier,
+    name: &#x27;المتوكل&#x27;,
+    phone: &#x27;01099887766&#x27;,
+    openingBalance: Money.egp(1250),
+    createdAt: DateTime(2026, 12, 20),
+    updatedAt: DateTime(2026, 12, 20),
+  ));
+  return state;
+}
+
+Future&lt;void&gt; _openForm(WidgetTester tester, AppState state) async {
+  tester.view.physicalSize = const Size(780, 1688);
+  tester.view.devicePixelRatio = 2.0;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(golden.wrap(state, const ExpensesScreen()));
+  await tester.pump(const Duration(milliseconds: 300));
+  await tester.tap(find.byIcon(Icons.add_rounded));
+  await tester.pumpAndSettle();
+}
+
+Future&lt;void&gt; _pickCategory(WidgetTester tester, String label) async {
+  await tester.tap(find.byKey(const Key(&#x27;expense-category&#x27;)));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+}
+
+
+Future&lt;void&gt; _save(WidgetTester tester) async {
+  await tester.scrollUntilVisible(
+    find.text(&#x27;حفظ المصروف&#x27;),
+    250,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pump(const Duration(milliseconds: 150));
+  await tester.tap(find.text(&#x27;حفظ المصروف&#x27;));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets(&#x27;الخزنة فوق، والنوع بيفتح قايمة الموردين، ورصيد المتوكل بيبان&#x27;,
+      (WidgetTester tester) async {
+    final AppState state = await _seeded();
+    await _openForm(tester, state);
+
+    expect(find.text(&#x27;في الخزنة&#x27;), findsOneWidget);
+    expect(find.byKey(const Key(&#x27;expense-amount&#x27;)), findsOneWidget);
+    // مفيش أي ذكر للتاريخ في الشاشة.
+    expect(find.textContaining(&#x27;التاريخ&#x27;), findsNothing);
+
+    await _pickCategory(tester, &#x27;مورد&#x27;);
+    // خانة الاسم بقت اختيار من قايمة الموردين.
+    expect(find.text(&#x27;اختار المورد&#x27;), findsOneWidget);
+    await tester.tap(find.byKey(const Key(&#x27;expense-name&#x27;)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key(&#x27;expense-name-المتوكل&#x27;)), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key(&#x27;expense-name-المتوكل&#x27;)));
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;المتوكل&#x27;), findsOneWidget);
+    expect(find.text(&#x27;حساب المورد مع المعرض&#x27;), findsOneWidget);
+    expect(find.text(&#x27;ليه عندك&#x27;), findsOneWidget);
+    expect(find.text(&#x27;1,250 ج.م&#x27;), findsOneWidget);
+  });
+
+  testWidgets(&#x27;البيان بيتكتب لوحده من النوع والاسم&#x27;, (WidgetTester tester) async {
+    final AppState state = await _seeded();
+    final Money drawerBefore = state.drawerBalance;
+    await _openForm(tester, state);
+
+    await _pickCategory(tester, &#x27;مورد&#x27;);
+    await tester.tap(find.byKey(const Key(&#x27;expense-name&#x27;)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key(&#x27;expense-name-المتوكل&#x27;)));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key(&#x27;expense-amount&#x27;)), &#x27;2000&#x27;);
+    await tester.pump(const Duration(milliseconds: 200));
+    await _save(tester);
+
+    final Expense saved = state.expenses.first;
+    expect(saved.title, &#x27;مورد: المتوكل&#x27;);
+    expect(saved.category, ExpenseCategory.supplier);
+    expect(saved.paidToKind, PaidToKind.supplier);
+    expect(saved.paidTo, &#x27;المتوكل&#x27;);
+    expect(saved.method, PayMethod.cash);
+    expect(saved.amount, Money.egp(2000));
+    expect(state.drawerBalance, drawerBefore - Money.egp(2000));
+  });
+
+  testWidgets(&#x27;مرتب بيفتح قايمة الموظفين&#x27;, (WidgetTester tester) async {
+    final AppState state = await _seeded();
+    await _openForm(tester, state);
+    await _pickCategory(tester, &#x27;مرتب&#x27;);
+
+    expect(find.text(&#x27;اختار الموظف&#x27;), findsOneWidget);
+    await tester.tap(find.byKey(const Key(&#x27;expense-name&#x27;)));
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;هند محمد&#x27;), findsWidgets);
+    expect(find.text(&#x27;المتوكل&#x27;), findsNothing);
+  });
+
+  testWidgets(&#x27;أي نوع تاني: خانة نص من غير قايمة&#x27;, (WidgetTester tester) async {
+    final AppState state = await _seeded();
+    await _openForm(tester, state);
+    await _pickCategory(tester, &#x27;مصاريف تانية&#x27;);
+
+    expect(find.byType(AppField), findsWidgets);
+    expect(find.text(&#x27;اختار المورد&#x27;), findsNothing);
+
+    // من غير اسم البيان بيبقى اسم النوع.
+    await tester.enterText(find.byKey(const Key(&#x27;expense-amount&#x27;)), &#x27;300&#x27;);
+    await tester.pump(const Duration(milliseconds: 200));
+    await _save(tester);
+    expect(state.expenses.first.title, &#x27;مصاريف تانية&#x27;);
+    expect(state.expenses.first.paidToKind, PaidToKind.none);
+  });
+
+  testWidgets(&#x27;اسم جديد من غير قايمة بيفضل ينفع&#x27;, (WidgetTester tester) async {
+    final AppState state = await _seeded();
+    await _openForm(tester, state);
+    await _pickCategory(tester, &#x27;مورد&#x27;);
+
+    await tester.tap(find.byKey(const Key(&#x27;expense-name&#x27;)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key(&#x27;expense-name-new&#x27;)));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key(&#x27;expense-name&#x27;)), &#x27;مورد جديد&#x27;);
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.enterText(find.byKey(const Key(&#x27;expense-amount&#x27;)), &#x27;500&#x27;);
+    await tester.pump(const Duration(milliseconds: 200));
+    await _save(tester);
+
+    expect(state.expenses.first.title, &#x27;مورد: مورد جديد&#x27;);
+    expect(state.expenses.first.paidToKind, PaidToKind.supplier);
+  });
+
+  testWidgets(&#x27;الفلوس خرجت من قايمة والافتراضي الدرج&#x27;, (WidgetTester tester) async {
+    final AppState state = await _seeded();
+    await _openForm(tester, state);
+
+    expect(find.text(&#x27;نقدي (الدرج)&#x27;), findsOneWidget);
+    await tester.tap(find.byKey(const Key(&#x27;expense-method&#x27;)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(&#x27;تحويل بنكي&#x27;).last);
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;تحويل بنكي&#x27;), findsOneWidget);
+    expect(find.text(&#x27;نقدي (الدرج)&#x27;), findsNothing);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f204">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/payment_sheet_simple_test.dart</span>
+      <div class="meta"><span class="badge v511">جديد</span><span class="lines">١٠٣ سطر · ٤ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c204">انسخ الكود</button>
+  </div>
+  <p class="fdesc">اختبار جديد: شيت الدفع المبسّط — سطر واحد للطريقة، والتقسيم على أكتر من طريقة بيظهر لما يحتاجه بس.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c204">import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/core/money.dart&#x27;;
+import &#x27;package:qarmida/core/widgets/app_field.dart&#x27;;
+import &#x27;package:qarmida/features/accounting/payment_split_sheet.dart&#x27;;
+import &#x27;package:qarmida/models/payment_method.dart&#x27;;
+
+import &#x27;screens_golden_test.dart&#x27; show wrap;
+import &#x27;fake_repos.dart&#x27;;
+
+/// شيت التوريد المبسّط: سطر واحد للطريقة، الافتراضي الدرج، والتقسيم موجود
+/// لو احتاجه.
+void main() {
+  testWidgets(&#x27;سطر واحد، الافتراضي الدرج، والتمام بيرجع طريقة واحدة&#x27;,
+      (WidgetTester tester) async {
+    List&lt;PaymentPart&gt;? result;
+    await _open(tester, (List&lt;PaymentPart&gt;? parts) =&gt; result = parts);
+
+    expect(find.text(&#x27;نقدي (الدرج)&#x27;), findsOneWidget);
+    // ستة صناديق مفيش — خانة مبلغ واحدة بس.
+    expect(find.byType(AppField), findsOneWidget);
+    expect(find.text(&#x27;فيزا / ماستر&#x27;), findsNothing);
+
+    await tester.tap(find.text(&#x27;تمام&#x27;));
+    await tester.pumpAndSettle();
+    expect(result, isNotNull);
+    expect(result!.length, 1);
+    expect(result!.single.method, PayMethod.cash);
+    expect(result!.single.amount, Money.egp(1200));
+  });
+
+  testWidgets(&#x27;تغيير الطريقة من القايمة بيتحفظ في الدفعة&#x27;, (WidgetTester tester) async {
+    List&lt;PaymentPart&gt;? result;
+    await _open(tester, (List&lt;PaymentPart&gt;? parts) =&gt; result = parts);
+
+    await tester.tap(find.byKey(const Key(&#x27;payment-method-picker&#x27;)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key(&#x27;payment-method-instaPay&#x27;)));
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;إنستاباي&#x27;), findsOneWidget);
+
+    await tester.tap(find.text(&#x27;تمام&#x27;));
+    await tester.pumpAndSettle();
+    expect(result!.single.method, PayMethod.instaPay);
+    expect(result!.single.amount, Money.egp(1200));
+  });
+
+  testWidgets(&#x27;«تقسيم على أكتر من طريقة» بيرجّع الست صناديق&#x27;, (WidgetTester tester) async {
+    List&lt;PaymentPart&gt;? result;
+    await _open(tester, (List&lt;PaymentPart&gt;? parts) =&gt; result = parts);
+
+    await tester.tap(find.byKey(const Key(&#x27;payment-split-link&#x27;)));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppField), findsNWidgets(PayMethod.values.length));
+
+    await tester.tap(find.text(&#x27;تمام&#x27;));
+    await tester.pumpAndSettle();
+    expect(result!.single.method, PayMethod.cash);
+    expect(result!.single.amount, Money.egp(1200));
+  });
+}
+
+Future&lt;void&gt; _open(
+  WidgetTester tester,
+  ValueChanged&lt;List&lt;PaymentPart&gt;?&gt; onResult,
+) async {
+  await tester.pumpWidget(wrap(
+    buildState(FakeStore()),
+    _Host(onResult: onResult),
+  ));
+  await tester.pump(const Duration(milliseconds: 200));
+  await tester.tap(find.text(&#x27;افتح&#x27;));
+  await tester.pumpAndSettle();
+}
+
+class _Host extends StatelessWidget {
+  const _Host({required this.onResult});
+
+  final ValueChanged&lt;List&lt;PaymentPart&gt;?&gt; onResult;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: TextButton(
+          onPressed: () async {
+            final List&lt;PaymentPart&gt;? parts = await showPaymentSplitSheet(
+              context,
+              title: &#x27;توريد من حسن عبد اللطيف&#x27;,
+              target: Money.egp(1200),
+              initial: &lt;PaymentPart&gt;[
+                PaymentPart(method: PayMethod.cash, amount: Money.egp(1200)),
+              ],
+              simple: true,
+            );
+            onResult(parts);
+          },
+          child: const Text(&#x27;افتح&#x27;),
+        ),
+      ),
+    );
+  }
+}
+</code></pre></details>
+</div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/qarmida-fix-v5-10.zip" download="qarmida-fix-v5-10.zip">حمّل المشروع كامل (qarmida-fix-v5-10.zip)</a>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٣ ديسمبر ٢٠٢٦ · ١٢:٥٦ ص — نسخة v5.10</p>
-  <p class="dlnote">١٣٫٧٣ ميجا (14399370 بايت) · المشروع كامل بعد تحديث ٢٣ ديسمبر ٢٠٢٦: ٣٤٢ ملف في الـzip جوه فولدر qarmida، منهم ٢٠٢ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
-  <p class="dlnote" style="margin-top:8px"><b>جديد في v5.10:</b> شريط «المتاح في المخزن» تحت الكمية في شيت بند فاتورة البيع — بيوريك المتاح بالوحدة اللي مختارة (متر / كرتونة / قطعة)، وبيتحوّل مع المفتاح، وهو للعرض بس: مش بيغيّر الكمية ولا الفاتورة. التغيير كله في add_line_sheet + new_sale_screen، ومحدش لمس حاجة تانية.</p>
+  <a class="bigdl" href="assets/qarmida-fix-v5-11.zip" download="qarmida-fix-v5-11.zip">حمّل المشروع كامل (qarmida-fix-v5-11.zip)</a>
+  <a class="bigdl2" href="assets/qarmida-changed-2026-12-23-v5-11.zip" download="qarmida-changed-2026-12-23-v5-11.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-23-v5-11.zip)</a>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٣ ديسمبر ٢٠٢٦ · ١:٤٥ ص — نسخة v5.11</p>
+  <p class="dlnote">١٣٫٧٢ ميجا (14390452 بايت) · المشروع كامل بعد تحديث ٢٣ ديسمبر ٢٠٢٦: ٣٤٤ ملف في الـzip جوه فولدر qarmida، منهم ٢٠٤ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في 5.11:</b> شاشة المصروف بقت أهدى — الخزنة مستطيل أخضر فوق، والمبلغ رقم كبير، والنوع خانة واحدة بتفتح قايمة، واسم المورد/الموظف حسب النوع، ورصيد المورد بيظهر، و«الفلوس خرجت من» قايمة والدرج افتراضي، وملاحظة اختيارية، ومفيش تاريخ في الشاشة. وشاشة التوريد بقت سطر واحد للطريقة والدرج افتراضي، ورابط «تقسيم على أكتر من طريقة» لو احتاجه.</p>
   <p class="dlnote" style="margin-top:8px">قراءة نص صورة الفاتورة بتحصل على الجهاز بـ ML Kit (نص لاتيني وأرقام) — مفيش قراءة عربي. اعمل <code style="direction:ltr;display:inline-block">flutter pub get</code> قبل ما تشغّل.</p>
   <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-sample-backup.zip" download="qarmida-sample-backup.zip">ملف نسخة تجريبية للتجربة</a> — نفس العيّنة اللي زرار «جرّب ببيانات تجريبية» بيستخدمها.</p>
   <p class="dlnote" style="margin-top:8px">الحزمة فيها ملفات الاختبارات بتاعة المشروع كمان، عشان مفيش حاجة في مشروعك تفضل على نسخة قديمة؛ الحاجة الوحيدة اللي برّه هي صور فروق الاختبارات (test/failures).</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 863a77592584ab3b4c5f5eafc5f8cd21<br>sha256: <span style="word-break:break-all">54ac4e01b7e288c512df01559004e8e7761f06b5bfad9fcdd13409ebfe5f5a4b</span></p>
-  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-fix-v5-10.zip" download="qarmida-fix-v5-10.zip"><b>النسخة الكاملة (qarmida-fix-v5-10.zip)</b></a> — المشروع كله بعد كل تعديلات ٢٣ ديسمبر ٢٠٢٦، بيفك على مجلد المشروع ويستبدل.</p>
-  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-changed-2026-12-23-v5-10.zip" download="qarmida-changed-2026-12-23-v5-10.zip"><b>الملفات المتغيرة بس (qarmida-changed-2026-12-23-v5-10.zip)</b></a> — ٣ ملفات بنفس المسارات (٢٠ ك.ب، md5: c27be349909098c9109b8856b1fecb39) لو حب يحدّث الملفات اللي اتغيرت بس.</p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: e9e90d2e532526b52f551b267adbabab<br>sha256: <span style="word-break:break-all">ee3b12fe3467464bd361505c84c7bcc8761dcb82a43c432402e9ffe487effa7d</span></p>
+  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-fix-v5-11.zip" download="qarmida-fix-v5-11.zip"><b>النسخة الكاملة (qarmida-fix-v5-11.zip)</b></a> — المشروع كله بعد كل تعديلات ٢٣ ديسمبر ٢٠٢٦، بيفك على مجلد المشروع ويستبدل.</p>
+  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-changed-2026-12-23-v5-11.zip" download="qarmida-changed-2026-12-23-v5-11.zip"><b>الملفات المتغيرة بس (qarmida-changed-2026-12-23-v5-11.zip)</b></a> — ٩ ملفات بنفس المسارات (٢٢٧ ك.ب، md5: f526483997460fac7974b4851f97e252) لو حب يحدّث الملفات اللي اتغيرت بس.</p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-fix-v5-10.zip">v5.10</a> · <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
 </div>
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
 <ul class="newlist">
-<li>إجمالي <b>٢٠٢</b> ملف على الصفحة: <b>٣</b> ملفات اتعدّلوا في تحديث v5.10، ومفيش ملفات جديدة اتضافت في التحديث ده.</li>
+<li>إجمالي <b>٢٠٤</b> ملف على الصفحة: <b>٥</b> ملفات اتعدّلوا في تحديث v5.11، و<b>٢</b> ملفات جديدة اتضافوا (اختبارات شاشة المصروف وشيت الدفع).</li>
 <li>صفحة الخصوصية: <a href="/qarmida/privacy/">/qarmida/privacy/</a> — ونص السياسة كامل فيها بالعربي والإنجليزي.</li>
 <li>الحزمة فيها ملفات الاختبارات (test/) وصور الشاشات المرجعية (test/goldens/*.png — ٦٦ صورة، مش معروضة ككروت لأنها صور مش كود).</li>
 <li>وملفات تانية جوه الحزمة مش معروضة كروت لأنها مش كود: <code style="direction:ltr;display:inline-block">assets/samples/sample_invoice.pdf</code><br><code style="direction:ltr;display:inline-block">test/fonts/MaterialIcons-Regular.otf</code>. وفي v5.9 اتغيّر كمان (مش كود، مش معروض كارت): <code style="direction:ltr;display:inline-block">test/goldens/06-add-item.png</code> (الصورة المرجعية لشاشة الصنف)، <code style="direction:ltr;display:inline-block">assets/samples/sample_backup.json</code>، <code style="direction:ltr;display:inline-block">android/local.properties</code> (مسار Flutter SDK على الجهاز اللي اتبنى عليه، مش مهم لمشروعك).</li>
@@ -1814,7 +2117,7 @@ void main() {
 <li><span class="n">٨٩</span><a href="#f89"><span class="ip">lib/core/utils/ocr_text.dart</span></a></li>
 <li><span class="n">٩٠</span><a href="#f90"><span class="ip">assets/tessdata_config.json</span></a></li>
 <li><span class="n">٩١</span><a href="#f91"><span class="ip">docs/فحص-file-selector.md</span></a></li>
-<li><span class="n">٩٢</span><a href="#f92"><span class="ip">lib/models/expense.dart</span></a></li>
+<li><span class="n">٩٢</span><a href="#f92"><span class="ip">lib/models/expense.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">٩٣</span><a href="#f93"><span class="ip">lib/data/repositories/expense_repository.dart</span></a></li>
 <li><span class="n">٩٤</span><a href="#f94"><span class="ip">lib/models/bulk_price.dart</span></a></li>
 <li><span class="n">٩٥</span><a href="#f95"><span class="ip">lib/models/invoice_edit.dart</span></a> <span class="tag rep">معدّل</span></li>
@@ -1850,7 +2153,7 @@ void main() {
 <li><span class="n">١٢٥</span><a href="#f125"><span class="ip">lib/features/sales/add_line_sheet.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٢٦</span><a href="#f126"><span class="ip">lib/features/returns/return_screen.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٢٧</span><a href="#f127"><span class="ip">lib/core/utils/return_search.dart</span></a></li>
-<li><span class="n">١٢٨</span><a href="#f128"><span class="ip">lib/features/accounting/collections_screen.dart</span></a></li>
+<li><span class="n">١٢٨</span><a href="#f128"><span class="ip">lib/features/accounting/collections_screen.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٢٩</span><a href="#f129"><span class="ip">lib/data/local/backup_snapshot.dart</span></a></li>
 <li><span class="n">١٣٠</span><a href="#f130"><span class="ip">lib/services/restore_points.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٣١</span><a href="#f131"><span class="ip">lib/services/auto_backup.dart</span></a></li>
@@ -1860,7 +2163,7 @@ void main() {
 <li><span class="n">١٣٥</span><a href="#f135"><span class="ip">lib/models/party.dart</span></a></li>
 <li><span class="n">١٣٦</span><a href="#f136"><span class="ip">lib/models/ledger.dart</span></a></li>
 <li><span class="n">١٣٧</span><a href="#f137"><span class="ip">lib/data/repositories/accounting_repository.dart</span></a></li>
-<li><span class="n">١٣٨</span><a href="#f138"><span class="ip">lib/features/accounting/payment_split_sheet.dart</span></a></li>
+<li><span class="n">١٣٨</span><a href="#f138"><span class="ip">lib/features/accounting/payment_split_sheet.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٣٩</span><a href="#f139"><span class="ip">lib/features/accounting/party_list_screen.dart</span></a></li>
 <li><span class="n">١٤٠</span><a href="#f140"><span class="ip">lib/features/accounting/party_detail_screen.dart</span></a></li>
 <li><span class="n">١٤١</span><a href="#f141"><span class="ip">lib/features/accounting/party_statement_screen.dart</span></a></li>
@@ -1889,7 +2192,7 @@ void main() {
 <li><span class="n">١٦٤</span><a href="#f164"><span class="ip">test/screens_golden_test.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٦٥</span><a href="#f165"><span class="ip">test/barcode_golden_test.dart</span></a></li>
 <li><span class="n">١٦٦</span><a href="#f166"><span class="ip">test/qr_golden_test.dart</span></a></li>
-<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٣</span><a href="#f173"><span class="ip">lib/services/ocr_service.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li></ol></div>
+<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٣</span><a href="#f173"><span class="ip">lib/services/ocr_service.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li></ol></div>
 <div class="card note"><b>الجديد في النسخة دي:</b>
 <ul class="newlist">
 <li><b>الكتالوج جوه التطبيق:</b> ١١٨ صنف سيراميك وأدوات صحية جاهزين جوه التطبيق — أرضيات وحوائط وبورسلين وأدوات صحية وخلاطات — بسعر الشراء وسعر البيع، وبيشتغل أوفلاين من أول تشغيل.</li>
@@ -24991,7 +25294,7 @@ AGP 9 / Gradle 9.5 / Kotlin 2.4.20 — من غير ما نلمس المشروع 
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/models/expense.dart</span>
-      <div class="meta"><span class="lines">١٣٦ سطر · ٤ ك.ب</span></div>
+      <div class="meta"><span class="badge v511">متغير في v5.11</span><span class="lines">١٣٨ سطر · ٥ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c92">انسخ الكود</button>
   </div>
@@ -25001,13 +25304,15 @@ import &#x27;payment_method.dart&#x27;;
 
 /// بنود المصروفات اللي بتتكرر في معرض.
 enum ExpenseCategory {
-  salaries(&#x27;مرتبات&#x27;, &#x27;مرتبات العمال والمدير&#x27;),
-  rent(&#x27;إيجار المحل&#x27;, &#x27;إيجار المحل&#x27;),
-  warehouse(&#x27;المخزن&#x27;, &#x27;إيجار أو مصاريف المخزن&#x27;),
-  utilities(&#x27;كهربا وماية&#x27;, &#x27;فواتير الكهربا والماية&#x27;),
-  transport(&#x27;مواصلات&#x27;, &#x27;نقل وتحميل&#x27;),
-  maintenance(&#x27;صيانة&#x27;, &#x27;صيانة وإصلاحات&#x27;),
-  other(&#x27;مصاريف تانية&#x27;, &#x27;أي مصروف تاني&#x27;);
+  // الترتيب ده هو ترتيب قايمة «النوع» في شاشة المصروف — أحمد طلبه بالشكل ده.
+  supplier(&#x27;مورد&#x27;, &#x27;المتوكل&#x27;),
+  salaries(&#x27;مرتب&#x27;, &#x27;محمود&#x27;),
+  rent(&#x27;إيجار&#x27;, &#x27;مكتب العقارات&#x27;),
+  warehouse(&#x27;مخزن&#x27;, &#x27;صاحب المخزن&#x27;),
+  transport(&#x27;مواصلات&#x27;, &#x27;النقل والتحميل&#x27;),
+  utilities(&#x27;كهربا وماية&#x27;, &#x27;شركة الكهربا&#x27;),
+  maintenance(&#x27;صيانة&#x27;, &#x27;ورشة الصيانة&#x27;),
+  other(&#x27;مصاريف تانية&#x27;, &#x27;اسم المستفيد&#x27;);
 
   const ExpenseCategory(this.label, this.hint);
 
@@ -30796,7 +31101,7 @@ void main() {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/expenses/expenses_screen.dart</span>
-      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">٦٤١ سطر · ٢٢ ك.ب</span></div>
+      <div class="meta"><span class="badge v511">متغير في v5.11</span><span class="lines">١١٠٢ سطر · ٤١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c124">انسخ الكود</button>
   </div>
@@ -30818,6 +31123,7 @@ import &#x27;../../core/widgets/screen_header.dart&#x27;;
 import &#x27;../../core/widgets/section_card.dart&#x27;;
 import &#x27;../../models/account.dart&#x27;;
 import &#x27;../../models/expense.dart&#x27;;
+import &#x27;../../models/ledger.dart&#x27;;
 import &#x27;../../models/party.dart&#x27;;
 import &#x27;../../models/payment_method.dart&#x27;;
 import &#x27;../../models/permission.dart&#x27;;
@@ -30827,6 +31133,18 @@ import &#x27;../../state/app_state.dart&#x27;;
 ///
 /// كل مصروف بيتسجل بتاريخه وبطريقته، وبيتخصم من رصيد الطريقة دي في الخزنة،
 /// وبيظهر في تقرير الأرباح عشان الربح يطلع صافي.
+/// أيقونة كل نوع مصروف — للقايمة ولخانة النوع.
+IconData _expenseIcon(ExpenseCategory category) =&gt; switch (category) {
+      ExpenseCategory.supplier =&gt; Icons.factory_outlined,
+      ExpenseCategory.salaries =&gt; Icons.groups_2_outlined,
+      ExpenseCategory.rent =&gt; Icons.storefront_outlined,
+      ExpenseCategory.warehouse =&gt; Icons.warehouse_outlined,
+      ExpenseCategory.utilities =&gt; Icons.bolt_outlined,
+      ExpenseCategory.transport =&gt; Icons.local_shipping_outlined,
+      ExpenseCategory.maintenance =&gt; Icons.build_outlined,
+      ExpenseCategory.other =&gt; Icons.receipt_long_outlined,
+    };
+
 class ExpensesScreen extends StatefulWidget {
   const ExpensesScreen({super.key});
 
@@ -31000,7 +31318,7 @@ class _ExpensesScreenState extends State&lt;ExpensesScreen&gt; {
               color: AppColors.field,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(_iconFor(expense.category), size: 19, color: AppColors.danger),
+            child: Icon(_expenseIcon(expense.category), size: 19, color: AppColors.danger),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -31068,95 +31386,366 @@ class _ExpensesScreenState extends State&lt;ExpensesScreen&gt; {
     );
   }
 
-  IconData _iconFor(ExpenseCategory category) =&gt; switch (category) {
-        ExpenseCategory.salaries =&gt; Icons.groups_2_outlined,
-        ExpenseCategory.rent =&gt; Icons.storefront_outlined,
-        ExpenseCategory.warehouse =&gt; Icons.warehouse_outlined,
-        ExpenseCategory.utilities =&gt; Icons.bolt_outlined,
-        ExpenseCategory.transport =&gt; Icons.local_shipping_outlined,
-        ExpenseCategory.maintenance =&gt; Icons.build_outlined,
-        ExpenseCategory.other =&gt; Icons.receipt_long_outlined,
-      };
-
   Future&lt;void&gt; _openSheet(BuildContext context, {Expense? repeat}) async {
-    await showModalBottomSheet&lt;void&gt;(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.card,
-      builder: (BuildContext sheetContext) =&gt; Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(sheetContext).viewInsets.bottom),
-        child: _ExpenseSheet(repeat: repeat),
-      ),
+    await Navigator.of(context).push(
+      MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; _ExpenseForm(repeat: repeat)),
     );
   }
 }
 
-/// نموذج تسجيل مصروف — ومنه «كرر» المصروف اللي قبله بنفس البيانات.
-class _ExpenseSheet extends StatefulWidget {
-  const _ExpenseSheet({this.repeat});
+/// تسجيل مصروف — الشكل اللي أحمد وافق عليه (D).
+///
+/// الترتيب: الخزنة فوق، وبعدها المبلغ، والنوع هو المفتاح اللي بيفتح خانة
+/// الاسم (مورد من الموردين، مرتب من الموظفين، وأي نوع تاني خانة نص)،
+/// وبعدها طريقة الدفع والتاريخ وملاحظة، وسطر ملخص قبل الحفظ.
+/// «بيان المصروف» بيتكتب لوحده من النوع + الاسم — مفيش حقل ليه.
+class _ExpenseForm extends StatefulWidget {
+  const _ExpenseForm({this.repeat});
 
+  /// «كرر»: نفس بيانات مصروف قديم، والباقي يتعدّل.
   final Expense? repeat;
 
   @override
-  State&lt;_ExpenseSheet&gt; createState() =&gt; _ExpenseSheetState();
+  State&lt;_ExpenseForm&gt; createState() =&gt; _ExpenseFormState();
 }
 
-class _ExpenseSheetState extends State&lt;_ExpenseSheet&gt; {
+class _ExpenseFormState extends State&lt;_ExpenseForm&gt; {
   late ExpenseCategory _category;
   late PayMethod _method;
-  late final TextEditingController _title;
   late final TextEditingController _amount;
+  late final TextEditingController _name;
   late final TextEditingController _note;
-  late final TextEditingController _paidTo;
-  late DateTime _at;
-  PaidToKind _paidToKind = PaidToKind.none;
   bool _busy = false;
+
+  /// «اسم جديد»: خانة نص بدل قايمة الموردين/الموظفين.
+  bool _customName = false;
 
   @override
   void initState() {
     super.initState();
     final Expense? repeat = widget.repeat;
-    _category = repeat?.category ?? ExpenseCategory.salaries;
+    _category = repeat?.category ?? ExpenseCategory.other;
     _method = repeat?.method ?? PayMethod.cash;
-    _title = TextEditingController(text: repeat?.title ?? &#x27;&#x27;);
     _amount = TextEditingController(
       text: repeat == null ? &#x27;&#x27; : NumFmt.digits(repeat.amount.plain),
     );
+    _name = TextEditingController(text: repeat == null ? &#x27;&#x27; : _nameOf(repeat));
     _note = TextEditingController(text: repeat?.note ?? &#x27;&#x27;);
-    _paidToKind = repeat?.paidToKind ?? PaidToKind.none;
-    _paidTo = TextEditingController(text: repeat?.paidTo ?? &#x27;&#x27;);
-    _at = DateTime.now();
   }
 
   @override
   void dispose() {
-    _title.dispose();
     _amount.dispose();
+    _name.dispose();
     _note.dispose();
-    _paidTo.dispose();
     super.dispose();
   }
 
+  /// الاسم من مصروف قديم: «لمين» لو محفوظ، وإلا من العنوان «مرتب محمود».
+  static String _nameOf(Expense expense) {
+    if (expense.paidTo.trim().isNotEmpty) return expense.paidTo.trim();
+    final String label = expense.category.label;
+    final String title = expense.title.trim();
+    if (title == label) return &#x27;&#x27;;
+    if (title.startsWith(&#x27;$label: &#x27;)) return title.substring(label.length + 2).trim();
+    if (title.startsWith(&#x27;$label &#x27;)) return title.substring(label.length + 1).trim();
+    return title;
+  }
+
+  /// بيان المصروف اللي بيتحفظ — من النوع والاسم، مش مكتوب في حقل.
+  String get _title {
+    final String name = _name.text.trim();
+    return name.isEmpty ? _category.label : &#x27;${_category.label}: $name&#x27;;
+  }
+
+  PaidToKind get _paidToKind {
+    if (_name.text.trim().isEmpty) return PaidToKind.none;
+    return switch (_category) {
+      ExpenseCategory.supplier =&gt; PaidToKind.supplier,
+      ExpenseCategory.salaries =&gt; PaidToKind.employee,
+      _ =&gt; PaidToKind.other,
+    };
+  }
+
+  String get _nameStepTitle =&gt; switch (_category) {
+        ExpenseCategory.supplier =&gt; &#x27;المورد&#x27;,
+        ExpenseCategory.salaries =&gt; &#x27;الموظف&#x27;,
+        _ =&gt; &#x27;لمين؟ (اختياري)&#x27;,
+      };
+
+  String get _nameLabel =&gt; switch (_category) {
+        ExpenseCategory.supplier =&gt; &#x27;اسم المورد&#x27;,
+        ExpenseCategory.salaries =&gt; &#x27;اسم الموظف&#x27;,
+        _ =&gt; &#x27;اسم المستفيد (اختياري)&#x27;,
+      };
+
+  Money get _amountValue =&gt; NumFmt.parseMoney(_amount.text) ?? Money.zero;
+
+  /// أسماء جاهزة للاختيار حسب النوع: الموردين للمورد، والموظفين للمرتب.
+  List&lt;String&gt; _nameChoices(AppState state) {
+    switch (_category) {
+      case ExpenseCategory.supplier:
+        return &lt;String&gt;[
+          for (final Party supplier in state.suppliers)
+            if (supplier.name.trim().isNotEmpty) supplier.name.trim(),
+        ];
+      case ExpenseCategory.salaries:
+        return &lt;String&gt;[
+          for (final Account account in state.accounts)
+            if (account.name.trim().isNotEmpty) account.name.trim(),
+        ];
+      case ExpenseCategory.rent:
+      case ExpenseCategory.warehouse:
+      case ExpenseCategory.transport:
+      case ExpenseCategory.utilities:
+      case ExpenseCategory.maintenance:
+      case ExpenseCategory.other:
+        return const &lt;String&gt;[];
+    }
+  }
+
+  /// الطرف اللي ليه حساب في المعرض والاسم مطابقه — عشان يبان رصيده.
+  Party? _party(AppState state) {
+    final String name = _name.text.trim();
+    if (name.isEmpty || _category != ExpenseCategory.supplier) return null;
+    for (final Party supplier in state.suppliers) {
+      if (supplier.name.trim() == name) return supplier;
+    }
+    return null;
+  }
+
+  /// المورد والموظف بيتختاروا من قايمة — الباقي خانة نص.
+  bool get _nameIsList =&gt;
+      _category == ExpenseCategory.supplier || _category == ExpenseCategory.salaries;
+
+  Future&lt;void&gt; _pickName() async {
+    final AppState state = context.read&lt;AppState&gt;();
+    final List&lt;String&gt; names = _nameChoices(state);
+    final String? picked = await showModalBottomSheet&lt;String&gt;(
+      context: context,
+      backgroundColor: AppColors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext sheetContext) =&gt; SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: &lt;Widget&gt;[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+              child: Text(
+                _nameStepTitle,
+                style: TextStyle(
+                  fontFamily: &#x27;Almarai&#x27;,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.ink,
+                ),
+              ),
+            ),
+            if (names.isEmpty)
+              ListTile(
+                title: Text(
+                  _category == ExpenseCategory.supplier
+                      ? &#x27;مفيش موردين مسجلين لسه&#x27;
+                      : &#x27;مفيش موظفين مسجلين لسه&#x27;,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.inkSoft,
+                  ),
+                ),
+              ),
+            for (final String name in names)
+              ListTile(
+                key: Key(&#x27;expense-name-$name&#x27;),
+                leading: Icon(Icons.person_outline_rounded, size: 20, color: AppColors.inkSoft),
+                title: Text(
+                  name,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 14,
+                    fontWeight: _name.text.trim() == name ? FontWeight.w800 : FontWeight.w700,
+                    color: AppColors.ink,
+                  ),
+                ),
+                trailing: _name.text.trim() == name
+                    ? Icon(Icons.check_rounded, size: 18, color: AppColors.turquoiseDark)
+                    : null,
+                onTap: () =&gt; Navigator.of(sheetContext).pop(name),
+              ),
+            ListTile(
+              key: const Key(&#x27;expense-name-new&#x27;),
+              leading: Icon(Icons.add_rounded, size: 20, color: AppColors.turquoiseDark),
+              title: Text(
+                &#x27;اسم جديد (اكتبه)&#x27;,
+                style: TextStyle(
+                  fontFamily: &#x27;Almarai&#x27;,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.turquoiseDark,
+                ),
+              ),
+              onTap: () =&gt; Navigator.of(sheetContext).pop(&#x27;__new__&#x27;),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      if (picked == &#x27;__new__&#x27;) {
+        _customName = true;
+        _name.clear();
+      } else {
+        _customName = false;
+        _name.text = picked;
+      }
+    });
+  }
+
+  Future&lt;void&gt; _pickCategory() async {
+    final ExpenseCategory? picked = await showModalBottomSheet&lt;ExpenseCategory&gt;(
+      context: context,
+      backgroundColor: AppColors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext sheetContext) =&gt; SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: &lt;Widget&gt;[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+              child: Text(
+                &#x27;النوع&#x27;,
+                style: TextStyle(
+                  fontFamily: &#x27;Almarai&#x27;,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.ink,
+                ),
+              ),
+            ),
+            for (final ExpenseCategory category in ExpenseCategory.values)
+              ListTile(
+                key: Key(&#x27;expense-category-${category.name}&#x27;),
+                leading: Icon(_expenseIcon(category), size: 20, color: AppColors.inkSoft),
+                title: Text(
+                  category.label,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 14,
+                    fontWeight: category == _category ? FontWeight.w800 : FontWeight.w700,
+                    color: AppColors.ink,
+                  ),
+                ),
+                trailing: category == _category
+                    ? Icon(Icons.check_rounded, size: 18, color: AppColors.turquoiseDark)
+                    : null,
+                onTap: () =&gt; Navigator.of(sheetContext).pop(category),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _category = picked;
+      _customName = false;
+      // الاسم اللي من قايمة تانية مايفضلش لوحده بعد تغيير النوع.
+      final bool isList = picked == ExpenseCategory.supplier ||
+          picked == ExpenseCategory.salaries;
+      if (isList &amp;&amp; !_nameChoices(context.read&lt;AppState&gt;()).contains(_name.text.trim())) {
+        _name.clear();
+      }
+    });
+  }
+
+  Future&lt;void&gt; _pickMethod() async {
+    final PayMethod? picked = await showModalBottomSheet&lt;PayMethod&gt;(
+      context: context,
+      backgroundColor: AppColors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext sheetContext) {
+        final AppState state = context.read&lt;AppState&gt;();
+        return SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            children: &lt;Widget&gt;[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+                child: Text(
+                  &#x27;الفلوس خرجت من&#x27;,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.ink,
+                  ),
+                ),
+              ),
+              for (final PayMethod method in PayMethod.values)
+                ListTile(
+                  key: Key(&#x27;expense-method-${method.name}&#x27;),
+                  leading: Icon(
+                    method.isDrawer ? Icons.savings_outlined : Icons.account_balance_outlined,
+                    size: 20,
+                    color: AppColors.inkSoft,
+                  ),
+                  title: Text(
+                    method.label,
+                    style: TextStyle(
+                      fontFamily: &#x27;Almarai&#x27;,
+                      fontSize: 14,
+                      fontWeight: method == _method ? FontWeight.w800 : FontWeight.w700,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                  subtitle: Text(
+                    NumFmt.money(state.cashBooks.book(method).balance),
+                    style: TextStyle(
+                      fontFamily: &#x27;Almarai&#x27;,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.inkSoft,
+                    ),
+                  ),
+                  trailing: method == _method
+                      ? Icon(Icons.check_rounded, size: 18, color: AppColors.turquoiseDark)
+                      : null,
+                  onTap: () =&gt; Navigator.of(sheetContext).pop(method),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+    if (picked == null || !mounted) return;
+    setState(() =&gt; _method = picked);
+  }
+
   Future&lt;void&gt; _save() async {
-    final Money amount = NumFmt.parseMoney(_amount.text) ?? Money.zero;
+    final Money amount = _amountValue;
     if (!amount.isPositive) {
       showSnack(context, &#x27;اكتب مبلغ أكبر من صفر.&#x27;, error: true);
-      return;
-    }
-    if (_title.text.trim().isEmpty) {
-      showSnack(context, &#x27;اكتب بيان المصروف — مثلاً «مرتب محمود».&#x27;, error: true);
       return;
     }
     setState(() =&gt; _busy = true);
     await context.read&lt;AppState&gt;().addExpense(
           category: _category,
-          title: _title.text,
+          title: _title,
           amount: amount,
           method: _method,
-          at: _at,
           note: _note.text,
           paidToKind: _paidToKind,
-          paidTo: _paidTo.text,
+          paidTo: _name.text,
         );
     if (!mounted) return;
     setState(() =&gt; _busy = false);
@@ -31164,279 +31753,456 @@ class _ExpenseSheetState extends State&lt;_ExpenseSheet&gt; {
     showSnack(context, &#x27;المصروف اتسجل — اخصم من ${_method.shortLabel}.&#x27;);
   }
 
-  /// أسماء جاهزة للاختيار: فريق المعرض لو موظف، والموردين لو مورد.
-  List&lt;String&gt; _payToChoices(AppState state) {
-    switch (_paidToKind) {
-      case PaidToKind.employee:
-        return &lt;String&gt;[
-          for (final Account account in state.accounts)
-            if (account.name.trim().isNotEmpty) account.name,
-        ];
-      case PaidToKind.supplier:
-        return &lt;String&gt;[
-          for (final Party supplier in state.suppliers)
-            if (supplier.name.trim().isNotEmpty) supplier.name,
-        ];
-      case PaidToKind.none:
-      case PaidToKind.other:
-        return const &lt;String&gt;[];
-    }
+  Widget _step(int number, String title) {
+    return Row(
+      children: &lt;Widget&gt;[
+        Container(
+          width: 24,
+          height: 24,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: AppColors.tint,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            NumFmt.integer(number),
+            style: TextStyle(
+              fontFamily: &#x27;Almarai&#x27;,
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: AppColors.turquoiseDark,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          title,
+          style: TextStyle(
+            fontFamily: &#x27;Almarai&#x27;,
+            fontSize: 13,
+            fontWeight: FontWeight.w800,
+            color: AppColors.ink,
+          ),
+        ),
+      ],
+    );
   }
 
-  Future&lt;void&gt; _pickDate() async {
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: _at,
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2100),
+  Widget _pickerField({
+    required Key key,
+    required IconData icon,
+    required String value,
+    required VoidCallback onTap,
+    int maxLines = 1,
+  }) {
+    return InkWell(
+      key: key,
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        decoration: BoxDecoration(
+          color: AppColors.field,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.line),
+        ),
+        child: Row(
+          children: &lt;Widget&gt;[
+            Icon(icon, size: 18, color: AppColors.inkSoft),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                value,
+                maxLines: maxLines,
+                overflow: maxLines == 1 ? TextOverflow.ellipsis : null,
+                style: TextStyle(
+                  fontFamily: &#x27;Almarai&#x27;,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.ink,
+                ),
+              ),
+            ),
+            Icon(Icons.expand_more_rounded, size: 20, color: AppColors.inkFaint),
+          ],
+        ),
+      ),
     );
-    if (picked == null || !mounted) return;
-    setState(() =&gt; _at = picked);
+  }
+
+  /// رصيد الطرف المختار — بيظهر بس لما يكون ليه حساب في المعرض.
+  Widget _balanceCard(AppState state, Party party) {
+    final PartyBalance? balance = state.balanceOf(party);
+    if (balance == null) return const SizedBox.shrink();
+    final bool owes = balance.balance.isPositive;
+    final String label = party.kind == PartyKind.customer
+        ? (owes ? &#x27;عليه&#x27; : &#x27;دفع زيادة&#x27;)
+        : (owes ? &#x27;ليه عندك&#x27; : &#x27;دفعتله زيادة&#x27;);
+    return Container(
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: &lt;Widget&gt;[
+          Row(
+            children: &lt;Widget&gt;[
+              Icon(Icons.receipt_long_outlined, size: 15, color: AppColors.inkSoft),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  &#x27;حساب المورد مع المعرض&#x27;,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.inkSoft,
+                  ),
+                ),
+              ),
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: &#x27;Almarai&#x27;,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.danger,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                NumFmt.money(balance.balance.abs),
+                style: TextStyle(
+                  fontFamily: &#x27;Almarai&#x27;,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.ink,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            &#x27;المصروف ده بيتخصم من الخزنة — مش من حساب المورد.&#x27;,
+            style: TextStyle(
+              fontFamily: &#x27;Almarai&#x27;,
+              fontSize: 10.5,
+              height: 1.6,
+              color: AppColors.inkSoft,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final AppState state = context.watch&lt;AppState&gt;();
+    final Money drawer = state.drawerBalance;
+    final Money methodBalance = state.cashBooks.book(_method).balance;
+    final Money remaining = methodBalance - _amountValue;
+    final Party? party = _party(state);
     // آخر مرتبات اتسجلت — تختار منها بدل ما تكتب تاني.
     final List&lt;Expense&gt; recentSalaries = &lt;Expense&gt;[
       for (final Expense expense in state.expenses)
         if (expense.category == ExpenseCategory.salaries) expense,
     ].take(4).toList();
 
-    return SafeArea(
-      top: false,
-      child: ListView(
-        shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      body: Column(
         children: &lt;Widget&gt;[
-          Center(
-            child: Container(
-              width: 42,
-              height: 4,
-              margin: const EdgeInsets.only(bottom: 14),
-              decoration: BoxDecoration(
-                color: AppColors.line,
-                borderRadius: BorderRadius.circular(4),
-              ),
+          ScreenHeader(
+            title: widget.repeat == null ? &#x27;مصروف جديد&#x27; : &#x27;كرر: ${widget.repeat!.title}&#x27;,
+            subtitle: state.showroomName,
+            leading: HeaderSquareButton(
+              icon: Icons.close_rounded,
+              onTap: () =&gt; Navigator.of(context).maybePop(),
             ),
           ),
-          Text(
-            widget.repeat == null ? &#x27;مصروف جديد&#x27; : &#x27;كرر: ${widget.repeat!.title}&#x27;,
-            style: TextStyle(
-              fontFamily: &#x27;Almarai&#x27;,
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: AppColors.ink,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: &lt;Widget&gt;[
-              for (final ExpenseCategory category in ExpenseCategory.values)
-                ChoicePill(
-                  label: category.label,
-                  selected: _category == category,
-                  dense: true,
-                  onTap: () =&gt; setState(() =&gt; _category = category),
-                ),
-            ],
-          ),
-          if (_category == ExpenseCategory.salaries &amp;&amp; recentSalaries.isNotEmpty) ...&lt;Widget&gt;[
-            const SizedBox(height: 10),
-            Text(
-              &#x27;مرتبات اتسجلت قبل كده&#x27;,
-              style: TextStyle(
-                fontFamily: &#x27;Almarai&#x27;,
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: AppColors.inkSoft,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
               children: &lt;Widget&gt;[
-                for (final Expense salary in recentSalaries)
-                  ChoicePill(
-                    label: &#x27;${salary.title} ${NumFmt.money(salary.amount)}&#x27;,
-                    selected: _title.text == salary.title,
-                    dense: true,
-                    onTap: () =&gt; setState(() {
-                      _title.text = salary.title;
-                      _amount.text = NumFmt.digits(salary.amount.plain);
-                      _method = salary.method;
-                    }),
+                // الخزنة: مستطيل أخضر واضح وأول حاجة في الشاشة.
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                  decoration: BoxDecoration(
+                    color: AppColors.turquoiseDark,
+                    borderRadius: BorderRadius.circular(14),
                   ),
-              ],
-            ),
-          ],
-          const SizedBox(height: 12),
-          AppField(
-            label: &#x27;بيان المصروف&#x27;,
-            controller: _title,
-            hint: _category == ExpenseCategory.salaries ? &#x27;مرتب محمود&#x27; : &#x27;إيجار ديسمبر&#x27;,
-            icon: Icons.edit_note_rounded,
-          ),
-          const SizedBox(height: 10),
-          AppField(
-            label: &#x27;المبلغ&#x27;,
-            controller: _amount,
-            hint: &#x27;0&#x27;,
-            icon: Icons.payments_outlined,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: &lt;TextInputFormatter&gt;[
-              FilteringTextInputFormatter.allow(RegExp(r&#x27;[0-90-9٫.,]&#x27;)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            &#x27;الفلوس راحت لمين؟ (اختياري)&#x27;,
-            style: TextStyle(
-              fontFamily: &#x27;Almarai&#x27;,
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              color: AppColors.inkSoft,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: &lt;Widget&gt;[
-              for (final PaidToKind kind in &lt;PaidToKind&gt;[
-                PaidToKind.employee,
-                PaidToKind.supplier,
-                PaidToKind.other,
-              ])
-                ChoicePill(
-                  label: kind.label,
-                  selected: _paidToKind == kind,
-                  dense: true,
-                  onTap: () =&gt; setState(() {
-                    _paidToKind = _paidToKind == kind ? PaidToKind.none : kind;
-                    if (_paidToKind == PaidToKind.none) _paidTo.clear();
-                  }),
+                  child: Row(
+                    children: &lt;Widget&gt;[
+                      Icon(
+                        Icons.account_balance_wallet_outlined,
+                        size: 22,
+                        color: AppColors.white,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: &lt;Widget&gt;[
+                            Text(
+                              &#x27;في الخزنة&#x27;,
+                              style: TextStyle(
+                                fontFamily: &#x27;Almarai&#x27;,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.white.withAlpha(220),
+                              ),
+                            ),
+                            Text(
+                              NumFmt.money(drawer),
+                              style: TextStyle(
+                                fontFamily: &#x27;Almarai&#x27;,
+                                fontSize: 21,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Text(
+                        &#x27;الدرج · كاش&#x27;,
+                        style: TextStyle(
+                          fontFamily: &#x27;Almarai&#x27;,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.white.withAlpha(210),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-            ],
-          ),
-          if (_paidToKind != PaidToKind.none) ...&lt;Widget&gt;[
-            const SizedBox(height: 10),
-            if (_payToChoices(state).isNotEmpty) ...&lt;Widget&gt;[
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: &lt;Widget&gt;[
-                  for (final String name in _payToChoices(state))
-                    ChoicePill(
-                      label: name,
-                      selected: _paidTo.text.trim() == name,
-                      dense: true,
-                      onTap: () =&gt; setState(() =&gt; _paidTo.text = name),
+                const SizedBox(height: 22),
+
+                // ١) المبلغ — رقم كبير من غير صندوق.
+                _step(1, &#x27;المبلغ&#x27;),
+                const SizedBox(height: 6),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: &lt;Widget&gt;[
+                    Expanded(
+                      child: TextField(
+                        key: const Key(&#x27;expense-amount&#x27;),
+                        controller: _amount,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        inputFormatters: &lt;TextInputFormatter&gt;[
+                          FilteringTextInputFormatter.allow(RegExp(r&#x27;[0-90-9٫.,]&#x27;)),
+                        ],
+                        onChanged: (_) =&gt; setState(() {}),
+                        style: TextStyle(
+                          fontFamily: &#x27;Almarai&#x27;,
+                          fontSize: 36,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.ink,
+                        ),
+                        decoration: InputDecoration(
+                          isCollapsed: true,
+                          filled: false,
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.zero,
+                          hintText: &#x27;0&#x27;,
+                          hintStyle: TextStyle(
+                            fontFamily: &#x27;Almarai&#x27;,
+                            fontSize: 36,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.inkFaint,
+                          ),
+                        ),
+                      ),
                     ),
-                ],
-              ),
-              const SizedBox(height: 8),
-            ],
-            AppField(
-              label: switch (_paidToKind) {
-                PaidToKind.employee =&gt; &#x27;اسم الموظف&#x27;,
-                PaidToKind.supplier =&gt; &#x27;اسم المورد&#x27;,
-                _ =&gt; &#x27;اسم المستفيد&#x27;,
-              },
-              controller: _paidTo,
-              hint: switch (_paidToKind) {
-                PaidToKind.employee =&gt; &#x27;محمود عبد الرحمن&#x27;,
-                PaidToKind.supplier =&gt; &#x27;مصنع الطوبة الأصلي&#x27;,
-                _ =&gt; &#x27;مكتب العقارات&#x27;,
-              },
-              icon: Icons.person_outline_rounded,
-            ),
-          ],
-          const SizedBox(height: 12),
-          Text(
-            &#x27;الفلوس خرجت من&#x27;,
-            style: TextStyle(
-              fontFamily: &#x27;Almarai&#x27;,
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              color: AppColors.inkSoft,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: &lt;Widget&gt;[
-              for (final PayMethod method in PayMethod.values)
-                ChoicePill(
-                  label: method.shortLabel,
-                  selected: _method == method,
-                  dense: true,
-                  onTap: () =&gt; setState(() =&gt; _method = method),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(
+                        &#x27;ج.م&#x27;,
+                        style: TextStyle(
+                          fontFamily: &#x27;Almarai&#x27;,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.inkSoft,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          SectionCard(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            onTap: _pickDate,
-            child: Row(
-              children: &lt;Widget&gt;[
-                Icon(Icons.event_outlined, size: 18, color: AppColors.inkSoft),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    &#x27;التاريخ: ${DateFmt.relativeDay(_at)}&#x27;,
+                Container(height: 1.5, color: AppColors.turquoiseDark, width: 130),
+                const SizedBox(height: 22),
+
+                // ٢) النوع: المفتاح اللي بيحدد خانة الاسم.
+                _step(2, &#x27;النوع&#x27;),
+                const SizedBox(height: 8),
+                _pickerField(
+                  key: const Key(&#x27;expense-category&#x27;),
+                  icon: _expenseIcon(_category),
+                  value: _category.label,
+                  onTap: _pickCategory,
+                ),
+                const SizedBox(height: 22),
+
+                // ٣) الاسم حسب النوع.
+                _step(3, _nameStepTitle),
+                const SizedBox(height: 8),
+                if (_nameIsList &amp;&amp; !_customName)
+                  _pickerField(
+                    key: const Key(&#x27;expense-name&#x27;),
+                    icon: Icons.person_outline_rounded,
+                    value: _name.text.trim().isEmpty
+                        ? (_category == ExpenseCategory.supplier
+                            ? &#x27;اختار المورد&#x27;
+                            : &#x27;اختار الموظف&#x27;)
+                        : _name.text.trim(),
+                    maxLines: 2,
+                    onTap: _pickName,
+                  )
+                else
+                  AppField(
+                    key: const Key(&#x27;expense-name&#x27;),
+                    label: _nameLabel,
+                    controller: _name,
+                    hint: _category.hint,
+                    icon: Icons.person_outline_rounded,
+                    trailing: _nameIsList
+                        ? TextButton(
+                            onPressed: () =&gt; setState(() =&gt; _customName = false),
+                            child: const Text(&#x27;من القايمة&#x27;),
+                          )
+                        : null,
+                    onChanged: (_) =&gt; setState(() {}),
+                  ),
+                if (party != null) _balanceCard(state, party),
+                if (_category == ExpenseCategory.salaries &amp;&amp; recentSalaries.isNotEmpty) ...&lt;Widget&gt;[
+                  const SizedBox(height: 10),
+                  Text(
+                    &#x27;مرتبات اتسجلت قبل كده&#x27;,
                     style: TextStyle(
                       fontFamily: &#x27;Almarai&#x27;,
-                      fontSize: 12.5,
+                      fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.ink,
+                      color: AppColors.inkSoft,
                     ),
                   ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: &lt;Widget&gt;[
+                      for (final Expense salary in recentSalaries)
+                        ChoicePill(
+                          label: &#x27;${_nameOf(salary)} ${NumFmt.money(salary.amount)}&#x27;,
+                          selected: _name.text.trim() == _nameOf(salary),
+                          dense: true,
+                          onTap: () =&gt; setState(() {
+                            _name.text = _nameOf(salary);
+                            _amount.text = NumFmt.digits(salary.amount.plain);
+                            _method = salary.method;
+                          }),
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 22),
+
+                // ٤) الفلوس خرجت من — قايمة اختيار، الافتراضي الدرج.
+                _step(4, &#x27;الفلوس خرجت من&#x27;),
+                const SizedBox(height: 8),
+                _pickerField(
+                  key: const Key(&#x27;expense-method&#x27;),
+                  icon: _method.isDrawer
+                      ? Icons.savings_outlined
+                      : Icons.account_balance_outlined,
+                  value: _method.label,
+                  onTap: _pickMethod,
                 ),
-                Icon(Icons.expand_more_rounded, size: 18, color: AppColors.inkFaint),
+                const SizedBox(height: 8),
+                Text(
+                  &#x27;المتاح في ${_method.shortLabel} ${NumFmt.money(methodBalance)}&#x27;,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.inkSoft,
+                  ),
+                ),
+                const SizedBox(height: 18),
+
+                // ملاحظة في آخر الشاشة — مكان «بيان المصروف» زمان.
+                AppField(
+                  key: const Key(&#x27;expense-note&#x27;),
+                  label: &#x27;ملاحظة (اختياري)&#x27;,
+                  controller: _note,
+                  hint: &#x27;مثال: شهر ديسمبر&#x27;,
+                  icon: Icons.notes_rounded,
+                ),
+                const SizedBox(height: 16),
+
+                // سطر واحد هادي قبل الحفظ.
+                Row(
+                  children: &lt;Widget&gt;[
+                    Expanded(
+                      child: Text(
+                        &#x27;هيفضل في ${_method.isDrawer ? &#x27;الخزنة&#x27; : _method.shortLabel} بعد المصروف&#x27;,
+                        style: TextStyle(
+                          fontFamily: &#x27;Almarai&#x27;,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.inkSoft,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      NumFmt.money(remaining),
+                      style: TextStyle(
+                        fontFamily: &#x27;Almarai&#x27;,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                PrimaryButton(
+                  label: _busy ? &#x27;بيتحفظ...&#x27; : &#x27;حفظ المصروف&#x27;,
+                  icon: Icons.check_rounded,
+                  onPressed: _busy ? null : _save,
+                ),
+                if (widget.repeat != null) ...&lt;Widget&gt;[
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () async {
+                      final AppState state = context.read&lt;AppState&gt;();
+                      final Expense expense = widget.repeat!;
+                      await state.deleteExpense(expense);
+                      if (!mounted) return;
+                      Navigator.of(context).pop();
+                      showSnack(context, &#x27;المصروف اتشال.&#x27;);
+                    },
+                    child: Text(
+                      &#x27;مسح المصروف الأصلي&#x27;,
+                      style: TextStyle(
+                        fontFamily: &#x27;Almarai&#x27;,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.danger,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
-          const SizedBox(height: 10),
-          AppField(
-            label: &#x27;ملاحظة (اختياري)&#x27;,
-            controller: _note,
-            hint: &#x27;مثال: شهر ديسمبر&#x27;,
-            icon: Icons.notes_rounded,
-          ),
-          const SizedBox(height: 14),
-          PrimaryButton(
-            label: _busy ? &#x27;بيتحفظ...&#x27; : &#x27;حفظ المصروف&#x27;,
-            icon: Icons.check_rounded,
-            onPressed: _busy ? null : _save,
-          ),
-          if (widget.repeat != null) ...&lt;Widget&gt;[
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: () async {
-                final AppState state = context.read&lt;AppState&gt;();
-                final Expense expense = widget.repeat!;
-                await state.deleteExpense(expense);
-                if (!mounted) return;
-                Navigator.of(context).pop();
-                showSnack(context, &#x27;المصروف اتشال.&#x27;);
-              },
-              child: Text(
-                &#x27;مسح المصروف الأصلي&#x27;,
-                style: TextStyle(
-                  fontFamily: &#x27;Almarai&#x27;,
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.danger,
-                ),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -33731,7 +34497,7 @@ class ReturnSearch {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/accounting/collections_screen.dart</span>
-      <div class="meta"><span class="lines">٢٢٩ سطر · ٨ ك.ب</span></div>
+      <div class="meta"><span class="badge v511">متغير في v5.11</span><span class="lines">٢٣١ سطر · ٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c128">انسخ الكود</button>
   </div>
@@ -33956,6 +34722,8 @@ class CollectionsScreen extends StatelessWidget {
       initial: target.isPositive
           ? &lt;PaymentPart&gt;[PaymentPart(method: PayMethod.cash, amount: target)]
           : const &lt;PaymentPart&gt;[],
+      // التوريد مبسّط: سطر واحد للطريقة، والتقسيم موجود لو احتاجه.
+      simple: true,
     );
     if (parts == null || !context.mounted) return;
     final Money total = totalOfParts(parts);
@@ -37906,7 +38674,7 @@ class LocalAccountingRepository implements AccountingRepository {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/accounting/payment_split_sheet.dart</span>
-      <div class="meta"><span class="lines">٢٢٤ سطر · ٧ ك.ب</span></div>
+      <div class="meta"><span class="badge v511">متغير في v5.11</span><span class="lines">٣٩٠ سطر · ١٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c138">انسخ الكود</button>
   </div>
@@ -37929,6 +38697,9 @@ Future&lt;List&lt;PaymentPart&gt;?&gt; showPaymentSplitSheet(
   required String title,
   Money target = Money.zero,
   List&lt;PaymentPart&gt; initial = const &lt;PaymentPart&gt;[],
+  /// مبسّط: سطر واحد للطريقة (الافتراضي الدرج) بدل ستة صناديق، ومعاه
+  /// «تقسيم على أكتر من طريقة» لو احتاجها.
+  bool simple = false,
 }) {
   return showModalBottomSheet&lt;List&lt;PaymentPart&gt;&gt;(
     context: context,
@@ -37941,7 +38712,12 @@ Future&lt;List&lt;PaymentPart&gt;?&gt; showPaymentSplitSheet(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
       ),
-      child: _PaymentSplitSheet(title: title, target: target, initial: initial),
+      child: _PaymentSplitSheet(
+        title: title,
+        target: target,
+        initial: initial,
+        simple: simple,
+      ),
     ),
   );
 }
@@ -37951,11 +38727,13 @@ class _PaymentSplitSheet extends StatefulWidget {
     required this.title,
     required this.target,
     required this.initial,
+    this.simple = false,
   });
 
   final String title;
   final Money target;
   final List&lt;PaymentPart&gt; initial;
+  final bool simple;
 
   @override
   State&lt;_PaymentSplitSheet&gt; createState() =&gt; _PaymentSplitSheetState();
@@ -37964,6 +38742,15 @@ class _PaymentSplitSheet extends StatefulWidget {
 class _PaymentSplitSheetState extends State&lt;_PaymentSplitSheet&gt; {
   final Map&lt;PayMethod, TextEditingController&gt; _controllers =
       &lt;PayMethod, TextEditingController&gt;{};
+
+  /// الوضع المبسّط: طريقة واحدة بس — والافتراضي الدرج.
+  PayMethod _simpleMethod = PayMethod.cash;
+  final TextEditingController _simpleAmount = TextEditingController();
+
+  /// المستخدم طلب التقسيم على أكتر من طريقة من الوضع المبسّط.
+  bool _splitMode = false;
+
+  bool get _simple =&gt; widget.simple &amp;&amp; !_splitMode;
 
   @override
   void initState() {
@@ -37976,24 +38763,104 @@ class _PaymentSplitSheetState extends State&lt;_PaymentSplitSheet&gt; {
       _controllers[method] =
           TextEditingController(text: value.isZero ? &#x27;&#x27; : NumFmt.digits(value.plain));
     }
+    Money start = Money.zero;
+    for (final PaymentPart part in widget.initial) {
+      start += part.amount;
+    }
+    if (!start.isPositive) start = widget.target;
+    _simpleAmount.text = start.isPositive ? NumFmt.digits(start.plain) : &#x27;&#x27;;
   }
 
   @override
   void dispose() {
+    _simpleAmount.dispose();
     for (final TextEditingController controller in _controllers.values) {
       controller.dispose();
     }
     super.dispose();
   }
 
-  List&lt;PaymentPart&gt; get _parts =&gt; &lt;PaymentPart&gt;[
-        for (final PayMethod method in PayMethod.values)
-          if ((NumFmt.parseMoney(_controllers[method]!.text) ?? Money.zero).isPositive)
-            PaymentPart(
-              method: method,
-              amount: NumFmt.parseMoney(_controllers[method]!.text)!,
+  List&lt;PaymentPart&gt; get _parts {
+    if (_simple) {
+      final Money amount = NumFmt.parseMoney(_simpleAmount.text) ?? Money.zero;
+      return amount.isPositive
+          ? &lt;PaymentPart&gt;[PaymentPart(method: _simpleMethod, amount: amount)]
+          : const &lt;PaymentPart&gt;[];
+    }
+    return &lt;PaymentPart&gt;[
+      for (final PayMethod method in PayMethod.values)
+        if ((NumFmt.parseMoney(_controllers[method]!.text) ?? Money.zero).isPositive)
+          PaymentPart(
+            method: method,
+            amount: NumFmt.parseMoney(_controllers[method]!.text)!,
+          ),
+    ];
+  }
+
+  /// تحويل الوضع المبسّط للتقسيم: المبلغ المكتوب بيتنقل على طريقته.
+  void _toSplit() {
+    final Money amount = NumFmt.parseMoney(_simpleAmount.text) ?? Money.zero;
+    setState(() {
+      if (amount.isPositive) {
+        _controllers[_simpleMethod]!.text = NumFmt.digits(amount.plain);
+      }
+      _splitMode = true;
+    });
+  }
+
+  Future&lt;void&gt; _pickSimpleMethod() async {
+    final PayMethod? picked = await showModalBottomSheet&lt;PayMethod&gt;(
+      context: context,
+      backgroundColor: AppColors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext sheetContext) =&gt; SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: &lt;Widget&gt;[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+              child: Text(
+                &#x27;الفلوس خرجت من&#x27;,
+                style: TextStyle(
+                  fontFamily: &#x27;Almarai&#x27;,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.ink,
+                ),
+              ),
             ),
-      ];
+            for (final PayMethod method in PayMethod.values)
+              ListTile(
+                key: Key(&#x27;payment-method-${method.name}&#x27;),
+                leading: Icon(
+                  method.isDrawer ? Icons.savings_outlined : Icons.account_balance_outlined,
+                  size: 20,
+                  color: AppColors.inkSoft,
+                ),
+                title: Text(
+                  method.label,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 14,
+                    fontWeight: method == _simpleMethod ? FontWeight.w800 : FontWeight.w700,
+                    color: AppColors.ink,
+                  ),
+                ),
+                trailing: method == _simpleMethod
+                    ? Icon(Icons.check_rounded, size: 18, color: AppColors.turquoiseDark)
+                    : null,
+                onTap: () =&gt; Navigator.of(sheetContext).pop(method),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() =&gt; _simpleMethod = picked);
+  }
 
   Money get _total =&gt; totalOfParts(_parts);
 
@@ -38050,6 +38917,73 @@ class _PaymentSplitSheetState extends State&lt;_PaymentSplitSheet&gt; {
                 ),
               ),
             const SizedBox(height: 10),
+            if (_simple) ...&lt;Widget&gt;[
+              Row(
+                children: &lt;Widget&gt;[
+                  Expanded(
+                    child: InkWell(
+                      key: const Key(&#x27;payment-method-picker&#x27;),
+                      onTap: _pickSimpleMethod,
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+                        decoration: BoxDecoration(
+                          color: AppColors.field,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: AppColors.line),
+                        ),
+                        child: Row(
+                          children: &lt;Widget&gt;[
+                            Icon(
+                              _simpleMethod.isDrawer
+                                  ? Icons.savings_outlined
+                                  : Icons.account_balance_outlined,
+                              size: 18,
+                              color: AppColors.inkSoft,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                _simpleMethod.label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: &#x27;Almarai&#x27;,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.ink,
+                                ),
+                              ),
+                            ),
+                            Icon(Icons.expand_more_rounded, size: 20, color: AppColors.inkFaint),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: AppField(
+                      key: const Key(&#x27;payment-simple-amount&#x27;),
+                      label: &#x27;المبلغ&#x27;,
+                      controller: _simpleAmount,
+                      hint: &#x27;0&#x27;,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      onChanged: (String value) =&gt; setState(() {}),
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const Key(&#x27;payment-split-link&#x27;),
+                  onPressed: _toSplit,
+                  child: const Text(&#x27;تقسيم على أكتر من طريقة&#x27;),
+                ),
+              ),
+            ] else
             Flexible(
               child: ListView(
                 shrinkWrap: true,
@@ -44362,7 +45296,7 @@ class _AccountingRepo implements AccountingRepository {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">test/screens_golden_test.dart</span>
-      <div class="meta"><span class="lines">١٢١٢ سطر · ٤٩ ك.ب</span><span class="tag rep">معدّل</span></div>
+      <div class="meta"><span class="badge v511">متغير في v5.11</span><span class="lines">١٢١٧ سطر · ٤٩ ك.ب</span><span class="tag rep">معدّل</span></div>
     </div>
     <button class="copy" data-copy="c164">انسخ الكود</button>
   </div>
@@ -44989,11 +45923,16 @@ void main() {
     await tester.pumpWidget(wrap(state, const ExpensesScreen()));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.byIcon(Icons.add_rounded));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    // نختار «موظف» عشان يظهر اختيار «بتصرف لمين».
-    await tester.tap(find.text(&#x27;موظف&#x27;));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    // النوع «مورد» + المورد «مصنع الطوبة الأصلي» عشان يبان رصيده.
+    await tester.tap(find.byKey(const Key(&#x27;expense-category&#x27;)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(&#x27;مورد&#x27;).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key(&#x27;expense-name&#x27;)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key(&#x27;expense-name-مصنع الطوبة الأصلي&#x27;)));
+    await tester.pumpAndSettle();
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile(&#x27;goldens/38-expense-sheet.png&#x27;),
