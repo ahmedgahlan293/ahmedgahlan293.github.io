@@ -61,7 +61,7 @@
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: 68</span>
+  <span class="pill done">تم: 74</span>
   <span class="pill doing">شغال عليه: 1</span>
   <span class="pill todo">لسه: 3</span>
   <span class="pill canceled">اتلغى: 1</span>
@@ -95,6 +95,15 @@
       <p class="d">٢٣ ديسمبر ٢٠٢٦ · ١٢:٢٢ ص</p>
       
       <p class="n">اتعملت في نسخة v5.9 — مع تحديث restore_guard_test واختبار جديد scope_guard_test</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">الرئيسية بهيدر سطر واحد وكروت ٩٥ (اختيار أ)</p>
+      <p class="d">٢٢ ديسمبر ٢٠٢٦ · ١١:١٦ م</p>
+      
+      <p class="n">اتعملت في نسخة v5.6 — home_screen</p>
     </div>
   </li>
   <li class="req done">
@@ -694,8 +703,53 @@
 </ul>
 
 <h2>المرحلة التانية</h2>
-<p class="h2sub">السيرفر والمزامنة — لسه ما ابدأتش.</p>
+<p class="h2sub">السيرفر والمزامنة — بين اللي خلص واللي لسه.</p>
 <ul class="reqs">
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">نسخ احتياطي تلقائي كل ١٢ ساعة مع نقاط استعادة</p>
+      <p class="d">٢٢ ديسمبر ٢٠٢٦ · ١١:١٦ م</p>
+      
+      <p class="n">اتعملت في نسخة v5.6 — auto_backup + restore_points، ومعاهم اختبارات atomic_save وauto_backup_rules</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">مشاركة نسخة النسخ الاحتياطي كملف من التطبيق</p>
+      <p class="d">٢٢ ديسمبر ٢٠٢٦ · ١١:١٦ م</p>
+      
+      <p class="n">اتعملت في نسخة v5.6 — share_service</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">شاشة استعادة معرض موجود على السيرفر على جهاز جديد أو بعد إعادة تثبيت</p>
+      <p class="d">٢٢ ديسمبر ٢٠٢٦ · ١١:١٦ م</p>
+      
+      <p class="n">اتعملت في نسخة v5.6 — cloud_restore_screen: بتدخل بحساب المعرض، بتقرا من فايربيس قراءة بس، وتبني المعرض محليًا. دي شاشة الكود، والاستعادة نفسها على جهازين لسه محتاجة تجربة منك</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">إصلاحات النسخ الاحتياطي السبعة + حفظ محلي أضمن</p>
+      <p class="d">٢٢ ديسمبر ٢٠٢٦ · ١١:١٦ م</p>
+      
+      <p class="n">اتعملت في نسخة v5.6 — local_database + settings_screen</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">طابور مزامنة محلي وتشغيل المزامنة مع بداية التطبيق</p>
+      <p class="d">٢٢ ديسمبر ٢٠٢٦ · ١١:١٦ م</p>
+      
+      <p class="n">اتعملت في نسخة v5.6 — local_sync_queue_store + sync_bootstrap، مع اختبار sync_queue. دي أساس المزامنة مش دليل إن المزامنة بين موبايلين اتجربت</p>
+    </div>
+  </li>
   <li class="req done">
     <span class="st done">تم</span>
     <div class="rb">
