@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة v5.11</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة v5.12</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,6 +125,13 @@
 .badge.v59{background:#d7f0d9;color:#1d6b2f;border:1px solid #9fd6a8}
 .badge.v510{background:#dbe7fb;color:#1b4f9c;border:1px solid #a8c3ee}
 .badge.v511{background:#f6dfd0;color:#8a3b12;border:1px solid #e0a884}
+.dlcard .bigdl2{display:block;width:fit-content;margin:10px auto 0;background:rgba(255,255,255,.14);color:#fff;border:2px solid #fff;font-weight:800;font-size:14px;padding:9px 20px;border-radius:14px;text-decoration:none}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-inline-end:6px;vertical-align:middle}
+.badge.v56{background:#fde68a;color:#7c4a03;border:1px solid #f0c25c}
+.badge.v59{background:#d7f0d9;color:#1d6b2f;border:1px solid #9fd6a8}
+.badge.v510{background:#dbe7fb;color:#1b4f9c;border:1px solid #a8c3ee}
+.badge.v511{background:#f6dfd0;color:#8a3b12;border:1px solid #e0a884}
+.badge.v512{background:#e6dcf7;color:#4a2380;border:1px solid #bda6e0}
 .dlcard .bigdl2{display:block;width:fit-content;margin:10px auto 0;background:rgba(255,255,255,.14);color:#fff;border:2px solid #fff;font-weight:800;font-size:14px;padding:9px 20px;border-radius:14px;text-decoration:none}
 </style>
 </head>
@@ -557,12 +564,13 @@ class LocalSyncQueueStore implements SyncQueueStore {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/sync/sync_bootstrap.dart</span>
-      <div class="meta"><span class="badge v56">جديد</span><span class="lines">١١٥ سطر · ٤ ك.ب</span></div>
+      <div class="meta"><span class="badge v512">متغير في v5.12</span><span class="lines">١٣٢ سطر · ٥ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c197">انسخ الكود</button>
   </div>
   <p class="fdesc">ملف جديد: تشغيل المزامنة مع بداية التطبيق — بيربط الطابور والمحرك وبيعمل مصالحة عند الفتح.</p>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c197">import &#x27;../models/invoice.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c197">import &#x27;../cloud/firebase_ready.dart&#x27;;
+import &#x27;../models/invoice.dart&#x27;;
 import &#x27;../models/item.dart&#x27;;
 import &#x27;../models/price_item.dart&#x27;;
 import &#x27;../models/stock_move.dart&#x27;;
@@ -578,8 +586,24 @@ import &#x27;sync_engine.dart&#x27;;
 class SyncBootstrap {
   const SyncBootstrap._();
 
-  static Future&lt;void&gt; attach(AppState state, String showroomId) async {
-    if (showroomId.trim().isEmpty) return;
+  /// بترجّع `true` لو المزامنة اتظبطت فعلًا، و`false` لو فايربيس مش جاهز أو
+  /// السيرفر مش متاح — عشان اللي بيناديها يعرف يحاول تاني بعدين.
+  static Future&lt;bool&gt; attach(AppState state, String showroomId) async {
+    if (showroomId.trim().isEmpty) return false;
+    // فايربيس لازم يبقى جاهز قبل أي لمسة للسيرفر. لو مش جاهز (مفيش نت، أو
+    // الإعدادات ناقصة، أو التهيئة وقعت) بنرجع بهدوء والتطبيق بيفضل شغال
+    // محلي — من غير أي استثناء يوصل لـ main.
+    if (!await FirebaseReady.ensure()) return false;
+    try {
+      await _attach(state, showroomId);
+      return true;
+    } catch (_) {
+      // السيرفر مش متاح دلوقتي — المزامنة هتتحاول تاني لوحدها بعدين.
+      return false;
+    }
+  }
+
+  static Future&lt;void&gt; _attach(AppState state, String showroomId) async {
     final SyncEngine engine = SyncEngine(
       remote: FirestoreRemote(showroomId),
       showroomId: showroomId,
@@ -2002,24 +2026,141 @@ class _Host extends StatelessWidget {
 }
 </code></pre></details>
 </div>
+<h2 class="sec">جديد في v5.12 <small>(٢ ملف)</small></h2>
+<div class="file" id="f205">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/cloud/firebase_ready.dart</span>
+      <div class="meta"><span class="badge v512">جديد</span><span class="lines">٥٢ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c205">انسخ الكود</button>
+  </div>
+  <p class="fdesc">ملف جديد: بوابة واحدة لتهيئة فايربيس قبل أي لمسة للسيرفر — لو الإعدادات ناقصة أو مفيش نت أو التهيئة وقعت، بترجّع «مش جاهز» بهدوء والتطبيق بيكمّل محلي بدل ما يقع.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c205">import &#x27;package:cloud_firestore/cloud_firestore.dart&#x27;;
+import &#x27;package:firebase_core/firebase_core.dart&#x27;;
+
+import &#x27;firebase_options.dart&#x27;;
+
+/// بوابة واحدة لتهيئة فايربيس قبل أي لمسة للسيرفر.
+///
+/// ليه؟ لأن `FirebaseFirestore.instance` بترمي `[core/no-app]` لو اتنادت
+/// قبل `Firebase.initializeApp` — وده كان بيوقّع التطبيق عند الفتح على جهاز
+/// مفيهوش نت أو الإعدادات ناقصة. كل مسار بيتكلم مع فايربيس بيسأل هنا الأول،
+/// ولو الجواب «مش جاهز» بيكمّل محلي من غير كراش.
+class FirebaseReady {
+  const FirebaseReady._();
+
+  static bool _ready = false;
+
+  /// هل فايربيس جاهز فعلًا دلوقتي (تهيئة عدّت + فيه تطبيق مسجل)؟
+  static bool get isReady {
+    try {
+      return _ready &amp;&amp; Firebase.apps.isNotEmpty;
+    } catch (_) {
+      // على بيئة مفيهاش البلجن الأصلي (اختبارات) النداء نفسه بيرمي.
+      return false;
+    }
+  }
+
+  /// بيتهيّئ لو لسه، وبيرجّع `false` بهدوء لو مش ممكن (مفيش إعدادات أو
+  /// مفيش بلجن/نت) — من غير ما يرمي استثناء.
+  static Future&lt;bool&gt; ensure() async {
+    if (isReady) return true;
+    if (!FirebaseOptionsHolder.isConfigured) return false;
+    try {
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp(options: FirebaseOptionsHolder.options);
+      }
+      _ready = Firebase.apps.isNotEmpty;
+      return _ready;
+    } catch (_) {
+      _ready = false;
+      return false;
+    }
+  }
+
+  /// حماية أي استخدام مباشر لـ Firestore: بيرمي [StateError] واضح بدل
+  /// `[core/no-app]` اللي بيوقّع التطبيق من غير رسالة مفهومة.
+  static FirebaseFirestore get firestore {
+    if (!isReady) {
+      throw StateError(&#x27;firebase-not-ready&#x27;);
+    }
+    return FirebaseFirestore.instance;
+  }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f206">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/firebase_guard_test.dart</span>
+      <div class="meta"><span class="badge v512">جديد</span><span class="lines">٤٢ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c206">انسخ الكود</button>
+  </div>
+  <p class="fdesc">اختبار جديد: التطبيق بيفتح وفايربيس مش جاهز — من غير كراش، والمزامنة بتتحاول تاني بعدين.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c206">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/cloud/firebase_ready.dart&#x27;;
+import &#x27;package:qarmida/state/app_state.dart&#x27;;
+import &#x27;package:qarmida/sync/sync_bootstrap.dart&#x27;;
+import &#x27;package:qarmida/sync/sync_engine.dart&#x27;;
+
+import &#x27;fake_repos.dart&#x27;;
+
+/// الحماية اللي منعت وقوع التطبيق عند الفتح: فايربيس مش مهيّأ = التطبيق
+/// بيكمّل محلي من غير استثناء، ومفيش أي مسار بيلمس Firestore قبل التهيئة.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(&#x27;من غير فايربيس: المزامنة مابترميش استثناء والتطبيق يفضل محلي&#x27;, () async {
+    final AppState state = buildState(FakeStore());
+    await state.bootstrap();
+    // بيئة الاختبار مفيهاش فايربيس مهيّأ أصلًا.
+    expect(FirebaseReady.isReady, isFalse);
+
+    // ده نفس اللي main بيعمله لما يلاقي الجهاز مربوط بمعرض سحابي.
+    final bool attached = await SyncBootstrap.attach(state, &#x27;shop-no-firebase&#x27;);
+    expect(attached, isFalse, reason: &#x27;من غير فايربيس مفيش توصيل للمزامنة&#x27;);
+
+    expect(state.syncStatus, SyncStatus.off,
+        reason: &#x27;من غير فايربيس مفيش مزامنة ومفيش استثناء&#x27;);
+    expect(state.syncPending, 0);
+  });
+
+  test(&#x27;أي لمسة للسيرفر قبل التهيئة بترمي StateError مفهومة مش كراش&#x27;, () async {
+    final FirestoreRemote remote = FirestoreRemote(&#x27;shop-no-firebase&#x27;);
+    expect(() =&gt; remote.watch(&#x27;items&#x27;), throwsStateError);
+    expect(remote.fetch(&#x27;items&#x27;), throwsStateError);
+    expect(remote.put(&#x27;items&#x27;, &#x27;x&#x27;, &lt;String, dynamic&gt;{}), throwsStateError);
+  });
+
+  test(&#x27;تهيئة فايربيس لوحدها مابترميش لو مش ممكن&#x27;, () async {
+    // مفيش بلجن أصلي في بيئة الاختبار — لازم ترجع false بهدوء.
+    final bool ready = await FirebaseReady.ensure();
+    expect(ready, isFalse);
+    expect(FirebaseReady.isReady, isFalse);
+  });
+}
+</code></pre></details>
+</div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/qarmida-fix-v5-11.zip" download="qarmida-fix-v5-11.zip">حمّل المشروع كامل (qarmida-fix-v5-11.zip)</a>
-  <a class="bigdl2" href="assets/qarmida-changed-2026-12-23-v5-11.zip" download="qarmida-changed-2026-12-23-v5-11.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-23-v5-11.zip)</a>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٣ ديسمبر ٢٠٢٦ · ١:٤٥ ص — نسخة v5.11</p>
-  <p class="dlnote">١٣٫٧٢ ميجا (14390452 بايت) · المشروع كامل بعد تحديث ٢٣ ديسمبر ٢٠٢٦: ٣٤٤ ملف في الـzip جوه فولدر qarmida، منهم ٢٠٤ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
-  <p class="dlnote" style="margin-top:8px"><b>الجديد في 5.11:</b> شاشة المصروف بقت أهدى — الخزنة مستطيل أخضر فوق، والمبلغ رقم كبير، والنوع خانة واحدة بتفتح قايمة، واسم المورد/الموظف حسب النوع، ورصيد المورد بيظهر، و«الفلوس خرجت من» قايمة والدرج افتراضي، وملاحظة اختيارية، ومفيش تاريخ في الشاشة. وشاشة التوريد بقت سطر واحد للطريقة والدرج افتراضي، ورابط «تقسيم على أكتر من طريقة» لو احتاجه.</p>
+  <a class="bigdl" href="assets/qarmida-fix-v5-12.zip" download="qarmida-fix-v5-12.zip">حمّل المشروع كامل (qarmida-fix-v5-12.zip)</a>
+  <a class="bigdl2" href="assets/qarmida-changed-2026-12-23-v5-12.zip" download="qarmida-changed-2026-12-23-v5-12.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-23-v5-12.zip)</a>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٣ ديسمبر ٢٠٢٦ · ٢:١٦ ص — نسخة v5.12</p>
+  <p class="dlnote">١٣٫٧٣ ميجا (14393441 بايت) · المشروع كامل بعد تحديث ٢٣ ديسمبر ٢٠٢٦: ٣٤٦ ملف في الـzip جوه فولدر qarmida، منهم ٢٠٦ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في 5.12:</b> إصلاح كراش الفتح — التطبيق بقى بيفتح عادي حتى لو السيرفر مش جاهز، والمزامنة بتتظبط لوحدها لما النت يرجع.</p>
   <p class="dlnote" style="margin-top:8px">قراءة نص صورة الفاتورة بتحصل على الجهاز بـ ML Kit (نص لاتيني وأرقام) — مفيش قراءة عربي. اعمل <code style="direction:ltr;display:inline-block">flutter pub get</code> قبل ما تشغّل.</p>
   <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-sample-backup.zip" download="qarmida-sample-backup.zip">ملف نسخة تجريبية للتجربة</a> — نفس العيّنة اللي زرار «جرّب ببيانات تجريبية» بيستخدمها.</p>
   <p class="dlnote" style="margin-top:8px">الحزمة فيها ملفات الاختبارات بتاعة المشروع كمان، عشان مفيش حاجة في مشروعك تفضل على نسخة قديمة؛ الحاجة الوحيدة اللي برّه هي صور فروق الاختبارات (test/failures).</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: e9e90d2e532526b52f551b267adbabab<br>sha256: <span style="word-break:break-all">ee3b12fe3467464bd361505c84c7bcc8761dcb82a43c432402e9ffe487effa7d</span></p>
-  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-fix-v5-11.zip" download="qarmida-fix-v5-11.zip"><b>النسخة الكاملة (qarmida-fix-v5-11.zip)</b></a> — المشروع كله بعد كل تعديلات ٢٣ ديسمبر ٢٠٢٦، بيفك على مجلد المشروع ويستبدل.</p>
-  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-changed-2026-12-23-v5-11.zip" download="qarmida-changed-2026-12-23-v5-11.zip"><b>الملفات المتغيرة بس (qarmida-changed-2026-12-23-v5-11.zip)</b></a> — ٩ ملفات بنفس المسارات (٢٢٧ ك.ب، md5: f526483997460fac7974b4851f97e252) لو حب يحدّث الملفات اللي اتغيرت بس.</p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-fix-v5-10.zip">v5.10</a> · <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 2f1beff684015a7df90cf3667ba61ebb<br>sha256: <span style="word-break:break-all">191a3702d81ad79501fb9f9a2b3d28834f31b6e382216610466545f96af94205</span></p>
+  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-fix-v5-12.zip" download="qarmida-fix-v5-12.zip"><b>النسخة الكاملة (qarmida-fix-v5-12.zip)</b></a> — المشروع كله بعد كل تعديلات ٢٣ ديسمبر ٢٠٢٦، بيفك على مجلد المشروع ويستبدل.</p>
+  <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-changed-2026-12-23-v5-12.zip" download="qarmida-changed-2026-12-23-v5-12.zip"><b>الملفات المتغيرة بس (qarmida-changed-2026-12-23-v5-12.zip)</b></a> — ٦ ملفات بنفس المسارات (١٨ ك.ب، md5: 725181224943be8442e83751846146f1) لو حب يحدّث الملفات اللي اتغيرت بس.</p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-fix-v5-11.zip">v5.11</a> · <a href="assets/qarmida-fix-v5-10.zip">v5.10</a> · <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
 </div>
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
 <ul class="newlist">
-<li>إجمالي <b>٢٠٤</b> ملف على الصفحة: <b>٥</b> ملفات اتعدّلوا في تحديث v5.11، و<b>٢</b> ملفات جديدة اتضافوا (اختبارات شاشة المصروف وشيت الدفع).</li>
+<li>إجمالي <b>٢٠٦</b> ملف على الصفحة: <b>٤</b> ملفات اتعدّلوا في تحديث v5.12، و<b>٢</b> ملفات جديدة اتضافوا (بوابة فايربيس واختبار حمايته).</li>
 <li>صفحة الخصوصية: <a href="/qarmida/privacy/">/qarmida/privacy/</a> — ونص السياسة كامل فيها بالعربي والإنجليزي.</li>
 <li>الحزمة فيها ملفات الاختبارات (test/) وصور الشاشات المرجعية (test/goldens/*.png — ٦٦ صورة، مش معروضة ككروت لأنها صور مش كود).</li>
 <li>وملفات تانية جوه الحزمة مش معروضة كروت لأنها مش كود: <code style="direction:ltr;display:inline-block">assets/samples/sample_invoice.pdf</code><br><code style="direction:ltr;display:inline-block">test/fonts/MaterialIcons-Regular.otf</code>. وفي v5.9 اتغيّر كمان (مش كود، مش معروض كارت): <code style="direction:ltr;display:inline-block">test/goldens/06-add-item.png</code> (الصورة المرجعية لشاشة الصنف)، <code style="direction:ltr;display:inline-block">assets/samples/sample_backup.json</code>، <code style="direction:ltr;display:inline-block">android/local.properties</code> (مسار Flutter SDK على الجهاز اللي اتبنى عليه، مش مهم لمشروعك).</li>
@@ -2192,7 +2333,7 @@ class _Host extends StatelessWidget {
 <li><span class="n">١٦٤</span><a href="#f164"><span class="ip">test/screens_golden_test.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٦٥</span><a href="#f165"><span class="ip">test/barcode_golden_test.dart</span></a></li>
 <li><span class="n">١٦٦</span><a href="#f166"><span class="ip">test/qr_golden_test.dart</span></a></li>
-<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٣</span><a href="#f173"><span class="ip">lib/services/ocr_service.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li></ol></div>
+<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٣</span><a href="#f173"><span class="ip">lib/services/ocr_service.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٥</span><a href="#f205"><span class="ip">lib/cloud/firebase_ready.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٦</span><a href="#f206"><span class="ip">test/firebase_guard_test.dart</span></a> <span class="tag new">جديد</span></li></ol></div>
 <div class="card note"><b>الجديد في النسخة دي:</b>
 <ul class="newlist">
 <li><b>الكتالوج جوه التطبيق:</b> ١١٨ صنف سيراميك وأدوات صحية جاهزين جوه التطبيق — أرضيات وحوائط وبورسلين وأدوات صحية وخلاطات — بسعر الشراء وسعر البيع، وبيشتغل أوفلاين من أول تشغيل.</li>
@@ -2458,7 +2599,7 @@ flutter:
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/main.dart</span>
-      <div class="meta"><span class="badge v59">متغير في v5.9</span><span class="lines">٨٧ سطر · ٤ ك.ب</span></div>
+      <div class="meta"><span class="badge v512">متغير في v5.12</span><span class="lines">١١٣ سطر · ٥ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c2">انسخ الكود</button>
   </div>
@@ -2516,11 +2657,33 @@ Future&lt;void&gt; main() async {
   await state.bootstrap();
 
   // المزامنة بتتظبط لو المعرض مربوط بحساب سحابي — غير كده التطبيق محلي زي الأول.
-  final CloudService cloud = CloudService();
-  await cloud.load();
-  final ShowroomLink? link = cloud.link;
-  if (link != null &amp;&amp; cloud.configured) {
-    await SyncBootstrap.attach(state, link.showroomId);
+  // كل ده جوه try: أي مشكلة في السحابة أو فايربيس ماتمنعش فتح التطبيق.
+  CloudService? cloud;
+  ShowroomLink? cloudLink;
+  bool syncAttached = false;
+  try {
+    cloud = CloudService();
+    await cloud.load();
+    cloudLink = cloud.link;
+    final ShowroomLink? link = cloudLink;
+    if (link != null &amp;&amp; cloud.configured) {
+      syncAttached = await SyncBootstrap.attach(state, link.showroomId);
+    }
+  } catch (_) {
+    // السحابة مش متاحة دلوقتي — بنكمل محلي.
+  }
+
+  /// المعرض مربوط بسحابة بس فايربيس/النت مكانش جاهز وقت الفتح: بنحاول تاني
+  /// بهدوء، والتطبيق بيفضل شغال محلي لحد ما تنجح.
+  Future&lt;void&gt; retrySync() async {
+    if (syncAttached) return;
+    final ShowroomLink? target = cloudLink;
+    if (target == null || !(cloud?.configured ?? false)) return;
+    try {
+      syncAttached = await SyncBootstrap.attach(state, target.showroomId);
+    } catch (_) {
+      // لسه مش متاح — المحاولة الجاية.
+    }
   }
 
   // نسخة احتياطية تلقائية كل 12 ساعة على نفس التليفون (بنحتفظ بـ3 أيام).
@@ -2536,9 +2699,13 @@ Future&lt;void&gt; main() async {
 
   await autoBackup();
   // وطول ما التطبيق شغال، بنبص كل ساعة: لو عدّى 12 ساعة بناخد نسخة.
+  // ومحاولة مزامنة كمان كل ساعة لو كانت لسه متظبطتش (النت رجع بعد الفتح).
   Timer.periodic(const Duration(hours: 1), (Timer _) {
     unawaited(autoBackup());
+    unawaited(retrySync());
   });
+  // محاولة واحدة قريبة بعد الفتح — غالبًا النت بيبقى لسه بيقوم.
+  Timer(const Duration(seconds: 40), () =&gt; unawaited(retrySync()));
 
   runApp(
     MultiProvider(
@@ -27631,7 +27798,7 @@ class FirebaseOptionsHolder {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/cloud/cloud_service.dart</span>
-      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">٦٨٥ سطر · ٢٧ ك.ب</span></div>
+      <div class="meta"><span class="badge v512">متغير في v5.12</span><span class="lines">٦٨٧ سطر · ٢٧ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c106">انسخ الكود</button>
   </div>
@@ -27641,10 +27808,10 @@ import &#x27;dart:io&#x27;;
 
 import &#x27;package:cloud_firestore/cloud_firestore.dart&#x27;;
 import &#x27;package:firebase_auth/firebase_auth.dart&#x27;;
-import &#x27;package:firebase_core/firebase_core.dart&#x27;;
 import &#x27;package:path_provider/path_provider.dart&#x27;;
 
 import &#x27;cloud_models.dart&#x27;;
+import &#x27;firebase_ready.dart&#x27;;
 import &#x27;firebase_options.dart&#x27;;
 
 /// البوابة للسحابة — واجهة واحدة، وتنفيذها الحقيقي فايربيس.
@@ -27717,8 +27884,10 @@ class FirebaseCloudGateway implements CloudGateway, CloudRestoreGateway {
       );
     }
     try {
-      if (Firebase.apps.isEmpty) {
-        await Firebase.initializeApp(options: FirebaseOptionsHolder.options);
+      if (!await FirebaseReady.ensure()) {
+        return const CloudResult&lt;void&gt;.fail(
+          &#x27;مش قادر أوصل للسيرفر دلوقتي — التطبيق شغال محلي، وجرّب تاني لما النت يرجع.&#x27;,
+        );
       }
       _user = _fromFirebase(FirebaseAuth.instance.currentUser);
       _ready = true;
@@ -29861,7 +30030,7 @@ void main() {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/sync/sync_engine.dart</span>
-      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">٥٠١ سطر · ١٨ ك.ب</span></div>
+      <div class="meta"><span class="badge v512">متغير في v5.12</span><span class="lines">٥٠٥ سطر · ١٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c118">انسخ الكود</button>
   </div>
@@ -29871,6 +30040,8 @@ import &#x27;dart:convert&#x27;;
 import &#x27;dart:io&#x27;;
 
 import &#x27;package:cloud_firestore/cloud_firestore.dart&#x27;;
+
+import &#x27;../cloud/firebase_ready.dart&#x27;;
 import &#x27;package:path_provider/path_provider.dart&#x27;;
 
 /// عملية كتابة مستنية تطلع للسيرفر.
@@ -29956,8 +30127,10 @@ class FirestoreRemote implements SyncRemote {
 
   final String showroomId;
 
-  CollectionReference&lt;Map&lt;String, dynamic&gt;&gt; _col(String name) =&gt; FirebaseFirestore
-      .instance
+  /// أي لمسة للسيرفر بتعدي على [FirebaseReady] — قبل التهيئة بترمي
+  /// `StateError(&#x27;firebase-not-ready&#x27;)` بدل ما التطبيق يقع.
+  CollectionReference&lt;Map&lt;String, dynamic&gt;&gt; _col(String name) =&gt; FirebaseReady
+      .firestore
       .collection(&#x27;showrooms&#x27;)
       .doc(showroomId)
       .collection(name);
