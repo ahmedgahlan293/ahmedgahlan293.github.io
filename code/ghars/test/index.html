@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>غرس — الاختبارات (test) | تطبيقاتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#FBFAF6;--ink:#0B3B36;--ink-soft:#3F5B57;--mint:#0FA97F;--mint-dark:#0B7A5C;--mint-pale:#E8F5F0;--border:#CFE7DE;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;padding:18px 14px 60px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:24px;font-weight:800;margin:0 0 6px}
+.sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 14px}
+.back{font-size:13px;color:var(--mint-dark);text-decoration:none;border-bottom:1px dashed var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin:0 0 14px}
+.dlcard{background:linear-gradient(135deg,#0B7A5C,#0FA97F);border:0;text-align:center;padding:18px 16px}
+.bigdl{display:inline-block;background:#fff;color:#0B7A5C;font-weight:800;font-size:16px;padding:12px 26px;border-radius:14px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.dlver{color:#fff;font-size:12.5px;font-weight:700;margin:8px 0 0;opacity:.95}
+.dlnote{color:#EAF7F2;font-size:13px;margin:10px 0 0}
+.dlnote a{color:#fff}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.seccard{display:block;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;text-decoration:none;color:inherit}
+.seccard b{font-size:15px}
+.seccard span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.seccard i{display:inline-block;margin-top:10px;background:#0FA97F;color:#fff;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:10px;font-style:normal}
+.file{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.fhead{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.path{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;direction:ltr;display:inline-block;word-break:break-all}
+.lines{font-size:11.5px;color:var(--ink-soft)}
+.copy{flex:0 0 auto;background:var(--mint-pale);color:var(--mint-dark);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:11.5px;cursor:pointer}
+details.codebox{margin-top:8px}
+details.codebox summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--mint-dark)}
+pre{background:#0B2B27;color:#E8F5F0;border-radius:12px;padding:12px;overflow:auto;max-height:420px;margin:8px 0 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;display:block;white-space:pre}
+h2.sec{font-size:16px;font-weight:800;color:var(--mint-dark);margin:22px 0 8px}
+ul.plain{margin:0;padding:0 18px 0 0;font-size:13px;color:var(--ink-soft)}
+ul.plain code{display:inline;direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>غرس — الاختبارات (test)</h1>
+<p class="sub">اختبارات المشروع — كل ملف بمساره وزر نسخ.</p>
+<p style="margin:0 0 14px"><a class="back" href="../">→ صفحة غرس</a></p>
+<div class="card dlcard">
+  <a class="bigdl" href="../assets/ghars-v18.1.zip" download="ghars-v18.1.zip">حمّل المشروع كامل (ghars-v18.1.zip)</a>
+  <p class="dlver">آخر تحديث: ١٨ ديسمبر ٢٠٢٦ · ٩:٣١ م — نسخة ١٨٫١</p>
+  <p class="dlnote">١٧ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
+</div>
+<h2 class="sec">ملفات الاختبارات (test) (١٧ ملف)</h2>
+<div class="file" id="f1">
+  <div class="fhead">
+    <div><span class="path">test/ruqyah_reference_test.dart</span>
+      <div class="lines">٤٢ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c1">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1">import &#x27;dart:convert&#x27;;
+import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/screens/ruqyah_screen.dart&#x27;;
+
+/// أرقام الآيات في الرقية لازم تتعرض زي ما هي في البيانات بالظبط،
+/// من غير أي تحويل أو طرح أو فهرسة داخلية.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(&#x27;references split into surah name and the exact numbers&#x27;, () {
+    expect(splitAyahReference(&#x27;البقرة: ٢٥٥&#x27;), (surah: &#x27;البقرة&#x27;, numbers: &#x27;٢٥٥&#x27;));
+    expect(splitAyahReference(&#x27;البقرة: ١-٥&#x27;), (surah: &#x27;البقرة&#x27;, numbers: &#x27;١-٥&#x27;));
+    expect(
+      splitAyahReference(&#x27;البقرة: ٢٨٥-٢٨٦&#x27;),
+      (surah: &#x27;البقرة&#x27;, numbers: &#x27;٢٨٥-٢٨٦&#x27;),
+    );
+    // اللي مش مرجع آية (أحاديث وأدعية) بيرجع null فيتعرض زي ما هو.
+    expect(splitAyahReference(&#x27;صحيح مسلم&#x27;), isNull);
+    expect(splitAyahReference(&#x27;صحيح مسلم: ٢١٨٦&#x27;), (surah: &#x27;صحيح مسلم&#x27;, numbers: &#x27;٢١٨٦&#x27;));
+  });
+
+  test(&#x27;every ruqyah verse keeps the number written in the data&#x27;, () {
+    final manifest =
+        jsonDecode(File(&#x27;assets/ruqyah/content.json&#x27;).readAsStringSync())
+            as Map&lt;String, dynamic&gt;;
+    final verses = manifest[&#x27;verses&#x27;] as List&lt;dynamic&gt;;
+    expect(verses.length, 13);
+    final numbers = &lt;String&gt;[];
+    for (final verse in verses) {
+      final ref = splitAyahReference((verse as Map&lt;String, dynamic&gt;)[&#x27;source&#x27;] as String);
+      expect(ref, isNotNull, reason: verse[&#x27;source&#x27;] as String);
+      numbers.add(ref!.numbers);
+    }
+    // آية الكرسي وأول آية في البقرة زي ما هما في content.json.
+    expect(numbers, contains(&#x27;٢٥٥&#x27;));
+    expect(numbers, contains(&#x27;١-٥&#x27;));
+    expect(numbers, isNot(contains(&#x27;٥٠٠&#x27;)));
+    expect(numbers, isNot(contains(&#x27;٠-١&#x27;)));
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f2">
+  <div class="fhead">
+    <div><span class="path">test/prayer_range_test.dart</span>
+      <div class="lines">٥٢ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c2">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/screens/prayer_times_screen.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+void main() {
+  testWidgets(&#x27;the prayer range never repeats the same prayer&#x27;, (tester) async {
+    SharedPreferences.setMockInitialValues({
+      &#x27;prayer_latitude&#x27;: 25.6069244,
+      &#x27;prayer_longitude&#x27;: 32.4737824,
+      &#x27;prayer_place_name&#x27;: &#x27;الريانية&#x27;,
+    });
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Directionality(textDirection: TextDirection.rtl, child: PrayerTimesScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final labels = tester
+        .widgetList&lt;Text&gt;(find.byType(Text))
+        .map((text) =&gt; text.data ?? &#x27;&#x27;)
+        .where((value) =&gt; value.startsWith(&#x27;من &#x27;) &amp;&amp; value.contains(&#x27; حتى &#x27;))
+        .toList();
+    expect(labels, isNotEmpty);
+    for (final label in labels) {
+      final parts = label.substring(3).split(&#x27; حتى &#x27;);
+      expect(parts, hasLength(2));
+      expect(parts[0], isNot(parts[1]), reason: label);
+      expect(parts[0], isIn([&#x27;الفجر&#x27;, &#x27;الظهر&#x27;, &#x27;العصر&#x27;, &#x27;المغرب&#x27;, &#x27;العشاء&#x27;]));
+      expect(parts[1], isIn([&#x27;الفجر&#x27;, &#x27;الظهر&#x27;, &#x27;العصر&#x27;, &#x27;المغرب&#x27;, &#x27;العشاء&#x27;]));
+    }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(&#x27;no stored location asks for permission instead of a fixed city&#x27;, (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: PrayerTimesScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;المواقيت محتاجة الموقع&#x27;), findsOneWidget);
+    expect(find.text(&#x27;مواقيت اليوم&#x27;), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f3">
+  <div class="fhead">
+    <div><span class="path">test/prayer_country_test.dart</span>
+      <div class="lines">٩٠ سطر · ٤ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c3">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/prayer_country.dart&#x27;;
+import &#x27;package:ghars/screens/prayer_times_screen.dart&#x27;;
+import &#x27;package:ghars/theme/numerals.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+Future&lt;List&lt;String&gt;&gt; _times(
+  WidgetTester tester,
+  double lat,
+  double lon, {
+  String? method,
+}) async {
+  SharedPreferences.setMockInitialValues(&lt;String, Object&gt;{
+    &#x27;prayer_latitude&#x27;: lat,
+    &#x27;prayer_longitude&#x27;: lon,
+    &#x27;prayer_place_name&#x27;: &#x27;مكان&#x27;,
+    &#x27;prayer_method_v2&#x27;: ?method,
+  });
+  numeralsNotifier.value = NumeralStyle.western;
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Directionality(
+        textDirection: TextDirection.rtl,
+        child: PrayerTimesScreen(key: ValueKey&lt;String&gt;(&#x27;$lat/$lon/$method&#x27;)),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return tester
+      .widgetList&lt;Text&gt;(find.byType(Text))
+      .map((text) =&gt; text.data ?? &#x27;&#x27;)
+      .where((value) =&gt; value.contains(&#x27;:&#x27;) &amp;&amp; !value.contains(&#x27;الآن&#x27;))
+      .toList();
+}
+
+void main() {
+  test(&#x27;country lookup from coordinates works offline&#x27;, () {
+    expect(countryCodeFor(30.0444, 31.2357), &#x27;EG&#x27;); // القاهرة
+    expect(countryCodeFor(25.6069, 32.4738), &#x27;EG&#x27;); // الريانية
+    expect(countryCodeFor(24.7136, 46.6753), &#x27;SA&#x27;); // الرياض
+    expect(countryCodeFor(25.2048, 55.2708), &#x27;AE&#x27;); // دبي
+    expect(countryCodeFor(40.7128, -74.0060), &#x27;US&#x27;); // نيويورك
+    expect(countryCodeFor(43.6532, -79.3832), &#x27;CA&#x27;); // تورونتو
+    expect(countryCodeFor(51.5074, -0.1278), &#x27;GB&#x27;); // لندن
+    expect(countryCodeFor(24.8607, 67.0011), &#x27;PK&#x27;); // كراتشي
+    expect(countryCodeFor(28.6139, 77.2090), &#x27;IN&#x27;); // دلهي
+    expect(countryCodeFor(35.6762, 139.6503), &#x27;JP&#x27;); // طوكيو
+    expect(countryCodeFor(-33.8688, 151.2093), &#x27;AU&#x27;); // سيدني
+    expect(countryCodeFor(-23.5505, -46.6333), &#x27;BR&#x27;); // ساو باولو
+    expect(countryCodeFor(41.0082, 28.9784), &#x27;TR&#x27;); // إسطنبول
+    expect(countryCodeFor(0, -30), isNull); // المحيط الأطلسي
+  });
+
+  test(&#x27;each country maps to its method&#x27;, () {
+    expect(methodIdForCountry(&#x27;EG&#x27;), &#x27;egypt&#x27;);
+    expect(methodIdForCountry(&#x27;SA&#x27;), &#x27;umm&#x27;);
+    expect(methodIdForCountry(&#x27;AE&#x27;), &#x27;umm&#x27;);
+    expect(methodIdForCountry(&#x27;US&#x27;), &#x27;isna&#x27;);
+    expect(methodIdForCountry(&#x27;CA&#x27;), &#x27;isna&#x27;);
+    expect(methodIdForCountry(&#x27;PK&#x27;), &#x27;karachi&#x27;);
+    expect(methodIdForCountry(&#x27;GB&#x27;), &#x27;mwl&#x27;);
+    expect(methodIdForCountry(&#x27;DE&#x27;), &#x27;mwl&#x27;);
+    expect(methodIdForCountry(null), &#x27;mwl&#x27;);
+  });
+
+  testWidgets(&#x27;the app picks the country method by itself&#x27;, (tester) async {
+    final riyadhAuto = await _times(tester, 24.7136, 46.6753);
+    final riyadhUmm = await _times(tester, 24.7136, 46.6753, method: &#x27;umm&#x27;);
+    final riyadhEgypt = await _times(tester, 24.7136, 46.6753, method: &#x27;egypt&#x27;);
+    expect(riyadhAuto, isNotEmpty);
+    expect(riyadhAuto, riyadhUmm);
+    expect(riyadhAuto, isNot(riyadhEgypt));
+
+    final londonAuto = await _times(tester, 51.5074, -0.1278);
+    final londonMwl = await _times(tester, 51.5074, -0.1278, method: &#x27;mwl&#x27;);
+    final londonEgypt = await _times(tester, 51.5074, -0.1278, method: &#x27;egypt&#x27;);
+    expect(londonAuto, londonMwl);
+    expect(londonAuto, isNot(londonEgypt));
+
+    final cairoAuto = await _times(tester, 30.0444, 31.2357);
+    final cairoEgypt = await _times(tester, 30.0444, 31.2357, method: &#x27;egypt&#x27;);
+    expect(cairoAuto, cairoEgypt);
+
+    final nyAuto = await _times(tester, 40.7128, -74.0060);
+    final nyIsna = await _times(tester, 40.7128, -74.0060, method: &#x27;isna&#x27;);
+    expect(nyAuto, nyIsna);
+    expect(tester.takeException(), isNull);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f4">
+  <div class="fhead">
+    <div><span class="path">test/widget_test.dart</span>
+      <div class="lines">١٢٦ سطر · ٥ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c4">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/hadith_data.dart&#x27;;
+import &#x27;package:ghars/main.dart&#x27;;
+import &#x27;package:ghars/theme/numerals.dart&#x27;;
+import &#x27;package:ghars/widgets/app_bottom_nav.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;support/home_harness.dart&#x27;;
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({
+      &#x27;prayer_latitude&#x27;: 25.6069244,
+      &#x27;prayer_longitude&#x27;: 32.4737824,
+      &#x27;prayer_place_name&#x27;: &#x27;الريانية&#x27;,
+    });
+    numeralsNotifier.value = NumeralStyle.western;
+    themeNotifier.value = ThemeMode.light;
+  });
+
+  testWidgets(
+    &#x27;home shows the next prayer card, the four sections and the bottom bar&#x27;,
+    (tester) async {
+      // مقاس تليفون حقيقي: الرئيسية لازم تبان كلها من غير سكرول.
+      tester.view.physicalSize = const Size(1080, 2340);
+      tester.view.devicePixelRatio = 2.75;
+      tester.view.padding = const FakeViewPadding(top: 72);
+      addTearDown(tester.view.reset);
+      // خطوط التطبيق الحقيقية، عشان قياس «مفيش سكرول» يبقى زي الجهاز.
+      await loadGharsFonts(tester);
+      await tester.pumpWidget(const GharsApp());
+      await tester.pumpAndSettle();
+      expect(find.text(&#x27;غرس&#x27;), findsOneWidget);
+      expect(find.text(&#x27;القرآن والذكر&#x27;), findsOneWidget);
+      expect(find.byTooltip(&#x27;الإعدادات&#x27;), findsOneWidget);
+      expect(find.text(&#x27;الصلاة القادمة&#x27;), findsOneWidget);
+      // v6: عنوان «أقسام التطبيق» اتشال وحلّ محله كارت «آية اليوم» و«حديث اليوم».
+      expect(find.text(&#x27;أقسام التطبيق&#x27;), findsNothing);
+      expect(find.text(&#x27;آية اليوم&#x27;), findsOneWidget);
+      expect(find.text(&#x27;حديث اليوم&#x27;), findsOneWidget);
+      expect(find.text(hadithOfTheDay(DateTime.now()).text), findsOneWidget);
+      expect(find.text(&#x27;آية اليوم&#x27;), findsOneWidget);
+      expect(find.text(&#x27;ورد اليوم&#x27;), findsOneWidget);
+      expect(find.byType(AppBottomNav), findsOneWidget);
+      expect(find.text(&#x27;الرئيسية&#x27;), findsWidgets);
+      // v6: القبلة والمسبحة في الشريط السفلي بس، والشبكة فيها أربعة أقسام.
+      for (final section in [
+        &#x27;القرآن&#x27;,
+        &#x27;الأذكار&#x27;,
+        &#x27;الرقية الشرعية&#x27;,
+        &#x27;الأحاديث&#x27;,
+      ]) {
+        expect(find.text(section), findsWidgets, reason: section);
+      }
+      // كل حاجة ظاهرة من غير سكرول.
+      final scrollable = tester.state&lt;ScrollableState&gt;(
+        find.byType(Scrollable).first,
+      );
+      expect(scrollable.position.maxScrollExtent, 0);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    &#x27;device date rolls over at midnight and Arabic numerals are applied&#x27;,
+    (tester) async {
+      var now = DateTime(2026, 12, 17, 23, 59, 59);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: PathSelectionScreen(now: () =&gt; now),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining(&#x27;الخميس&#x27;), findsOneWidget);
+      expect(find.textContaining(&#x27;ديسمبر&#x27;), findsOneWidget);
+      expect(find.textContaining(&#x27;رجب&#x27;), findsOneWidget);
+      expect(find.text(&#x27;الفجر&#x27;), findsWidgets);
+      now = DateTime(2026, 12, 18);
+      numeralsNotifier.value = NumeralStyle.arabicIndic;
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(&#x27;الجمعة&#x27;), findsOneWidget);
+      expect(find.textContaining(&#x27;١٨&#x27;), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(&#x27;Back from nested about goes home and next back exits&#x27;, (
+    tester,
+  ) async {
+    final exits = &lt;MethodCall&gt;[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == &#x27;SystemNavigator.pop&#x27;) exits.add(call);
+        return null;
+      },
+    );
+    await tester.pumpWidget(const GharsApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(&#x27;الإعدادات&#x27;));
+    await tester.pumpAndSettle();
+    final findAbout = find.text(&#x27;حول التطبيق&#x27;).last;
+    await tester.scrollUntilVisible(
+      findAbout,
+      220,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(findAbout);
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;حديث اليوم&#x27;), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;حديث اليوم&#x27;), findsOneWidget);
+    expect(exits, isEmpty);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(exits, hasLength(1));
+    expect(tester.takeException(), isNull);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f5">
+  <div class="fhead">
+    <div><span class="path">test/daily_cards_test.dart</span>
+      <div class="lines">٣٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c5">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/hadith_data.dart&#x27;;
+
+void main() {
+  test(&#x27;hadith of the day changes at local midnight, not UTC midnight&#x27;, () {
+    // ليلة ١٨ → ١٩ ديسمبر بتوقيت الجهاز.
+    final before = hadithOfTheDay(DateTime(2026, 12, 18, 23, 59, 59));
+    final atMidnight = hadithOfTheDay(DateTime(2026, 12, 19));
+    final afterMidnight = hadithOfTheDay(DateTime(2026, 12, 19, 0, 0, 30));
+    expect(atMidnight.id, isNot(before.id));
+    expect(afterMidnight.id, atMidnight.id);
+  });
+
+  test(&#x27;the same local day keeps one hadith from 00:00 to 23:59&#x27;, () {
+    final start = hadithOfTheDay(DateTime(2026, 12, 19));
+    final noon = hadithOfTheDay(DateTime(2026, 12, 19, 12));
+    final end = hadithOfTheDay(DateTime(2026, 12, 19, 23, 59));
+    expect(noon.id, start.id);
+    expect(end.id, start.id);
+  });
+
+  test(&#x27;every day of a week gets a different hadith from the short pool&#x27;, () {
+    final ids = &lt;String&gt;{};
+    for (var d = 0; d &lt; 7; d++) {
+      ids.add(hadithOfTheDay(DateTime(2026, 12, 19 + d)).id);
+    }
+    expect(ids.length, 7);
+  });
+
+  test(&#x27;the home card hadith always fits two lines, so it is never cut off&#x27;, () {
+    for (var d = 0; d &lt; 60; d++) {
+      expect(hadithOfTheDay(DateTime(2026, 1, 1 + d)).text.length, lessThanOrEqualTo(95));
+    }
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f6">
+  <div class="fhead">
+    <div><span class="path">test/app_update_test.dart</span>
+      <div class="lines">٨٤ سطر · ٣ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c6">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6">import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/screens/about_screen.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;support/home_harness.dart&#x27;;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  void mockChannel(String name, Future&lt;Object?&gt; Function(MethodCall) handler) {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(MethodChannel(name), handler);
+  }
+
+  tearDown(() {
+    for (final String name in &lt;String&gt;[&#x27;ghars/app_info&#x27;, &#x27;ghars/app_update&#x27;]) {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(MethodChannel(name), null);
+    }
+  });
+
+  testWidgets(&#x27;about shows the version that comes from the app itself&#x27;, (
+    tester,
+  ) async {
+    mockChannel(
+      &#x27;ghars/app_info&#x27;,
+      (call) async =&gt; call.method == &#x27;versionName&#x27; ? &#x27;15.0.0&#x27; : null,
+    );
+    SharedPreferences.setMockInitialValues(&lt;String, Object&gt;{});
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: AboutScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;الإصدار 15.0.0&#x27;), findsOneWidget);
+  });
+
+  testWidgets(&#x27;no version means no version line&#x27;, (tester) async {
+    mockChannel(&#x27;ghars/app_info&#x27;, (call) async =&gt; null);
+    SharedPreferences.setMockInitialValues(&lt;String, Object&gt;{});
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: AboutScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining(&#x27;الإصدار&#x27;), findsNothing);
+  });
+
+  testWidgets(&#x27;the update button shows only when Play reports an update&#x27;, (
+    tester,
+  ) async {
+    mockChannel(&#x27;ghars/app_update&#x27;, (call) async =&gt; true);
+    await pumpHome(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;فيه تحديث&#x27;), findsOneWidget);
+  });
+
+  testWidgets(&#x27;nothing shows when there is no update&#x27;, (tester) async {
+    mockChannel(&#x27;ghars/app_update&#x27;, (call) async =&gt; false);
+    await pumpHome(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;فيه تحديث&#x27;), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(&#x27;a missing Play channel never shows anything or crashes&#x27;, (
+    tester,
+  ) async {
+    await pumpHome(tester);
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;فيه تحديث&#x27;), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f7">
+  <div class="fhead">
+    <div><span class="path">test/home_cards_test.dart</span>
+      <div class="lines">٦٤ سطر · ٣ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c7">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/daily_ayahs.dart&#x27;;
+import &#x27;package:ghars/data/hadith_data.dart&#x27;;
+import &#x27;package:ghars/screens/hadith_screen.dart&#x27;;
+import &#x27;package:ghars/screens/quran_reading_screen.dart&#x27;;
+import &#x27;package:ghars/theme/numerals.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:quran/quran.dart&#x27; as quran;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;support/home_harness.dart&#x27;;
+
+void main() {
+  test(&#x27;the curated ayah list has at least thirty verses that exist&#x27;, () {
+    expect(dailyAyahs.length, greaterThanOrEqualTo(30));
+    for (final ref in dailyAyahs) {
+      expect(ref.surah, inInclusiveRange(1, quran.totalSurahCount));
+      expect(ref.ayah, inInclusiveRange(1, quran.getVerseCount(ref.surah)));
+      expect(
+        quran.getVerse(ref.surah, ref.ayah, verseEndSymbol: false).trim(),
+        isNotEmpty,
+      );
+    }
+    expect(dailyAyahs.toSet().length, dailyAyahs.length);
+  });
+
+  test(&#x27;ayah and hadith flip on the same local midnight&#x27;, () {
+    final lateEvening = DateTime(2026, 12, 18, 23, 59, 59);
+    final afterMidnight = DateTime(2026, 12, 19, 0, 0, 1);
+    expect(ayahOfTheDay(lateEvening), isNot(ayahOfTheDay(afterMidnight)));
+    expect(
+      hadithOfTheDay(lateEvening).id,
+      isNot(hadithOfTheDay(afterMidnight).id),
+    );
+    // ونفس الآية طول اليوم.
+    expect(
+      ayahOfTheDay(DateTime(2026, 12, 19, 6)),
+      ayahOfTheDay(DateTime(2026, 12, 19, 23, 59)),
+    );
+  });
+
+  testWidgets(&#x27;the ayah card opens that same verse in the reader&#x27;, (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    numeralsNotifier.value = NumeralStyle.western;
+    await pumpHome(tester);
+    final ref = ayahOfTheDay(DateTime.now());
+    await tester.tap(find.byKey(const ValueKey(&#x27;home-ayah-card&#x27;)));
+    // قارئ القرآن بيفضل عنده حركة تحميل، فبنعمل pump بسيط بدل pumpAndSettle.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    final screen = tester.widget&lt;QuranReadingScreen&gt;(find.byType(QuranReadingScreen));
+    expect(screen.initialRef, ref);
+  });
+
+  testWidgets(&#x27;the hadith card opens the hadiths section&#x27;, (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    numeralsNotifier.value = NumeralStyle.western;
+    await pumpHome(tester);
+    await tester.tap(find.byKey(const ValueKey(&#x27;home-hadith-card&#x27;)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(HadithScreen), findsOneWidget);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f8">
+  <div class="fhead">
+    <div><span class="path">test/hadith_expansion_test.dart</span>
+      <div class="lines">٥٠ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c8">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/hadith_data.dart&#x27;;
+import &#x27;package:ghars/screens/hadith_screen.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+
+void main() {
+  final expanded = allHadith.where((h) =&gt; h.sourceUrl != null).toList();
+
+  test(
+    &#x27;Arabic expansion has uniquely numbered references and valid sections&#x27;,
+    () {
+      expect(allHadith, hasLength(360));
+      expect(expanded, hasLength(320));
+      expect(allHadith.map((h) =&gt; h.id).toSet(), hasLength(allHadith.length));
+      expect(
+        expanded.map((h) =&gt; h.sourceUrl).toSet(),
+        hasLength(expanded.length),
+      );
+      final sections = hadithCategories.map((c) =&gt; c.key).toSet();
+      for (final h in expanded) {
+        final source = Uri.parse(h.sourceUrl!);
+        expect(source.scheme, &#x27;https&#x27;);
+        expect(source.host, &#x27;sunnah.com&#x27;);
+        expect(source.path, &#x27;/bukhari:${h.number}&#x27;);
+        expect(sections, contains(h.category));
+        expect(h.text, contains(RegExp(r&#x27;[\u0600-\u06FF]&#x27;)));
+      }
+    },
+  );
+
+  testWidgets(&#x27;new Arabic entry and its source appear in the existing card&#x27;, (
+    tester,
+  ) async {
+    final section = hadithCategories.singleWhere((c) =&gt; c.key == &#x27;riqaq&#x27;);
+    final first = hadithsIn(section.key).first;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: HadithCategoryScreen(category: section),
+        ),
+      ),
+    );
+    expect(find.text(section.title), findsOneWidget);
+    expect(find.text(first.text), findsOneWidget);
+    expect(find.textContaining(&#x27;صحيح البخاري&#x27;), findsWidgets);
+    expect(find.text(&#x27;عرض المرجع&#x27;), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f9">
+  <div class="fhead">
+    <div><span class="path">test/prayer_location_test.dart</span>
+      <div class="lines">٣٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c9">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/prayer_location.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+void main() {
+  test(&#x27;distance between two coordinates is in kilometres&#x27;, () {
+    expect(PrayerLocation.distanceKm(25.6872, 32.6396, 25.6872, 32.6396), 0);
+    final far = PrayerLocation.distanceKm(25.6872, 32.6396, 26.6872, 32.6396);
+    expect(far, greaterThan(110));
+    expect(far, lessThan(112));
+    final near = PrayerLocation.distanceKm(25.6872, 32.6396, 25.7000, 32.6396);
+    expect(near, lessThan(5));
+  });
+
+  test(
+    &#x27;last saved location survives a refused permission and is reused&#x27;,
+    () async {
+      SharedPreferences.setMockInitialValues({
+        &#x27;prayer_latitude&#x27;: 25.7,
+        &#x27;prayer_longitude&#x27;: 32.64,
+        &#x27;prayer_place_name&#x27;: &#x27;الأقصر&#x27;,
+      });
+      final saved = await PrayerLocation.saved();
+      expect(saved, isNotNull);
+      expect(saved!.latitude, 25.7);
+      expect(saved.place, &#x27;الأقصر&#x27;);
+      expect(saved.savedOnly, isTrue);
+    },
+  );
+
+  test(&#x27;no saved location yet&#x27;, () async {
+    SharedPreferences.setMockInitialValues({});
+    expect(await PrayerLocation.saved(), isNull);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f10">
+  <div class="fhead">
+    <div><span class="path">test/adhan_preferences_test.dart</span>
+      <div class="lines">١٢٢ سطر · ٤ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c10">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/adhan_scheduler.dart&#x27;;
+import &#x27;package:ghars/screens/settings_screen.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+void main() {
+  const channel = MethodChannel(&#x27;ghars/adhan&#x27;);
+
+  testWidgets(&#x27;saved volume and adhan mode restore across reopening&#x27;, (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    String? volume;
+    String? mode;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
+      switch (call.method) {
+        case &#x27;getAdhanVolume&#x27;:
+          return volume;
+        case &#x27;getAdhanMode&#x27;:
+          return mode;
+        case &#x27;setAdhanVolume&#x27;:
+          volume = call.arguments[&#x27;level&#x27;] as String;
+          return true;
+        case &#x27;setAdhanMode&#x27;:
+          mode = call.arguments[&#x27;mode&#x27;] as String;
+          return true;
+        case &#x27;hasCustomAudio&#x27;:
+          return false;
+      }
+      return null;
+    });
+    const screen = MaterialApp(
+      home: Directionality(
+        textDirection: TextDirection.rtl,
+        child: SettingsScreen(),
+      ),
+    );
+    final low = find.byKey(const ValueKey(&#x27;adhan-volume-low&#x27;));
+    final high = find.byKey(const ValueKey(&#x27;adhan-volume-high&#x27;));
+    final light = find.byKey(const ValueKey(&#x27;adhan-mode-light&#x27;));
+    final madinah = find.text(&#x27;أذان المسجد النبوي&#x27;);
+    await tester.pumpWidget(screen);
+    await tester.pumpAndSettle();
+    expect(tester.widget&lt;ChoiceChip&gt;(low).selected, isTrue);
+    // v6: الافتراضي تنبيه خفيف، فالاختيار الأول محدد.
+    expect(tester.widget&lt;ChoiceChip&gt;(high).selected, isFalse);
+    await tester.ensureVisible(high);
+    await tester.pumpAndSettle();
+    await tester.tap(high);
+    await tester.pumpAndSettle();
+    expect(volume, &#x27;high&#x27;);
+    await tester.ensureVisible(madinah);
+    await tester.pumpAndSettle();
+    await tester.tap(madinah);
+    await tester.pumpAndSettle();
+    expect(mode, &#x27;full&#x27;);
+    await tester.ensureVisible(light);
+    await tester.pumpAndSettle();
+    await tester.tap(light);
+    await tester.pumpAndSettle();
+    expect(mode, &#x27;light&#x27;);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(screen);
+    await tester.pumpAndSettle();
+    expect(tester.widget&lt;ChoiceChip&gt;(high).selected, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    &#x27;missing or invalid native preferences fall back to the quiet spoken alert&#x27;,
+    (tester) async {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        (_) async =&gt; &#x27;invalid&#x27;,
+      );
+      expect(await readAdhanVolume(), AdhanPlaybackVolume.low);
+      expect(await readAdhanAlertMode(), AdhanAlertMode.light);
+    },
+  );
+
+  test(&#x27;the native default alert is the spoken one, not the full adhan&#x27;, () {
+    // v6: من غير أي إعداد، لازم يشتغل التنبيه المنطوق باسم الصلاة.
+    final mode = File(
+      &#x27;android/app/src/main/kotlin/com/ahmed/ghars/AdhanMode.kt&#x27;,
+    ).readAsStringSync();
+    expect(mode, contains(&#x27;?: LIGHT&#x27;));
+    final audio = File(
+      &#x27;android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt&#x27;,
+    ).readAsStringSync();
+    expect(audio, contains(&#x27;DEFAULT_SOUND = &quot;adhan_madinah.mp3&quot;&#x27;));
+    expect(defaultAdhanSoundKey, &#x27;madinah&#x27;);
+  });
+
+  test(&#x27;five distinct spoken assets and per-prayer notification levels&#x27;, () {
+    for (final prayer in [&#x27;fajr&#x27;, &#x27;dhuhr&#x27;, &#x27;asr&#x27;, &#x27;maghrib&#x27;, &#x27;isha&#x27;]) {
+      expect(
+        File(&#x27;assets/adhan/adhan_alert_$prayer.mp3&#x27;).lengthSync(),
+        greaterThan(10000),
+      );
+      for (final level in AdhanPlaybackVolume.values) {
+        expect(
+          File(
+            &#x27;android/app/src/main/res/raw/adhan_alert_${prayer}_${level.name}.wav&#x27;,
+          ).lengthSync(),
+          greaterThan(40000),
+        );
+      }
+    }
+    expect(adhanSounds, hasLength(4));
+    expect(
+      adhanSounds.where((sound) =&gt; sound.recordingType.contains(&#x27;أرشيفي&#x27;)),
+      hasLength(2),
+    );
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f11">
+  <div class="fhead">
+    <div><span class="path">test/tafsir_test.dart</span>
+      <div class="lines">٤٤ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c11">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/tafsir_store.dart&#x27;;
+import &#x27;package:quran/quran.dart&#x27; as quran;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(&#x27;every verse in the mushaf has a tafsir path&#x27;, () {
+    var count = 0;
+    for (var surah = 1; surah &lt;= quran.totalSurahCount; surah++) {
+      for (var ayah = 1; ayah &lt;= quran.getVerseCount(surah); ayah++) {
+        expect(tafsirAssetPaths(surah, ayah).first,
+            &#x27;assets/tafsir/${surah}_$ayah.txt&#x27;);
+        count++;
+      }
+    }
+    expect(count, 6236);
+  });
+
+  test(&#x27;the bundled Jalalayn tafsir covers all 6236 verses&#x27;, () async {
+    final verses = &lt;String&gt;[];
+    for (var surah = 1; surah &lt;= quran.totalSurahCount; surah++) {
+      for (var ayah = 1; ayah &lt;= quran.getVerseCount(surah); ayah++) {
+        verses.add(&#x27;$surah:$ayah&#x27;);
+      }
+    }
+    expect(verses.length, 6236);
+    // عينة من أول المصحف وآخره والآيات اللي المصدر بيدمجها.
+    for (final key in const [
+      &#x27;1:1&#x27;,
+      &#x27;2:255&#x27;,
+      &#x27;42:1&#x27;,
+      &#x27;84:1&#x27;,
+      &#x27;106:1&#x27;,
+      &#x27;109:1&#x27;,
+      &#x27;114:6&#x27;,
+    ]) {
+      final parts = key.split(&#x27;:&#x27;);
+      final text = await tafsirForVerse(int.parse(parts[0]), int.parse(parts[1]));
+      expect(text, isNotEmpty, reason: key);
+      expect(text, isNot(tafsirUnavailableMessage), reason: key);
+    }
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f12">
+  <div class="fhead">
+    <div><span class="path">test/quran_reading_test.dart</span>
+      <div class="lines">١٠٤ سطر · ٤ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c12">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c12">import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/quran_reading_data.dart&#x27;;
+import &#x27;package:ghars/main.dart&#x27;;
+import &#x27;package:ghars/screens/quran_reading_screen.dart&#x27;;
+import &#x27;package:ghars/theme/numerals.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:quran/quran.dart&#x27; as quran;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+void main() {
+  final data = QuranReadingData.parse(
+    File(quranReadingAsset).readAsStringSync(),
+  );
+
+  test(
+    &#x27;all 6236 verses and 30 juz starts have valid Madinah page references&#x27;,
+    () {
+      final refs = quranReadingPages.expand((page) =&gt; page).toList();
+      expect(quranReadingPages, hasLength(604));
+      expect(refs, hasLength(6236));
+      expect(refs.toSet(), hasLength(6236));
+      expect(refs.first, firstQuranRef);
+      expect(refs.last, (surah: 114, ayah: 6));
+      for (var j = 1; j &lt;= quran.totalJuzCount; j++) {
+        final ref = readingJuzStart(j);
+        expect(readingJuzFor(ref), j);
+        expect(readingPageFor(ref), inInclusiveRange(1, 604));
+        expect(data.verse(ref), isNotEmpty);
+      }
+      expect(readingJuzStart(2), (surah: 2, ayah: 142));
+      expect(readingJuzStart(11), (surah: 9, ayah: 93));
+      expect(data.verse((surah: 9, ayah: 1)).startsWith(data.basmala), isFalse);
+      expect(data.searchVerses(&#x27;مالك يوم الدين&#x27;).first, (surah: 1, ayah: 4));
+      expect(parseReadingReference(&#x27;1:8&#x27;), isNull);
+    },
+  );
+
+  testWidgets(
+    &#x27;reading search, page advance and bookmark do not edit memorization&#x27;,
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        &#x27;bookmark_2&#x27;: 8,
+        &#x27;saved_surahs&#x27;: [&#x27;الفاتحة&#x27;],
+      });
+      numeralsNotifier.value = NumeralStyle.western;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: QuranReadingScreen(data: data),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(&#x27;سورة الفاتحة&#x27;), findsOneWidget);
+      expect(
+        tester
+            .widget&lt;Text&gt;(find.byKey(const Key(&#x27;reading-page-indicator&#x27;)))
+            .data,
+        contains(&#x27;604&#x27;),
+      );
+      await tester.tap(find.text(&#x27;التالية&#x27;));
+      await tester.pumpAndSettle();
+      expect(find.text(&#x27;سورة البقرة&#x27;), findsOneWidget);
+      await tester.tap(
+        find.byTooltip(&#x27;حفظ علامة عند الآية ${formatNumber(1)}&#x27;),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(&#x27;الفهرس والبحث&#x27;));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), &#x27;الناس&#x27;);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(&#x27;سورة الناس&#x27;));
+      await tester.pumpAndSettle();
+      expect(find.text(&#x27;سورة الناس&#x27;), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(quranReadingPositionKey), &#x27;114:1&#x27;);
+      expect(prefs.getString(quranReadingBookmarkKey), &#x27;2:1&#x27;);
+      expect(prefs.getInt(&#x27;bookmark_2&#x27;), 8);
+      expect(prefs.getStringList(&#x27;saved_surahs&#x27;), [&#x27;الفاتحة&#x27;]);
+      await tester.tap(find.byTooltip(&#x27;اذهب إلى علامة القراءة&#x27;));
+      await tester.pumpAndSettle();
+      expect(find.text(&#x27;سورة البقرة&#x27;), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    &#x27;home keeps a distinct memorization route and exposes its old progress&#x27;,
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(const GharsApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(&#x27;التحفيظ&#x27;));
+      await tester.pumpAndSettle();
+      expect(find.text(&#x27;مصحف الحفظ&#x27;), findsOneWidget);
+      expect(find.textContaining(&#x27;مسار الأطفال&#x27;), findsOneWidget);
+      expect(find.text(&#x27;تقدّم الحفظ&#x27;), findsOneWidget);
+      expect(find.byTooltip(&#x27;الفهرس والبحث&#x27;), findsNothing);
+    },
+  );
+}
+</code></pre></details>
+</div>
+<div class="file" id="f13">
+  <div class="fhead">
+    <div><span class="path">test/stage2_final_test.dart</span>
+      <div class="lines">٥٢٤ سطر · ١٩ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c13">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13">import &#x27;dart:async&#x27;;
+import &#x27;dart:io&#x27;;
+import &#x27;dart:math&#x27; as math;
+
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:geolocator/geolocator.dart&#x27;;
+import &#x27;package:ghars/adhan_scheduler.dart&#x27;;
+import &#x27;package:ghars/screens/misbaha_screen.dart&#x27;;
+import &#x27;package:ghars/screens/prayer_times_screen.dart&#x27;;
+import &#x27;package:ghars/screens/qibla_screen.dart&#x27;;
+import &#x27;package:ghars/screens/settings_screen.dart&#x27;;
+import &#x27;package:ghars/theme/numerals.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+class _LocationFake extends GeolocatorPlatform {
+  final StreamController&lt;Position&gt; positions = StreamController.broadcast();
+  LocationPermission permission = LocationPermission.whileInUse;
+  int permissionRequests = 0;
+  int? distanceFilter;
+
+  @override
+  Future&lt;bool&gt; isLocationServiceEnabled() async =&gt; true;
+
+  @override
+  Future&lt;LocationPermission&gt; checkPermission() async =&gt; permission;
+
+  @override
+  Future&lt;LocationPermission&gt; requestPermission() async {
+    permissionRequests++;
+    return permission;
+  }
+
+  @override
+  Stream&lt;Position&gt; getPositionStream({LocationSettings? locationSettings}) {
+    distanceFilter = locationSettings?.distanceFilter;
+    return positions.stream;
+  }
+
+  void emit(
+    double latitude,
+    double longitude, {
+    Duration age = Duration.zero,
+  }) =&gt; positions.add(
+    Position(
+      longitude: longitude,
+      latitude: latitude,
+      timestamp: DateTime.now().subtract(age),
+      accuracy: 10,
+      altitude: 70,
+      altitudeAccuracy: 10,
+      heading: 0,
+      headingAccuracy: 0,
+      speed: 0,
+      speedAccuracy: 0,
+    ),
+  );
+}
+
+/// مصفوفة دوران جهاز→عالم (شرق، شمال، فوق) لاتجاه معين وميل حوالين محور X.
+List&lt;double&gt; _rotation({required double heading, double tilt = 0}) {
+  final h = heading * math.pi / 180;
+  final t = tilt * math.pi / 180;
+  final x = [math.cos(h), -math.sin(h), 0.0];
+  final y = [math.sin(h), math.cos(h), 0.0];
+  const z = [0.0, 0.0, 1.0];
+  final tiltedY = [
+    for (var i = 0; i &lt; 3; i++) math.cos(t) * y[i] + math.sin(t) * z[i],
+  ];
+  final tiltedZ = [
+    for (var i = 0; i &lt; 3; i++) -math.sin(t) * y[i] + math.cos(t) * z[i],
+  ];
+  return [
+    x[0],
+    tiltedY[0],
+    tiltedZ[0],
+    x[1],
+    tiltedY[1],
+    tiltedZ[1],
+    x[2],
+    tiltedY[2],
+    tiltedZ[2],
+  ];
+}
+
+/// قراءة حسّاسي التسارع والمغناطيسية لوضع معين (نفس فيزياء الجهاز).
+({double ax, double ay, double az, double mx, double my, double mz})
+_sensorsFor({required double heading, double tilt = 0}) {
+  final r = _rotation(heading: heading, tilt: tilt);
+  List&lt;double&gt; device(List&lt;double&gt; world) =&gt; [
+    r[0] * world[0] + r[3] * world[1] + r[6] * world[2],
+    r[1] * world[0] + r[4] * world[1] + r[7] * world[2],
+    r[2] * world[0] + r[5] * world[1] + r[8] * world[2],
+  ];
+  final a = device([0, 0, 9.81]);
+  final m = device([0, 20, -35]);
+  return (ax: a[0], ay: a[1], az: a[2], mx: m[0], my: m[1], mz: m[2]);
+}
+
+class _SensorMocks {
+  MockStreamHandlerEventSink? accel;
+  MockStreamHandlerEventSink? mag;
+
+  void send({required double heading, double tilt = 0}) {
+    final s = _sensorsFor(heading: heading, tilt: tilt);
+    final stamp = DateTime.now().microsecondsSinceEpoch.toDouble();
+    accel?.success([s.ax, s.ay, s.az, stamp]);
+    mag?.success([s.mx, s.my, s.mz, stamp]);
+  }
+}
+
+/// بيثبّت قنوات sensors_plus الحقيقية عشان الاختبار يعدّي من نفس المسار.
+_SensorMocks _installSensors(WidgetTester tester) {
+  final holder = _SensorMocks();
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockStreamHandler(
+    const EventChannel(&#x27;dev.fluttercommunity.plus/sensors/accelerometer&#x27;),
+    MockStreamHandler.inline(
+      onListen: (_, sink) {
+        holder.accel = sink;
+      },
+    ),
+  );
+  messenger.setMockStreamHandler(
+    const EventChannel(&#x27;dev.fluttercommunity.plus/sensors/magnetometer&#x27;),
+    MockStreamHandler.inline(
+      onListen: (_, sink) {
+        holder.mag = sink;
+      },
+    ),
+  );
+  messenger.setMockMethodCallHandler(
+    const MethodChannel(&#x27;dev.fluttercommunity.plus/sensors/method&#x27;),
+    (_) async =&gt; null,
+  );
+  return holder;
+}
+
+/// زاوية السهم على القرص بالدرجات (٠ = فوق = الشمال).
+double? _needleDegrees(WidgetTester tester) {
+  final needle = find.byKey(const ValueKey(&#x27;qibla-live-needle&#x27;));
+  if (needle.evaluate().isEmpty) return null;
+  final transform = tester.widget&lt;Transform&gt;(
+    find.descendant(of: needle, matching: find.byType(Transform)).first,
+  );
+  final m = transform.transform.storage;
+  return (math.atan2(m[1], m[0]) * 180 / math.pi + 360) % 360;
+}
+
+Widget _app(Widget screen) =&gt; MaterialApp(
+  home: Directionality(textDirection: TextDirection.rtl, child: screen),
+);
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    numeralsNotifier.value = NumeralStyle.western;
+  });
+
+  test(&#x27;offline compass math and magnetism correction&#x27;, () {
+    expect(CompassMath.qiblaBearing(25.6872, 32.6396), closeTo(121.4387, .001));
+    expect(CompassMath.qiblaBearing(51.5074, -.1278), closeTo(118.99, .2));
+    expect(CompassMath.trueHeading(357, 5), 2);
+    expect(CompassMath.shortestDelta(359, 2), 3);
+    expect(CompassMath.needleAngle(qibla: 10, heading: 20), 350);
+  });
+
+  test(&#x27;Qibla bearings match independent local tangent-plane projections&#x27;, () {
+    const cities = [
+      (25.6872, 32.6396, 121.438669),
+      (30.0444, 31.2357, 136.137277),
+      (24.7136, 46.6753, 243.797946),
+      (51.5074, -0.1278, 118.987219),
+    ];
+    for (final (lat, lon, expected) in cities) {
+      expect(CompassMath.qiblaBearing(lat, lon), closeTo(expected, .00001));
+    }
+    expect(CompassMath.smoothHeading(359, 1), closeTo(359.56, .001));
+    expect(CompassMath.smoothHeading(1, 359), closeTo(.44, .001));
+  });
+
+  testWidgets(&#x27;compass reads accel and magnetometer and shows the needle&#x27;, (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      &#x27;prayer_latitude&#x27;: 25.6872,
+      &#x27;prayer_longitude&#x27;: 32.6396,
+    });
+    final original = GeolocatorPlatform.instance;
+    final fake = _LocationFake();
+    GeolocatorPlatform.instance = fake;
+    addTearDown(() async {
+      GeolocatorPlatform.instance = original;
+      await fake.positions.close();
+    });
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel(&#x27;ghars/qibla_field&#x27;),
+      (_) async =&gt; 4.3,
+    );
+    final sensors = _installSensors(tester);
+    await tester.pumpWidget(_app(const QiblaScreen()));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    // قبل أي قراءة: الزاوية والمسافة ظاهرين من الموقع المحفوظ، والسهم لسه لأ.
+    expect(find.textContaining(&#x27;121&#x27;), findsWidgets);
+    expect(find.text(&#x27;المسافة إلى الكعبة&#x27;), findsOneWidget);
+    sensors.send(heading: 0);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    final needle = find.byKey(const ValueKey(&#x27;qibla-live-needle&#x27;));
+    expect(needle, findsOneWidget);
+    // قبلة ١٢١٫٤ − (٠ + انحراف ٤٫٣) = ١١٧٫١
+    expect(_needleDegrees(tester), closeTo(117.1, .8));
+    expect(find.text(&#x27;زاوية القبلة&#x27;), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(&#x27;needle is correct flat, tilted and fully upright&#x27;, (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      &#x27;prayer_latitude&#x27;: 25.6872,
+      &#x27;prayer_longitude&#x27;: 32.6396,
+    });
+    final original = GeolocatorPlatform.instance;
+    final fake = _LocationFake();
+    GeolocatorPlatform.instance = fake;
+    addTearDown(() async {
+      GeolocatorPlatform.instance = original;
+      await fake.positions.close();
+    });
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel(&#x27;ghars/qibla_field&#x27;),
+      (_) async =&gt; 4.3,
+    );
+    final sensors = _installSensors(tester);
+    for (final (tilt, name) in [
+      (0.0, &#x27;مسطّح&#x27;),
+      (45.0, &#x27;مايل ٤٥&#x27;),
+      (90.0, &#x27;عمودي تمامًا&#x27;),
+    ]) {
+      await tester.pumpWidget(_app(const QiblaScreen()));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      sensors.send(heading: 0, tilt: tilt);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(
+        _needleDegrees(tester),
+        closeTo(117.1, .8),
+        reason: &#x27;الوضع: $name&#x27;,
+      );
+      // مؤشر الدقة موجود في مكانه بس بيقول إنها مش مقيسة.
+      expect(find.textContaining(&#x27;مش مقيسة&#x27;), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    }
+  });
+
+  testWidgets(&#x27;sensor failure explains itself and keeps the bearing&#x27;, (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      &#x27;prayer_latitude&#x27;: 25.6872,
+      &#x27;prayer_longitude&#x27;: 32.6396,
+    });
+    final original = GeolocatorPlatform.instance;
+    final fake = _LocationFake();
+    GeolocatorPlatform.instance = fake;
+    addTearDown(() async {
+      GeolocatorPlatform.instance = original;
+      await fake.positions.close();
+    });
+    final sensors = _installSensors(tester);
+    await tester.pumpWidget(_app(const QiblaScreen()));
+    await tester.pump();
+    sensors.accel?.error(code: &#x27;unavailable&#x27;);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 180));
+    expect(find.textContaining(&#x27;مفيهوش حساس اتجاه&#x27;), findsOneWidget);
+    expect(find.textContaining(&#x27;121&#x27;), findsWidgets);
+    expect(find.byKey(const ValueKey(&#x27;qibla-live-needle&#x27;)), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(&#x27;compass starts even when location permission is denied&#x27;, (
+    tester,
+  ) async {
+    final original = GeolocatorPlatform.instance;
+    final fake = _LocationFake()..permission = LocationPermission.denied;
+    GeolocatorPlatform.instance = fake;
+    addTearDown(() async {
+      GeolocatorPlatform.instance = original;
+      await fake.positions.close();
+    });
+    final sensors = _installSensors(tester);
+    await tester.pumpWidget(_app(const QiblaScreen()));
+    await tester.pumpAndSettle();
+    // الإذن ناقص، بس البوصلة لازم تكون بدأت.
+    expect(sensors.accel, isNotNull);
+    expect(sensors.mag, isNotNull);
+    expect(find.text(&#x27;محتاج إذن الموقع.&#x27;), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(&#x27;Qibla does not request permissions until user picks location&#x27;, (
+    tester,
+  ) async {
+    final original = GeolocatorPlatform.instance;
+    final fake = _LocationFake()..permission = LocationPermission.denied;
+    GeolocatorPlatform.instance = fake;
+    addTearDown(() async {
+      GeolocatorPlatform.instance = original;
+      await fake.positions.close();
+    });
+    await tester.pumpWidget(_app(const QiblaScreen()));
+    await tester.pumpAndSettle();
+    expect(fake.permissionRequests, 0);
+    final button = find.text(&#x27;حدّد موقعي&#x27;);
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(fake.permissionRequests, 1);
+    expect(find.textContaining(&#x27;من الشمال الحقيقي&#x27;), findsNothing);
+  });
+
+  test(
+    &#x27;needle angle is qibla minus heading in degrees, clockwise from north&#x27;,
+    () {
+      // نفس أرقام التقرير: قبلة ١٢١° على اتجاهات ٠/٩٠/١٨٠/٢٧٠.
+      expect(CompassMath.needleAngle(qibla: 121, heading: 0), 121);
+      expect(CompassMath.needleAngle(qibla: 121, heading: 90), 31);
+      expect(CompassMath.needleAngle(qibla: 121, heading: 180), 301);
+      // ١٢١ − ٢٧٠ = −١٤٩ → +٣٦٠ = ٢١١ (مش ٢٤١).
+      expect(CompassMath.needleAngle(qibla: 121, heading: 270), 211);
+      // الاتجاه الحقيقي = المغناطيسي + الانحراف (شرق موجب).
+      expect(CompassMath.trueHeading(355.7, 4.3), closeTo(0, 1e-9));
+      expect(CompassMath.trueHeading(2, -4), closeTo(358, 1e-9));
+    },
+  );
+
+  test(
+    &#x27;original heading formula gives the phone direction when flat or tilted&#x27;,
+    () {
+      for (final tilt in [0.0, 45.0]) {
+        for (final heading in [0.0, 90.0, 210.0, 359.0]) {
+          final s = _sensorsFor(heading: heading, tilt: tilt);
+          expect(
+            CompassMath.heading(
+              ax: s.ax,
+              ay: s.ay,
+              az: s.az,
+              mx: s.mx,
+              my: s.my,
+              mz: s.mz,
+            ),
+            closeTo(heading, .5),
+            reason: &#x27;tilt $tilt · heading $heading&#x27;,
+          );
+        }
+      }
+      // التليفون العمودي تمامًا: المعادلة الأصلية بترجع قيمة محدودة مش استثناء.
+      final upright = _sensorsFor(heading: 90, tilt: 90);
+      final value = CompassMath.heading(
+        ax: upright.ax,
+        ay: upright.ay,
+        az: upright.az,
+        mx: upright.mx,
+        my: upright.my,
+        mz: upright.mz,
+      );
+      expect(value, isNotNull);
+      expect(value!.isFinite, isTrue);
+    },
+  );
+
+  testWidgets(&#x27;declination is applied once to the needle&#x27;, (tester) async {
+    SharedPreferences.setMockInitialValues({
+      &#x27;prayer_latitude&#x27;: 25.6872,
+      &#x27;prayer_longitude&#x27;: 32.6396,
+    });
+    final original = GeolocatorPlatform.instance;
+    final fake = _LocationFake();
+    GeolocatorPlatform.instance = fake;
+    addTearDown(() async {
+      GeolocatorPlatform.instance = original;
+      await fake.positions.close();
+    });
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel(&#x27;ghars/qibla_field&#x27;),
+      (_) async =&gt; 4.3,
+    );
+    final sensors = _installSensors(tester);
+    await tester.pumpWidget(_app(const QiblaScreen()));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    // اتجاه مغناطيسي ١١٦٫٧ + انحراف ٤٫٣ = ١٢١ ≈ زاوية القبلة ← السهم فوق.
+    sensors.send(heading: 116.7);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(_needleDegrees(tester), closeTo(0.4, .8));
+    // القرص ثابت: مفيش غير Transform واحد جوه السهم.
+    final needle = find.byKey(const ValueKey(&#x27;qibla-live-needle&#x27;));
+    expect(
+      find.descendant(of: needle, matching: find.byType(Transform)),
+      findsOneWidget,
+    );
+    final dial = find.byWidgetPredicate(
+      (w) =&gt; w is CustomPaint &amp;&amp; &#x27;${w.painter.runtimeType}&#x27; == &#x27;_DialPainter&#x27;,
+    );
+    expect(dial, findsWidgets);
+    expect(find.descendant(of: needle, matching: dial), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    &#x27;Misbaha fast taps count once and reset round leaves daily total&#x27;,
+    (tester) async {
+      tester.view.physicalSize = const Size(1080, 2340);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_app(const MisbahaScreen()));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key(&#x27;misbaha_tap_area&#x27;)));
+      await tester.pumpAndSettle();
+      for (var i = 0; i &lt; 4; i++) {
+        await tester.tap(find.byKey(const Key(&#x27;misbaha_tap_area&#x27;)));
+        await tester.pump(const Duration(milliseconds: 35));
+      }
+      await tester.pumpAndSettle();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt(&#x27;misbaha_round&#x27;), 4);
+      expect(prefs.getInt(&#x27;misbaha_daily_total&#x27;), 4);
+      await tester.tap(find.byTooltip(&#x27;تصفير الجولة&#x27;));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(&#x27;صفّر&#x27;));
+      await tester.pumpAndSettle();
+      expect(prefs.getInt(&#x27;misbaha_round&#x27;), 0);
+      expect(prefs.getInt(&#x27;misbaha_daily_total&#x27;), 4);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(&#x27;Prayer times takes its location from the device only&#x27;, (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      &#x27;prayer_latitude&#x27;: 25.6069244,
+      &#x27;prayer_longitude&#x27;: 32.4737824,
+      &#x27;prayer_place_name&#x27;: &#x27;الريانية&#x27;,
+    });
+    await tester.pumpWidget(_app(const PrayerTimesScreen()));
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;مواقيت اليوم&#x27;), findsOneWidget);
+    expect(find.text(&#x27;إحداثيات يدوية&#x27;), findsNothing);
+    expect(find.text(&#x27;اختيار المدينة&#x27;), findsNothing);
+    await tester.pumpWidget(
+      _app(
+        const PrayerTimesScreen(
+          key: ValueKey(&#x27;adjustments&#x27;),
+          settingsOnly: true,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;إعدادات حساب المواقيت&#x27;), findsOneWidget);
+    expect(find.text(&#x27;تحديث الموقع&#x27;), findsOneWidget);
+    expect(find.text(&#x27;إحداثيات يدوية&#x27;), findsNothing);
+  });
+
+  test(&#x27;bundled full voices match the chosen four sounds&#x27;, () {
+    final files = Directory(&#x27;assets/adhan&#x27;)
+        .listSync()
+        .whereType&lt;File&gt;()
+        .map((f) =&gt; f.uri.pathSegments.last)
+        .where((name) =&gt; name.toLowerCase().endsWith(&#x27;.mp3&#x27;))
+        .where((name) =&gt; !name.startsWith(&#x27;adhan_alert_&#x27;))
+        .toSet();
+    expect(files, {
+      &#x27;adhan_madinah.mp3&#x27;,
+      &#x27;adhan_notice.mp3&#x27;,
+      &#x27;adhan_minshawi.mp3&#x27;,
+      &#x27;adhan_abdulbasit.mp3&#x27;,
+    });
+    expect(adhanSoundByKey(null).key, defaultAdhanSoundKey);
+    expect(adhanSoundByKey(customAdhanSoundKey).raw, &#x27;adhan_custom&#x27;);
+    for (final sound in adhanSounds) {
+      expect(File(sound.assetPath).existsSync(), isTrue);
+    }
+    expect(File(customAdhanSound.assetPath).existsSync(), isFalse);
+  });
+
+  testWidgets(
+    &#x27;selecting custom sound uses system picker and stores choice, cancellation does not&#x27;,
+    (tester) async {
+      var saved = false;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel(&#x27;ghars/adhan&#x27;),
+        (call) async {
+          if (call.method == &#x27;chooseCustomAudio&#x27;) return saved;
+          if (call.method == &#x27;hasCustomAudio&#x27;) return false;
+          return null;
+        },
+      );
+      await tester.pumpWidget(_app(const SettingsScreen()));
+      await tester.pumpAndSettle();
+      final button = find.text(&#x27;اختار صوت الأذان من تليفونك&#x27;);
+      await tester.scrollUntilVisible(button.hitTestable(), 100);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(adhanSoundKey), isNull);
+      saved = true;
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(prefs.getString(adhanSoundKey), customAdhanSoundKey);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
+</code></pre></details>
+</div>
+<div class="file" id="f14">
+  <div class="fhead">
+    <div><span class="path">test/audio_paths_test.dart</span>
+      <div class="lines">٨٠ سطر · ٤ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c14">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c14">import &#x27;dart:convert&#x27;;
+import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/adhan_scheduler.dart&#x27;;
+
+/// كل مسار صوتي في التطبيق لازم يتحل لملف واحد مختلف، ومفيش ملف واحد
+/// مستخدم في مكانين — ده اللي منع إن «نغمة وقت الصلاة» تشغّل أذان المدينة.
+void main() {
+  final List&lt;AdhanSound&gt; sounds = &lt;AdhanSound&gt;[...adhanSounds, customAdhanSound];
+
+  test(&#x27;every adhan entry has its own key and its own file&#x27;, () {
+    final keys = sounds.map((s) =&gt; s.key).toList();
+    final raws = sounds.map((s) =&gt; s.raw).toList();
+    expect(keys.toSet().length, keys.length, reason: &#x27;مفتاح مكرر: $keys&#x27;);
+    expect(raws.toSet().length, raws.length, reason: &#x27;ملف مكرر: $raws&#x27;);
+  });
+
+  test(&#x27;each key resolves to its own file, not a fallback&#x27;, () {
+    for (final sound in sounds) {
+      expect(adhanSoundByKey(sound.key).raw, sound.raw, reason: sound.key);
+      expect(adhanSoundByKey(sound.key).title, sound.title, reason: sound.key);
+    }
+    expect(adhanSoundByKey(&#x27;tone&#x27;).raw, &#x27;adhan_notice&#x27;);
+    expect(adhanSoundByKey(&#x27;madinah&#x27;).raw, &#x27;adhan_madinah&#x27;);
+    expect(adhanSoundByKey(&#x27;minshawi&#x27;).raw, &#x27;adhan_minshawi&#x27;);
+    expect(adhanSoundByKey(&#x27;abdulbasit&#x27;).raw, &#x27;adhan_abdulbasit&#x27;);
+    expect(defaultAdhanSoundKey, &#x27;madinah&#x27;);
+    // مفتاح غير معروف بيرجع للافتراضي (أذان المدينة) عن قصد.
+    expect(adhanSoundByKey(&#x27;nope&#x27;).key, defaultAdhanSoundKey);
+  });
+
+  test(&#x27;every bundled adhan file exists and is not used twice&#x27;, () {
+    final seen = &lt;String&gt;{};
+    for (final sound in adhanSounds) {
+      final path = &#x27;assets/adhan/${sound.raw}.mp3&#x27;;
+      expect(File(path).existsSync(), isTrue, reason: &#x27;ملف مفقود: $path&#x27;);
+      expect(seen.add(path), isTrue, reason: &#x27;ملف مستخدم مرتين: $path&#x27;);
+    }
+  });
+
+  test(&#x27;the native whitelist accepts every bundled sound&#x27;, () {
+    // لو ملف مش في القائمة البيضاء، AdhanAudio بيرجع للأذان الافتراضي
+    // فالمستخدم يسمع أذان المدينة مهما اختار.
+    final source =
+        File(&#x27;android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt&#x27;)
+            .readAsStringSync();
+    for (final sound in adhanSounds) {
+      expect(
+        source.contains(&#x27;&quot;${sound.raw}.mp3&quot;&#x27;),
+        isTrue,
+        reason: &#x27;مش في bundledSounds: ${sound.raw}.mp3&#x27;,
+      );
+    }
+  });
+
+  test(&#x27;ruqyah audio comes only from assets/ruqyah/audio and never from adhan&#x27;, () {
+    final manifest = jsonDecode(
+      File(&#x27;assets/ruqyah/audio.json&#x27;).readAsStringSync(),
+    ) as Map&lt;String, dynamic&gt;;
+    final adhanFiles = adhanSounds.map((s) =&gt; &#x27;${s.raw}.mp3&#x27;).toSet();
+    final seen = &lt;String&gt;{};
+    for (final reciter in manifest[&#x27;reciters&#x27;] as List&lt;dynamic&gt;) {
+      final programs = (reciter as Map&lt;String, dynamic&gt;)[&#x27;programs&#x27;] as Map&lt;String, dynamic&gt;;
+      for (final entry in programs.entries) {
+        for (final track in entry.value as List&lt;dynamic&gt;) {
+          final file = (track as Map&lt;String, dynamic&gt;)[&#x27;file&#x27;] as String;
+          expect(file, matches(RegExp(r&#x27;^[A-Za-z0-9_-]+\.mp3$&#x27;)));
+          expect(adhanFiles.contains(file), isFalse,
+              reason: &#x27;الرقية بتشير لملف أذان: $file&#x27;);
+          final path = &#x27;assets/ruqyah/audio/$file&#x27;;
+          expect(File(path).existsSync(), isTrue, reason: &#x27;ملف مفقود: $path&#x27;);
+          seen.add(path);
+        }
+      }
+    }
+    // البرامج التلاتة بتشغّل نفس الملف المتواصل عن قصد.
+    expect(seen, &lt;String&gt;{&#x27;assets/ruqyah/audio/ruqyah_afasy_full.mp3&#x27;});
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f15">
+  <div class="fhead">
+    <div><span class="path">test/ruqyah_test.dart</span>
+      <div class="lines">٣٧٣ سطر · ١٣ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c15">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c15">import &#x27;dart:convert&#x27;;
+import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/data/ruqyah_data.dart&#x27;;
+import &#x27;package:ghars/screens/ruqyah_screen.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+
+const _manifest = &#x27;&#x27;&#x27;
+{&quot;reciters&quot;:[{&quot;id&quot;:&quot;sudais&quot;,&quot;name&quot;:&quot;عبدالرحمن السديس&quot;,&quot;programs&quot;:{
+ &quot;full&quot;:[{&quot;file&quot;:&quot;full_01.mp3&quot;,&quot;title&quot;:&quot;الفاتحة&quot;},{&quot;file&quot;:&quot;full_02.mp3&quot;,&quot;title&quot;:&quot;أوائل البقرة&quot;}]}},
+ {&quot;id&quot;:&quot;ajmi&quot;,&quot;name&quot;:&quot;أحمد العجمي&quot;,&quot;programs&quot;:{
+ &quot;full&quot;:[{&quot;file&quot;:&quot;ajmi_01.mp3&quot;,&quot;title&quot;:&quot;الفاتحة&quot;}]}}]}
+&#x27;&#x27;&#x27;;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final bundled = File(&#x27;assets/ruqyah/content.json&#x27;).readAsStringSync();
+
+  test(&#x27;bundled Ruqyah content has the agreed sections and programs&#x27;, () {
+    final data = RuqyahData.parse(bundled);
+    expect(data.verses, hasLength(13));
+    expect(data.hadiths, hasLength(14));
+    expect(data.duas, hasLength(8));
+    expect(data.programs.map((program) =&gt; program.id), [
+      &#x27;full&#x27;,
+      &#x27;children&#x27;,
+      &#x27;protection&#x27;,
+    ]);
+    expect(data.programs.first.title, &#x27;رقية كاملة&#x27;);
+    expect(data.programs[1].title, &#x27;رقية قصيرة للأطفال&#x27;);
+    expect(data.programs[2].title, &#x27;رقية للحفظ والتحصين&#x27;);
+    expect(
+      data.verses.every((entry) =&gt; entry.source.trim().isNotEmpty),
+      isTrue,
+    );
+    expect(data.reciters, isEmpty);
+    expect(data.hasAudio, isFalse);
+  });
+
+  test(
+    &#x27;the bundled recitation is one long continuous file, not a short clip&#x27;,
+    () {
+      final file = File(&#x27;assets/ruqyah/audio/ruqyah_afasy_full.mp3&#x27;);
+      expect(
+        file.existsSync(),
+        isTrue,
+        reason: &#x27;اسم الملف الواحد المعتمد هو ruqyah_afasy_full.mp3&#x27;,
+      );
+      // The approved v10 asset is the trimmed 56-minute recording.
+      expect(file.lengthSync(), 16767093);
+      final manifest = jsonDecode(
+        File(&#x27;assets/ruqyah/audio.json&#x27;).readAsStringSync(),
+      ) as Map&lt;String, Object?&gt;;
+      final reciters = (manifest[&#x27;reciters&#x27;]! as List&lt;Object?&gt;)
+          .cast&lt;Map&lt;String, Object?&gt;&gt;();
+      expect(reciters, hasLength(1));
+      final programs = reciters.single[&#x27;programs&#x27;]! as Map&lt;String, Object?&gt;;
+      for (final entry in programs.values) {
+        final tracks = (entry! as List&lt;Object?&gt;).cast&lt;Map&lt;String, Object?&gt;&gt;();
+        expect(tracks, hasLength(1));
+        expect(tracks.single[&#x27;file&#x27;], &#x27;ruqyah_afasy_full.mp3&#x27;);
+      }
+      // ملف صوتي واحد بس في مجلد الرقية، ومفيش أي أذان جواه.
+      final audioDir = Directory(&#x27;assets/ruqyah/audio&#x27;);
+      final audioFiles = audioDir
+          .listSync()
+          .whereType&lt;File&gt;()
+          .map((f) =&gt; f.uri.pathSegments.last)
+          .where((name) =&gt; name.toLowerCase().endsWith(&#x27;.mp3&#x27;))
+          .toList();
+      expect(audioFiles, [&#x27;ruqyah_afasy_full.mp3&#x27;]);
+    },
+  );
+
+  test(&#x27;Flutter asset manifest contains the selected Ruqyah audio&#x27;, () async {
+    final data = await RuqyahData.load();
+    expect(data.hasAudio, isTrue);
+    for (final program in data.programs) {
+      expect(
+        data.reciters.single.tracksFor(program.id).single.file,
+        &#x27;ruqyah_afasy_full.mp3&#x27;,
+      );
+    }
+  });
+
+  test(&#x27;program items resolve to the exact verse or dua text&#x27;, () {
+    final data = RuqyahData.parse(bundled);
+    final items = data.programs
+        .expand((program) =&gt; program.steps)
+        .expand((step) =&gt; step.items);
+    expect(items, isNotEmpty);
+    for (final item in items) {
+      expect(data.readingFor(item), isNotNull, reason: item);
+    }
+  });
+
+  test(&#x27;audio manifest keeps program order and rejects unsafe file names&#x27;, () {
+    final data = RuqyahData.parse(bundled, audioManifest: _manifest);
+    expect(data.reciters.map((reciter) =&gt; reciter.id), [&#x27;sudais&#x27;, &#x27;ajmi&#x27;]);
+    expect(data.reciters.first.tracksFor(&#x27;full&#x27;).map((track) =&gt; track.file), [
+      &#x27;full_01.mp3&#x27;,
+      &#x27;full_02.mp3&#x27;,
+    ]);
+    expect(data.reciters.first.tracksFor(&#x27;children&#x27;), isEmpty);
+    expect(data.hasAudio, isTrue);
+
+    for (final bad in [
+      &#x27;../secret.mp3&#x27;,
+      &#x27;folder/track.mp3&#x27;,
+      &#x27;track.exe&#x27;,
+      &#x27;track.mp3.exe&#x27;,
+      &#x27;&#x27;,
+    ]) {
+      final manifest = jsonEncode({
+        &#x27;reciters&#x27;: [
+          {
+            &#x27;id&#x27;: &#x27;x&#x27;,
+            &#x27;name&#x27;: &#x27;x&#x27;,
+            &#x27;programs&#x27;: {
+              &#x27;full&#x27;: [
+                {&#x27;file&#x27;: bad, &#x27;title&#x27;: &#x27;x&#x27;},
+              ],
+            },
+          },
+        ],
+      });
+      expect(
+        () =&gt; RuqyahData.parse(bundled, audioManifest: manifest),
+        throwsFormatException,
+        reason: bad,
+      );
+    }
+  });
+
+  test(&#x27;content validation rejects missing text, sources and repeated ids&#x27;, () {
+    final root = jsonDecode(bundled) as Map&lt;String, dynamic&gt;;
+    for (final broken in &lt;Map&lt;String, dynamic&gt;&gt;[
+      {&#x27;text&#x27;: &#x27;&#x27;, &#x27;source&#x27;: &#x27;الفاتحة: ١&#x27;},
+      {&#x27;text&#x27;: &#x27;نص&#x27;, &#x27;source&#x27;: &#x27; &#x27;},
+    ]) {
+      final copy = jsonDecode(jsonEncode(root)) as Map&lt;String, dynamic&gt;;
+      (copy[&#x27;verses&#x27;] as List).add(broken);
+      expect(() =&gt; RuqyahData.parse(jsonEncode(copy)), throwsFormatException);
+    }
+    final repeated = jsonDecode(jsonEncode(root)) as Map&lt;String, dynamic&gt;;
+    (repeated[&#x27;programs&#x27;] as List).add(
+      Map&lt;String, dynamic&gt;.from((repeated[&#x27;programs&#x27;] as List).first as Map),
+    );
+    expect(() =&gt; RuqyahData.parse(jsonEncode(repeated)), throwsFormatException);
+  });
+
+  test(
+    &#x27;printed references keep their range order inside right-to-left text&#x27;,
+    () {
+      expect(formatReference(&#x27;البقرة: ٢٨٥-٢٨٦&#x27;), &#x27;البقرة: \u2066٢٨٥-٢٨٦\u2069&#x27;);
+      expect(formatReference(&#x27;صحيح مسلم: ٢١٨٦&#x27;), &#x27;صحيح مسلم: ٢١٨٦&#x27;);
+    },
+  );
+
+  testWidgets(&#x27;four tabs, three programs, and the ordered play request&#x27;, (
+    tester,
+  ) async {
+    final calls = &lt;MethodCall&gt;[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel(&#x27;ghars/ruqyah&#x27;),
+      (call) async {
+        if (call.method == &#x27;getPlaybackState&#x27;) return null;
+        calls.add(call);
+        return true;
+      },
+    );
+    tester.binding.defaultBinaryMessenger.setMockStreamHandler(
+      const EventChannel(&#x27;ghars/ruqyah_state&#x27;),
+      MockStreamHandler.inline(
+        onListen: (arguments, sink) =&gt; sink.success({&#x27;phase&#x27;: &#x27;idle&#x27;}),
+      ),
+    );
+    final data = RuqyahData.parse(bundled, audioManifest: _manifest);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: RuqyahScreen(data: data),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;آيات&#x27;), findsOneWidget);
+    expect(find.text(&#x27;أحاديث&#x27;), findsOneWidget);
+    expect(find.text(&#x27;أدعية&#x27;), findsOneWidget);
+    expect(find.text(&#x27;برامج رقية&#x27;), findsOneWidget);
+    await tester.tap(find.text(&#x27;برامج رقية&#x27;));
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;رقية كاملة&#x27;), findsWidgets);
+    expect(find.text(&#x27;رقية قصيرة للأطفال&#x27;), findsOneWidget);
+    expect(find.text(&#x27;رقية للحفظ والتحصين&#x27;), findsOneWidget);
+    await tester.tap(find.text(&#x27;تشغيل الرقية&#x27;));
+    await tester.pumpAndSettle();
+    expect(calls, hasLength(1));
+    expect(calls.single.method, &#x27;play&#x27;);
+    final args = calls.single.arguments as Map;
+    expect(args[&#x27;title&#x27;], &#x27;عبدالرحمن السديس · رقية كاملة&#x27;);
+    expect((args[&#x27;tracks&#x27;] as List).map((track) =&gt; (track as Map)[&#x27;file&#x27;]), [
+      &#x27;full_01.mp3&#x27;,
+      &#x27;full_02.mp3&#x27;,
+    ]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(&#x27;play stays disabled and stop is offered while a program runs&#x27;, (
+    tester,
+  ) async {
+    final calls = &lt;MethodCall&gt;[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel(&#x27;ghars/ruqyah&#x27;),
+      (call) async {
+        if (call.method == &#x27;getPlaybackState&#x27;) return null;
+        calls.add(call);
+        return true;
+      },
+    );
+    final sinkBox = &lt;dynamic&gt;[];
+    tester.binding.defaultBinaryMessenger.setMockStreamHandler(
+      const EventChannel(&#x27;ghars/ruqyah_state&#x27;),
+      MockStreamHandler.inline(
+        onListen: (arguments, sink) {
+          sinkBox.add(sink);
+          sink.success({&#x27;phase&#x27;: &#x27;idle&#x27;});
+        },
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: RuqyahScreen(data: RuqyahData.parse(bundled)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(&#x27;برامج رقية&#x27;));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(&#x27;الصوت لسه مش مضمن. النصوص كاملة وتشتغل أوفلاين.&#x27;),
+      findsWidgets,
+    );
+    await tester.tap(find.text(&#x27;تشغيل الرقية&#x27;));
+    await tester.pumpAndSettle();
+    expect(calls, isEmpty);
+
+    (sinkBox.single as dynamic).success({
+      &#x27;phase&#x27;: &#x27;playing&#x27;,
+      &#x27;program&#x27;: &#x27;عبدالرحمن السديس · رقية كاملة&#x27;,
+      &#x27;track&#x27;: &#x27;الفاتحة&#x27;,
+      &#x27;index&#x27;: 1,
+      &#x27;total&#x27;: 2,
+    });
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(&#x27;إيقاف&#x27;));
+    await tester.pumpAndSettle();
+    expect(calls.single.method, &#x27;stop&#x27;);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(&#x27;native playback failures explain the problem and allow retry&#x27;, (
+    tester,
+  ) async {
+    MockStreamHandlerEventSink? eventSink;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockStreamHandler(
+      const EventChannel(&#x27;ghars/ruqyah_state&#x27;),
+      MockStreamHandler.inline(
+        onListen: (_, sink) {
+          eventSink = sink;
+          sink.success({&#x27;phase&#x27;: &#x27;idle&#x27;});
+        },
+      ),
+    );
+    messenger.setMockMethodCallHandler(const MethodChannel(&#x27;ghars/ruqyah&#x27;), (
+      call,
+    ) async {
+      if (call.method == &#x27;getPlaybackState&#x27;) return null;
+      eventSink!.success({&#x27;phase&#x27;: &#x27;error&#x27;, &#x27;error&#x27;: &#x27;decode&#x27;});
+      return true;
+    });
+    final manifest = File(ruqyahAudioManifestAsset).readAsStringSync();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: RuqyahScreen(
+          data: RuqyahData.parse(bundled, audioManifest: manifest),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final play = find.widgetWithText(FilledButton, &#x27;تشغيل الرقية&#x27;);
+    await tester.tap(play);
+    await tester.pumpAndSettle();
+    expect(find.textContaining(&#x27;تعذّر تشغيل ملف الرقية&#x27;), findsOneWidget);
+    expect(tester.widget&lt;FilledButton&gt;(play).onPressed, isNotNull);
+  });
+
+  testWidgets(
+    &#x27;snapshots keep controls and elapsed time current without events&#x27;,
+    (tester) async {
+      final messenger = tester.binding.defaultBinaryMessenger;
+      MockStreamHandlerEventSink? eventSink;
+      var state = &lt;String, Object&gt;{
+        &#x27;phase&#x27;: &#x27;playing&#x27;,
+        &#x27;revision&#x27;: 4,
+        &#x27;positionMs&#x27;: 5000,
+        &#x27;durationMs&#x27;: 3353255,
+        &#x27;program&#x27;: &#x27;رقية كاملة&#x27;,
+        &#x27;index&#x27;: 1,
+        &#x27;total&#x27;: 1,
+      };
+      messenger.setMockStreamHandler(
+        const EventChannel(&#x27;ghars/ruqyah_state&#x27;),
+        MockStreamHandler.inline(
+          onListen: (_, sink) {
+            eventSink = sink;
+          },
+        ),
+      );
+      messenger.setMockMethodCallHandler(const MethodChannel(&#x27;ghars/ruqyah&#x27;), (
+        call,
+      ) async {
+        if (call.method == &#x27;getPlaybackState&#x27;) return state;
+        if (call.method == &#x27;stop&#x27;) {
+          state = {&#x27;phase&#x27;: &#x27;idle&#x27;, &#x27;revision&#x27;: 8};
+          return true;
+        }
+        return false;
+      });
+      final manifest = File(ruqyahAudioManifestAsset).readAsStringSync();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: RuqyahScreen(
+            data: RuqyahData.parse(bundled, audioManifest: manifest),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining(&#x27;0:05 / 55:53&#x27;), findsOneWidget);
+      expect(find.text(&#x27;تجربة الصوت&#x27;), findsNothing);
+      final play = find.widgetWithText(FilledButton, &#x27;تشغيل الرقية&#x27;);
+      final stop = find.widgetWithText(OutlinedButton, &#x27;إيقاف&#x27;);
+      expect(tester.widget&lt;FilledButton&gt;(play).onPressed, isNull);
+      expect(tester.widget&lt;OutlinedButton&gt;(stop).onPressed, isNotNull);
+      state = {...state, &#x27;revision&#x27;: 5, &#x27;positionMs&#x27;: 13000};
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      expect(find.textContaining(&#x27;0:13&#x27;), findsOneWidget);
+      eventSink!.success({&#x27;phase&#x27;: &#x27;idle&#x27;, &#x27;revision&#x27;: 3});
+      await tester.pump();
+      expect(find.textContaining(&#x27;0:13&#x27;), findsOneWidget);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      state = {&#x27;phase&#x27;: &#x27;complete&#x27;, &#x27;revision&#x27;: 6};
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.text(&#x27;البرنامج خلص&#x27;), findsOneWidget);
+      expect(tester.widget&lt;FilledButton&gt;(play).onPressed, isNotNull);
+      state = {&#x27;phase&#x27;: &#x27;playing&#x27;, &#x27;revision&#x27;: 7, &#x27;index&#x27;: 1, &#x27;total&#x27;: 1};
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      await tester.tap(stop);
+      await tester.pumpAndSettle();
+      expect(tester.widget&lt;OutlinedButton&gt;(stop).onPressed, isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+}
+</code></pre></details>
+</div>
+<div class="file" id="f16">
+  <div class="fhead">
+    <div><span class="path">test/no_registration_test.dart</span>
+      <div class="lines">٣٢ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c16">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c16">import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+
+/// التطبيق مبقى فيه تسجيل ولا حساب ولا اسم مستخدم — لا شاشات ولا كلام.
+void main() {
+  test(&#x27;registration screen and widgets are gone from the project&#x27;, () {
+    expect(File(&#x27;lib/screens/registration_screen.dart&#x27;).existsSync(), isFalse);
+    expect(Directory(&#x27;lib/widgets/registration&#x27;).existsSync(), isFalse);
+    final offenders = &lt;String&gt;[];
+    for (final entity in Directory(&#x27;lib&#x27;).listSync(recursive: true)) {
+      if (entity is! File || !entity.path.endsWith(&#x27;.dart&#x27;)) continue;
+      final text = entity.readAsStringSync();
+      if (RegExp(r&#x27;RegistrationScreen|GlassRegistrationField|registration_screen&#x27;)
+          .hasMatch(text)) {
+        offenders.add(entity.path);
+      }
+      // أي كلام عن تسجيل/حساب/دخول في واجهة المستخدم.
+      for (final phrase in const [
+        &#x27;التسجيل الإجباري&#x27;,
+        &#x27;إنشاء حساب&#x27;,
+        &#x27;تسجيل الدخول&#x27;,
+        &#x27;حساب طفل&#x27;,
+        &#x27;حساب كبير&#x27;,
+        &#x27;رقم التليفون&#x27;,
+      ]) {
+        if (text.contains(phrase)) offenders.add(&#x27;${entity.path} → $phrase&#x27;);
+      }
+    }
+    expect(offenders, isEmpty);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f17">
+  <div class="fhead">
+    <div><span class="path">test/support/home_harness.dart</span>
+      <div class="lines">٤٧ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c17">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c17">import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/main.dart&#x27;;
+import &#x27;package:ghars/theme/numerals.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+Future&lt;void&gt; _loadFonts() async {
+  final loader = FontLoader(&#x27;Cairo&#x27;);
+  for (final f in [&#x27;Regular&#x27;, &#x27;SemiBold&#x27;, &#x27;Bold&#x27;, &#x27;ExtraBold&#x27;]) {
+    loader.addFont(rootBundle.load(&#x27;assets/fonts/Cairo-$f.ttf&#x27;));
+  }
+  await loader.load();
+  await (FontLoader(&#x27;NotoNaskhArabic&#x27;)
+        ..addFont(rootBundle.load(&#x27;assets/fonts/NotoNaskhArabic.ttf&#x27;)))
+      .load();
+  await (FontLoader(&#x27;MaterialIcons&#x27;)
+        ..addFont(rootBundle.load(&#x27;fonts/MaterialIcons-Regular.otf&#x27;)))
+      .load();
+}
+
+/// بيحمّل خطوط التطبيق الحقيقية عشان قياسات النص تبقى زي الجهاز.
+Future&lt;void&gt; loadGharsFonts(WidgetTester tester) async {
+  await tester.runAsync(_loadFonts);
+}
+
+/// بيفتح الرئيسية على مقاس موبايل عادي ويرجّع بعد ما الشاشة تستقر.
+Future&lt;void&gt; pumpHome(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.devicePixelRatio = 2.75;
+  tester.view.padding = const FakeViewPadding(top: 60);
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({
+    &#x27;prayer_latitude&#x27;: 25.6872,
+    &#x27;prayer_longitude&#x27;: 32.6396,
+    &#x27;prayer_place_name&#x27;: &#x27;الأقصر، مصر&#x27;,
+  });
+  numeralsNotifier.value = NumeralStyle.western;
+  await loadGharsFonts(tester);
+  await tester.pumpWidget(const GharsApp());
+  await tester.pumpAndSettle();
+  for (var i = 0; i &lt; 3; i++) {
+    await tester.runAsync(
+      () =&gt; Future&lt;void&gt;.delayed(const Duration(milliseconds: 250)),
+    );
+    await tester.pump(const Duration(milliseconds: 80));
+  }
+}
+</code></pre></details>
+</div>
+</div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.copy'); if(!b)return;
+  var t=document.getElementById(b.dataset.copy); if(!t)return;
+  navigator.clipboard.writeText(t.innerText).then(function(){
+    var o=b.textContent; b.textContent='اتنسخ ✓'; setTimeout(function(){b.textContent=o},1200);
+  });
+});
+</script>
+</body>
+</html>

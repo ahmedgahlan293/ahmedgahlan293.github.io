@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>غرس — الوثائق (docs) | تطبيقاتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#FBFAF6;--ink:#0B3B36;--ink-soft:#3F5B57;--mint:#0FA97F;--mint-dark:#0B7A5C;--mint-pale:#E8F5F0;--border:#CFE7DE;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;padding:18px 14px 60px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:24px;font-weight:800;margin:0 0 6px}
+.sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 14px}
+.back{font-size:13px;color:var(--mint-dark);text-decoration:none;border-bottom:1px dashed var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin:0 0 14px}
+.dlcard{background:linear-gradient(135deg,#0B7A5C,#0FA97F);border:0;text-align:center;padding:18px 16px}
+.bigdl{display:inline-block;background:#fff;color:#0B7A5C;font-weight:800;font-size:16px;padding:12px 26px;border-radius:14px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.dlver{color:#fff;font-size:12.5px;font-weight:700;margin:8px 0 0;opacity:.95}
+.dlnote{color:#EAF7F2;font-size:13px;margin:10px 0 0}
+.dlnote a{color:#fff}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.seccard{display:block;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;text-decoration:none;color:inherit}
+.seccard b{font-size:15px}
+.seccard span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.seccard i{display:inline-block;margin-top:10px;background:#0FA97F;color:#fff;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:10px;font-style:normal}
+.file{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.fhead{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.path{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;direction:ltr;display:inline-block;word-break:break-all}
+.lines{font-size:11.5px;color:var(--ink-soft)}
+.copy{flex:0 0 auto;background:var(--mint-pale);color:var(--mint-dark);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:11.5px;cursor:pointer}
+details.codebox{margin-top:8px}
+details.codebox summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--mint-dark)}
+pre{background:#0B2B27;color:#E8F5F0;border-radius:12px;padding:12px;overflow:auto;max-height:420px;margin:8px 0 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;display:block;white-space:pre}
+h2.sec{font-size:16px;font-weight:800;color:var(--mint-dark);margin:22px 0 8px}
+ul.plain{margin:0;padding:0 18px 0 0;font-size:13px;color:var(--ink-soft)}
+ul.plain code{display:inline;direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>غرس — الوثائق (docs)</h1>
+<p class="sub">ملفات الشرح والتغييرات — كل ملف بمساره وزر نسخ.</p>
+<p style="margin:0 0 14px"><a class="back" href="../">→ صفحة غرس</a></p>
+<div class="card dlcard">
+  <a class="bigdl" href="../assets/ghars-v18.1.zip" download="ghars-v18.1.zip">حمّل المشروع كامل (ghars-v18.1.zip)</a>
+  <p class="dlver">آخر تحديث: ١٨ ديسمبر ٢٠٢٦ · ٩:٣١ م — نسخة ١٨٫١</p>
+  <p class="dlnote">٢٠ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
+</div>
+<h2 class="sec">ملفات الوثائق (docs) (٢٠ ملف)</h2>
+<div class="file" id="f1">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V15-CHANGES.md</span>
+      <div class="lines">٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c1">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1"># غرس 15.0.0
+
+- شاشة «حول التطبيق» بقت تعرض رقم النسخة اللي جاي من التطبيق نفسه (versionName من أندرويد)، مش مكتوب باليد.
+- تنبيه تحديث: زرار قصير «فيه تحديث» في هيدر الرئيسية بيظهر بس لما Play يقول إن فيه نسخة أحدث. بيفتح تحديث مرن (Flexible) من Play In-App Updates، والتحميل بيكمل في الخلفية والتثبيت بيتم لما التحميل يخلص. مفيش نت أو التطبيق مش متثبت من Play = مفيش زرار ومفيش رسالة خطأ.
+- الاعتماديات: مكتبة Play Core `com.google.android.play:app-update:2.1.0` في Gradle. مفيش مكتبة Dart جديدة.
+</code></pre></details>
+</div>
+<div class="file" id="f2">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V12-CHANGES.md</span>
+      <div class="lines">٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c2">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2"># غرس 12.0.0
+
+- نصوص الواجهة: اتشال كل الكلام التوضيحي والقانوني والترخيصي والأرشيفي — وصف أصوات الأذان وحقوقها، سطر المصادر، شرح حفظ مواعيد الأذان، شرح مستوى الصوت، شرح إعدادات المواقيت، سطر النص القرآني، ملاحظة التقويم الهجري، شرح الرقية والتفسير في «حول التطبيق»، تنبيه الرقية الطبي، وشرح إذن الموقع في المواقيت والقبلة. الأسماء والمواقيت والأرقام والأزرار زي ما هي.
+- الموقع: بقى تلقائي من التليفون دايمًا. اتشالت إحداثيات المكان المكتوبة في الكود وقايمة المدن من الافتراضي. لو إذن الموقع مقفول، التطبيق بيطلب الإذن ويعرض «المواقيت محتاجة الموقع» بدل ما يحسب على مكان ثابت. لو فيه آخر قراءة محفوظة من الجهاز بيستخدمها.
+- المواقيت: طريقة الحساب والزوايا زي ما هي، مفيش أي تغيير.
+</code></pre></details>
+</div>
+<div class="file" id="f3">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V14-CHANGES.md</span>
+      <div class="lines">٣ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c3">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3"># غرس 14.0.0
+
+- اسم التطبيق تحت الأيقونة بقى «غرس» بدل «ghars» في AndroidManifest.
+</code></pre></details>
+</div>
+<div class="file" id="f4">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V6-CHANGES.md</span>
+      <div class="lines">٥٨ سطر · ١٠ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c4">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4"># غرس v6 — التعديلات
+
+## ١) الرقية الشرعية
+- ملف الرقية الواحد اسمه بقى `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (نفس ملف العفاسي المعتمد، ٥٩:٢٣، والمصدر archive.org والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي) — الاسم الجديد عشان مفيش أي نسخة قديمة تقدر تفضل في البناء وتشتغل مكانه.
+- `assets/ruqyah/audio.json` بيشير للاسم الجديد، والتلات برامج بتشغّل نفس الملف.
+- اختبار جديد `the bundled recitation is one long continuous file, not a short clip` بيفشل لو الملف اللي في مجلد الرقية أصغر من ١٥ ميجا أو لو ظهر أي ملف صوتي تاني جوه المجلد — يعني مستحيل يتشحن أذان أو مقطع مكان الرقية من غير ما البناء يوقف.
+
+## ٢) تنبيه الصلاة
+- الافتراضي بقى **التنبيه الخفيف** (`AdhanMode.LIGHT`)، يعني أول ما المستخدم يفتح التطبيق من غير أي إعداد بيسمع «حان الآن موعد صلاة …» باسم الصلاة.
+- الصوت الافتراضي للأذان الكامل بقى أذان المسجد النبوي بدل «نغمة وقت الصلاة» (١.٦٦ ثانية) — ده كان سبب إن المستخدم بيسمع نغمة قصيرة ومفيش إعلان صوتي.
+- مستوى «واطي» بقى 0.32 بدل 0.18 عشان الجملة المنطوقة تتسمع.
+- شاشة الإعدادات: قسم واحد اسمه «تنبيه الصلاة» فيه بالترتيب: التنبيه الخفيف (أول اختيار) ← الأذانات الأربعة ← اختيار صوت من التليفون ← مستوى الصوت (عالي/متوسط/واطي). اختيار أي أذان بينقل تلقائيًا لوضع الأذان الكامل، واختيار التنبيه الخفيف بيرجّع للوضع الخفيف. علامة الاختيار واحدة بس في أي وقت.
+- قسم «المصادر والتراخيص» اتشال، وبدله سطر صغير تحت قايمة الأصوات فيه نسبة أذان المدينة (CC BY 3.0) ولينك «التفاصيل في سياسة الخصوصية».
+
+## ٣) الشاشة الرئيسية
+- اتشال عنوان «أقسام التطبيق».
+- شبكة الأقسام بقت ٤ بس: القرآن، الأذكار، الرقية الشرعية، الأحاديث. القبلة والمسبحة والمواقيت والتحفيظ موجودين في الشريط السفلي فأتكرروا.
+- «القرآن والذكر» بقت سطر صغير جنب «غرس» في نفس السطر.
+- الترتيب النهائي: الهيدر (غرس + القرآن والذكر + التاريخ) ← كارت المواقيت ← آية اليوم ← الأقسام الأربعة ← ورد اليوم ← الشريط السفلي.
+- كل المقاسات (الهيدر، الكارت الكحلي، الأيقونات، الآية، الورد) اتصغّرت، والصفحة بتتوزّع على ارتفاع الشاشة من غير سكرول. متأكد باختبار على ٣٦٠×٧٨٠ و٤٣٢×٩٣٦ إن `maxScrollExtent = 0`.
+
+## ٤) المسبحة
+- الشاشة اتقلبت: التحكم (الذكر / الهدف / مجموع اليوم) بقى فوق، وكارت الخرزة بقى تحت في متناول الإبهام.
+- الخرزة نفسها هي منطقة اللمس الوحيدة (`Key(&#x27;misbaha_tap_area&#x27;)`) بتلميح «المس الخرزة عشان تسبّح» — شريط اللمس المؤقت اللي كان تحت اتشال.
+
+## ٥) الرئيسية
+- الترتيب من فوق لتحت: الهيدر والتاريخ ← كارت المواقيت ← «آية اليوم» ← «حديث اليوم» ← شبكة الأقسام الأربعة (القرآن، الأذكار، الرقية الشرعية، الأحاديث) ← ورد اليوم. عنوان «أقسام التطبيق» اتشال، والقبلة والمسبحة موجودين في الشريط السفلي بس.
+- الشاشة مليانة: كلمة «غرس» ٣٢، التاريخ ١٣، اسم الصلاة والوقت ٢٩، نص الآية والحديث ١٧، أيقونات الأقسام ٥٤، عناوين الأقسام ١٨، والوصف ١٣.٥، والمسافات بين العناصر ٤–٥.
+- عامل `fill` = ارتفاع الشاشة ÷ ٨٥١ (بحد أقصى ١.١٦) بيكبّر الخطوط والعناصر على الشاشات الأكبر عشان الرئيسية تفضل مليانة، و`maxScrollExtent = 0` على 393×851 و432×936 و1080×2340.
+- كارتَي «آية اليوم» و«حديث اليوم» بنفس الشكل والمقاس، والاتنين قابلين للضغط:
+  - آية اليوم بتفتح نفس الآية اللي ظاهرة النهاردة جوه قارئ القرآن (`QuranReadingScreen(initialRef: ref)`).
+  - حديث اليوم بيفتح شاشة الأحاديث، والحديث المعروض هو نفسه «حديث اليوم» اللي فوق فيها.
+- آية اليوم بتتغير يوميًا من قائمة مختارة فيها ٣٧ آية قصيرة (`lib/data/daily_ayahs.dart`)، بمعادلة: عدد الأيام من ١ يناير ٢٠٢٦ (بتاريخ الجهاز المحلي) مود ٣٧.
+- حديث اليوم بيتغير بنفس المعادلة من الأحاديث القصيرة في `allHadith` (`hadithOfTheDay`).
+- الاتنين بيتقلبوا في نفس اللحظة: منتصف الليل **بتوقيت الجهاز المحلي**، مفيش UTC ولا منطقة ثابتة. اختبارات `test/daily_cards_test.dart` و`test/home_cards_test.dart` بتغطي ده.
+
+## ٦) الإعدادات
+- زي نسخة `ghars-v6-settings-adhan` — قسم واحد «تنبيه الصلاة» بالترتيب الموصوف فوق، وقسم التراخيص اتقصر لسطر ورابط لسياسة الخصوصية.
+
+## ٧) التفسير في قارئ المصحف (تفسير الجلالين)
+- كل آية في قارئ المصحف جنبها زرار تفسير (أيقونة كتاب)، والضغط على نص الآية نفسه بيفتح نفس الشيت، بنفس طريقة شاشة التحفيظ.
+- الشيت بيعرض اسم السورة ورقم الآية، والتفسير مقسم فقرات.
+- المصدر: `assets/tafsir/jalalayn.json` — مفتاح كل آية `&quot;سورة:آية&quot;`، ٦٢٣٦ آية كلها موجودة.
+- الترخيص: تفسير الجلالين (جلال الدين المحلي ٨٦٤هـ وجلال الدين السيوطي ٩١١هـ) نصه في الملك العام لانتهاء حقوق مؤلفيه؛ النسخة الرقمية من حزمة `spa5k/tafsir_api` (طبعة `ar-tafsir-al-jalalayn`).
+- أربع آيات (٤٢:١، ٨٤:١، ١٠٦:١، ١٠٩:١) مدمجة في المصدر مع أول تفسير للسورة، فبتاخد نص أول مدخل في سورتها.
+- الملف بيتقرأ أوفلاين من الأصول (`lib/data/tafsir_store.dart`) ويتحمل مرة واحدة ويبقى في الذاكرة. مفيش أي اتصال بالإنترنت.
+- الملف مش جوه نسخة المصدر من غير الصوت؛ بيتحط في `assets/tafsir/jalalayn.json` جنب `README.md` اللي في نفس المجلد.
+
+## ٨) إصلاحات v7
+- **الأذان:** كان في مفتاحين بنفس الاسم `madinah` (النغمة القصيرة وأذان المدينة)، فـ`adhanSoundByKey(&#x27;madinah&#x27;)` كان بيرجع النغمة، والقائمة البيضاء في `AdhanAudio.kt` مكانتش بتشمل `adhan_notice.mp3` فالمعاينة كانت بترجع للأذان الافتراضي (المدينة). النغمة بقى مفتاحها `tone`، و`adhan_notice.mp3` اتضاف للقائمة البيضاء. اختبار `test/audio_paths_test.dart` بيمنع أي مفتاح أو ملف مكرر، وبيتأكد إن كل ملف في `adhanSounds` مذكور في `bundledSounds`، وإن الرقية بتقرأ من `assets/ruqyah/audio` بس.
+- **الرقية:** مرجع الآية بقى بيتعرض «سورة البقرة · الآية ٢٥٥» / «سورة البقرة · الآيات ١-٥» بالأرقام زي ما هي في `content.json` من غير أي تحويل أو طرح (`splitAyahReference`)، وفيه مساحة فوق أول عنصر تحت التابات. اختبار `test/ruqyah_reference_test.dart` بيتأكد إن الأرقام المعروضة هي نفسها المكتوبة في البيانات.
+- **إعدادات الأذان:** النص بقى دقيق: الحجز ٣٠ يوم قدام وبيتجدد مع كل فتح للتطبيق، ولو التطبيق قعد مقفول أكتر من ٣٠ يوم المواعيد بتخلص، والريستارت بيرجّع المواعيد، وتوفير الطاقة ممكن يأخر الإشعار.
+
+## ٩) شاشة الفتح (السبلاش)
+- صورة المصحف بقت بتتعرض كاملة من غير قص ولا تشويه على كل المقاسات:
+  - `drawable-nodpi/ghars_splash_art.png` اتولدت من جديد على كانفس مربع ١٠٢٤ والمحتوى بياخد ٨٦٪ من الارتفاع بنسبة محفوظة، فـ`gravity=&quot;fill&quot;` جوه مربع ٢٦٠dp بيعمل تكبير منتظم مش تشويه.
+  - `drawable-nodpi/ghars_splash_icon.png` نسخة تانية محتواها محصور جوه دايرة بقطر ٢/٣ الكانفس، و`ghars_splash_mark.xml` (أندرويد ١٢+) بقى ١٩٢dp — نفس قطر الدايرة اللي النظام بيقص عليها، فمفيش أي جزء من المصحف بيتقطع.
+- الفحص اتعمل بمحاكاة القص الدائري على ٣٦٠×٧٨٠ و٣٩٣×٨٥١ و٤٣٢×٩٣٦ و١٠٨٠×٢٣٤٠.
+</code></pre></details>
+</div>
+<div class="file" id="f5">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V10-CHANGES.md</span>
+      <div class="lines">٦ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c5">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5"># غرس 10.0.0
+
+- الرقية: التشغيل يبدأ من ٣:٣٠٫٥ في التسجيل الأصلي، بعد مقدمة الأذان. الملف المضمّن مدته نحو ٥٥:٥٣. العداد والمدة بياخدوا القيم من المشغّل. زر «تجربة الصوت» اتشال من الشاشة؛ ملفات التفسير وبرامج الرقية ما اتغيرتش.
+- القبلة: التطبيق يفضّل حساس الاتجاه المدمج في الجهاز. لو غير متاح، يدمج التسارع والاتجاه المغناطيسي ويصحح الميل. اتجاه التليفون بيتنعّم مع مراعاة الانتقال بين ٣٥٩° و٠°. الانحراف المغناطيسي يُحسب بموقع وارتفاع الجهاز عن طريق GeomagneticField. جودة الحساس لا تضمن دقة مطلقة؛ الدقة المتوسطة موسومة كتقريبية، والقراءة الضعيفة لا ترسم سهمًا. من غير حساس مغناطيسي، الزاوية من الشمال الحقيقي تفضل ظاهرة عند توفر الموقع.
+- Google Play: بناء الحزمة مع `ORG_GRADLE_PROJECT_gharsPlay=true` يستبعد `USE_EXACT_ALARM` ويحتفظ بـ`SCHEDULE_EXACT_ALARM`. البناء العادي للتثبيت المباشر يحتفظ بالسلوك السابق. راجع أمر البناء في README.
+- شاشة الفتح: محتوى الصورة (البطاقة والزخرفة) اتصغّر جوه الصورة نفسها بحيث كله داخل دايرة قطرها ٦٤٪ من عرض الصورة (المطلوب ٦٦٪ + هامش ١٥٪)، فمفيش قص في القناع الدائري على أندرويد ١٢+. الصورتين اتحدّثوا: ghars_splash_icon.png وghars_splash_art.png.
+</code></pre></details>
+</div>
+<div class="file" id="f6">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V11-CHANGES.md</span>
+      <div class="lines">٤ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c6">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6"># غرس 11.0.0
+
+- الموقع: إحداثيات قرية الريانية (أرمنت) اتحدثت من خرائط جوجل بتاريخ ١٨ ديسمبر ٢٠٢٦: 25.6069244, 32.4737824. بقت أول اختيار في قايمة المدن في شاشة المواقيت، وبقت المكان الاحتياطي لو إذن الموقع مرفوض أو مفيش قراءة، بدل الأقصر. القبلة والمواقيت بياخدوا نفس الإحداثيات، فالحساب بقى على المكان الفعلي.
+- المواقيت: مفيش أي تغيير في طريقة الحساب ولا زوايا الفجر والعشاء ولا التعديلات.
+</code></pre></details>
+</div>
+<div class="file" id="f7">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V18-CHANGES.md</span>
+      <div class="lines">٢٩ سطر · ٤ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c7">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7"># غرس 18.1.0
+
+رجّعت طريقة قراءة الاتجاه من أول ملفات غرس اللي أحمد بعتها، من غير أي تغيير في شكل الشاشة.
+
+## ١) المصدر
+- الأصل: أرشيفات المستخدم الأولى `ghars-slim-2f0e1e49.zip` و`ghars-slim-44e63d98.zip` (١٧ ديسمبر، أول ما وصلوا). الاتنين فيهم نفس `lib/screens/qibla_screen.dart` (٥٠٩ سطور) اللي بيقرا الاتجاه من `sensors_plus` (تسارع + مغناطيسية) بحساب `CompassMath.heading(ax..mz)` — من غير أي كود أندرويد خاص.
+- النسخة اللي كانت شغالة عند أحمد على تليفونه هي دي، ومفيش نسخة أقدم منها في الأرشيف.
+
+## ٢) اللي اترجع
+- `CompassMath.heading` بنفس المعادلة الأصلية حرفيًا (cross product بين المغناطيسية والجاذبية، ثم atan2).
+- الاشتراك في `accelerometerEventStream` و`magnetometerEventStream` بـ`SensorInterval.uiInterval`، تنعيم ٠٫٢٥، وتحديث الرسم ١٢ مرة في الثانية بالكتير — زي الأصل.
+- الحساس مش متاح → رسالة عربية واضحة وزاوية القبلة والمسافة بيفضلوا ظاهرين.
+- القناة الخاصة القديمة `ghars/qibla_heading` مابقاش ليها اشتراك؛ `QiblaSensors` فضل بس لتوفير `declination` و`setLocation`.
+
+## ٣) اللي ماتغيّرش
+- شكل الشاشة زي ما هو بالحرف: نفس الكارت، القرص، السهم، علامة الشمال، مربّعي المسافة وزاوية القبلة، وزرار تحديث الموقع.
+- المواقيت وباقي التطبيق ماتلمسوش.
+
+## ٤) فروق صغيرة لازم تتقال
+- مؤشر الدقة فضل في مكانه وبنفس الشكل (النقط)، بس النص بقى «دقة البوصلة: مش مقيسة» لأن `sensors_plus` مابيبعتش دقة مقيسة. مفيش ادعاء «عالية» ولا «متوسطة» من غير قياس.
+- الانحراف المغناطيسي (GeomagneticField) لسه بيتضاف مرة واحدة من آخر موقع، عشان النص بيقول «من الشمال الحقيقي»؛ المعادلة الأصلية كانت مغناطيسي بحت.
+- المعادلة الأصلية اتاختبرت رقميًا على الميل كله من −٩٠° لـ+٩٠° (بما فيهم العمودي تمامًا) وعلى اتجاهات ٠/٩٠/١٨٠/٢٧٠ ودوران جانبي ٠/±٢٠/٤٥: الخطأ ٠٫٠٠٠° في كل الحالات. دي محاكاة معملية على نفس الكود، مفيش تجربة على تليفون حقيقي.
+
+## ٥) الاختبارات
+- اختبارات معادلة الاتجاه الأصلية على أوضاع ٠° و٤٥° وأربع اتجاهات.
+- اختبارات واجهة بتمشي من قنوات `sensors_plus` الحقيقية: السهم بيظهر على ١١٧٫١°، والانحراف بيتطبق مرة واحدة، وفشل الحساس بيشرح نفسه.
+- اختبار واجهة للوضع العمودي تمامًا على نفس مسار النسخة: مسطّح ٠° ومايل ٤٥° وعمودي ٩٠°، والتلاتة لازم يرجعوا نفس زاوية السهم ١١٧٫١°، وسطر الدقة يقول «مش مقيسة».
+- الإجمالي: ٦٧ اختبار ناجح.
+- كل الاختبارات دي معملية (محاكاة). مفيش تجربة على تليفون حقيقي في النسخة دي.
+</code></pre></details>
+</div>
+<div class="file" id="f8">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/STAGE-2A-HADITH.md</span>
+      <div class="lines">١١ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c8">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8"># غرس: المرحلة الثانية، المجموعة الأولى (الأحاديث)
+
+تضم المكتبة الآن ٣٦٠ حديثًا: الأربعون الموجودة من قبل، و٣٢٠ رواية عربية إضافية من صحيح البخاري. أُضيف قسم الرِّقاق، وبقيت طريقة العرض والنسخ وبطاقات الأقسام وحديث اليوم. كل إضافة تحمل رقم الحديث في صحيح البخاري ورابط صفحته. النصوص محفوظة داخل التطبيق وتظهر دون اتصال بالإنترنت. فتح المرجع على الويب يحتاج اتصالًا.
+
+## مصادر النص والترقيم
+
+- [Open Hadith Data v1.1.0](https://github.com/Jaguar16/open-hadith-data/releases/tag/v1.1.0)، ملف `bukhari.json` في `collections-json.zip` ([رخصة البيانات](https://github.com/Jaguar16/open-hadith-data/blob/main/DATA_LICENSE.md)). استُخدم النص العربي الكامل كما هو في الحقل `text_ar`، مع الرقم والرابط. لا ترجمات إنجليزية أو مواد تحريرية حديثة.
+- طوبقت كل رواية بالرقم مع [النص العربي في Hadith API](https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari.min.json). للتأكد من عدم اختلاف ألفاظ النص، قورنت الحروف بعد استبعاد التنسيق وعلامات الترقيم والتشكيل فقط. هذا تطابق بين نسختين رقميتين، لا تحقيق من نسختين مطبوعتين مستقلتين. النص المعروض نفسه لم يُطبَّع أو يُختصر.
+- نماذج من الروابط: [الإيمان ٩](https://sunnah.com/bukhari:9)، [العلم ٥٩](https://sunnah.com/bukhari:59)، [الصلاة ٣٥٠](https://sunnah.com/bukhari:350)، [الأدب ٥٩٧٠](https://sunnah.com/bukhari:5970)، [الدعوات ٦٣٠٤](https://sunnah.com/bukhari:6304).
+
+لم يتغيّر الأذان أو الحفظ أو القبلة أو المسبحة أو المواقيت في هذه المجموعة.
+</code></pre></details>
+</div>
+<div class="file" id="f9">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V16-CHANGES.md</span>
+      <div class="lines">٢٦ سطر · ٣ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c9">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9"># غرس 16.0.0
+
+الشغل كله في شاشة القبلة، حسب ملاحظات الفيديو على تليفون Galaxy A71.
+
+## ١) السهم بيظهر بدري
+- قبل: البوصلة كانت بتعتبر القراءة «مش صالحة» إلا لو الدقة متوسطة أو عالية، فكانت الشاشة تقعد حوالي ٩٠ ثانية على «دقة البوصلة: متوسطة/منخفضة» من غير سهم.
+- بعد: أي قراءة فيها زاوية صالحة بتعرض السهم فورًا، والدقة بتفضل ظاهرة في المؤشر تحتها.
+- قراءة الدقة الضعيفة بقت تظهر «دقة البوصلة: ضعيفة، الاتجاه تقريبي» (كانت «السهم متوقف»)، والرسالة تحتها بقت «حرّك التليفون على شكل ٨ لمعايرة البوصلة.» بس.
+- الحالات اللي لسه مفيش فيها سهم: التليفون مايل (tilted)، مفيش قراءة لسه، أو مفيش حساس مغناطيسي/بوصلة حية — زي ما هي.
+- في `QiblaSensors.kt`: تغيّر الدقة مابقاش يبعت `heading: null` ولا يصفّر الزاوية، فالسهم مابيرمش لما الدقة تتحرك بين المستويات.
+
+## ٢) أول لقطة أسرع
+- بعد تشغيل البوصلة، الشاشة بتقرأ `Geolocator.getLastKnownPosition()` فورًا وبتستخدمه لو موجود، وكمّل بعدها على ستريم الموقع العادي (فلتر ٢٥ متر زي ما هو). يعني زاوية القبلة والمسافة بتظهروا من غير ما نستنى قفل GPS جديد.
+
+## ٣) الشاشة مليانة
+- المساحة اللي كانت فاضية تحت الكارت اتستخدمت في حاجتين مفيدتين: مربّعين صغيرين «المسافة إلى الكعبة» و«زاوية القبلة»، وزرار «تحديث الموقع» تحتهم.
+- كارت البوصلة نفسه بقى بيكبر مع طول الشاشة (البوصلة بقت أكبر)، فالصفحة بقت مليانة من غير سكرول على مقاس ٣٦٠×٧٨٠ وفوق.
+- مفيش أي نص شرح طويل ولا كلام عن الحقوق في الشاشة.
+
+## ٤) اللي ماتغيّرش
+- حساب الزاوية نفسه: `CompassMath.qiblaBearing` ونفس ثوابت الكعبة، ونفس معادلة السهم (`qibla - heading`) ونفس التصحيح المغناطيسي. اختبارات الزاوية القديمة بتعدّي زي ما هي.
+- فلتر الموقع ٢٥ متر، ومفيش أي استخدام موقع في الخلفية.
+
+## ٥) الاختبارات
+- اختبار شاشة القبلة بقى يتأكد إن الدقة الضعيفة بتعرض السهم و«الاتجاه تقريبي»، وإن مربّعات المسافة والزاوية ظاهرة بقيم مش فاضية.
+- إجمالي الاختبارات: ٦٣، كلها ناجحة.
+</code></pre></details>
+</div>
+<div class="file" id="f10">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/BASELINE.md</span>
+      <div class="lines">١٣٦ سطر · ١١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c10">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10"># خط الأساس لإعادة تصميم تطبيق «غرس» (المرحلة 0)
+
+- **التاريخ**: 2026-12-10
+- **الفرع**: `redesign/glass`
+- **Commit خط الأساس**: `49c7087` (`chore: baseline before glassmorphism redesign (Phase 0)`)
+- **اسم الحزمة**: `ghars` (`pubspec.yaml`: `1.0.0+1`)
+
+---
+
+## 1. نتائج الفحص قبل أي تعديل (`flutter analyze` و `flutter test`)
+
+&gt; ملاحظة بيئة التشغيل: الأمر `flutter` الافتراضي في `PATH` يشير إلى `D:\FlutterSDK\flutter\bin\flutter.bat` (Flutter 3.47.9 / Dart 3.13.7) وهو لا يطابق شرط `sdk: ^3.14.0` في `pubspec.yaml`. الحزمة المطابقة للمشروع موجودة في `D:\flutter\bin\flutter.bat` (Flutter 3.50.0 / Dart 3.14.0).
+
+### `D:\flutter\bin\flutter.bat analyze`
+- **الحالة**: نجح (`exit code: 0`) — **0 أخطاء، 0 تحذيرات، 10 ملاحظات `info`**.
+- **تفاصيل الملاحظات (`info`)**:
+  - `deprecated_member_use`: استيراد `package:flutter/material.dart` بدل `package:material_ui/material_ui.dart` في:
+    - `lib/main.dart:1:1`
+    - `lib/screens/memorization_screen.dart:5:1`
+    - `lib/screens/progress_screen.dart:1:1`
+    - `lib/screens/recitation_screen.dart:4:1`
+    - `lib/screens/session_setup_screen.dart:1:1`
+  - `unnecessary_underscores`: استخدام `__` في `lib/main.dart:34:26`.
+  - `deprecated_member_use`: المعاملات `localeId` و`listenFor` و`pauseFor` في `lib/screens/recitation_screen.dart:73` (يُفضّل `SpeechListenOptions`).
+  - `deprecated_member_use`: المعامل `activeColor` في `lib/screens/session_setup_screen.dart:139:17` (يُفضّل `activeThumbColor`).
+
+### `D:\flutter\bin\flutter.bat test`
+- **الحالة**: نجح (`exit code: 0`) — `00:01 +1: All tests passed!`
+- **الاختبار المنفّذ**: `App smoke test` في `test/widget_test.dart` (يشغّل `GharsApp(isRegistered: false)`).
+
+### حالة تشغيل التطبيق الفعلي
+- الأجهزة المتاحة في `flutter devices`: `Windows` و`Chrome` و`Edge` فقط؛ ولا توجد محاكيات Android (`flutter emulators` = لا توجد محاكيات متاحة) ولا جهاز Android متصل حاليًا.
+- التطبيق الحالي يهيّئ `flutter_local_notifications` بإعداد Android فقط (`AndroidInitializationSettings` في `lib/main.dart:15-16`) ويعتمد على حزم Android/iOS (`google_mlkit_face_detection`, `camera`).
+
+---
+
+## 2. مطابقة الملفات الفعلية مع عناصر خطة إعادة التصميم
+
+في الحالة الحالية للمستودع، التطبيق مقتصر على مسار تحفيظ القرآن الكريم (`غرس - رفيق الحفظ`)، ولا يحتوي بعد على شاشات الأقسام الأخرى أو شريط التنقل السفلي:
+
+- **الشاشات الموجودة فعليًا**: 6 شاشات فقط (`PathSelectionScreen` داخل `lib/main.dart` + 5 شاشات داخل `lib/screens/`).
+- **عناصر غير موجودة في الكود بعد (بيانات ناقصة مقارنة بوصف الخطة)**:
+  - شريط التنقّل السفلي (`BottomNavigationBar` / `NavigationBar`).
+  - شاشات: الأذكار، المسبحة، المواقيت، القبلة، القصص، الحلقات، وشاشة مستقلة لتقدّم الولي.
+  - ملف أو كلاس مركزي مخصّص لتخزين إعدادات المستخدم.
+- **الأصول الموجودة غير المربوطة بعد**: مجلد `assets/` يحتوي حاليًا على `assets/icon.png` (مسجّل في `pubspec.yaml`) بالإضافة إلى ملفات صور غير مسجّلة في `pubspec.yaml` بعد داخل `assets/nav/` (`home.png`, `misbaha.png`, `qibla.png`, `quran.png`, `times.png`) و`assets/icons/settings_gear.png`.
+
+---
+
+## 3. جدول شاشات المشروع الحالية
+
+| الشاشة (الكلاس) | مسار الملف | ما تعرضه في سطر واحد | الحالة |
+|---|---|---|---|
+| `PathSelectionScreen` | `lib/main.dart` | تعرض ترويسة الترحيب وبطاقة حديقة غَرْس التفاعلية والإحصائيات وأزرار الثيم والتذكير ومسارات الحفظ الثلاثة (الأطفال/الكبار/مخصص). | مجمّدة (تحفيظ — الألوان فقط) |
+| ~~`RegistrationScreen`~~ | ~~`lib/screens/registration_screen.dart`~~ | اتشالت خالص في v7: التطبيق مبقى فيه تسجيل ولا حساب ولا اسم مستخدم. | محذوفة |
+| `SessionSetupScreen` | `lib/screens/session_setup_screen.dart` | تعرض إعدادات جلسة الحفظ من اختيار السورة والقارئ ومقدار الحفظ وعدد التكرارات وخيار مراقبة التركيز. | مجمّدة (تحفيظ — الألوان فقط) |
+| `MemorizationScreen` | `lib/screens/memorization_screen.dart` | تعرض آيات الجلسة مع البسملة والاستماع المتصل والتكرار والترديد وتحميل الصوت والتفسير الميسر. | مجمّدة (تحفيظ — الألوان فقط) |
+| `RecitationScreen` | `lib/screens/recitation_screen.dart` | تعرض واجهة التسميع الصوتي بالمايك وتصحيح الكلمات ومراقبة التركيز بالكاميرا وإرسال النتيجة لولي الأمر عبر واتساب. | مجمّدة (تحفيظ — الألوان فقط) |
+| `ProgressScreen` | `lib/screens/progress_screen.dart` | تعرض تقدّم الطالب (مرحلة الشجرة والنجوم والحصص وقائمة السور المحفوظة وتنبيه المراجعة الدورية كل 10 حصص). | **مجمّدة** (تقدّم الطفل — الألوان فقط) |
+
+&gt; **حالة الشاشات المذكورة في خطة التجميد ولم تُنشأ بعد**:
+&gt; - تقدّم الولي المستقل: غير موجود كشاشة مستقلة (بيانات ولي الأمر تُسجَّل في `RegistrationScreen` والتقرير يُرسل عبر واتساب من `RecitationScreen`).
+&gt; - القصص: غير موجودة في المشروع حاليًا (**مجمّدة** عند وجودها — الألوان فقط).
+&gt; - الحلقات: غير موجودة في المشروع حاليًا (**مجمّدة** عند وجودها — الألوان فقط).
+
+---
+
+## 4. شريط التنقّل السفلي، التوجيه، وتخزين الإعدادات
+
+### أ. شريط التنقّل السفلي الحالي
+- **غير موجود حاليًا** في المشروع (لا يوجد `BottomNavigationBar` أو `NavigationBar` أو `IndexedStack` في أي ملف).
+
+### ب. آلية التوجيه الحالية بين الشاشات
+يتم التوجيه عبر `MaterialApp.home` ثم `Navigator.push` و`Navigator.pushReplacement` باستخدام `MaterialPageRoute`:
+1. **نقطة البداية (`GharsApp` في `lib/main.dart`)**:
+   - إذا كان `is_registered == false` → `RegistrationScreen`
+   - إذا كان `is_registered == true` → `PathSelectionScreen`
+2. **من `RegistrationScreen` (`lib/screens/registration_screen.dart`)**:
+   - عند الحفظ والمتابعة → `Navigator.pushReplacement` إلى `PathSelectionScreen`
+3. **من `PathSelectionScreen` (`lib/main.dart`)**:
+   - الضغط على بطاقة «حديقة غَرْسك التفاعلية» → `Navigator.push` إلى `ProgressScreen`
+   - اختيار أحد المسارات (`LearningPath.kids`, `LearningPath.adults`, `LearningPath.custom`) → `Navigator.push` إلى `SessionSetupScreen(path: ...)`
+4. **من `ProgressScreen` (`lib/screens/progress_screen.dart`)**:
+   - الضغط على «ابدأ جلسة المراجعة الآن» (عند استحقاق المراجعة) → `Navigator.push` إلى `SessionSetupScreen(path: LearningPath.custom)`
+5. **من `SessionSetupScreen` (`lib/screens/session_setup_screen.dart`)**:
+   - الضغط على «ابدأ جلسة الحفظ» → `Navigator.push` إلى `MemorizationScreen(...)`
+6. **من `MemorizationScreen` (`lib/screens/memorization_screen.dart`)**:
+   - الضغط على «سمّع الآن» → `Navigator.push` إلى `RecitationScreen(...)`
+
+### ج. تخزين إعدادات المستخدم وبياناته
+- **لا يوجد كلاس أو ملف مخصّص للإعدادات**؛ يُستخدم `SharedPreferences.getInstance()` مباشرة داخل الحالات (`State`) والتابع `main()`، مع `ValueNotifier&lt;ThemeMode&gt;` عام باسم `themeNotifier` في `lib/main.dart:11`.
+- **أماكن القراءة والكتابة ومفاتيح التخزين الحالية**:
+  - `lib/main.dart` (`main`, `_PathSelectionScreenState`):
+    - `is_registered` (`bool`)
+    - `is_dark_mode` (`bool`) — مرتبطة بـ `themeNotifier`
+    - `student_name` (`String`)
+    - `saved_surahs` (`List&lt;String&gt;`)
+    - `total_stars` (`int`)
+    - `total_sessions` (`int`)
+  - `lib/screens/registration_screen.dart` (`_RegistrationScreenState`):
+    - `is_registered` (`bool`), `user_type` (`String`: `&#x27;kid&#x27;` أو `&#x27;adult&#x27;`), `student_name` (`String`), `parent_name` (`String`), `parent_phone` (`String`)
+  - `lib/screens/session_setup_screen.dart` (`_SessionSetupScreenState`):
+    - `kids_unlocked_surah` (`int`)
+  - `lib/screens/memorization_screen.dart` (`_MemorizationScreenState`):
+    - `bookmark_&lt;surahNumber&gt;` (`int`)
+    - تخزين ملفات الصوت والتفسير محليًا عبر `getApplicationDocumentsDirectory()`
+  - `lib/screens/recitation_screen.dart` (`_RecitationScreenState`):
+    - `student_name`, `parent_phone`, `total_sessions`, `total_stars`, `bookmark_&lt;surahNumber&gt;`, `saved_surahs`, `kids_unlocked_surah`
+  - `lib/screens/progress_screen.dart` (`_ProgressScreenState`):
+    - `student_name`, `total_sessions`, `total_stars`, `saved_surahs`
+
+---
+
+## 5. المرجع المعتمد للألوان والقياسات (للمراحل التالية)
+
+| العنصر | القيمة المعتمدة |
+|---|---|
+| **الخلفية الداكنة** | تدرّج من `#1B0E30` إلى `#25123E` إلى `#2B1149` إلى `#140A22` |
+| **الخلفية الفاتحة** | تدرّج من `#FBF8FF` إلى `#F1EAFF` إلى `#EDE6FF` إلى `#FFF6FB` |
+| **حبر النص (الفاتح)** | `#241A38` |
+| **الزجاج — التعبئة** | تعبئة بيضاء من `.145` إلى `.045` إلى `.075` |
+| **الزجاج — الحدّ** | حدّ أبيض `.17` |
+| **الزجاج — الضبابية** | `26px` |
+| **الزجاج — التشبّع** | `165%` |
+| **الزجاج — نصف القطر** | `26` |
+| **الخط** | `Cairo` في كل مكان (أوزان `400` و `600` و `700` و `800`) |
+
+### ألوان الأقسام المعتمدة
+
+| القسم | الداكن | الفاتح (أغمق للتباين) |
+|---|---|---|
+| **أذكار** | `#2CE0A5` | `#0E8F66` |
+| **مسبحة** | `#F5B942` | `#B4791A` |
+| **مواقيت** | `#4F8DFF` | `#2F63D6` |
+| **قبلة** | `#BB7BFF` | `#7B3FD4` |
+| **تحفيظ** | `#FF6E8A` | `#D63A5E` |
+</code></pre></details>
+</div>
+<div class="file" id="f11">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V5-LOCATION.md</span>
+      <div class="lines">٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c11">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11"># غرس v5: الموقع التلقائي لمواقيت الصلاة
+
+- المواقيت بتتحسب من إحداثيات الجهاز نفسها. أول فتح لشاشة المواقيت بيطلب إذن الموقع أثناء الاستخدام فقط (foreground)، مع نص توضيح إن الإذن لحساب المواقيت واسم المكان بس. مفيش `ACCESS_BACKGROUND_LOCATION` ولا تتبع في الخلفية.
+- اسم المكان بييجي من Geocoder بتاع أندرويد. لو رجع اسم بنعرضه، ولو فشل (مفيش نت أو الخدمة مش متاحة) بنعرض آخر اسم محفوظ، ولو مفيش بنعرض الإحداثيات. التطبيق مبيوعدش باسم دقيق.
+- آخر إحداثيات واسم مكان محفوظين على الجهاز، فالمواقيت بتشتغل بدون نت. لو الجهاز اتحرك أكتر من ٥ كم بنحدّث الإحداثيات والاسم.
+- لو الإذن مرفوض أو مقفول: المواقيت بتتحسب من آخر إحداثيات محفوظة (أو إحداثيات احتياطية)، والشاشة بتوضح السبب وبتعرض زرار «فتح الإعدادات» وزرار «تحديث الموقع». التطبيق مبيوقفش.
+- اتشال اختيار المدينة من القائمة والإدخال اليدوي للإحداثيات.
+- الإنترنت مستخدم في حاجة واحدة بس: جلب اسم المكان. الحساب كله محلي.
+</code></pre></details>
+</div>
+<div class="file" id="f12">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V5-RUQYAH.md</span>
+      <div class="lines">١٠ سطر · ٣ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c12">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c12"># غرس v5: قسم الرقية الشرعية
+
+- القسم الجديد في الرئيسية بأيقونة الدرع الزمردي بالهلال الذهبي (خلفية شفافة، نفس عائلة S2).
+- أربعة تبويبات: آيات (١٣)، أحاديث (١٤)، أدعية (٨)، برامج رقية (٣).
+- النصوص كلها في `assets/ruqyah/content.json` كما وردت من أحمد، من غير تعديل. الآيات بالنص الإملائي المبسط، والأحاديث برقم إنجليزي ومرجع عربي في `source`. التطبيق لا يولّد نصًا دينيًا ولا يضيف وعود شفاء.
+- البرامج: رقية كاملة / رقية قصيرة للأطفال / رقية للحفظ والتحصين. خطوات كل برنامج مرتبطة بنص الآية أو الدعاء المطابق بالحرف، وتُعرض داخل البرنامج.
+- الصوت: ملف واحد متواصل `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (٥٩:٢٣، مونو) بصوت الشيخ مشاري راشد العفاسي، والمصدر archive.org، والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي، وده مكتوب في «حول التطبيق». التلات برامج بيشغّلوا نفس الملف بدون أي تجميع آية آية. `assets/ruqyah/audio.json` هو بيان التشغيل، ولو الملف مش موجود الشاشة بتعرض النصوص وبتعطّل التشغيل.
+- المشغل خدمة أمامية مستقلة (`RuqyahPlaybackService`) بنوع `mediaPlayback`، إشعار ثابت فيه زر «إيقاف»، wake lock، وتركيز صوت الميديا. لا يلمس جدولة الأذان ولا يستهلك تركيز الصوت وهو واقف. يبدأ فقط بعد ضغط المستخدم «تشغيل الرقية».
+- كل حاجة أوفلاين: لا طلبات شبكة في الرقية ولا في المصحف ولا في الأذكار ولا في الأحاديث ولا في الأذان. المواقيت هي الوحيدة اللي بتستخدم الشبكة، ولو مفيش نت بتفضل آخر مواقيت محفوظة.
+- سطر النسبة في «حول التطبيق»: تسجيلات الرقية بصوت الشيخ أحمد بن علي العجمي، المصدر Islamic Network (alquran.cloud). يتحدّث لو الملف المعتمد النهائي لقارئ تاني.
+</code></pre></details>
+</div>
+<div class="file" id="f13">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/STAGE-1.md</span>
+      <div class="lines">٢١ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c13">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13"># غرس: المرحلة الأولى، الكروت المتتالية
+
+- نفس تصميم الاختيار الأول: خلفية عاجية ثابتة في الفاتح وداكنة بزِمردي في الغامق. لا شريط سفلي مكرر.
+- أيقونة المصحف من التصميم في الهيدر ولانشر Android، والرسومات الملونة نفسها على كروت الأقسام. موارد اللانشر جاهزة داخل المشروع، لا تحتاج إلى إعادة توليدها.
+- كارت التاريخ يقرأ تاريخ الجهاز ويعرض اليوم والهجري والميلادي. التاريخ الهجري من تقويم أم القرى وقد يختلف عن الرؤية المحلية. عرض الأرقام يتبع الإعداد المحفوظ.
+- كارت المواقيت أولاً، وفيه الساعة الحالية والصلاة القادمة ووقتها من حاسبة التطبيق الحالية. بعد العشاء يعرض فجر اليوم التالي.
+- زر الرجوع من أي صفحة يرجع إلى الرئيسية، ثم الضغطة التالية تخرج. عند فتح التطبيق على الرئيسية مباشرة، الخروج بضغطة ثانية خلال ثانيتين. إغلاق النوافذ الحوارية لا يخرج من الصفحة.
+- كارت الورد يفتح متابعة التقدم الحالية. المصحف المستقل للقراءة، توسعة الأحاديث، وتغييرات المسبحة والمواقيت والقبلة ليست في هذه المرحلة. كود الأذان وأصواته ومعرّف الحزمة والتوقيع كما وردت في المشروع.
+
+## التشغيل والتحقق
+
+من مجلد المشروع بعد فك الضغط:
+
+```text
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+مرّ التحليل بلا مشاكل على Flutter 3.50.3 / Dart 3.14.3. مرّت اختبارات الواجهة للعناصر الأساسية، انتقال التاريخ عند منتصف الليل، وعمل الرجوع من شاشة متفرعة ثم الخروج. تمت معاينة الرئيسية الناتجة من Flutter في الوضعين. هذه حزمة مصدر وليست APK. لم يُختبر الأذان أو البوصلة على هاتف في هذه المرحلة. ملف `android/local.properties` يُنشأ محلياً حسب مسار Flutter وAndroid SDK؛ لم يُضمّن في الحزمة.
+</code></pre></details>
+</div>
+<div class="file" id="f14">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V13-CHANGES.md</span>
+      <div class="lines">١١ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c14">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c14"># غرس 13.0.0
+
+- طريقة حساب المواقيت بقت تلقائية حسب بلد الموقع، من غير أي اتصال بالنت وقت التشغيل:
+  - مصر والسودان وليبيا وسوريا ولبنان والأردن وفلسطين والعراق: الهيئة المصرية (١٩٫٥ / ١٧٫٥).
+  - السعودية واليمن والإمارات وقطر والكويت والبحرين وعمان: أم القرى (١٨٫٥ / ٩٠ دقيقة).
+  - أمريكا وكندا والمكسيك: ISNA (١٥ / ١٥).
+  - باكستان والهند وبنجلاديش وأفغانستان وسريلانكا ونيبال وبوتان: كراتشي (١٨ / ١٨).
+  - الباقي: رابطة العالم الإسلامي (١٨ / ١٧).
+- البلد بيتحدد من إحداثيات الجهاز على حدود دول مبسّطة (Natural Earth 1:110m) مضمّنة في التطبيق، ولو النقطة على ساحل أو حدود تقريبية بياخد أقرب دولة في نطاق ٠٫٣° (حوالي ٣٣ كم).
+- «تلقائي» بقى الاختيار الافتراضي في إعدادات المواقيت، وأي اختيار يدوي بيتحفظ وبيغلب التلقائي.
+- القبلة والمواقيت لسه من موقع التليفون، وحساب المواقيت نفسه ما اتغيرش.
+</code></pre></details>
+</div>
+<div class="file" id="f15">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V17-CHANGES.md</span>
+      <div class="lines">٤٤ سطر · ٨ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c15">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c15"># غرس 17.0.0
+
+إعادة بناء بوصلة شاشة القبلة من الأول. الشغل كله في `QiblaSensors.kt` و`qibla_screen.dart`.
+
+## ١) الغلط الحقيقي في كودنا
+كان فيه تلات حاجات، وكلها في كودنا مش في التليفون:
+1. **السهم كان معلّق على تلات حاجات غير متزامنة**: زاوية القبلة محتاجة موقع GPS، والانحراف المغناطيسي كان بيتطلب بـ method channel بعد كل موقع، والسهم مكانش يظهر غير لما `_declination` تبقى موجودة. معنى كده: قبل أول قراءة GPS مفيش سهم خالص، وأي فشل أو تأخير في نداء الانحراف بيسيب الشاشة من غير سهم. ده سبب الدقيقتين في الفيديو.
+2. **الاتجاه كان بيتبني في مكانين**: أندرويد كان بيبعت الشمال المغناطيسي، وفلاتر كانت بتضيف الانحراف لوحدها من نداء منفصل. `_receivePosition` كان بيصفّر الانحراف مع كل موقع جديد، وفي الفترة دي `_updateArrow` بيخرج من غير تحديث، فالسهم يفضل واقف على زاوية قديمة بدل اتجاه التليفون الحالي.
+3. **القرص مكانش فيه علامة شمال**، فالسهم كان من غير مرجع بصري ثابت.
+
+## ٢) الحل
+- **مصدر الاتجاه**: `Sensor.TYPE_ROTATION_VECTOR` (أحدث وأدق مصدر في أندرويد: مدموج جيروسكوب + مغناطيسية + جاذبية) عبر `getRotationMatrixFromVector` ثم `getOrientation`، وبعده `TYPE_GEOMAGNETIC_ROTATION_VECTOR` كبديل، وأخيرًا أكسيليروميتر + مغناطيسي لو الاتنين مش موجودين.
+- **الشمال الحقيقي**: `GeomagneticField.getDeclination` بيتحسب جوه أندرويد مرة واحدة لما الشاشة تبعت الموقع (`setLocation`)، وبيتبعت مع كل قراءة. فلاتر مابقتش تضيف انحراف خالص.
+- **المرجع والوحدة**: كل الزوايا درجات ومع عقارب الساعة من الشمال: `heading` (حقيقي)، `bearing` (القبلة)، والسهم = `wrap(bearing − heading)`.
+- **الظهور**: أي قراءة فيها زاوية بتعرض السهم فورًا، والدقة الضعيفة مش بتخفيه.
+- **القرص**: ثابت، وفيه علامة شمال بيضاء في أعلاه. السهم بس هو اللي بيلف، ومفيش دوران مزدوج.
+- **السرعة**: موقع الصلاة المحفوظ في الإعدادات (`prayer_latitude/longitude`) بيبدأ بيه فورًا فتظهر الزاوية والمسافة قبل أي GPS، وبعده `getLastKnownPosition`، والحساس بيبعت على `SENSOR_DELAY_GAME`.
+
+## ٣) الاختبارات
+- أرقام السهم لقبلة ١٢١°: اتجاه ٠ ← ١٢١، ٩٠ ← ٣١، ١٨٠ ← ٣٠١، ٢٧٠ ← ٢١١.
+- اختبار واجهة بيقرا زاوية الـ Transform نفسه على اتجاهات ٠/٩٠/١٢١ ويتأكد إنها ١٢١/٣١/٠.
+- اختبار إن الانحراف بيتطبق مرة واحدة: اتجاه حقيقي ١٢١ مع مغناطيسي ١١٦٫٧ وانحراف ٤٫٣ ← السهم ٠ (لو اتطبق مرتين كان ٣٥٥٫٧).
+- اختبار إن القرص مش جوه دوران السهم، وإن السهم بيظهر بدقة ضعيفة، وإن الزاوية والمسافة بيظهروا من الموقع المحفوظ قبل أي GPS.
+- إجمالي الاختبارات: ٦٧.
+
+## ٤) 17.1.0 — تشويش نسخة الرفع
+- `android/app/build.gradle.kts`: `isMinifyEnabled = true` في release مع `proguard-android-optimize.txt` و`android/app/proguard-rules.pro`. قبل كده مكنش فيه أي R8 خالص.
+- `shrinkResources` مقفول عن قصد: Flutter مش بيدعم تقليم موارد أندرويد وممكن يشيل ملفات assets.
+- إطفاء R8 لو احتجناه وقت التتبع: `--android-project-arg=gharsR8=false`.
+- كود Dart بيتشفر بـ `--obfuscate --split-debug-info=build\symbols` (من غيرها مفيش تشفير لأسماء Dart).
+
+## ٥) 17.2.0 — السهم مايختفيش إلا لو التليفون شبه عمودي
+- السبب: شرط الميل كان ٥٥° على المحورين (pitch وroll). الدوران الجانبي (roll) مايأثرش على الزاوية أصلاً، والميل ٥٥° ضيّق جدًا لأي حد ماسك الموبايل بزاوية قراءة عادية — فالسهم كان يختفي والزاوية سليمة.
+- بعد: الحاجز على الميل بس، ٧٥° للدخول في حالة «مش مسطّح» و٦٨° للخروج (هامش يمنع الرمش)، والدوران الجانبي مابقاش يخفي حاجة.
+- الحالة الوحيدة اللي السهم بيختفي فيها: التليفون شبه عمودي، وساعتها مفيش اتجاه أفقي يتعرض على شاشة مسطّحة، والشاشة بتقول «خلّي التليفون مسطّح» والزاوية الرقمية بتفضل ظاهرة.
+
+## ٦) 17.3.0 — مسار البوصلة مكتوب من الأول
+- **أندرويد**: بيسجّل أول حساس ينفع بالترتيب TYPE_ROTATION_VECTOR ← TYPE_GEOMAGNETIC_ROTATION_VECTOR ← أكسيليروميتر+مغناطيسي، وبيتحقق من نتيجة `registerListener` نفسها. أي فشل أو استثناء بيتبعت كحالة للشاشة مش بيتبلع في صمت، وفيه مؤقت بيبعت «silent» لو مفيش قراءات بعد ٢٫٥ ثانية.
+- **المصفوفة**: أندرويد بيبعت مصفوفة الدوران (٩ أرقام) بعد تعديل اتجاه الشاشة، وفلاتر بتستخرج منها الزاوية.
+- **محورين مش محور واحد**: `CompassMath.headingFromRotation` بتحسب زاوية محور Y (حرف التليفون) وزاوية محور −Z (ضهر التليفون/الكاميرا)، وبتوزنهم بمربّع طول المسقط الأفقي. الموبايل المسطّح يميل لمحور Y، والواقف عمودي يميل لمحور −Z، ومايل ٤٥° الاتنين بيدّوا نفس الاتجاه فالانتقال ناعم من غير رمش. مجموع مربّعي المسقطين دايمًا ≥ ١، يعني مفيش حالة «مفيش اتجاه».
+- **مفيش حاجز ميل**: اتشال خلاص، فالسهم بيظهر مسطّح ومايل وواقف.
+- **حالات واضحة بالعربي**: حساس مش موجود ← «التليفون مفيهوش حساس اتجاه… استخدم زاوية القبلة الرقمية فوق»، حساس ساكت ← «مستني قراءة من البوصلة…»، بوصلة مش شغالة ← «البوصلة مش شغالة دلوقتي…». وفي كل الحالات دي الزاوية الرقمية (١٢١°) والمسافة (٨٧٣ كم) بيفضلوا ظاهرين.
+- **الانحراف**: `GeomagneticField` من آخر موقع معروف (والموقع المحفوظ في الإعدادات كبداية)، وبيتضاف مرة واحدة في فلاتر.
+- **اختبارات**: نفس زاوية السهم (١٢١) في التلات أوضاع (٠° / ٤٥° / ٩٠°) واتجاهات ٠/٩٠/٢١٠/٣٥٩، اختبار الانحراف مرة واحدة، اختبار القرص الثابت، واختبارات حالات «مفيش اتجاه».
+</code></pre></details>
+</div>
+<div class="file" id="f16">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/STAGE-2-FINAL.md</span>
+      <div class="lines">٣٠ سطر · ٥ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c16">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c16"># غرس: النسخة ٤، المصحف والمسبحة والقبلة
+
+- **مصحف القراءة والورد:** قراءة أوفلاين، ٦٠٤ صفحات بحسب فهارس مصحف المدينة، بحث بأسماء السور والأجزاء وكلمات الآيات، وحفظ الصفحة وعلامة القراءة محليًا. «حفظ القرآن» يفتح مصحف الحفظ ومسارات الأطفال والكبار والمسار الحر، ومعه تقدّم الحفظ. علامات القراءة لا تعدّل حفظك أو جلساتك.
+- **المسبحة:** خرز مرسوم بظل ولمعة وحركة لطيفة مع كل لمسة. أهداف ٣٣ و٩٩ و١٠٠ ومفتوح؛ عدّاد الجولة ومجموع اليوم منفصلان وبنفس مفاتيح التخزين السابقة داخل الحزمة نفسها.
+- **المواقيت:** شاشة المواقيت تعرض الجدول والصلاة القادمة فقط. إعدادات حساب المواقيت الموجودة من قبل نُقلت إلى صفحة إعدادات غرس لكي يظل ضبط المدينة أو الإحداثيات وطريقة الحساب متاحًا. لم يتغير الحساب أو منطق جدولة الأذان.
+- **القبلة:** لا قائمة مدن. الاتجاه يُحسب من موقع الهاتف، ويتم تحديثه عند الحركة أثناء فتح الشاشة فقط. إذن الموقع اختياري ولا يُحفظ موقع القبلة ولا يُرسل. السهم يستخدم اتجاه حساس أندرويد ويصححه من الشمال المغناطيسي إلى الشمال الحقيقي؛ عند تعذر الحساس تظهر الزاوية فقط عند توافر الموقع. أبقِ التليفون مسطّحًا وبعيدًا عن المعدن.
+- **صوت الأذان:** نغمة غرس الأصلية افتراضيًا، وأذان المسجد النبوي موثّق الترخيص كخيار. يمكن اختيار صوت شخصي من التليفون وتجربته. لا تسجيلات غير موثّقة داخل الزيب. التفاصيل في `docs/AUDIO-CREDITS.md`.
+- **معرّف التطبيق:** `com.ahmed.ghars`. يبدأ تثبيتًا منفصلاً عن `com.example.ghars`، فلا ينقل بيانات النسخة القديمة ولا يلغي تنبيهاتها. اقفل الأذان في النسخة القديمة أو احذفها بعد التأكد من النسخة الجديدة، تجنبًا للتنبيه مرتين.
+
+
+- **الهوية:** الأيقونة الجديدة في الهيدر واللانشر، بما فيه الأيقونة التكيفية، وشعار شاشة الفتح الأصلية بلون خلفية ثابت `#195C56`. مفيش شاشة فتح إضافية أو تأخير متعمّد.
+
+## تجربة النسخة على Android
+
+1. فك ضغط النسخة في مجلد جديد، أو استبدل المشروع كاملًا. لا تنسخ فوق نسخة فيها ملفات Kotlin القديمة.
+2. شغّل `flutter pub get` ثم `flutter analyze` و`flutter test`.
+3. شغّل `flutter run` (مش Hot Reload) للتجربة. جرّب أذان النسخة الجديدة، إذن الموقع، وحركة سهم القبلة على التليفون.
+4. لا ترفع على Play قبل مراجعة سياسة الخصوصية وإعدادات Play الخاصة بالأذونات والموقع. ملف المصدر نفسه ليس APK أو AAB موقّعًا.
+
+## التوقيع للإنتاج
+
+- خزّن مفتاح الرفع ونسخته الاحتياطية على جهازك وفي مكان آمن خارج مجلد المشروع. لا ترفعه على GitHub أو تشاركه.
+- انسخ `android/key.properties.example` على جهازك إلى `android/key.properties`، واملأ `storeFile` و`storePassword` و`keyAlias` و`keyPassword` محليًا. استخدم `/` في مسار Windows. لا تضع كلمة السر في الشات أو في كود Gradle أو نسخة التوزيع.
+- بعد إعداد المفتاح، استخدم `flutter build appbundle --release`. إذا لم تُضبط بيانات التوقيع، يفشل مسار نشر Release بدل استخدام مفتاح Debug. بناء Debug لا يحتاج أي مفتاح من عندك. راجع [توقيع Android](https://developer.android.com/studio/publish/app-signing).
+
+## نص المصحف
+
+- النسخة العثمانية ١٫١ من [مشروع تنزيل](https://tanzil.net/download/)، وفق [رخصة النص](https://tanzil.net/docs/text_license)؛ النص الأصلي وحقوقه داخل `assets/quran/tanzil-uthmani-1.1.txt` كما نُزّلا. يرد اسم المشروع والرابط في المصحف. عند إظهار البسملة فوق أول آية، يُفصل تنسيق السطر فقط دون تغيير كلمات المصدر.
+- بدايات الأجزاء والصفحات من [بيانات مشروع تنزيل، CC BY](https://tanzil.net/docs/quran_metadata). خط القراءة [Noto Naskh Arabic](https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic)، ونص رخصة OFL مرفق.
+- مصادر الأحاديث في `docs/redesign/STAGE-2A-HADITH.md`.
+</code></pre></details>
+</div>
+<div class="file" id="f17">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/PRIVACY-v5.md</span>
+      <div class="lines">٧٨ سطر · ٦ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c17">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c17"># سياسة الخصوصية — Privacy policy (v5, 17 December 2026)
+
+النص الجاهز للنشر على https://ahmedgahlan293.github.io/ghars/privacy/
+
+## عربي
+
+سياسة الخصوصية — تطبيق غرس
+آخر تحديث: ١٧ ديسمبر ٢٠٢٦
+
+١) الموقع الجغرافي
+يستخدم تطبيق غرس موقع جهازك لعرض مواقيت الصلاة واتجاه القبلة واسم المكان الحالي فقط.
+• يطلب التطبيق إذن الموقع (تقريبي أو دقيق) أثناء استخدام التطبيق فقط، وعند فتح شاشة المواقيت أو القبلة.
+• لا يجمع التطبيق موقعك في الخلفية ولا يتتبعه، ولا يطلب إذن الموقع في الخلفية إطلاقًا.
+• تُحسب المواقيت على جهازك من الإحداثيات مباشرة، ولا تُرسل إلى أي خادم يملكه المطوّر (لا يوجد لدى التطبيق خوادم).
+• يُحفظ آخر إحداثيات وآخر اسم مكان على جهازك فقط، حتى تعمل المواقيت بدون إنترنت.
+• لعرض اسم المكان تُستخدم خدمة تحويل الموقع إلى عنوان المدمجة في نظام أندرويد (Geocoder)، وقد تُرسل الإحداثيات إلى مزوّد هذه الخدمة (Google) لهذا الغرض وحده. بدون إنترنت يُعرض آخر اسم محفوظ، وقد يكون الاسم تقريبيًا أو يُعرض الإحداثيات بدلًا منه.
+• إذا رفضت إذن الموقع، يستمر التطبيق في العمل بآخر موقع محفوظ أو بموقع احتياطي، مع زر لفتح إعدادات الأذونات.
+
+٢) الميكروفون والكاميرا
+• الميكروفون يُستخدم فقط عند تشغيل ميزة التلاوة والتحقق من الحفظ، ويُعالج الصوت على الجهاز.
+• الكاميرا تُستخدم فقط عند تشغيل خاصية متابعة الوجه في شاشة التلاوة، إن فعّلتها بنفسك.
+• لا يُسجَّل أي صوت أو صورة أو يُخزَّن أو يُرسل خارج جهازك.
+
+٣) ما لا يجمعه التطبيق
+لا يجمع التطبيق ولا يطلب الاسم أو البريد الإلكتروني أو رقم الهاتف أو جهات الاتصال أو الصور أو معرّفات الإعلانات. لا توجد إعلانات، ولا أدوات تحليلات، ولا تتبّع للاستخدام.
+
+٤) مشاركة البيانات
+لا يبيع التطبيق بياناتك ولا يشاركها مع أي طرف ثالث. الاستثناء الوحيد هو ما وصفناه أعلاه: اسم المكان عبر خدمة النظام، وهو اختياري ومرتبط بعرض المواقيت فقط.
+
+٥) الأذونات المستخدمة
+الموقع (أثناء الاستخدام فقط)، الإشعارات، المنبهات الدقيقة لمواقيت الصلاة، التشغيل في المقدمة للأذان والرقية، إعادة الجدولة بعد إعادة تشغيل الجهاز، الميكروفون والكاميرا (اختياريان)، والإنترنت لجلب اسم المكان فقط.
+
+٦) الأطفال
+لا يجمع التطبيق أي بيانات من أي مستخدم، بمن فيهم الأطفال.
+
+٧) تغييرات هذه السياسة
+إذا تغيّر سلوك التطبيق في التعامل مع البيانات، سنحدّث هذه الصفحة قبل إصدار التحديث.
+
+٨) التواصل
+لأي سؤال عن الخصوصية: ahmedime103@gmail.com
+
+
+## English
+
+Ghars — Privacy Policy
+Last updated: 17 December 2026
+
+1) Location
+Ghars uses your device location only to show prayer times, the qibla direction, and the name of your current place.
+- Location (approximate or precise) is requested only while you are using the app, when you open the prayer times or qibla screen.
+- The app does not collect your location in the background, does not track you, and never requests background location permission.
+- Prayer times are calculated on your device from the coordinates and are not sent to any server owned by the developer. The app has no servers.
+- Your last coordinates and last place name are stored on your device only, so prayer times keep working without internet.
+- To display a place name, the app uses the location-to-address service built into Android (Geocoder). For that purpose only, the coordinates may be sent to that service&#x27;s provider (Google). Without internet the app shows the last saved name, which may be approximate, or shows the coordinates instead.
+- If you deny location permission, the app keeps working with your last saved location or a fallback location, and shows a button to open the permission settings.
+
+2) Microphone and camera
+- The microphone is used only when you start the recitation and memorization check, and the audio is processed on your device.
+- The camera is used only when you turn on face tracking in the recitation screen.
+- No audio or image is recorded, stored, or sent off your device.
+
+3) What the app does not collect
+The app does not collect or ask for your name, email, phone number, contacts, photos, or advertising identifiers. There are no ads, no analytics, and no usage tracking.
+
+4) Sharing
+The app does not sell or share your data with third parties. The only exception is the place-name lookup described above, which is optional and tied to displaying prayer times.
+
+5) Permissions used
+Location (while in use only), notifications, exact alarms for prayer times, foreground service for the adhan and Ruqyah playback, rescheduling after device restart, microphone and camera (both optional), and internet for the place-name lookup only.
+
+6) Children
+The app collects no data from any user, including children.
+
+7) Changes
+If the app&#x27;s data handling changes, this page will be updated before that update is released.
+
+8) Contact
+Privacy questions: ahmedime103@gmail.com
+</code></pre></details>
+</div>
+<div class="file" id="f18">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V5-DESIGN-B.md</span>
+      <div class="lines">١٠ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c18">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c18"># غرس v5: هوية التصميم B (الرئيسية وشاشة المواقيت)
+
+- الخلفية كريمي فاتح بنقش هندسي إسلامي خفيف جدًا (نجوم ثمانية متداخلة، شفافية منخفضة). الوضع الليلي بنفس النقش على خلفية داكنة.
+- الكروت زجاج مصنفر: شفافية + blur + حافة رقيقة + ظل ناعم.
+- الرئيسية: هيدر «غرس» بلون تركوازي داكن مع زر الإعدادات، سطر التاريخ الهجري والميلادي، كارت الصلاة القادمة كحلي عميق (‎#0F3D57) بنص أبيض وذهبي وشريط الصلوات الخمس، شبكة أقسام ٢×٣ بلون لكل قسم (القرآن زمردي، الأذكار أزرق فاتح، القبلة أزرق، المسبحة ذهبي، الرقية بنفسجي، الأحاديث طوبي)، كارت آية اليوم، وشريط ورد اليوم.
+- شريط سفلي بخمسة تابات، والتاب النشط كحلي بنص أبيض.
+- شاشة المواقيت: نفس الكارت الكحلي مع حلقة تقدّم ذهبية وعدّاد الدقائق المتبقية و«الآن»، قائمة الأوقات الستة (الصلاة الحالية Jade، القادمة نحاسي، اللي فات باهت)، سطر منتصف الليل والثلث الأخير والشروق، وشريط سريع للقبلة والأذان والتنبيه.
+- ورد اليوم: عدّاد حقيقي لصفحات المصحف المفتوحة النهارده (الهدف ٥ صفحات)، بيتحدّث من شاشة القراءة نفسها.
+- آية اليوم ثابتة محلية من المصحف المضمّن (المزمل ٤)، مفيش أي طلب نت.
+- الأرقام تتبع إعداد الأرقام الموجود في التطبيق (الافتراضي أرقام لاتينية لأنها الأوضح في خط Cairo).
+</code></pre></details>
+</div>
+<div class="file" id="f19">
+  <div class="fhead">
+    <div><span class="path">docs/redesign/V5-ADHAN.md</span>
+      <div class="lines">٧ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c19">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c19"># غرس v5: أيقونات الأقسام وصوت الأذان
+
+- أيقونات الأقسام الستة بالستايل S2 (زمردي وذهبي)، مع مساحة شفافة حول الرسومات ومعالجة الخلفية البيضاء داخل حلقة خرز أيقونة المسبحة. أيقونة التطبيق وشاشة الفتح كما كانتا في v4.
+- الأصوات الأربعة في قائمة الاختيار: نغمة وقت الصلاة الأصلية، أذان المسجد النبوي موثّق الترخيص، أذان المنشاوي، وأذان عبد الباسط. الصوتان الأخيران أرشيفيان ورخصة إعادة توزيعهما غير موثّقة. يمكن أيضًا استخدام ملف شخصي من الجهاز كما في v4. التفاصيل: `docs/AUDIO-CREDITS.md`.
+- الإعدادات ← «مستوى صوت الأذان»: واطي افتراضيًا، متوسط، أو عالي. يعمل مع المعاينة والتشغيل المجدول وكل الأصوات. المستوى العالي يترك الملف الأصلي كما هو؛ المتوسط والواطي يخفضان الصوت فقط. لا يغيّر إعداد رنة التليفون.
+- الإعدادات ← «نوع تنبيه الصلاة»: «أذان كامل» يستخدم الصوت المختار، و«تنبيه خفيف» يستخدم جملة قصيرة باسم كل صلاة. يُحفظ نوع التنبيه والمستوى على الجهاز وتستخدمهما المواعيد المحجوزة من غير الحاجة لإعادة جدولتها. لو أندرويد منع خدمة الصوت، الإشعار الاحتياطي يستخدم مستوى الصوت المختار، وبوضع التنبيه الخفيف يختار التسجيل المختصر نفسه؛ إعدادات أندرويد وعدم الإزعاج تظل سارية.
+- لا إعلانات. لا تغيير في معرّف الحزمة أو التوقيع أو حساب المواقيت أو مواعيد الأذان أو كود الحفظ والقراءة.
+</code></pre></details>
+</div>
+<div class="file" id="f20">
+  <div class="fhead">
+    <div><span class="path">docs/AUDIO-CREDITS.md</span>
+      <div class="lines">٢١ سطر · ٣ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c20">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c20"># غرس: ملفات صوت الأذان ومصادرها
+
+النغمة `assets/adhan/adhan_notice.mp3` نغمة قصيرة من إنتاج غرس، بلا أصوات أشخاص أو عينات خارجية. هي النغمة الافتراضية وليست تسجيل أذان. نغمات الإشعار الاحتياطي (`android/app/src/main/res/raw/adhan_fallback_*.wav`) مشتقة من نفس النغمة، من غير رفع لمستوى التسجيل.
+
+| الملف | التسجيل | المصدر والحقوق |
+| --- | --- | --- |
+| `adhan_madinah.mp3` | أذان المسجد النبوي، تسجيل **ejaz215** | [المصدر على ويكيميديا كومنز](https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg)، [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). حُوّلت النسخة الأصلية من OGG إلى MP3 وعُدّل مستواها. |
+| `adhan_minshawi.mp3` | محمد صديق المنشاوي | [الإحالة في أرشيف غرس](https://archive.org/details/Athanlelmenshawy). تسجيل أرشيفي؛ ترخيص إعادة التوزيع غير موثّق. |
+| `adhan_abdulbasit.mp3` | عبد الباسط عبد الصمد | [الإحالة في أرشيف غرس](https://archive.org/details/azaan-of-world-mosques_202608). تسجيل أرشيفي؛ ترخيص إعادة التوزيع غير موثّق. |
+
+## صوت الرقية
+
+الملف المعتمد للرقية `assets/ruqyah/audio/ruqyah_afasy_full.mp3` (تسجيل متواصل واحد، ٥٥:٥٣، مونو 40 kbps؛ في v10 حُذفت المقدمة حتى ٣:٣٠٫٥) بصوت الشيخ مشاري راشد العفاسي. المصدر archive.org، والملف موسوم من رافعه على archive.org إنه CC0/ملك عام — لم يتم التحقق من حقوق إعادة التوزيع من مصدر رسمي؛ وده نص السطر المكتوب في «حول التطبيق». البرامج التلاتة كلها بتشغّل نفس الملف بدون أي تجميع آية آية.
+
+## التنبيه الخفيف
+
+ملفات `adhan_alert_fajr.mp3` و`adhan_alert_dhuhr.mp3` و`adhan_alert_asr.mp3` و`adhan_alert_maghrib.mp3` و`adhan_alert_isha.mp3` تنبيهات منطوقة أُعدّت خصيصًا لغرس. ملفات MP3 الأصلية محفوظة دون تغيير؛ نسخ WAV في `res/raw` مخصّصة لنغمة إشعارات أندرويد عند تعذّر تشغيل الخدمة، مع خفض المستوى للواطي والمتوسط فقط.
+
+ملفا المنشاوي وعبد الباسط مطابقان بايتًا لملفي [حزمة الأذان الأصلية لغرس](https://ahmedgahlan293.github.io/code/ghars-adhan/). اسم القارئ من الفهرس الأصلي. كلمة «أرشيفي» لا تمنح حق إعادة التوزيع؛ راجع حقوق أصحاب التسجيلات قبل أي إصدار أو توزيع عام.
+
+«اختار صوت الأذان من تليفونك» ينسخ ملف المستخدم إلى تخزين غرس الخاص على الجهاز فقط. لا يُرفع الملف ولا يوضع في حزمة التوزيع.
+</code></pre></details>
+</div>
+</div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.copy'); if(!b)return;
+  var t=document.getElementById(b.dataset.copy); if(!t)return;
+  navigator.clipboard.writeText(t.innerText).then(function(){
+    var o=b.textContent; b.textContent='اتنسخ ✓'; setTimeout(function(){b.textContent=o},1200);
+  });
+});
+</script>
+</body>
+</html>

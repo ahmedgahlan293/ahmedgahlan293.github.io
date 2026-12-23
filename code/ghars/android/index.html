@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>غرس — أندرويد (android) | تطبيقاتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#FBFAF6;--ink:#0B3B36;--ink-soft:#3F5B57;--mint:#0FA97F;--mint-dark:#0B7A5C;--mint-pale:#E8F5F0;--border:#CFE7DE;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;padding:18px 14px 60px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:24px;font-weight:800;margin:0 0 6px}
+.sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 14px}
+.back{font-size:13px;color:var(--mint-dark);text-decoration:none;border-bottom:1px dashed var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin:0 0 14px}
+.dlcard{background:linear-gradient(135deg,#0B7A5C,#0FA97F);border:0;text-align:center;padding:18px 16px}
+.bigdl{display:inline-block;background:#fff;color:#0B7A5C;font-weight:800;font-size:16px;padding:12px 26px;border-radius:14px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.dlver{color:#fff;font-size:12.5px;font-weight:700;margin:8px 0 0;opacity:.95}
+.dlnote{color:#EAF7F2;font-size:13px;margin:10px 0 0}
+.dlnote a{color:#fff}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.seccard{display:block;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;text-decoration:none;color:inherit}
+.seccard b{font-size:15px}
+.seccard span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.seccard i{display:inline-block;margin-top:10px;background:#0FA97F;color:#fff;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:10px;font-style:normal}
+.file{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.fhead{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.path{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;direction:ltr;display:inline-block;word-break:break-all}
+.lines{font-size:11.5px;color:var(--ink-soft)}
+.copy{flex:0 0 auto;background:var(--mint-pale);color:var(--mint-dark);border:1px solid var(--border);border-radius:10px;padding:5px 10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:11.5px;cursor:pointer}
+details.codebox{margin-top:8px}
+details.codebox summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--mint-dark)}
+pre{background:#0B2B27;color:#E8F5F0;border-radius:12px;padding:12px;overflow:auto;max-height:420px;margin:8px 0 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;display:block;white-space:pre}
+h2.sec{font-size:16px;font-weight:800;color:var(--mint-dark);margin:22px 0 8px}
+ul.plain{margin:0;padding:0 18px 0 0;font-size:13px;color:var(--ink-soft)}
+ul.plain code{display:inline;direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>غرس — أندرويد (android)</h1>
+<p class="sub">المانيفست، البيلد، الكوتلن والموارد — كل ملف بمساره وزر نسخ.</p>
+<p style="margin:0 0 14px"><a class="back" href="../">→ صفحة غرس</a></p>
+<div class="card dlcard">
+  <a class="bigdl" href="../assets/ghars-v18.1.zip" download="ghars-v18.1.zip">حمّل المشروع كامل (ghars-v18.1.zip)</a>
+  <p class="dlver">آخر تحديث: ١٨ ديسمبر ٢٠٢٦ · ٩:٣١ م — نسخة ١٨٫١</p>
+  <p class="dlnote">٣٢ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
+</div>
+<h2 class="sec">ملفات أندرويد (android) (٣٢ ملف)</h2>
+<div class="file" id="f1">
+  <div class="fhead">
+    <div><span class="path">android/build.gradle.kts</span>
+      <div class="lines">٢٤ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c1">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1">allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+val newBuildDir: Directory =
+    rootProject.layout.buildDirectory
+        .dir(&quot;../../build&quot;)
+        .get()
+rootProject.layout.buildDirectory.value(newBuildDir)
+
+subprojects {
+    val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
+    project.layout.buildDirectory.value(newSubprojectBuildDir)
+}
+subprojects {
+    project.evaluationDependsOn(&quot;:app&quot;)
+}
+
+tasks.register&lt;Delete&gt;(&quot;clean&quot;) {
+    delete(rootProject.layout.buildDirectory)
+}
+</code></pre></details>
+</div>
+<div class="file" id="f2">
+  <div class="fhead">
+    <div><span class="path">android/gradlew.bat</span>
+      <div class="lines">٩٠ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c2">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2">@if &quot;%DEBUG%&quot; == &quot;&quot; @echo off
+@rem ##########################################################################
+@rem
+@rem  Gradle startup script for Windows
+@rem
+@rem ##########################################################################
+
+@rem Set local scope for the variables with windows NT shell
+if &quot;%OS%&quot;==&quot;Windows_NT&quot; setlocal
+
+@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+set DEFAULT_JVM_OPTS=
+
+set DIRNAME=%~dp0
+if &quot;%DIRNAME%&quot; == &quot;&quot; set DIRNAME=.
+set APP_BASE_NAME=%~n0
+set APP_HOME=%DIRNAME%
+
+@rem Find java.exe
+if defined JAVA_HOME goto findJavaFromJavaHome
+
+set JAVA_EXE=java.exe
+%JAVA_EXE% -version &gt;NUL 2&gt;&amp;1
+if &quot;%ERRORLEVEL%&quot; == &quot;0&quot; goto init
+
+echo.
+echo ERROR: JAVA_HOME is not set and no &#x27;java&#x27; command could be found in your PATH.
+echo.
+echo Please set the JAVA_HOME variable in your environment to match the
+echo location of your Java installation.
+
+goto fail
+
+:findJavaFromJavaHome
+set JAVA_HOME=%JAVA_HOME:&quot;=%
+set JAVA_EXE=%JAVA_HOME%/bin/java.exe
+
+if exist &quot;%JAVA_EXE%&quot; goto init
+
+echo.
+echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME%
+echo.
+echo Please set the JAVA_HOME variable in your environment to match the
+echo location of your Java installation.
+
+goto fail
+
+:init
+@rem Get command-line arguments, handling Windowz variants
+
+if not &quot;%OS%&quot; == &quot;Windows_NT&quot; goto win9xME_args
+if &quot;%@eval[2+2]&quot; == &quot;4&quot; goto 4NT_args
+
+:win9xME_args
+@rem Slurp the command line arguments.
+set CMD_LINE_ARGS=
+set _SKIP=2
+
+:win9xME_args_slurp
+if &quot;x%~1&quot; == &quot;x&quot; goto execute
+
+set CMD_LINE_ARGS=%*
+goto execute
+
+:4NT_args
+@rem Get arguments from the 4NT Shell from JP Software
+set CMD_LINE_ARGS=%$
+
+:execute
+@rem Setup the command line
+
+set CLASSPATH=%APP_HOME%\gradle\wrapper\gradle-wrapper.jar
+
+@rem Execute Gradle
+&quot;%JAVA_EXE%&quot; %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% &quot;-Dorg.gradle.appname=%APP_BASE_NAME%&quot; -classpath &quot;%CLASSPATH%&quot; org.gradle.wrapper.GradleWrapperMain %CMD_LINE_ARGS%
+
+:end
+@rem End local scope for the variables with windows NT shell
+if &quot;%ERRORLEVEL%&quot;==&quot;0&quot; goto mainEnd
+
+:fail
+rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
+rem the _cmd.exe /c_ return code!
+if  not &quot;&quot; == &quot;%GRADLE_EXIT_CONSOLE%&quot; exit 1
+exit /b 1
+
+:mainEnd
+if &quot;%OS%&quot;==&quot;Windows_NT&quot; endlocal
+
+:omega
+</code></pre></details>
+</div>
+<div class="file" id="f3">
+  <div class="fhead">
+    <div><span class="path">android/gradle/wrapper/gradle-wrapper.properties</span>
+      <div class="lines">٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c3">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3">distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-all.zip
+</code></pre></details>
+</div>
+<div class="file" id="f4">
+  <div class="fhead">
+    <div><span class="path">android/settings.gradle.kts</span>
+      <div class="lines">٢٦ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c4">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">pluginManagement {
+    val flutterSdkPath =
+        run {
+            val properties = java.util.Properties()
+            file(&quot;local.properties&quot;).inputStream().use { properties.load(it) }
+            val flutterSdkPath = properties.getProperty(&quot;flutter.sdk&quot;)
+            require(flutterSdkPath != null) { &quot;flutter.sdk not set in local.properties&quot; }
+            flutterSdkPath
+        }
+
+    includeBuild(&quot;$flutterSdkPath/packages/flutter_tools/gradle&quot;)
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id(&quot;dev.flutter.flutter-plugin-loader&quot;) version &quot;1.0.0&quot;
+    id(&quot;com.android.application&quot;) version &quot;9.3.1&quot; apply false
+    id(&quot;org.jetbrains.kotlin.android&quot;) version &quot;2.4.20&quot; apply false
+}
+
+include(&quot;:app&quot;)
+</code></pre></details>
+</div>
+<div class="file" id="f5">
+  <div class="fhead">
+    <div><span class="path">android/app/proguard-rules.pro</span>
+      <div class="lines">١٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c5">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5"># قواعد R8 لنسخة الرفع. Flutter engine وكل البلجنز بيجيبوا قواعدهم معاهم
+# (consumer rules)، والملف ده بس بيثبّت الحاجات اللي R8 مش شايفها.
+# ملحوظة: مفيش تقليم موارد (shrinkResources) لأن Flutter مش بيدعمه.
+
+# Play In-App Updates بيستخدم reflection على واجهاته.
+-keep class com.google.android.play.core.** { *; }
+-dontwarn com.google.android.play.core.**
+
+# ML Kit لتحليل الوش بيحمّل جسر native بالاسم.
+-keep class com.google.mlkit.** { *; }
+-dontwarn com.google.mlkit.**
+-keep class com.google.android.gms.internal.mlkit_vision_face.** { *; }
+
+# speech_to_text بيربط خدمة التعرف من المانيفست.
+-keep class com.csdcorp.speech_to_text.** { *; }
+
+# الكوتلن والمانيفست بيقروا الأنوتيشنز.
+-keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
+</code></pre></details>
+</div>
+<div class="file" id="f6">
+  <div class="fhead">
+    <div><span class="path">android/app/build.gradle.kts</span>
+      <div class="lines">٩٤ سطر · ٣ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c6">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6">import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
+
+plugins {
+    id(&quot;com.android.application&quot;)
+    id(&quot;kotlin-android&quot;)
+    id(&quot;dev.flutter.flutter-gradle-plugin&quot;)
+}
+
+// The key stays on the developer&#x27;s computer. Debug runs need no key.properties.
+val releaseKeyFile = rootProject.file(&quot;key.properties&quot;)
+val releaseKey = Properties().apply {
+    if (releaseKeyFile.isFile) releaseKeyFile.inputStream().use { load(it) }
+}
+val releaseStore = releaseKey.getProperty(&quot;storeFile&quot;)?.takeIf { it.isNotBlank() }?.let { rootProject.file(it) }
+val canSignRelease = releaseStore?.isFile == true &amp;&amp; listOf(&quot;storePassword&quot;, &quot;keyAlias&quot;, &quot;keyPassword&quot;).all {
+    !releaseKey.getProperty(it).isNullOrBlank()
+}
+
+android {
+    namespace = &quot;com.ahmed.ghars&quot;
+    compileSdk = 37
+    ndkVersion = flutter.ndkVersion
+
+    // Keep existing sideload behavior. Opt in to the Play manifest for store release builds.
+    if (providers.gradleProperty(&quot;gharsPlay&quot;).orNull == &quot;true&quot;) {
+        sourceSets.getByName(&quot;release&quot;).manifest.srcFile(&quot;src/play/AndroidManifest.xml&quot;)
+    }
+
+    compileOptions {
+        isCoreLibraryDesugaringEnabled = true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        applicationId = &quot;com.ahmed.ghars&quot;
+        minSdk = flutter.minSdkVersion
+        targetSdk = 36
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    if (canSignRelease) {
+        signingConfigs.create(&quot;release&quot;) {
+            storeFile = releaseStore
+            storePassword = releaseKey.getProperty(&quot;storePassword&quot;)
+            keyAlias = releaseKey.getProperty(&quot;keyAlias&quot;)
+            keyPassword = releaseKey.getProperty(&quot;keyPassword&quot;)
+        }
+    }
+    buildTypes {
+        release {
+            if (canSignRelease) signingConfig = signingConfigs.getByName(&quot;release&quot;)
+            // R8 بيشغّل التشويش وتقليم الكود على طبقة Java/Kotlin في نسخة الرفع.
+            // shrinkResources مقفول عن قصد: Flutter مش بيدعم تقليم موارد أندرويد
+            // (ممكن يشيل ملفات assets). إطفاء R8 لو احتجناه: gharsR8=false.
+            if (providers.gradleProperty(&quot;gharsR8&quot;).orNull != &quot;false&quot;) {
+                isMinifyEnabled = true
+                proguardFiles(
+                    getDefaultProguardFile(&quot;proguard-android-optimize.txt&quot;),
+                    &quot;proguard-rules.pro&quot;,
+                )
+            }
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
+flutter {
+    source = &quot;../..&quot;
+}
+
+dependencies {
+    coreLibraryDesugaring(&quot;com.android.tools:desugar_jdk_libs:2.1.4&quot;)
+    implementation(&quot;com.google.android.play:app-update:2.1.0&quot;)
+}
+
+// Fail rather than silently package an unsigned or debug-signed release.
+val requireReleaseSigning = tasks.register(&quot;requireReleaseSigning&quot;) {
+    doLast {
+        check(canSignRelease) {
+            &quot;Release signing needs a local android/key.properties and upload keystore. See android/key.properties.example.&quot;
+        }
+    }
+}
+tasks.matching { it.name in setOf(&quot;packageRelease&quot;, &quot;packageReleaseBundle&quot;, &quot;validateSigningRelease&quot;, &quot;signReleaseBundle&quot;) }.configureEach {
+    dependsOn(requireReleaseSigning)
+}
+</code></pre></details>
+</div>
+<div class="file" id="f7">
+  <div class="fhead">
+    <div><span class="path">android/app/src/profile/AndroidManifest.xml</span>
+      <div class="lines">٧ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c7">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;!-- The INTERNET permission is required for development. Specifically,
+         the Flutter tool needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+    --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+&lt;/manifest&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f8">
+  <div class="fhead">
+    <div><span class="path">android/app/src/debug/AndroidManifest.xml</span>
+      <div class="lines">٧ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c8">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;!-- The INTERNET permission is required for development. Specifically,
+         the Flutter tool needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+    --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+&lt;/manifest&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f9">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/values-night-v31/styles.xml</span>
+      <div class="lines">٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c9">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources&gt;
+    &lt;style name=&quot;LaunchTheme&quot; parent=&quot;@android:style/Theme.Black.NoTitleBar&quot;&gt;
+        &lt;item name=&quot;android:windowBackground&quot;&gt;@color/ghars_splash_background&lt;/item&gt;
+        &lt;item name=&quot;android:windowSplashScreenBackground&quot;&gt;@color/ghars_splash_background&lt;/item&gt;
+        &lt;item name=&quot;android:windowSplashScreenAnimatedIcon&quot;&gt;@drawable/ghars_splash_mark&lt;/item&gt;
+    &lt;/style&gt;
+&lt;/resources&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f10">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml</span>
+      <div class="lines">٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c10">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;background android:drawable=&quot;@color/ic_launcher_background&quot; /&gt;
+    &lt;foreground android:drawable=&quot;@drawable/ic_launcher_foreground&quot; /&gt;
+&lt;/adaptive-icon&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f11">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/values-night/styles.xml</span>
+      <div class="lines">١٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c11">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources&gt;
+    &lt;!-- Theme applied to the Android Window while the process is starting when the OS&#x27;s Dark Mode setting is on --&gt;
+    &lt;style name=&quot;LaunchTheme&quot; parent=&quot;@android:style/Theme.Black.NoTitleBar&quot;&gt;
+        &lt;!-- Show a splash screen on the activity. Automatically removed when
+             the Flutter engine draws its first frame --&gt;
+        &lt;item name=&quot;android:windowBackground&quot;&gt;@drawable/launch_background&lt;/item&gt;
+    &lt;/style&gt;
+    &lt;!-- Theme applied to the Android Window as soon as the process has started.
+         This theme determines the color of the Android Window while your
+         Flutter UI initializes, as well as behind your Flutter UI while its
+         running.
+
+         This Theme is only used starting with V2 of Flutter&#x27;s Android embedding. --&gt;
+    &lt;style name=&quot;NormalTheme&quot; parent=&quot;@android:style/Theme.Black.NoTitleBar&quot;&gt;
+        &lt;item name=&quot;android:windowBackground&quot;&gt;?android:colorBackground&lt;/item&gt;
+    &lt;/style&gt;
+&lt;/resources&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f12">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/values-v31/styles.xml</span>
+      <div class="lines">٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c12">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c12">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources&gt;
+    &lt;style name=&quot;LaunchTheme&quot; parent=&quot;@android:style/Theme.Light.NoTitleBar&quot;&gt;
+        &lt;item name=&quot;android:windowBackground&quot;&gt;@color/ghars_splash_background&lt;/item&gt;
+        &lt;item name=&quot;android:windowSplashScreenBackground&quot;&gt;@color/ghars_splash_background&lt;/item&gt;
+        &lt;item name=&quot;android:windowSplashScreenAnimatedIcon&quot;&gt;@drawable/ghars_splash_mark&lt;/item&gt;
+    &lt;/style&gt;
+&lt;/resources&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f13">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/drawable-v21/launch_background.xml</span>
+      <div class="lines">٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c13">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- خلفية شاشة الفتح: لون الأيقونة نفسه، والمصحف في النص كامل بدون قص. --&gt;
+&lt;layer-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;item android:drawable=&quot;@color/ghars_splash_background&quot; /&gt;
+    &lt;item android:width=&quot;260dp&quot; android:height=&quot;260dp&quot; android:gravity=&quot;center&quot;&gt;
+        &lt;bitmap android:src=&quot;@drawable/ghars_splash_art&quot; android:gravity=&quot;fill&quot; /&gt;
+    &lt;/item&gt;
+&lt;/layer-list&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f14">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/values/colors.xml</span>
+      <div class="lines">٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c14">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c14">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources&gt;
+    &lt;color name=&quot;ic_launcher_background&quot;&gt;#195C56&lt;/color&gt;
+    &lt;color name=&quot;ghars_splash_background&quot;&gt;#195C56&lt;/color&gt;
+&lt;/resources&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f15">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/values/styles.xml</span>
+      <div class="lines">١٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c15">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c15">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;resources&gt;
+    &lt;!-- Theme applied to the Android Window while the process is starting when the OS&#x27;s Dark Mode setting is off --&gt;
+    &lt;style name=&quot;LaunchTheme&quot; parent=&quot;@android:style/Theme.Light.NoTitleBar&quot;&gt;
+        &lt;!-- Show a splash screen on the activity. Automatically removed when
+             the Flutter engine draws its first frame --&gt;
+        &lt;item name=&quot;android:windowBackground&quot;&gt;@drawable/launch_background&lt;/item&gt;
+    &lt;/style&gt;
+    &lt;!-- Theme applied to the Android Window as soon as the process has started.
+         This theme determines the color of the Android Window while your
+         Flutter UI initializes, as well as behind your Flutter UI while its
+         running.
+
+         This Theme is only used starting with V2 of Flutter&#x27;s Android embedding. --&gt;
+    &lt;style name=&quot;NormalTheme&quot; parent=&quot;@android:style/Theme.Light.NoTitleBar&quot;&gt;
+        &lt;item name=&quot;android:windowBackground&quot;&gt;?android:colorBackground&lt;/item&gt;
+    &lt;/style&gt;
+&lt;/resources&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f16">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/drawable/ic_stat_ghars.xml</span>
+      <div class="lines">٢٩ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c16">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c16">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!--
+  أيقونة إشعار غرس (ic_stat_ghars)
+  نبتة صغيرة = غرس. أحادية اللون (أبيض) وخلفيتها شفافة، عشان أندرويد يعرضها
+  زي ما هي في شريط الحالة بدل ما يحوّل أيقونة التطبيق الملونة لمربع أبيض.
+  المسار في المشروع: android/app/src/main/res/drawable/ic_stat_ghars.xml
+--&gt;
+&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    android:width=&quot;24dp&quot;
+    android:height=&quot;24dp&quot;
+    android:viewportWidth=&quot;24&quot;
+    android:viewportHeight=&quot;24&quot;&gt;
+    &lt;!-- الساق --&gt;
+    &lt;path
+        android:fillColor=&quot;#FFFFFFFF&quot;
+        android:pathData=&quot;M11.15,10.4h1.7v11.3h-1.7z&quot; /&gt;
+    &lt;!-- الورقة الشمال --&gt;
+    &lt;path
+        android:fillColor=&quot;#FFFFFFFF&quot;
+        android:pathData=&quot;M12,10.6C9.3,10.6 6,9.4 4.4,6C3.9,5 3.8,3.9 3.8,2.9C5.8,2.9 8,3.2 9.7,4.4C11.3,5.5 12,7.7 12,10.6Z&quot; /&gt;
+    &lt;!-- الورقة اليمين --&gt;
+    &lt;path
+        android:fillColor=&quot;#FFFFFFFF&quot;
+        android:pathData=&quot;M12,10.6C14.7,10.6 18,9.4 19.6,6C20.1,5 20.2,3.9 20.2,2.9C18.2,2.9 16,3.2 14.3,4.4C12.7,5.5 12,7.7 12,10.6Z&quot; /&gt;
+    &lt;!-- بذرة عند الأرض --&gt;
+    &lt;path
+        android:fillColor=&quot;#FFFFFFFF&quot;
+        android:pathData=&quot;M12,19.9m-1.5,0a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z&quot; /&gt;
+&lt;/vector&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f17">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/drawable/ghars_splash_mark.xml</span>
+      <div class="lines">٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c17">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c17">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- أيقونة شاشة الفتح على أندرويد ١٢+: الرسم محصور جوه المربع الداخلي
+     للدايرة اللي النظام بيقص عليها، فالمصحف بيبان كامل بدون أي قص. --&gt;
+&lt;layer-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;item android:width=&quot;192dp&quot; android:height=&quot;192dp&quot; android:gravity=&quot;center&quot;&gt;
+        &lt;bitmap android:src=&quot;@drawable/ghars_splash_icon&quot; android:gravity=&quot;fill&quot; /&gt;
+    &lt;/item&gt;
+&lt;/layer-list&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f18">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/res/drawable/launch_background.xml</span>
+      <div class="lines">٨ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c18">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c18">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- خلفية شاشة الفتح: لون الأيقونة نفسه، والمصحف في النص كامل بدون قص. --&gt;
+&lt;layer-list xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;item android:drawable=&quot;@color/ghars_splash_background&quot; /&gt;
+    &lt;item android:width=&quot;260dp&quot; android:height=&quot;260dp&quot; android:gravity=&quot;center&quot;&gt;
+        &lt;bitmap android:src=&quot;@drawable/ghars_splash_art&quot; android:gravity=&quot;fill&quot; /&gt;
+    &lt;/item&gt;
+&lt;/layer-list&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f19">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/QiblaSensors.kt</span>
+      <div class="lines">٣١٦ سطر · ١٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c19">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c19">package com.ahmed.ghars
+
+import android.content.Context
+import android.hardware.GeomagneticField
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.view.Surface
+import io.flutter.plugin.common.BinaryMessenger
+import io.flutter.plugin.common.EventChannel
+import io.flutter.plugin.common.MethodChannel
+import kotlin.math.abs
+
+/**
+ * بوصلة الشاشة، مكتوبة من الأول.
+ *
+ * مصدر الاتجاه بالترتيب: TYPE_ROTATION_VECTOR، ثم
+ * TYPE_GEOMAGNETIC_ROTATION_VECTOR، ثم أكسيليروميتر + مغناطيسي.
+ *
+ * كل حدث بيتبعت بستامب واضح لحالة الشاشة:
+ *   {status: &quot;listening&quot;}  القناة اتفتحت والحساس اتسجّل (فيه اسم الحساس)
+ *   {status: &quot;ok&quot;}         قراءة صالحة، ومعاها مصفوفة الدوران (٩ أرقام) والانحراف
+ *   {status: &quot;silent&quot;}     اتسجلنا بس مفيش قراءات وصلت
+ *   {status: &quot;error&quot;}      حصل استثناء أو الحساس مش موجود
+ *
+ * الزوايا كلها درجات ومع عقارب الساعة من الشمال، والانحراف المغناطيسي
+ * (GeomagneticField) بيتضاف مرة واحدة هنا، وفلاتر مابتحسبهوش تاني.
+ */
+internal class QiblaSensors(private val activity: MainActivity, messenger: BinaryMessenger) :
+    SensorEventListener, EventChannel.StreamHandler {
+
+    private companion object {
+        const val MIN_REPORT_INTERVAL_NS = 60_000_000L
+        const val SILENT_AFTER_MS = 2_500L
+    }
+
+    private val manager = activity.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+    private val events = EventChannel(messenger, &quot;ghars/qibla_heading&quot;)
+    private val field = MethodChannel(messenger, &quot;ghars/qibla_field&quot;)
+    private val handler = Handler(Looper.getMainLooper())
+
+    private val rotation = FloatArray(9)
+    private val viewport = FloatArray(9)
+    private val gravity = FloatArray(3)
+    private val magnetic = FloatArray(3)
+
+    private var sink: EventChannel.EventSink? = null
+    private var rotationSensor: Sensor? = null
+    private var magnetometer: Sensor? = null
+    private var accelerometer: Sensor? = null
+    private var source = &quot;none&quot;
+    private var gravityAt = 0L
+    private var magneticAt = 0L
+    private var lastReportAt = 0L
+    private var sensorAccuracy = SensorManager.SENSOR_STATUS_UNRELIABLE
+    private var delivered = 0
+    private var latitude: Double? = null
+    private var longitude: Double? = null
+    private var altitude = 0.0
+    private var declinationDeg = 0.0
+    private var declinationKnown = false
+    private var started = false
+
+    init {
+        events.setStreamHandler(this)
+        field.setMethodCallHandler { call, result -&gt;
+            when (call.method) {
+                &quot;setLocation&quot; -&gt; {
+                    val lat = call.argument&lt;Double&gt;(&quot;lat&quot;)
+                    val lon = call.argument&lt;Double&gt;(&quot;lon&quot;)
+                    if (lat == null || lon == null || lat !in -90.0..90.0 || lon !in -180.0..180.0) {
+                        result.error(&quot;invalid_location&quot;, null, null)
+                    } else {
+                        setLocation(lat, lon, call.argument&lt;Double&gt;(&quot;altitude&quot;) ?: 0.0)
+                        result.success(declinationDeg)
+                    }
+                }
+                &quot;declination&quot; -&gt; {
+                    val lat = call.argument&lt;Double&gt;(&quot;lat&quot;)
+                    val lon = call.argument&lt;Double&gt;(&quot;lon&quot;)
+                    if (lat == null || lon == null || lat !in -90.0..90.0 || lon !in -180.0..180.0) {
+                        result.error(&quot;invalid_location&quot;, null, null)
+                    } else {
+                        result.success(
+                            declinationAt(lat, lon, sanitizeAltitude(call.argument&lt;Double&gt;(&quot;altitude&quot;)))
+                        )
+                    }
+                }
+                else -&gt; result.notImplemented()
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- location
+
+    private fun sanitizeAltitude(value: Double?): Double =
+        if (value != null &amp;&amp; value.isFinite()) value.coerceIn(-500.0, 9000.0) else 0.0
+
+    private fun declinationAt(lat: Double, lon: Double, meters: Double): Double =
+        GeomagneticField(
+            lat.toFloat(),
+            lon.toFloat(),
+            meters.toFloat(),
+            System.currentTimeMillis()
+        ).declination.toDouble()
+
+    private fun setLocation(lat: Double, lon: Double, meters: Double) {
+        latitude = lat
+        longitude = lon
+        altitude = sanitizeAltitude(meters)
+        val value = declinationAt(lat, lon, altitude)
+        declinationKnown = value.isFinite()
+        declinationDeg = if (declinationKnown) value else 0.0
+    }
+
+    // ---------------------------------------------------------------- channel
+
+    override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
+        stopListening()
+        sink = events
+        if (!register()) {
+            events.error(&quot;no_sensor&quot;, &quot;لا يوجد حساس اتجاه على التليفون&quot;, null)
+            return
+        }
+        started = true
+        emit(
+            mapOf(
+                &quot;status&quot; to &quot;listening&quot;,
+                &quot;sensor&quot; to source,
+                &quot;count&quot; to 0,
+                &quot;accuracy&quot; to &quot;waiting&quot;
+            )
+        )
+        handler.postDelayed({
+            if (started &amp;&amp; delivered == 0 &amp;&amp; sink != null) {
+                emit(
+                    mapOf(
+                        &quot;status&quot; to &quot;silent&quot;,
+                        &quot;sensor&quot; to source,
+                        &quot;count&quot; to 0,
+                        &quot;accuracy&quot; to &quot;waiting&quot;
+                    )
+                )
+            }
+        }, SILENT_AFTER_MS)
+    }
+
+    override fun onCancel(arguments: Any?) = stopListening()
+
+    private fun stopListening() {
+        started = false
+        handler.removeCallbacksAndMessages(null)
+        runCatching { manager.unregisterListener(this) }
+        sink = null
+        rotationSensor = null
+        magnetometer = null
+        accelerometer = null
+        source = &quot;none&quot;
+        gravityAt = 0L
+        magneticAt = 0L
+        lastReportAt = 0L
+        sensorAccuracy = SensorManager.SENSOR_STATUS_UNRELIABLE
+        delivered = 0
+    }
+
+    /**
+     * بيسجّل أول حساس ينفع، وبيرجّع false لو مفيش أي واحد اتسجل فعلاً.
+     * registerListener بيرجّع boolean، وبنستخدم النتيجة نفسها مش وجود الحساس بس.
+     */
+    private fun register(): Boolean {
+        val rotation = listOfNotNull(
+            manager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR),
+            manager.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR)
+        ).firstOrNull { sensor -&gt;
+            runCatching {
+                manager.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME)
+            }.getOrDefault(false)
+        }
+        if (rotation != null) {
+            rotationSensor = rotation
+            source = rotation.name
+            return true
+        }
+        val magnet = manager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)
+        val accel = manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+        if (magnet == null || accel == null) return false
+        val ok = runCatching {
+            manager.registerListener(this, accel, SensorManager.SENSOR_DELAY_GAME) &amp;&amp;
+                manager.registerListener(this, magnet, SensorManager.SENSOR_DELAY_GAME)
+        }.getOrDefault(false)
+        if (!ok) {
+            runCatching { manager.unregisterListener(this) }
+            return false
+        }
+        magnetometer = magnet
+        accelerometer = accel
+        source = &quot;accel+mag&quot;
+        return true
+    }
+
+    private fun emit(payload: Map&lt;String, Any?&gt;) {
+        val target = sink ?: return
+        runCatching { target.success(payload) }
+    }
+
+    // ---------------------------------------------------------------- sensors
+
+    private fun filterVector(values: FloatArray, out: FloatArray, initialized: Boolean) {
+        for (i in 0..2) {
+            out[i] = if (initialized) out[i] + 0.22f * (values[i] - out[i]) else values[i]
+        }
+    }
+
+    override fun onSensorChanged(event: SensorEvent) {
+        if (sink == null) return
+        try {
+            handle(event)
+        } catch (error: Throwable) {
+            emit(
+                mapOf(
+                    &quot;status&quot; to &quot;error&quot;,
+                    &quot;sensor&quot; to source,
+                    &quot;count&quot; to delivered,
+                    &quot;accuracy&quot; to &quot;unavailable&quot;,
+                    &quot;message&quot; to (error.message ?: error.javaClass.simpleName)
+                )
+            )
+        }
+    }
+
+    private fun handle(event: SensorEvent) {
+        if (event.values.size &lt; 3) return
+        val rotationSensor = rotationSensor
+        var headingErrorDegrees: Double? = null
+        if (rotationSensor != null) {
+            if (event.sensor != rotationSensor) return
+            if (event.accuracy &gt;= 0) sensorAccuracy = event.accuracy
+            SensorManager.getRotationMatrixFromVector(rotation, event.values)
+            if (event.values.size &gt;= 5 &amp;&amp; event.values[4] &gt;= 0) {
+                headingErrorDegrees = Math.toDegrees(event.values[4].toDouble())
+            }
+        } else {
+            when (event.sensor.type) {
+                Sensor.TYPE_ACCELEROMETER -&gt; {
+                    filterVector(event.values, gravity, gravityAt != 0L)
+                    gravityAt = event.timestamp
+                }
+                Sensor.TYPE_MAGNETIC_FIELD -&gt; {
+                    filterVector(event.values, magnetic, magneticAt != 0L)
+                    magneticAt = event.timestamp
+                    if (event.accuracy &gt;= 0) sensorAccuracy = event.accuracy
+                }
+                else -&gt; return
+            }
+            if (gravityAt == 0L || magneticAt == 0L) return
+            if (abs(gravityAt - magneticAt) &gt; 500_000_000L) return
+            if (!SensorManager.getRotationMatrix(rotation, null, gravity, magnetic)) return
+        }
+        val displayRotation = if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.R) {
+            activity.display?.rotation ?: Surface.ROTATION_0
+        } else {
+            @Suppress(&quot;DEPRECATION&quot;)
+            activity.windowManager.defaultDisplay.rotation
+        }
+        val (axisX, axisY) = when (displayRotation) {
+            Surface.ROTATION_90 -&gt; SensorManager.AXIS_Y to SensorManager.AXIS_MINUS_X
+            Surface.ROTATION_180 -&gt; SensorManager.AXIS_MINUS_X to SensorManager.AXIS_MINUS_Y
+            Surface.ROTATION_270 -&gt; SensorManager.AXIS_MINUS_Y to SensorManager.AXIS_X
+            else -&gt; SensorManager.AXIS_X to SensorManager.AXIS_Y
+        }
+        if (!SensorManager.remapCoordinateSystem(rotation, axisX, axisY, viewport)) return
+        val quality = when {
+            sensorAccuracy &lt; SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM ||
+                (headingErrorDegrees != null &amp;&amp; headingErrorDegrees &gt; 35) -&gt; &quot;low&quot;
+            sensorAccuracy == SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM ||
+                (headingErrorDegrees != null &amp;&amp; headingErrorDegrees &gt; 15) -&gt; &quot;medium&quot;
+            else -&gt; &quot;high&quot;
+        }
+        // بنبعت مصفوفة الدوران نفسها (٩ أرقام) وفلاتر بتستخرج منها زاوية
+        // المحورين وتختار الأنسب، عشان المنطق ده يبقى قابل للاختبار.
+        val matrix = DoubleArray(9) { viewport[it].toDouble() }
+        report(&quot;ok&quot;, matrix, quality)
+    }
+
+    private fun report(status: String, matrix: DoubleArray?, quality: String) {
+        if (lastReportAt != 0L &amp;&amp; System.nanoTime() - lastReportAt &lt; MIN_REPORT_INTERVAL_NS) return
+        lastReportAt = System.nanoTime()
+        delivered++
+        emit(
+            mapOf(
+                &quot;status&quot; to status,
+                &quot;sensor&quot; to source,
+                &quot;count&quot; to delivered,
+                &quot;matrix&quot; to matrix?.toList(),
+                &quot;declination&quot; to if (declinationKnown) declinationDeg else null,
+                &quot;declinationKnown&quot; to declinationKnown,
+                &quot;accuracy&quot; to quality
+            )
+        )
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
+        if (sensor == null || sensor != (rotationSensor ?: magnetometer)) return
+        sensorAccuracy = accuracy
+    }
+
+    fun dispose() {
+        stopListening()
+        events.setStreamHandler(null)
+        field.setMethodCallHandler(null)
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f20">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanScheduler.kt</span>
+      <div class="lines">١٩٦ سطر · ٨ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c20">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c20">package com.ahmed.ghars
+
+import android.app.Activity
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import org.json.JSONArray
+import org.json.JSONObject
+
+/// أذان واحد محجوز على منبه أندرويد.
+data class AdhanAlarm(
+    val id: Int,
+    val at: Long,
+    val title: String,
+    val body: String,
+)
+
+/// بيحجز مواعيد الأذان على AlarmManager، وبيحفظها عشان ترجع تتظبط لوحدها
+/// بعد ما الموبايل يتقفل ويتفتح تاني.
+object AdhanScheduler {
+
+    private const val PREFS = &quot;ghars_adhan_alarms&quot;
+    private const val KEY_LIST = &quot;alarms&quot;
+    private const val KEY_SOUND = &quot;sound&quot;
+    private const val KEY_NEXT_TITLE = &quot;next_title&quot;
+    private const val KEY_NEXT_AT = &quot;next_at&quot;
+
+    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /// بيلغي أي حجز قديم، ويحجز القايمة الجديدة كلها، ويحفظها للرجوع بعد إعادة التشغيل.
+    fun scheduleAll(context: Context, sound: String, alarms: List&lt;AdhanAlarm&gt;): Int {
+        cancelAll(context)
+
+        val saved = JSONArray()
+        var nextAt = Long.MAX_VALUE
+        var nextTitle: String? = null
+        for (alarm in alarms) {
+            saved.put(
+                JSONObject()
+                    .put(&quot;id&quot;, alarm.id)
+                    .put(&quot;at&quot;, alarm.at)
+                    .put(&quot;title&quot;, alarm.title)
+                    .put(&quot;body&quot;, alarm.body)
+            )
+            if (alarm.at &lt; nextAt) {
+                nextAt = alarm.at
+                nextTitle = alarm.title
+            }
+        }
+        val editor = prefs(context).edit()
+            .putString(KEY_LIST, saved.toString())
+            .putString(KEY_SOUND, sound)
+        if (nextTitle != null) {
+            editor.putLong(KEY_NEXT_AT, nextAt).putString(KEY_NEXT_TITLE, nextTitle)
+        }
+        editor.apply()
+
+        var scheduled = 0
+        for (alarm in alarms) {
+            if (setOne(context, alarm, sound)) scheduled++
+        }
+        return scheduled
+    }
+
+    /// اسم أقرب صلاة محجوزة.
+    fun nextTitle(context: Context): String? = prefs(context).getString(KEY_NEXT_TITLE, null)
+
+    /// وقت أقرب صلاة محجوزة (ملي ثانية)، أو صفر لو مفيش.
+    fun nextAt(context: Context): Long = prefs(context).getLong(KEY_NEXT_AT, 0L)
+
+    /// بيلغي كل المواعيد المحجوزة.
+    fun cancelAll(context: Context) {
+        val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val saved = readSaved(context)
+        for (i in 0 until saved.length()) {
+            val id = saved.optJSONObject(i)?.optInt(&quot;id&quot;, -1) ?: -1
+            if (id &lt; 0) continue
+            val pending = PendingIntent.getBroadcast(
+                context,
+                id,
+                fireIntent(context, AdhanAlarm(id, 0L, &quot;&quot;, &quot;&quot;), &quot;&quot;),
+                PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+            )
+            if (pending != null) {
+                manager.cancel(pending)
+                pending.cancel()
+            }
+        }
+        prefs(context).edit()
+            .remove(KEY_LIST)
+            .remove(KEY_NEXT_AT)
+            .remove(KEY_NEXT_TITLE)
+            .apply()
+    }
+
+    /// بعد إعادة تشغيل الموبايل: بيعيد حجز اللي لسه جاي من القايمة المحفوظة.
+    fun rescheduleSaved(context: Context) {
+        val sound = prefs(context).getString(KEY_SOUND, AdhanAudio.DEFAULT_SOUND) ?: AdhanAudio.DEFAULT_SOUND
+        val saved = readSaved(context)
+        val now = System.currentTimeMillis()
+        for (i in 0 until saved.length()) {
+            val item = saved.optJSONObject(i) ?: continue
+            val at = item.optLong(&quot;at&quot;, 0L)
+            if (at &lt;= now) continue
+            setOne(
+                context,
+                AdhanAlarm(
+                    id = item.optInt(&quot;id&quot;, 0),
+                    at = at,
+                    title = item.optString(&quot;title&quot;, &quot;الأذان&quot;),
+                    body = item.optString(&quot;body&quot;, &quot;حان وقت الصلاة&quot;),
+                ),
+                sound
+            )
+        }
+    }
+
+    /// هل النظام بيسمح بمواعيد في الثانية بالظبط؟
+    fun canScheduleExact(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.S) return true
+        val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        return manager.canScheduleExactAlarms()
+    }
+
+    /// بيفتح شاشة السماح بالمواعيد الدقيقة.
+    fun openExactAlarmSettings(activity: Activity) {
+        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.S) return
+        try {
+            activity.startActivity(
+                Intent(
+                    Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    Uri.parse(&quot;package:${activity.packageName}&quot;)
+                )
+            )
+        } catch (_: Throwable) {
+            try {
+                activity.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+            } catch (_: Throwable) {
+                // الجهاز مش فيه الشاشة دي — بنكمل بمواعيد عادية.
+            }
+        }
+    }
+
+    private fun setOne(context: Context, alarm: AdhanAlarm, sound: String): Boolean {
+        val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val pending = PendingIntent.getBroadcast(
+            context,
+            alarm.id,
+            fireIntent(context, alarm, sound),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return try {
+            if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.S &amp;&amp; !manager.canScheduleExactAlarms()) {
+                // مفيش إذن للمواعيد الدقيقة: بنحجز موعد عادي، النظام ممكن يأخّره شوية.
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, alarm.at, pending)
+            } else if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.LOLLIPOP) {
+                // منبه حقيقي: بيصحّي الموبايل من النوم في المعاد بالظبط.
+                val showIntent = PendingIntent.getActivity(
+                    context,
+                    alarm.id,
+                    Intent(context, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    },
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                manager.setAlarmClock(AlarmManager.AlarmClockInfo(alarm.at, showIntent), pending)
+            } else {
+                manager.setExact(AlarmManager.RTC_WAKEUP, alarm.at, pending)
+            }
+            true
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
+    private fun fireIntent(context: Context, alarm: AdhanAlarm, sound: String): Intent =
+        Intent(context, AdhanAlarmReceiver::class.java).apply {
+            action = AdhanAlarmReceiver.ACTION_FIRE
+            putExtra(AdhanService.EXTRA_ASSET, sound)
+            putExtra(AdhanService.EXTRA_TITLE, alarm.title)
+            putExtra(AdhanService.EXTRA_BODY, alarm.body)
+        }
+
+    private fun readSaved(context: Context): JSONArray {
+        val text = prefs(context).getString(KEY_LIST, null) ?: return JSONArray()
+        return try {
+            JSONArray(text)
+        } catch (_: Throwable) {
+            JSONArray()
+        }
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f21">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanVolume.kt</span>
+      <div class="lines">٣٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c21">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c21">package com.ahmed.ghars
+
+import android.content.Context
+import android.net.Uri
+import androidx.annotation.RawRes
+
+/** Per-player gain, never a change to overall device or alarm stream volume. */
+internal enum class AdhanVolume(val key: String, val gain: Float, val label: String, @RawRes val fallbackTone: Int) {
+    LOW(&quot;low&quot;, 0.32f, &quot;واطي&quot;, R.raw.adhan_fallback_low),
+    MEDIUM(&quot;medium&quot;, 0.44f, &quot;متوسط&quot;, R.raw.adhan_fallback_medium),
+    HIGH(&quot;high&quot;, 1.0f, &quot;عالي&quot;, R.raw.adhan_fallback_high);
+
+    val fallbackChannel: String get() = &quot;ghars_adhan_alert_v5_$key&quot;
+
+    fun fallbackUri(context: Context, clip: AdhanLightClip?): Uri {
+        val id = clip?.fallbackResource(this) ?: fallbackTone
+        return Uri.parse(&quot;android.resource://${context.packageName}/raw/${context.resources.getResourceEntryName(id)}&quot;)
+    }
+
+    companion object {
+        private const val PREFS = &quot;ghars_adhan_audio&quot;
+        private const val KEY = &quot;playback_volume&quot;
+
+        fun current(context: Context): AdhanVolume {
+            val stored = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            return entries.firstOrNull { it.key == stored } ?: LOW
+        }
+
+        fun store(context: Context, key: String?): Boolean {
+            val level = entries.firstOrNull { it.key == key } ?: return false
+            return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putString(KEY, level.key).commit()
+        }
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f22">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/MainActivity.kt</span>
+      <div class="lines">٢٢٤ سطر · ١١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c22">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c22">package com.ahmed.ghars
+
+import android.app.Activity
+import android.content.Intent
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.EventChannel
+
+/// الشاشة الرئيسية للتطبيق + قناة الأذان اللي الكود بتاع Dart بيكلمها.
+///
+/// القناة اسمها ghars/adhan وبتحمل خمس أوامر:
+/// schedule / cancel / test / stop / exactAllowed / requestExact.
+class MainActivity : FlutterActivity() {
+
+    companion object {
+        private const val CHANNEL = &quot;ghars/adhan&quot;
+        private const val PICK_ADHAN_AUDIO = 7103
+    }
+
+    private var pendingAudio: MethodChannel.Result? = null
+    private var qiblaSensors: QiblaSensors? = null
+    private var appUpdates: AppUpdates? = null
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        qiblaSensors = QiblaSensors(this, flutterEngine.dartExecutor.binaryMessenger)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        EventChannel(messenger, &quot;ghars/ruqyah_state&quot;).setStreamHandler(RuqyahPlaybackState)
+        MethodChannel(messenger, &quot;ghars/geocode&quot;).setMethodCallHandler { call, result -&gt;
+            if (call.method != &quot;reverse&quot;) {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            val lat = call.argument&lt;Double&gt;(&quot;lat&quot;)
+            val lon = call.argument&lt;Double&gt;(&quot;lon&quot;)
+            if (lat == null || lon == null) {
+                result.success(null)
+                return@setMethodCallHandler
+            }
+            Thread {
+                val name = runCatching {
+                    val geocoder = android.location.Geocoder(this, java.util.Locale(&quot;ar&quot;))
+                    @Suppress(&quot;DEPRECATION&quot;)
+                    val address = geocoder.getFromLocation(lat, lon, 1)?.firstOrNull()
+                    listOfNotNull(address?.locality ?: address?.subAdminArea, address?.adminArea ?: address?.countryName)
+                        .distinct().joinToString(&quot;، &quot;).ifBlank { null }
+                }.getOrNull()
+                runOnUiThread { result.success(name) }
+            }.start()
+        }
+        MethodChannel(messenger, &quot;ghars/ruqyah&quot;).setMethodCallHandler { call, result -&gt;
+            when (call.method) {
+                &quot;play&quot; -&gt; {
+                    val title = call.argument&lt;String&gt;(&quot;title&quot;).orEmpty()
+                    val tracks = call.argument&lt;List&lt;Map&lt;*, *&gt;&gt;&gt;(&quot;tracks&quot;).orEmpty()
+                    result.success(RuqyahPlaybackService.play(this, title, tracks))
+                }
+                &quot;getPlaybackState&quot; -&gt; result.success(RuqyahPlaybackState.snapshot())
+                &quot;testAudio&quot; -&gt; result.success(RuqyahPlaybackService.testAudio(this))
+                &quot;stop&quot; -&gt; result.success(RuqyahPlaybackService.stop(this))
+                else -&gt; result.notImplemented()
+            }
+        }
+        appUpdates = AppUpdates(this)
+        MethodChannel(messenger, &quot;ghars/app_update&quot;).setMethodCallHandler(appUpdates)
+        MethodChannel(messenger, &quot;ghars/app_info&quot;).setMethodCallHandler { call, result -&gt;
+            if (call.method != &quot;versionName&quot;) {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            result.success(
+                runCatching {
+                    packageManager.getPackageInfo(packageName, 0).versionName
+                }.getOrNull()
+            )
+        }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
+            .setMethodCallHandler { call, result -&gt;
+                try {
+                    when (call.method) {
+                        &quot;schedule&quot; -&gt; {
+                            val args = call.arguments as? Map&lt;*, *&gt;
+                            val sound = (args?.get(&quot;sound&quot;) as? String) ?: AdhanAudio.DEFAULT_SOUND
+                            val rawList = (args?.get(&quot;alarms&quot;) as? List&lt;*&gt;) ?: emptyList&lt;Any?&gt;()
+                            val alarms = rawList.mapNotNull { item -&gt;
+                                val map = item as? Map&lt;*, *&gt; ?: return@mapNotNull null
+                                val id = (map[&quot;id&quot;] as? Number)?.toInt() ?: return@mapNotNull null
+                                val at = (map[&quot;at&quot;] as? Number)?.toLong() ?: return@mapNotNull null
+                                AdhanAlarm(
+                                    id = id,
+                                    at = at,
+                                    title = (map[&quot;title&quot;] as? String) ?: &quot;الأذان&quot;,
+                                    body = (map[&quot;body&quot;] as? String) ?: &quot;حان وقت الصلاة&quot;,
+                                )
+                            }
+                            val scheduled = AdhanScheduler.scheduleAll(this, sound, alarms)
+                            result.success(
+                                mapOf(
+                                    &quot;scheduled&quot; to scheduled,
+                                    &quot;exact&quot; to AdhanScheduler.canScheduleExact(this),
+                                    &quot;nextAt&quot; to AdhanScheduler.nextAt(this),
+                                    &quot;nextTitle&quot; to AdhanScheduler.nextTitle(this),
+                                )
+                            )
+                        }
+
+                        &quot;cancel&quot; -&gt; {
+                            AdhanScheduler.cancelAll(this)
+                            result.success(true)
+                        }
+
+                        &quot;test&quot; -&gt; {
+                            val args = call.arguments as? Map&lt;*, *&gt;
+                            val sound = (args?.get(&quot;sound&quot;) as? String) ?: AdhanAudio.DEFAULT_SOUND
+                            val title = (args?.get(&quot;title&quot;) as? String) ?: &quot;معاينة صوت الأذان&quot;
+                            val body = (args?.get(&quot;body&quot;) as? String) ?: &quot;ده صوت الأذان&quot;
+                            val ok = AdhanService.play(this, sound, title, body)
+                            if (ok) result.success(true)
+                            else result.error(&quot;service_blocked&quot;, &quot;foreground service refused&quot;, null)
+                        }
+
+                        &quot;stop&quot; -&gt; {
+                            AdhanService.stop(this)
+                            result.success(true)
+                        }
+
+                        &quot;exactAllowed&quot; -&gt; result.success(AdhanScheduler.canScheduleExact(this))
+
+                        &quot;requestExact&quot; -&gt; {
+                            AdhanScheduler.openExactAlarmSettings(this)
+                            result.success(true)
+                        }
+
+                        &quot;getAdhanMode&quot; -&gt; result.success(AdhanMode.current(this).key)
+                        &quot;setAdhanMode&quot; -&gt; {
+                            val key = call.argument&lt;String&gt;(&quot;mode&quot;)
+                            Thread {
+                                val saved = runCatching { AdhanMode.store(applicationContext, key) }.getOrDefault(false)
+                                runOnUiThread { result.success(saved) }
+                            }.start()
+                        }
+                        &quot;testLightAdhan&quot; -&gt; {
+                            val asset = AdhanAudio.lightForTitle(&quot;أذان الفجر&quot;)
+                            if (asset == null || !AdhanAudio.lightFilesAvailable(this)) {
+                                result.success(false)
+                            } else {
+                                result.success(AdhanService.play(this, asset, &quot;معاينة التنبيه الخفيف&quot;, &quot;نموذج تنبيه صلاة الفجر&quot;))
+                            }
+                        }
+                        &quot;getAdhanVolume&quot; -&gt; result.success(AdhanVolume.current(this).key)
+                        &quot;setAdhanVolume&quot; -&gt; {
+                            val key = call.argument&lt;String&gt;(&quot;level&quot;)
+                            Thread {
+                                val saved = runCatching { AdhanVolume.store(applicationContext, key) }.getOrDefault(false)
+                                runOnUiThread { result.success(saved) }
+                            }.start()
+                        }
+                        &quot;hasCustomAudio&quot; -&gt; result.success(AdhanAudio.hasCustom(this))
+                        &quot;chooseCustomAudio&quot; -&gt; {
+                            if (pendingAudio != null) {
+                                result.error(&quot;picker_busy&quot;, null, null)
+                            } else {
+                                pendingAudio = result
+                                try {
+                                    @Suppress(&quot;DEPRECATION&quot;)
+                                    startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                                        type = &quot;audio/*&quot;
+                                        addCategory(Intent.CATEGORY_OPENABLE)
+                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    }, PICK_ADHAN_AUDIO)
+                                } catch (t: Throwable) {
+                                    pendingAudio = null
+                                    result.error(&quot;picker_unavailable&quot;, null, null)
+                                }
+                            }
+                        }
+                        else -&gt; result.notImplemented()
+                    }
+                } catch (t: Throwable) {
+                    result.error(&quot;schedule_failed&quot;, t.message ?: &quot;adhan error&quot;, null)
+                }
+            }
+    }
+
+    @Deprecated(&quot;Uses Android&#x27;s system document picker&quot;)
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != PICK_ADHAN_AUDIO) return
+        val callback = pendingAudio ?: return
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            pendingAudio = null
+            callback.success(false)
+            return
+        }
+        Thread {
+            val ok = runCatching { AdhanAudio.import(applicationContext, uri) }.isSuccess
+            runOnUiThread {
+                pendingAudio = null
+                if (ok) callback.success(true) else callback.error(&quot;invalid_custom_audio&quot;, null, null)
+            }
+        }.start()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        appUpdates?.onResume()
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, &quot;ghars/app_update&quot;).setMethodCallHandler(null)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, &quot;ghars/app_info&quot;).setMethodCallHandler(null)
+        qiblaSensors?.dispose()
+        qiblaSensors = null
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, &quot;ghars/ruqyah_state&quot;).setStreamHandler(null)
+        RuqyahPlaybackState.onCancel(null)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, &quot;ghars/geocode&quot;).setMethodCallHandler(null)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, &quot;ghars/ruqyah&quot;).setMethodCallHandler(null)
+        pendingAudio = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+}
+</code></pre></details>
+</div>
+<div class="file" id="f23">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/RuqyahPlaybackService.kt</span>
+      <div class="lines">٤١٦ سطر · ١٧ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c23">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c23">package com.ahmed.ghars
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.content.res.AssetFileDescriptor
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.os.Build
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.ParcelFileDescriptor
+import android.os.PowerManager
+import androidx.core.app.NotificationCompat
+import android.util.Log
+import io.flutter.FlutterInjector
+import io.flutter.plugin.common.EventChannel
+import java.io.File
+import java.util.concurrent.Executors
+
+/** App-process-only state. It contains no user data and is not persisted. */
+internal object RuqyahPlaybackState : EventChannel.StreamHandler {
+    private var sink: EventChannel.EventSink? = null
+    private var revision = 0L
+    private var current = mapOf&lt;String, Any&gt;(&quot;phase&quot; to &quot;idle&quot;, &quot;revision&quot; to revision)
+    fun snapshot(): Map&lt;String, Any&gt; = current
+    val active: Boolean get() = current[&quot;phase&quot;] in setOf(&quot;loading&quot;, &quot;playing&quot;, &quot;paused&quot;)
+
+    override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
+        sink = events
+        events.success(current)
+    }
+
+    override fun onCancel(arguments: Any?) { sink = null }
+
+    fun send(phase: String, program: String = &quot;&quot;, track: String = &quot;&quot;, index: Int = 0, total: Int = 0, error: String = &quot;&quot;, positionMs: Int = 0, durationMs: Int = 0) {
+        current = mapOf(&quot;phase&quot; to phase, &quot;program&quot; to program, &quot;track&quot; to track, &quot;index&quot; to index, &quot;total&quot; to total, &quot;error&quot; to error, &quot;positionMs&quot; to positionMs, &quot;durationMs&quot; to durationMs, &quot;revision&quot; to ++revision)
+        sink?.success(current)
+    }
+}
+
+/** Foreground audio queue for user-started Ruqyah. It does not schedule or replace adhan. */
+class RuqyahPlaybackService : Service() {
+    companion object {
+        private const val ACTION_PLAY = &quot;com.ahmed.ghars.ruqyah.PLAY&quot;
+        private const val ACTION_STOP = &quot;com.ahmed.ghars.ruqyah.STOP&quot;
+        private const val CHANNEL_ID = &quot;ghars_ruqyah_playback&quot;
+        private const val NOTIFICATION_ID = 4910
+        private const val ASSET_PREFIX = &quot;assets/ruqyah/audio/&quot;
+        private const val TAG = &quot;GharsRuqyah&quot;
+        private const val TEST_TONE = &quot;output_check.wav&quot;
+        private const val PREPARE_TIMEOUT_MS = 12000L
+
+        fun testAudio(context: Context): Boolean = play(
+            context, &quot;تجربة الصوت&quot;, listOf(mapOf(&quot;file&quot; to TEST_TONE, &quot;title&quot; to &quot;نغمة اختبار&quot;))
+        )
+        private val supportedName = Regex(&quot;^[A-Za-z0-9_-]{1,90}\\.(mp3|ogg|wav|m4a)$&quot;)
+
+        fun play(context: Context, title: String, rawTracks: List&lt;Map&lt;*, *&gt;&gt;): Boolean {
+            if (title.isBlank() || rawTracks.isEmpty() || rawTracks.size &gt; 100) return false
+            val names = ArrayList&lt;String&gt;()
+            val titles = ArrayList&lt;String&gt;()
+            for (track in rawTracks) {
+                val name = track[&quot;file&quot;] as? String ?: return false
+                val label = track[&quot;title&quot;] as? String ?: return false
+                if (!supportedName.matches(name) || label.isBlank()) return false
+                names.add(name)
+                titles.add(label.take(200))
+            }
+            val request = Intent(context, RuqyahPlaybackService::class.java).apply {
+                action = ACTION_PLAY
+                putExtra(&quot;title&quot;, title.take(150))
+                putStringArrayListExtra(&quot;files&quot;, names)
+                putStringArrayListExtra(&quot;labels&quot;, titles)
+            }
+            return runCatching {
+                if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) context.startForegroundService(request)
+                else context.startService(request)
+                true
+            }.onFailure { Log.w(TAG, &quot;Unable to start Ruqyah service&quot;, it) }.getOrDefault(false)
+        }
+
+        fun stop(context: Context): Boolean = runCatching {
+            context.stopService(Intent(context, RuqyahPlaybackService::class.java))
+            true
+        }.getOrDefault(false)
+    }
+
+    private val main = Handler(Looper.getMainLooper())
+    private val filesWorker = Executors.newSingleThreadExecutor()
+    private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+    private val manager by lazy { getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager }
+    private val audioManager by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
+    private var request: AudioFocusRequest? = null
+    private var hasFocus = false
+    private var permittedToPlay = true
+    private var prepared = false
+    private var durationMs = 0
+    private var player: MediaPlayer? = null
+    private var program = &quot;&quot;
+    private var names: List&lt;String&gt; = emptyList()
+    private var titles: List&lt;String&gt; = emptyList()
+    private var cursor = 0
+    private var generation = 0
+    private var loadTimeout: Runnable? = null
+    private var lastPosition = -1
+    private var ticksWithoutProgress = 0
+    private val reportPosition = object : Runnable {
+        override fun run() {
+            val current = player ?: return
+            if (!prepared) return
+            val reading = runCatching { current.isPlaying to current.currentPosition }
+                .getOrElse {
+                    Log.w(TAG, &quot;Ruqyah position unavailable&quot;, it)
+                    finish(&quot;error&quot;, &quot;decode&quot;)
+                    return
+                }
+            if (reading.first) {
+                ticksWithoutProgress = if (reading.second == lastPosition) ticksWithoutProgress + 1 else 0
+                lastPosition = reading.second
+                if (ticksWithoutProgress &gt;= 16) {
+                    Log.w(TAG, &quot;Ruqyah playback position did not advance&quot;)
+                    finish(&quot;error&quot;, &quot;stalled&quot;)
+                    return
+                }
+                sendState(&quot;playing&quot;, reading.second)
+                main.postDelayed(this, 500L)
+            } else if (permittedToPlay) {
+                // MediaPlayer completion/error callbacks can arrive on the next loop tick.
+                val token = generation
+                main.postDelayed({
+                    if (token == generation &amp;&amp; player === current &amp;&amp; permittedToPlay) {
+                        finish(&quot;error&quot;, &quot;stalled&quot;)
+                    }
+                }, 1000L)
+            }
+        }
+    }
+
+    private val focusChanged = AudioManager.OnAudioFocusChangeListener { change -&gt;
+        when (change) {
+            AudioManager.AUDIOFOCUS_LOSS -&gt; finish(&quot;error&quot;, &quot;focus_lost&quot;)
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -&gt; {
+                permittedToPlay = false
+                main.removeCallbacks(reportPosition)
+                runCatching { if (player?.isPlaying == true) player?.pause() }
+                emit(&quot;paused&quot;)
+            }
+            AudioManager.AUDIOFOCUS_GAIN -&gt; {
+                permittedToPlay = true
+                if (prepared) playPrepared()
+            }
+        }
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_STOP -&gt; finish(&quot;idle&quot;)
+            ACTION_PLAY -&gt; {
+                val paths = intent.getStringArrayListExtra(&quot;files&quot;) ?: arrayListOf()
+                val labels = intent.getStringArrayListExtra(&quot;labels&quot;) ?: arrayListOf()
+                if (paths.isEmpty() || paths.size != labels.size || paths.any { !supportedName.matches(it) }) {
+                    finish(&quot;error&quot;)
+                    return START_NOT_STICKY
+                }
+                generation++
+                releasePlayer()
+                program = intent.getStringExtra(&quot;title&quot;) ?: &quot;الرقية الشرعية&quot;
+                names = paths
+                titles = labels
+                cursor = 0
+                permittedToPlay = true
+                if (!startPlaybackNotification()) {
+                    finish(&quot;error&quot;, &quot;service&quot;)
+                } else if (!hasFocus &amp;&amp; !runCatching { requestAudioFocus() }.getOrDefault(false)) {
+                    finish(&quot;error&quot;, &quot;focus&quot;)
+                } else {
+                    prepareTrack(generation)
+                }
+            }
+            else -&gt; stopSelf()
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun startPlaybackNotification(): Boolean = runCatching {
+        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(NotificationChannel(CHANNEL_ID, &quot;تشغيل الرقية&quot;, NotificationManager.IMPORTANCE_LOW).apply {
+                description = &quot;برنامج الرقية قيد التشغيل&quot;
+                setSound(null, null)
+            })
+        }
+        val notification = notification(&quot;بيجهّز الصوت…&quot;)
+        if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
+        true
+    }.onFailure { Log.w(TAG, &quot;Unable to show Ruqyah foreground notification&quot;, it) }.getOrDefault(false)
+
+    private fun notification(text: String): Notification {
+        val openApp = PendingIntent.getActivity(this, 4910, Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val stop = PendingIntent.getService(this, 4911, Intent(this, RuqyahPlaybackService::class.java).apply {
+            action = ACTION_STOP
+        }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_ghars)
+            .setContentTitle(program.ifBlank { &quot;الرقية الشرعية&quot; })
+            .setContentText(text).setContentIntent(openApp)
+            .setOnlyAlertOnce(true).setSilent(true).setOngoing(true)
+            .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
+            .addAction(android.R.drawable.ic_media_pause, &quot;إيقاف&quot;, stop).build()
+    }
+
+    private fun sendState(phase: String, positionMs: Int = 0) {
+        RuqyahPlaybackState.send(phase, program, titles.getOrNull(cursor).orEmpty(),
+            (cursor + 1).coerceAtMost(names.size), names.size, positionMs = positionMs, durationMs = durationMs)
+    }
+
+    private fun emit(phase: String) {
+        val label = titles.getOrNull(cursor).orEmpty()
+        val position = if (phase == &quot;paused&quot; &amp;&amp; prepared) {
+            runCatching { player?.currentPosition ?: 0 }.getOrDefault(0)
+        } else 0
+        sendState(phase, position)
+        if (phase == &quot;playing&quot; || phase == &quot;paused&quot;) runCatching {
+            manager.notify(NOTIFICATION_ID, notification(if (phase == &quot;paused&quot;) &quot;متوقف مؤقتًا&quot; else label))
+        }
+    }
+
+    private data class LocalTrack(val descriptor: AssetFileDescriptor, val temp: File? = null) {
+        fun close() {
+            runCatching { descriptor.close() }
+            temp?.delete()
+        }
+    }
+
+    private fun openAudio(name: String, copyOnly: Boolean): LocalTrack {
+        val asset = if (name == TEST_TONE) &quot;assets/ruqyah/diagnostics/$TEST_TONE&quot; else ASSET_PREFIX + name
+        val path = FlutterInjector.instance().flutterLoader().getLookupKeyForAsset(asset)
+        if (!copyOnly) {
+            runCatching { assets.openFd(path) }.getOrNull()?.let { return LocalTrack(it) }
+        }
+        val temp = File.createTempFile(&quot;ruqyah-audio-&quot;, &quot;.tmp&quot;, cacheDir)
+        try {
+            assets.open(path).use { input -&gt; temp.outputStream().use { output -&gt; input.copyTo(output) } }
+            return LocalTrack(AssetFileDescriptor(ParcelFileDescriptor.open(temp, ParcelFileDescriptor.MODE_READ_ONLY), 0L, temp.length()), temp)
+        } catch (e: Exception) {
+            temp.delete()
+            throw e
+        }
+    }
+
+    private fun prepareTrack(token: Int, copyOnly: Boolean = false) {
+        val next = names.getOrNull(cursor)
+        if (next == null) {
+            finish(&quot;complete&quot;)
+            return
+        }
+        emit(&quot;loading&quot;)
+        filesWorker.execute {
+            val source = runCatching { openAudio(next, copyOnly) }
+                .onFailure { Log.w(TAG, &quot;Cannot open bundled Ruqyah asset&quot;, it) }
+                .getOrNull()
+            main.post {
+                if (token != generation) {
+                    source?.close()
+                } else if (source == null) {
+                    finish(&quot;error&quot;, if (copyOnly) &quot;decode&quot; else &quot;asset&quot;)
+                } else {
+                    preparePlayer(source, token, retryFromCopy = source.temp == null)
+                }
+            }
+        }
+    }
+
+    private fun preparePlayer(source: LocalTrack, token: Int, retryFromCopy: Boolean) {
+        fun recover() {
+            if (token != generation) return
+            releasePlayer()
+            if (retryFromCopy) prepareTrack(token, copyOnly = true)
+            else finish(&quot;error&quot;, &quot;decode&quot;)
+        }
+        try {
+            releasePlayer()
+            val created = MediaPlayer()
+            player = created
+            created.setAudioAttributes(attributes)
+            created.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK)
+            created.setDataSource(source.descriptor.fileDescriptor, source.descriptor.startOffset, source.descriptor.length)
+            created.setOnPreparedListener {
+                if (token == generation &amp;&amp; player === it) {
+                    clearLoadTimeout()
+                    prepared = true
+                    durationMs = runCatching { it.duration.coerceAtLeast(0) }.getOrDefault(0)
+                    if (permittedToPlay) playPrepared() else emit(&quot;paused&quot;)
+                }
+            }
+            created.setOnCompletionListener {
+                if (token == generation &amp;&amp; player === it) {
+                    releasePlayer()
+                    cursor++
+                    prepareTrack(token)
+                }
+            }
+            created.setOnErrorListener { failed, what, extra -&gt;
+                Log.w(TAG, &quot;MediaPlayer error: $what / $extra&quot;)
+                if (token == generation &amp;&amp; player === failed) {
+                    if (!prepared) recover() else finish(&quot;error&quot;, &quot;decode&quot;)
+                }
+                true
+            }
+            val timeout = Runnable {
+                if (token == generation &amp;&amp; player === created &amp;&amp; !prepared) {
+                    Log.w(TAG, &quot;Timed out preparing Ruqyah audio&quot;)
+                    recover()
+                }
+            }
+            loadTimeout = timeout
+            main.postDelayed(timeout, PREPARE_TIMEOUT_MS)
+            created.prepareAsync()
+        } catch (error: Exception) {
+            Log.w(TAG, &quot;MediaPlayer could not prepare Ruqyah audio&quot;, error)
+            recover()
+        } finally {
+            source.close()
+        }
+    }
+
+    private fun playPrepared() {
+        if (!prepared || player == null) return
+        try {
+            player?.start()
+            lastPosition = -1
+            ticksWithoutProgress = 0
+            emit(&quot;playing&quot;)
+            main.removeCallbacks(reportPosition)
+            main.postDelayed(reportPosition, 500L)
+        } catch (error: Exception) {
+            Log.w(TAG, &quot;MediaPlayer could not start Ruqyah audio&quot;, error)
+            finish(&quot;error&quot;, &quot;decode&quot;)
+        }
+    }
+
+    @Suppress(&quot;DEPRECATION&quot;)
+    private fun requestAudioFocus(): Boolean {
+        val result = if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+            val focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                .setAudioAttributes(attributes).setWillPauseWhenDucked(true)
+                .setOnAudioFocusChangeListener(focusChanged, main).build()
+            request = focusRequest
+            audioManager.requestAudioFocus(focusRequest)
+        } else audioManager.requestAudioFocus(focusChanged, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
+        hasFocus = result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        if (!hasFocus) Log.w(TAG, &quot;Ruqyah audio focus was not granted: $result&quot;)
+        return hasFocus
+    }
+
+    @Suppress(&quot;DEPRECATION&quot;)
+    private fun releaseAudioFocus() {
+        runCatching {
+            if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) request?.let(audioManager::abandonAudioFocusRequest)
+            else if (hasFocus) audioManager.abandonAudioFocus(focusChanged)
+        }
+        request = null
+        hasFocus = false
+    }
+
+    private fun clearLoadTimeout() {
+        loadTimeout?.let(main::removeCallbacks)
+        loadTimeout = null
+    }
+
+    private fun releasePlayer() {
+        clearLoadTimeout()
+        main.removeCallbacks(reportPosition)
+        prepared = false
+        durationMs = 0
+        val previous = player
+        player = null
+        runCatching { previous?.release() }
+    }
+
+    private fun finish(phase: String, error: String = &quot;&quot;) {
+        generation++
+        releasePlayer()
+        releaseAudioFocus()
+        RuqyahPlaybackState.send(phase, program, error = error)
+        @Suppress(&quot;DEPRECATION&quot;)
+        stopForeground(true)
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        generation++
+        releasePlayer()
+        releaseAudioFocus()
+        filesWorker.shutdownNow()
+        if (RuqyahPlaybackState.active) RuqyahPlaybackState.send(&quot;idle&quot;)
+        super.onDestroy()
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f24">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanAudio.kt</span>
+      <div class="lines">٧٦ سطر · ٣ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c24">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c24">package com.ahmed.ghars
+
+import android.content.Context
+import android.media.MediaMetadataRetriever
+import android.net.Uri
+import android.system.Os
+import java.io.File
+
+/** Owns user-selected audio only. No storage permission or remote upload is needed. */
+internal object AdhanAudio {
+    const val DEFAULT_SOUND = &quot;adhan_madinah.mp3&quot;
+    // كل نغمة مضمنة لازم تكون هنا، وإلا audioNameFor بيرجع للأذان الافتراضي
+    // فتتشغّل نغمة تانية غير اللي المستخدم اختارها.
+    private val bundledSounds = setOf(
+        &quot;adhan_notice.mp3&quot;, &quot;adhan_madinah.mp3&quot;, &quot;adhan_minshawi.mp3&quot;, &quot;adhan_abdulbasit.mp3&quot;
+    )
+    const val CUSTOM_SOUND = &quot;adhan_custom.mp3&quot;
+    private const val MAX_BYTES = 25L * 1024L * 1024L
+    private const val MAX_DURATION_MS = 10L * 60L * 1000L
+
+    fun customFile(context: Context): File = File(context.noBackupFilesDir, &quot;adhan-user-audio&quot;)
+    fun hasCustom(context: Context): Boolean = customFile(context).let { it.isFile &amp;&amp; it.length() &gt; 0 }
+
+    // Titles were already saved with alarms before v5. Resolve the clip only when an alarm fires.
+    fun lightClipForTitle(title: String): AdhanLightClip? = AdhanLightClip.entries.firstOrNull { it.title == title.trim() }
+
+    fun lightForTitle(title: String): String? = lightClipForTitle(title)?.assetName
+
+    fun lightFilesAvailable(context: Context): Boolean = AdhanLightClip.entries.all { clip -&gt;
+        runCatching { context.assets.open(&quot;flutter_assets/assets/adhan/${clip.assetName}&quot;).use { it.read() &gt;= 0 } }
+            .getOrDefault(false)
+    }
+
+    fun audioNameFor(context: Context, name: String): String = when {
+        name in bundledSounds || AdhanLightClip.entries.any { it.assetName == name } -&gt; name
+        name == CUSTOM_SOUND &amp;&amp; hasCustom(context) -&gt; CUSTOM_SOUND
+        else -&gt; DEFAULT_SOUND
+    }
+
+    fun import(context: Context, uri: Uri) {
+        require(uri.scheme == &quot;content&quot;)
+        val destination = customFile(context)
+        val temp = File.createTempFile(&quot;adhan-import-&quot;, &quot;.tmp&quot;, context.noBackupFilesDir)
+        try {
+            val opened = context.contentResolver.openInputStream(uri) ?: error(&quot;audio unavailable&quot;)
+            opened.use { source -&gt;
+                temp.outputStream().use { target -&gt;
+                    var total = 0L
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        val count = source.read(buffer)
+                        if (count &lt; 0) break
+                        total += count
+                        require(total &lt;= MAX_BYTES)
+                        target.write(buffer, 0, count)
+                    }
+                    require(total &gt; 0)
+                }
+            }
+            val meta = MediaMetadataRetriever()
+            try {
+                meta.setDataSource(temp.absolutePath)
+                val duration = meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+                require(meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) == &quot;yes&quot;)
+                require(meta.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) != &quot;yes&quot;)
+                require(duration in 1..MAX_DURATION_MS)
+            } finally {
+                meta.release()
+            }
+            // Both files are on the same volume; replacement is atomic.
+            Os.rename(temp.absolutePath, destination.absolutePath)
+        } finally {
+            temp.delete()
+        }
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f25">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanAlarmReceiver.kt</span>
+      <div class="lines">٣٩ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c25">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c25">package com.ahmed.ghars
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+
+/// بيتنادى في معاد الصلاة بالظبط (من AlarmManager) وبيشغّل الأذان.
+class AdhanAlarmReceiver : BroadcastReceiver() {
+
+    companion object {
+        const val ACTION_FIRE = &quot;com.ahmed.ghars.adhan.FIRE&quot;
+    }
+
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != ACTION_FIRE) return
+        val asset = intent.getStringExtra(AdhanService.EXTRA_ASSET) ?: AdhanAudio.DEFAULT_SOUND
+        val title = intent.getStringExtra(AdhanService.EXTRA_TITLE) ?: &quot;الأذان&quot;
+        val body = intent.getStringExtra(AdhanService.EXTRA_BODY) ?: &quot;حان وقت الصلاة&quot;
+        val scheduledAsset = if (AdhanMode.current(context) == AdhanMode.LIGHT) {
+            AdhanAudio.lightForTitle(title) ?: AdhanAudio.DEFAULT_SOUND
+        } else asset
+        val started = AdhanService.play(context, scheduledAsset, title, body)
+        if (!started) AdhanService.alert(context, title, body)
+    }
+}
+
+/// بعد ما الموبايل يتقفل ويتفتح تاني، أو التطبيق يتحدّث، بيرجّع يحجز
+/// المواعيد الجاية من القايمة المحفوظة.
+class AdhanBootReceiver : BroadcastReceiver() {
+
+    override fun onReceive(context: Context, intent: Intent) {
+        when (intent.action) {
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            &quot;android.intent.action.QUICKBOOT_POWERON&quot;,
+            &quot;com.htc.intent.action.QUICKBOOT_POWERON&quot; -&gt; AdhanScheduler.rescheduleSaved(context)
+        }
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f26">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanService.kt</span>
+      <div class="lines">٣٥٥ سطر · ١٤ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c26">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c26">package com.ahmed.ghars
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.os.Build
+import android.os.IBinder
+import android.os.PowerManager
+import androidx.core.app.NotificationCompat
+import java.io.File
+import java.io.InputStream
+
+/// الخدمة اللي بتشغّل صوت الأذان نفسه من ملفات التطبيق (assets/adhan)
+/// وبتفضل شغالة والتطبيق مقفول، وبتنزّل إشعار فيه زر «إيقاف الأذان».
+class AdhanService : Service() {
+
+    companion object {
+        const val ACTION_PLAY = &quot;com.ahmed.ghars.adhan.PLAY&quot;
+        const val ACTION_STOP = &quot;com.ahmed.ghars.adhan.STOP&quot;
+        const val EXTRA_ASSET = &quot;asset&quot;
+        const val EXTRA_TITLE = &quot;title&quot;
+        const val EXTRA_BODY = &quot;body&quot;
+
+        private const val CHANNEL_PLAYBACK = &quot;ghars_adhan_playback&quot;
+        private const val NOTIFICATION_ID = 4711
+        private const val ALERT_ID = 4712
+
+        /// بيطلب تشغيل الأذان. بيرجّع false لو النظام رفض تشغيل خدمة في الخلفية.
+        fun play(context: Context, asset: String, title: String, body: String): Boolean {
+            val intent = Intent(context, AdhanService::class.java).apply {
+                action = ACTION_PLAY
+                putExtra(EXTRA_ASSET, asset)
+                putExtra(EXTRA_TITLE, title)
+                putExtra(EXTRA_BODY, body)
+            }
+            return try {
+                if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+                    context.startForegroundService(intent)
+                } else {
+                    context.startService(intent)
+                }
+                true
+            } catch (_: Throwable) {
+                false
+            }
+        }
+
+        /// بيوقف الأذان لو شغال.
+        fun stop(context: Context) {
+            try {
+                context.stopService(Intent(context, AdhanService::class.java))
+            } catch (_: Throwable) {
+                // مفيش حاجة شغالة.
+            }
+        }
+
+        /// لو خدمة الصوت ما قدرتش تشتغل، شغّل نغمة غرس الاحتياطية بنفس المستوى.
+        fun alert(context: Context, title: String, body: String) {
+            try {
+                val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                val volume = AdhanVolume.current(context)
+                val light = if (AdhanMode.current(context) == AdhanMode.LIGHT) AdhanAudio.lightClipForTitle(title) else null
+                val channel = if (light == null) volume.fallbackChannel else &quot;${volume.fallbackChannel}_${light.key}&quot;
+                val tone = volume.fallbackUri(context, light)
+                val channelName = if (light == null) &quot;تنبيه الأذان (${volume.label})&quot; else &quot;${light.title} (${volume.label})&quot;
+                if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O &amp;&amp; manager.getNotificationChannel(channel) == null) {
+                    manager.createNotificationChannel(
+                        NotificationChannel(channel, channelName, NotificationManager.IMPORTANCE_HIGH).apply {
+                            description = &quot;نغمة غرس الاحتياطية لما الأذان نفسه يتعذر تشغيله&quot;
+                            setSound(tone, AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                        }
+                    )
+                }
+                val open = PendingIntent.getActivity(
+                    context,
+                    4712,
+                    Intent(context, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    },
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                val notification = NotificationCompat.Builder(context, channel)
+                    .setSound(tone)
+                    .setContentTitle(title)
+                    .setContentText(body)
+                    .setSmallIcon(smallIcon(context))
+                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setAutoCancel(true)
+                    .setContentIntent(open)
+                    .build()
+                manager.notify(ALERT_ID, notification)
+            } catch (_: Throwable) {
+                // مفيش إشعارات خالص.
+            }
+        }
+
+        private fun smallIcon(context: Context): Int {
+            val drawable = context.resources.getIdentifier(&quot;ic_stat_ghars&quot;, &quot;drawable&quot;, context.packageName)
+            if (drawable != 0) return drawable
+            val mipmap = context.resources.getIdentifier(&quot;ic_launcher&quot;, &quot;mipmap&quot;, context.packageName)
+            if (mipmap != 0) return mipmap
+            return android.R.drawable.ic_lock_idle_alarm
+        }
+    }
+
+    private var player: MediaPlayer? = null
+    private var focusRequest: AudioFocusRequest? = null
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_STOP -&gt; {
+                finish()
+                return START_NOT_STICKY
+            }
+
+            ACTION_PLAY -&gt; {
+                val asset = intent.getStringExtra(EXTRA_ASSET) ?: AdhanAudio.DEFAULT_SOUND
+                val title = intent.getStringExtra(EXTRA_TITLE) ?: &quot;الأذان&quot;
+                val body = intent.getStringExtra(EXTRA_BODY) ?: &quot;حان وقت الصلاة&quot;
+                if (!startForegroundSafe(title, body)) {
+                    alert(this, title, body)
+                    stopSelf()
+                    return START_NOT_STICKY
+                }
+                startPlayback(asset, title, body)
+            }
+
+            else -&gt; stopSelf()
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun startForegroundSafe(title: String, body: String): Boolean {
+        createPlaybackChannel()
+        val notification = buildNotification(title, body)
+        return try {
+            if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.Q) {
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+            true
+        } catch (_: Throwable) {
+            try {
+                @Suppress(&quot;DEPRECATION&quot;)
+                stopForeground(true)
+            } catch (_: Throwable) {
+                // مفيش حاجة تتحط.
+            }
+            false
+        }
+    }
+
+    private fun startPlayback(asset: String, title: String, body: String) {
+        Thread {
+            try {
+                releasePlayer()
+                val name = AdhanAudio.audioNameFor(this, asset)
+                val file = if (name == AdhanAudio.CUSTOM_SOUND) AdhanAudio.customFile(this) else copyAsset(name)
+                val mediaPlayer = MediaPlayer()
+                mediaPlayer.setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build()
+                )
+                mediaPlayer.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
+                mediaPlayer.setDataSource(file.absolutePath)
+                mediaPlayer.setOnCompletionListener { finish() }
+                mediaPlayer.setOnErrorListener { _, _, _ -&gt;
+                    alert(this, title, body)
+                    finish()
+                    true
+                }
+                mediaPlayer.prepare()
+                player = mediaPlayer
+                requestAudioFocus()
+                // Read at playback time: alarms booked before a settings change use the new gain too.
+                val gain = AdhanVolume.current(this).gain
+                mediaPlayer.setVolume(gain, gain)
+                mediaPlayer.start()
+            } catch (_: Throwable) {
+                alert(this, &quot;تعذّر تشغيل الأذان&quot;, &quot;جرّب نغمة غرس الافتراضية أو اختار ملف صوت تاني&quot;)
+                finish()
+            }
+        }.start()
+    }
+
+    /// بينسخ ملف الصوت من assets لمجلد مؤقت في التطبيق، وبيشغّله من الملف
+    /// نفسه — أضمن طريقة لتشغيل الصوت من غير إنترنت ومن غير مكتبات زيادة.
+    private fun copyAsset(name: String): File {
+        val dir = File(cacheDir, &quot;adhan&quot;)
+        if (!dir.exists()) dir.mkdirs()
+        val out = File(dir, name)
+        var input: InputStream? = null
+        val candidates = listOf(&quot;flutter_assets/assets/adhan/$name&quot;, &quot;assets/adhan/$name&quot;)
+        for (path in candidates) {
+            try {
+                input = assets.open(path)
+                break
+            } catch (_: Throwable) {
+                input = null
+            }
+        }
+        val stream = input ?: throw IllegalStateException(&quot;asset_missing: $name&quot;)
+        stream.use { source -&gt;
+            out.outputStream().use { target -&gt; source.copyTo(target) }
+        }
+        return out
+    }
+
+    private fun requestAudioFocus() {
+        val manager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        try {
+            if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+                val attributes = AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ALARM)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+                val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                    .setAudioAttributes(attributes)
+                    .setOnAudioFocusChangeListener { change -&gt;
+                        if (change == AudioManager.AUDIOFOCUS_LOSS ||
+                            change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+                        ) {
+                            finish()
+                        }
+                    }
+                    .build()
+                focusRequest = request
+                manager.requestAudioFocus(request)
+            } else {
+                @Suppress(&quot;DEPRECATION&quot;)
+                manager.requestAudioFocus(null, AudioManager.STREAM_ALARM, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+            }
+        } catch (_: Throwable) {
+            // من غير تركيز الصوت الأذان بيشتغل عادي.
+        }
+    }
+
+    private fun abandonAudioFocus() {
+        val manager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        try {
+            if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+                focusRequest?.let { manager.abandonAudioFocusRequest(it) }
+            } else {
+                @Suppress(&quot;DEPRECATION&quot;)
+                manager.abandonAudioFocus(null)
+            }
+        } catch (_: Throwable) {
+            // خلاص.
+        }
+        focusRequest = null
+    }
+
+    private fun releasePlayer() {
+        val current = player
+        player = null
+        if (current == null) return
+        try {
+            if (current.isPlaying) current.stop()
+        } catch (_: Throwable) {
+            // مش شغال أصلًا.
+        }
+        try {
+            current.release()
+        } catch (_: Throwable) {
+            // خلاص.
+        }
+    }
+
+    private fun finish() {
+        releasePlayer()
+        abandonAudioFocus()
+        try {
+            if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.N) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+            } else {
+                @Suppress(&quot;DEPRECATION&quot;)
+                stopForeground(true)
+            }
+        } catch (_: Throwable) {
+            // مفيش إشعار.
+        }
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        releasePlayer()
+        abandonAudioFocus()
+        super.onDestroy()
+    }
+
+    private fun createPlaybackChannel() {
+        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.O) return
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (manager.getNotificationChannel(CHANNEL_PLAYBACK) != null) return
+        val channel = NotificationChannel(
+            CHANNEL_PLAYBACK,
+            &quot;تشغيل الأذان&quot;,
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = &quot;إشعار ثابت طول ما الأذان شغال، فيه زر إيقاف&quot;
+            setSound(null, null)
+            enableVibration(false)
+            setShowBadge(false)
+            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+        }
+        manager.createNotificationChannel(channel)
+    }
+
+    private fun buildNotification(title: String, body: String): Notification {
+        val open = PendingIntent.getActivity(
+            this,
+            4713,
+            Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val stopIntent = Intent(this, AdhanService::class.java).apply { action = ACTION_STOP }
+        val stop = PendingIntent.getService(
+            this,
+            4714,
+            stopIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return NotificationCompat.Builder(this, CHANNEL_PLAYBACK)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setSmallIcon(smallIcon(this))
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setSilent(true)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
+            .setContentIntent(open)
+            .addAction(0, &quot;إيقاف الأذان&quot;, stop)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .build()
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f27">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanMode.kt</span>
+      <div class="lines">٢٥ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c27">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c27">package com.ahmed.ghars
+
+import android.content.Context
+
+internal enum class AdhanMode(val key: String) {
+    FULL(&quot;full&quot;),
+    LIGHT(&quot;light&quot;);
+
+    companion object {
+        private const val PREFS = &quot;ghars_adhan_audio&quot;
+        private const val KEY = &quot;alert_mode&quot;
+
+        fun current(context: Context): AdhanMode {
+            val stored = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            // v6: الافتراضي تنبيه خفيف باسم الصلاة، مش أذان كامل.
+            return entries.firstOrNull { it.key == stored } ?: LIGHT
+        }
+
+        fun store(context: Context, key: String?): Boolean {
+            val mode = entries.firstOrNull { it.key == key } ?: return false
+            if (mode == LIGHT &amp;&amp; !AdhanAudio.lightFilesAvailable(context)) return false
+            return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, mode.key).commit()
+        }
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f28">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AdhanLightClip.kt</span>
+      <div class="lines">٢٦ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c28">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c28">package com.ahmed.ghars
+
+import androidx.annotation.RawRes
+
+internal enum class AdhanLightClip(
+    val key: String,
+    val title: String,
+    @RawRes private val low: Int,
+    @RawRes private val medium: Int,
+    @RawRes private val high: Int
+) {
+    FAJR(&quot;fajr&quot;, &quot;أذان الفجر&quot;, R.raw.adhan_alert_fajr_low, R.raw.adhan_alert_fajr_medium, R.raw.adhan_alert_fajr_high),
+    DHUHR(&quot;dhuhr&quot;, &quot;أذان الظهر&quot;, R.raw.adhan_alert_dhuhr_low, R.raw.adhan_alert_dhuhr_medium, R.raw.adhan_alert_dhuhr_high),
+    ASR(&quot;asr&quot;, &quot;أذان العصر&quot;, R.raw.adhan_alert_asr_low, R.raw.adhan_alert_asr_medium, R.raw.adhan_alert_asr_high),
+    MAGHRIB(&quot;maghrib&quot;, &quot;أذان المغرب&quot;, R.raw.adhan_alert_maghrib_low, R.raw.adhan_alert_maghrib_medium, R.raw.adhan_alert_maghrib_high),
+    ISHA(&quot;isha&quot;, &quot;أذان العشاء&quot;, R.raw.adhan_alert_isha_low, R.raw.adhan_alert_isha_medium, R.raw.adhan_alert_isha_high);
+
+    val assetName: String get() = &quot;adhan_alert_$key.mp3&quot;
+
+    @RawRes
+    fun fallbackResource(volume: AdhanVolume): Int = when (volume) {
+        AdhanVolume.LOW -&gt; low
+        AdhanVolume.MEDIUM -&gt; medium
+        AdhanVolume.HIGH -&gt; high
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f29">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/kotlin/com/ahmed/ghars/AppUpdates.kt</span>
+      <div class="lines">١٠٦ سطر · ٤ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c29">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c29">package com.ahmed.ghars
+
+import android.app.Activity
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.appupdate.AppUpdateOptions
+import com.google.android.play.core.install.InstallStateUpdatedListener
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.InstallStatus
+import com.google.android.play.core.install.model.UpdateAvailability
+import io.flutter.plugin.common.MethodCall
+import io.flutter.plugin.common.MethodChannel
+
+/// تنبيه التحديث من متجر Play: بيسأل Play لو فيه نسخة أحدث، ولو فيه بيبدأ
+/// تحديث مرن. أي فشل (مفيش نت، أو التطبيق مش متثبت من Play) بيرجع false
+/// من غير أي رسالة للمستخدم.
+class AppUpdates(private val activity: Activity) : MethodChannel.MethodCallHandler {
+
+    companion object {
+        private const val REQUEST_CODE = 7104
+    }
+
+    private val manager: AppUpdateManager by lazy { AppUpdateManagerFactory.create(activity) }
+
+    private val listener = InstallStateUpdatedListener { state -&gt;
+        if (state.installStatus() == InstallStatus.DOWNLOADED) {
+            runCatching { manager.completeUpdate() }
+        }
+    }
+
+    override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        when (call.method) {
+            &quot;check&quot; -&gt; check(result)
+            &quot;start&quot; -&gt; start(result)
+            else -&gt; result.notImplemented()
+        }
+    }
+
+    private fun check(result: MethodChannel.Result) {
+        var answered = false
+        fun answer(value: Boolean) {
+            if (answered) return
+            answered = true
+            result.success(value)
+        }
+        runCatching {
+            manager.appUpdateInfo
+                .addOnCompleteListener { task -&gt;
+                    val available = task.isSuccessful &amp;&amp;
+                        task.result.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
+                    answer(available)
+                }
+                .addOnFailureListener { answer(false) }
+        }.onFailure { answer(false) }
+    }
+
+    private fun start(result: MethodChannel.Result) {
+        var answered = false
+        fun answer(value: Boolean) {
+            if (answered) return
+            answered = true
+            result.success(value)
+        }
+        runCatching {
+            manager.appUpdateInfo
+                .addOnCompleteListener { task -&gt;
+                    if (!task.isSuccessful) {
+                        answer(false)
+                        return@addOnCompleteListener
+                    }
+                    val info = task.result
+                    val allowed = info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &amp;&amp;
+                        info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)
+                    if (!allowed) {
+                        answer(false)
+                        return@addOnCompleteListener
+                    }
+                    manager.registerListener(listener)
+                    val launched: Boolean = try {
+                        manager.startUpdateFlowForResult(
+                            info,
+                            activity,
+                            AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build(),
+                            REQUEST_CODE,
+                        )
+                        true
+                    } catch (t: Throwable) {
+                        false
+                    }
+                    answer(launched)
+                }
+                .addOnFailureListener { answer(false) }
+        }.onFailure { answer(false) }
+    }
+
+    /// لو التحميل خلص والتطبيق كان في الخلفية، بنكمّل التثبيت.
+    fun onResume() {
+        runCatching {
+            manager.appUpdateInfo.addOnSuccessListener { info -&gt;
+                if (info.installStatus() == InstallStatus.DOWNLOADED) {
+                    runCatching { manager.completeUpdate() }
+                }
+            }
+        }
+    }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f30">
+  <div class="fhead">
+    <div><span class="path">android/app/src/main/AndroidManifest.xml</span>
+      <div class="lines">١١٥ سطر · ٦ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c30">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c30">&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;!-- الاستخدام الوحيد للإنترنت: جلب اسم المكان (reverse geocoding) وقت حساب
+         المواقيت. كل حاجة تانية أوفلاين، ولو مفيش نت بنستخدم آخر اسم محفوظ. --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.RECORD_AUDIO&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.CAMERA&quot;/&gt;
+    &lt;!-- Location for Qibla only while the screen is open. --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_COARSE_LOCATION&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.ACCESS_FINE_LOCATION&quot;/&gt;
+
+    &lt;!-- تذكير غرس اليومي: لازم يكون معلوم للموبايل إن التطبيق بيرجع يظبط الإشعارات بعد الريستارت --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.RECEIVE_BOOT_COMPLETED&quot;/&gt;
+
+    &lt;!-- الأذان: إشعار + خدمة بتشغّل الصوت في الخلفية + مواعيد في المعاد بالظبط --&gt;
+    &lt;uses-permission android:name=&quot;android.permission.POST_NOTIFICATIONS&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.WAKE_LOCK&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.SCHEDULE_EXACT_ALARM&quot;/&gt;
+    &lt;uses-permission android:name=&quot;android.permission.USE_EXACT_ALARM&quot;/&gt;
+
+    &lt;application
+        android:label=&quot;غرس&quot;
+        android:name=&quot;${applicationName}&quot;
+        android:icon=&quot;@mipmap/ic_launcher&quot;&gt;
+        &lt;activity
+            android:name=&quot;.MainActivity&quot;
+            android:exported=&quot;true&quot;
+            android:launchMode=&quot;singleTop&quot;
+            android:taskAffinity=&quot;&quot;
+            android:theme=&quot;@style/LaunchTheme&quot;
+            android:configChanges=&quot;orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode&quot;
+            android:hardwareAccelerated=&quot;true&quot;
+            android:windowSoftInputMode=&quot;adjustResize&quot;&gt;
+            &lt;!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. --&gt;
+            &lt;meta-data
+              android:name=&quot;io.flutter.embedding.android.NormalTheme&quot;
+              android:resource=&quot;@style/NormalTheme&quot;
+              /&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+                &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+        &lt;!-- Don&#x27;t delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java --&gt;
+        &lt;meta-data
+            android:name=&quot;flutterEmbedding&quot;
+            android:value=&quot;2&quot; /&gt;
+
+        &lt;!-- تذكير غرس اليومي: استقبال الإشعار المجدول وإعادة جدولته بعد ريستارت الموبايل --&gt;
+        &lt;receiver android:exported=&quot;false&quot; android:name=&quot;com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver&quot; /&gt;
+        &lt;receiver android:exported=&quot;false&quot; android:name=&quot;com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver&quot;&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.intent.action.BOOT_COMPLETED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.MY_PACKAGE_REPLACED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.QUICKBOOT_POWERON&quot; /&gt;
+                &lt;action android:name=&quot;com.htc.intent.action.QUICKBOOT_POWERON&quot;/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/receiver&gt;
+
+        &lt;!-- الأذان: الخدمة اللي بتشغّل الصوت --&gt;
+        &lt;service
+            android:name=&quot;.AdhanService&quot;
+            android:exported=&quot;false&quot;
+            android:foregroundServiceType=&quot;mediaPlayback&quot;/&gt;
+
+        &lt;service
+            android:name=&quot;.RuqyahPlaybackService&quot;
+            android:exported=&quot;false&quot;
+            android:foregroundServiceType=&quot;mediaPlayback&quot;/&gt;
+
+        &lt;!-- الأذان: استقبال معاد الصلاة --&gt;
+        &lt;receiver
+            android:name=&quot;.AdhanAlarmReceiver&quot;
+            android:exported=&quot;false&quot;/&gt;
+
+        &lt;!-- الأذان: إعادة حجز المواعيد بعد ريستارت الموبايل أو تحديث التطبيق --&gt;
+        &lt;receiver
+            android:name=&quot;.AdhanBootReceiver&quot;
+            android:exported=&quot;true&quot;&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.intent.action.BOOT_COMPLETED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.MY_PACKAGE_REPLACED&quot;/&gt;
+                &lt;action android:name=&quot;android.intent.action.QUICKBOOT_POWERON&quot; /&gt;
+                &lt;action android:name=&quot;com.htc.intent.action.QUICKBOOT_POWERON&quot;/&gt;
+            &lt;/intent-filter&gt;
+        &lt;/receiver&gt;
+    &lt;/application&gt;
+
+    &lt;!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin.
+         (البلوكين اللي كانوا مكررين اندمجوا هنا في بلوك واحد) --&gt;
+    &lt;queries&gt;
+        &lt;intent&gt;
+            &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+            &lt;data android:scheme=&quot;whatsapp&quot;/&gt;
+        &lt;/intent&gt;
+        &lt;intent&gt;
+            &lt;action android:name=&quot;android.intent.action.VIEW&quot;/&gt;
+            &lt;data android:scheme=&quot;https&quot;/&gt;
+        &lt;/intent&gt;
+        &lt;package android:name=&quot;com.whatsapp&quot;/&gt;
+        &lt;intent&gt;
+            &lt;action android:name=&quot;android.intent.action.PROCESS_TEXT&quot;/&gt;
+            &lt;data android:mimeType=&quot;text/plain&quot;/&gt;
+        &lt;/intent&gt;
+    &lt;/queries&gt;
+&lt;/manifest&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f31">
+  <div class="fhead">
+    <div><span class="path">android/app/src/play/AndroidManifest.xml</span>
+      <div class="lines">٤ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c31">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c31">&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;&gt;
+    &lt;uses-permission android:name=&quot;android.permission.USE_EXACT_ALARM&quot; tools:node=&quot;remove&quot; /&gt;
+&lt;/manifest&gt;
+</code></pre></details>
+</div>
+<div class="file" id="f32">
+  <div class="fhead">
+    <div><span class="path">android/gradle.properties</span>
+      <div class="lines">٧ سطر · ١ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c32">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c32">org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=4G -XX:ReservedCodeCacheSize=512m -XX:+HeapDumpOnOutOfMemoryError
+android.useAndroidX=true
+# This newDsl flag was added by the Flutter template
+android.newDsl=false
+# This builtInKotlin flag was added by the Flutter template
+android.builtInKotlin=false
+android.enableResourceOptimizations=false
+</code></pre></details>
+</div>
+</div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.copy'); if(!b)return;
+  var t=document.getElementById(b.dataset.copy); if(!t)return;
+  navigator.clipboard.writeText(t.innerText).then(function(){
+    var o=b.textContent; b.textContent='اتنسخ ✓'; setTimeout(function(){b.textContent=o},1200);
+  });
+});
+</script>
+</body>
+</html>
