@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>حوش — كود المشروع (نسخة ١٫١)</title>
+<title>حوش — كود المشروع (نسخة ١٫٢)</title>
 <meta name="description" content="لعبة استحواذ على مساحة — المرحلة الأولى. مشروع Flutter كامل.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,10 +47,10 @@ ul.plain code{display:inline;direction:ltr}
 <p style="margin:0 0 14px"><a class="back" href="/code/">→ كل التطبيقات</a></p>
 
 <div class="card dlcard">
-  <a class="bigdl" href="assets/hawsh-v1.1.zip" download="hawsh-v1.1.zip">حمّل المشروع كامل (hawsh-v1.1.zip)</a>
+  <a class="bigdl" href="assets/hawsh-v1.2.zip" download="hawsh-v1.2.zip">حمّل المشروع كامل (hawsh-v1.2.zip)</a>
   <p class="dlnote" style="margin:8px 0 0"><span style="display:inline-block;background:#fff;color:#0B7A5C;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px">جديد</span></p>
-  <p class="dlver">آخر تحديث: ٢٣ ديسمبر ٢٠٢٦ · ٧:٥٧ م — نسخة ١٫١</p>
-  <p class="dlnote">المشروع كامل: ٣٨ ملف في الـzip (٢٧٦٦٣٧ بايت) · 0٫26 ميجا — منهم ٢٥ ملف كود معروض تحت. فك الضغط وهتلاقي المشروع على طول، وفيه مجلد android.</p>
+  <p class="dlver">آخر تحديث: ٢٣ ديسمبر ٢٠٢٦ · ٨:٠١ م — نسخة ١٫٢</p>
+  <p class="dlnote">المشروع كامل: ٣٨ ملف في الـzip (٢٧٦٦٢٥ بايت) · 0٫26 ميجا — منهم ٢٥ ملف كود معروض تحت. فك الضغط وهتلاقي المشروع على طول، وفيه مجلد android.</p>
   
 </div>
 <div class="card" id="about">
@@ -67,6 +67,7 @@ ul.plain code{display:inline;direction:ltr}
   <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin-top:14px">
     <figure style="margin:0;flex:0 1 190px;max-width:190px"><img src="assets/hawsh-home.png" alt="شاشة البداية" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--border)"><figcaption style="font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:center">شاشة البداية</figcaption></figure>
     <figure style="margin:0;flex:0 1 190px;max-width:190px"><img src="assets/hawsh-play.png" alt="شاشة اللعب" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--border)"><figcaption style="font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:center">شاشة اللعب</figcaption></figure>
+    <figure style="margin:0;flex:0 1 190px;max-width:190px"><img src="assets/hawsh-result.png" alt="شاشة النتيجة" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--border)"><figcaption style="font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:center">شاشة النتيجة</figcaption></figure>
   </div>
 </div>
 <h2 class="sec">ملفات المشروع (٢٥ ملف)</h2>
@@ -1035,7 +1036,7 @@ class Game {
 <div class="file" id="f22">
   <div class="fhead">
     <div><span class="path">lib/main.dart</span>
-      <div class="meta"><span class="lines">١٤٣٩ سطر · ٤٥ ك.ب</span></div>
+      <div class="meta"><span class="lines">١٤٤١ سطر · ٤٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c22">انسخ الكود</button>
   </div>
@@ -1419,7 +1420,7 @@ class GameScreen extends StatefulWidget {
 }
 
 class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProviderStateMixin {
-  late final Game game;
+  late Game game;
   late final Ticker _ticker;
   Duration _last = Duration.zero;
   bool _paused = false;
@@ -1447,21 +1448,27 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
     final dt = _last == Duration.zero ? 0.016 : (elapsed - _last).inMicroseconds / 1000000.0;
     _last = elapsed;
     if (_paused || _ended) return;
-    setState(() =&gt; game.update(dt));
-    if (game.over &amp;&amp; !_ended) {
-      _ended = true;
+    if (game.over) {
       _ticker.stop();
-      Future&lt;void&gt;.delayed(const Duration(milliseconds: 500), _goResult);
+      setState(() =&gt; _ended = true);
+      return;
+    }
+    setState(() =&gt; game.update(dt));
+    if (game.over) {
+      _ticker.stop();
+      setState(() =&gt; _ended = true);
     }
   }
 
-  void _goResult() {
-    if (!mounted) return;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute&lt;void&gt;(
-        builder: (_) =&gt; ResultScreen(settings: widget.settings, game: game),
-      ),
-    );
+  void _restart() {
+    setState(() {
+      game = Game(seed: DateTime.now().millisecondsSinceEpoch % 100000);
+      _ended = false;
+      _paused = false;
+      _showHint = true;
+      _last = Duration.zero;
+    });
+    _ticker.start();
   }
 
   @override
@@ -1572,7 +1579,14 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
                 onTap: () =&gt; setState(() =&gt; _paused = true),
               ),
             ),
-            if (_paused) _PauseOverlay(
+            if (_ended)
+              _ResultOverlay(
+                s: s,
+                game: game,
+                onRestart: _restart,
+                onHome: () =&gt; Navigator.of(context).pop(),
+              ),
+            if (_paused &amp;&amp; !_ended) _PauseOverlay(
               s: s,
               onResume: () =&gt; setState(() =&gt; _paused = false),
               onHome: () {
@@ -1930,88 +1944,77 @@ class _SoftButton extends StatelessWidget {
 
 // ---------------------------------------------------------------- شاشة النتيجة
 
-class ResultScreen extends StatelessWidget {
-  const ResultScreen({super.key, required this.settings, required this.game});
-  final AppSettings settings;
+class _ResultOverlay extends StatelessWidget {
+  const _ResultOverlay({
+    required this.s,
+    required this.game,
+    required this.onRestart,
+    required this.onHome,
+  });
+
+  final S s;
   final Game game;
+  final VoidCallback onRestart;
+  final VoidCallback onHome;
 
   @override
   Widget build(BuildContext context) {
-    final s = S(settings.lang);
     final you = game.you;
     final ranking = game.ranking;
     final rank = ranking.indexWhere((p) =&gt; p.id == you.id) + 1;
     final won = rank == 1;
 
-    return Scaffold(
-      body: Stack(
-        children: [
-          const Positioned.fill(child: CustomPaint(painter: _HomeArenaPainter())),
-          SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 22),
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(28),
-                    border: Border.all(color: kCardBorder, width: 2),
-                    boxShadow: const [
-                      BoxShadow(color: Color(0x22000000), blurRadius: 30, offset: Offset(0, 14)),
-                    ],
+    return Positioned.fill(
+      child: ColoredBox(
+        color: const Color(0xD9FBF6EE),
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: kCardBorder, width: 2),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x22000000), blurRadius: 30, offset: Offset(0, 14)),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(s.timeUp,
+                      style: const TextStyle(
+                          fontSize: 13, fontWeight: FontWeight.w800, color: kMuted)),
+                  const SizedBox(height: 2),
+                  Text(
+                    won ? s.youWon : s.youLost,
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w900,
+                      color: won ? kViolet : kInk,
+                    ),
                   ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      Text(s.timeUp,
-                          style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.w800, color: kMuted)),
-                      const SizedBox(height: 4),
-                      Text(
-                        won ? s.youWon : s.youLost,
-                        style: TextStyle(
-                          fontSize: 30,
-                          fontWeight: FontWeight.w900,
-                          color: won ? kViolet : kInk,
-                        ),
-                      ),
-                      const SizedBox(height: 18),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          _ResultStat(label: s.percent, value: &#x27;${you.percent.toStringAsFixed(1)}%&#x27;),
-                          _ResultStat(label: s.rank, value: &#x27;#$rank&#x27;),
-                          _ResultStat(label: s.kills, value: &#x27;${you.kills}&#x27;),
-                        ],
-                      ),
-                      const SizedBox(height: 18),
-                      _ResultStat(label: s.coins, value: &#x27;${you.coins}&#x27;),
-                      const SizedBox(height: 22),
-                      _BigButton(
-                        label: s.restart,
-                        onTap: () {
-                          Navigator.of(context).pushReplacement(
-                            MaterialPageRoute&lt;void&gt;(
-                              builder: (_) =&gt; GameScreen(settings: settings),
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      _SoftButton(
-                        label: s.home,
-                        onTap: () {
-                          Navigator.of(context).popUntil((route) =&gt; route.isFirst);
-                        },
-                      ),
+                      _ResultStat(label: s.percent, value: &#x27;${you.percent.toStringAsFixed(1)}%&#x27;),
+                      _ResultStat(label: s.rank, value: &#x27;#$rank&#x27;),
+                      _ResultStat(label: s.kills, value: &#x27;${you.kills}&#x27;),
                     ],
                   ),
-                ),
+                  const SizedBox(height: 14),
+                  _ResultStat(label: s.coins, value: &#x27;${you.coins}&#x27;),
+                  const SizedBox(height: 18),
+                  _BigButton(label: s.restart, onTap: onRestart),
+                  const SizedBox(height: 10),
+                  _SoftButton(label: s.home, onTap: onHome),
+                ],
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
