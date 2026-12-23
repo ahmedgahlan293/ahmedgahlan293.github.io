@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>مملكتي — كود المشروع (نسخة ١٫٩)</title>
+<title>مملكتي — كود المشروع (نسخة ٢٫٠)</title>
 <meta name="description" content="لعبة استحواذ على مساحة. مشروع Flutter كامل.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,16 +47,16 @@ ul.plain code{display:inline;direction:ltr}
 <p style="margin:0 0 14px"><a class="back" href="/code/">→ كل التطبيقات</a></p>
 
 <div class="card dlcard">
-  <a class="bigdl" href="assets/mamlakati-v1.9.zip" download="mamlakati-v1.9.zip">حمّل المشروع كامل (mamlakati-v1.9.zip)</a>
+  <a class="bigdl" href="assets/mamlakati-v2.0.zip" download="mamlakati-v2.0.zip">حمّل المشروع كامل (mamlakati-v2.0.zip)</a>
   <p class="dlnote" style="margin:8px 0 0"><span style="display:inline-block;background:#fff;color:#0B7A5C;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px">جديد</span></p>
-  <p class="dlver">آخر تحديث: ٢٤ ديسمبر ٢٠٢٦ · ١٢:١١ ص — نسخة ١٫٩</p>
-  <p class="dlnote">المشروع كامل: ٥٠ ملف في الـzip (327440 بايت) · 0٫31 ميجا — منهم ٣١ ملف كود معروض تحت. فك الضغط وهتلاقي مجلد mamlakati جواه android.</p>
+  <p class="dlver">آخر تحديث: ٢٤ ديسمبر ٢٠٢٦ · ١٢:٣٢ ص — نسخة ٢٫٠</p>
+  <p class="dlnote">المشروع كامل: ٤٧ ملف في الـzip (305581 بايت) · 0٫29 ميجا — منهم ٣٣ ملف كود معروض تحت. فك الضغط وهتلاقي مجلد mamlakati جواه android.</p>
   
 </div>
 <div class="card" id="about">
   <h2 style="font-size:15px;margin:0 0 8px;color:var(--mint-dark)">اللعبة</h2>
   <p style="margin:0 0 12px;font-size:13.5px">لعبة استحواذ على مساحة. تسحب إيدك في أي مكان واللاعب يتحرك، أنت مع ٣ بوتات، ماتش دقيقتين، عربي وإنجليزي، بدون نت.</p>
-  <p style="margin:0 0 12px;font-size:13px;background:#F3FCF8;border:1px solid #9FD6A8;border-radius:10px;padding:8px 10px"><b>الجديد في ١٫٩:</b> لما تلف وترجع لأرضك المساحة اللي لفيتها كلها بتتحول لأرضك (مش الخط بس)، والمسار بقى خط متصل واضح بيبان فوق أي أرض حتى وهو بيعدّي على أرض الخصم.</p>
+  <p style="margin:0 0 12px;font-size:13px;background:#F3FCF8;border:1px solid #9FD6A8;border-radius:10px;padding:8px 10px"><b>الجديد في ٢٫٠:</b> شاشة اختيار الدولة (٨ دول)، والملعب بشكل الدولة الحقيقي، والشاشة الرئيسية الجديدة، وتحسين الرسمة والألوان.</p>
   <h2 style="font-size:15px;margin:16px 0 8px;color:var(--mint-dark)">خطوات التشغيل</h2>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:0;font-size:13.5px">
     <li>نزّل الزيب.</li>
@@ -76,7 +76,7 @@ ul.plain code{display:inline;direction:ltr}
   <textarea id="cmd-ta" readonly dir="ltr" spellcheck="false" rows="6" style="width:100%;box-sizing:border-box;background:#0B2B27;color:#E8F5F0;border:0;border-radius:12px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;direction:ltr;text-align:left;unicode-bidi:isolate;resize:vertical">$z = Get-ChildItem &quot;$env:USERPROFILE\Desktop&quot;,&quot;$env:USERPROFILE\Downloads&quot; -Filter &quot;mamlakati-v*.zip&quot; -Recurse -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1; Expand-Archive $z.FullName &quot;D:\FlutterProjects&quot; -Force; Set-Location &quot;D:\FlutterProjects\mamlakati&quot;; flutter pub get</textarea>
   <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)">الأمر شغال على أي نسخة جاية، بياخد الأحدث لوحده.</p>
 </div>
-<h2 class="sec">ملفات المشروع (٣١ ملف)</h2>
+<h2 class="sec">ملفات المشروع (٣٣ ملف)</h2>
 <div class="file" id="f1">
   <div class="fhead">
     <div><span class="path">README.md</span>
@@ -124,11 +124,23 @@ Online play, ads, purchases, boost button, shop.
 <div class="file" id="f2">
   <div class="fhead">
     <div><span class="path">RELEASE-NOTES-AR.md</span>
-      <div class="meta"><span class="lines">٦١ سطر · ٦ ك.ب</span></div>
+      <div class="meta"><span class="lines">٧٣ سطر · ٩ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c2">انسخ الكود</button>
   </div>
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2"># مملكتي — ملاحظات الإصدار
+
+## v2.0
+- **اختيار الدولة**: شاشة جديدة فيها الدول بأعلامها (مصر، السعودية، الإمارات، المغرب، الجزائر، تونس، قطر، الكويت) وصف قارات (أفريقيا/آسيا/أوروبا/أمريكا)، والاختيار بيتحفظ ويفضل زي ما هو.
+- **الملعب بيبقى شكل الدولة**: كل دولة بحدودها الحقيقية (مبسّطة من خرائط Natural Earth) — اللي بره الحدود بحر ومش ملعب أصلًا، واللاعبين بيلعبوا جوّه شكل الدولة.
+- الأرقام الوهمية للاعبين اتشالت، وتحت كل دولة مكتوب «قريبًا: لاعبين أونلاين».
+- **الشاشة الرئيسية جديدة**: سما وأرض وجزيرة، الشخصية على الجزيرة مع أرضها، عدادات عملات وجواهر فوق، شريط نسبة أرضك، زرار تشغيل أصفر كبير، وشريط سفلي.
+- **رسم الشخصية أحسن**: تدرّج ولمعة وظل ناعم وخدود وفم — نفس الستايل بس أنضف وأقرب لشكل المرجع، والألوان بقت أزهى وأقوى.
+- الكاميرا بتقرّب حسب طول الملعب عشان البحر مياكلش نص الشاشة على الموبايل الطويل.
+- زمن الماتش فوق في النص لوحده، وشريط النسبة تحته — كانوا متراكبين.
+- الحافة البحرية آمنة زي حرف الشاشة: اللاعب بيزحلق على الساحل بدل ما يقف مكانه.
+- إصلاحات كود من مراجعة كاملة: شيل الحقل والدالة غير المستخدمين (`_rankTimer`, `_rebuildRank`)، تحويل الاستيراد المهجور لـ `material_ui`، شيل `print` من التستات، إغلاق الـTextEditingController بتاع الإعدادات، إيقاف العدّاد عند الإيقاف، زرار الرجوع بيعمل إيقاف بدل ما يخرج من الماتش، وتصغير العناصر على الشاشات الصغيرة.
+- `flutter analyze`: صفر تحذيرات. الاختبارات: ٢٥ اختبار كلهم ناجحين (منهم اختبار الشاشات على ٥ مقاسات واختبار حدود الدولة لكل الثمانية دول).
 
 ## v1.8
 - إصلاح الاستحواذ على أرض الخصم: كان بياخد الخلية وبعدها على طول يتعامل معاها كأرضي فيقفل المنطقة وينسى الخلية — فمكانش بيبان. دلوقتي الاستحواذ بفرشاة ٣×٣ بتتحول فورًا لأرضي، والمسار بيفضل متصل.
@@ -700,15 +712,854 @@ include(&quot;:app&quot;)
 </div>
 <div class="file" id="f21">
   <div class="fhead">
-    <div><span class="path">lib/engine.dart</span>
-      <div class="meta"><span class="lines">٥٣٥ سطر · ١٤ ك.ب</span></div>
+    <div><span class="path">lib/art.dart</span>
+      <div class="meta"><span class="lines">٦٦٣ سطر · ٢٢ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c21">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c21">// محرّك اللعبة: أرض شبكية دقيقة، استحواذ، مسارات، بوتات، مقتنيات.
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c21">// رسم اللعبة: فواكه بتظليل ولمعة، أعلام الدول، وخلفية الشاشة الرئيسية.
+import &#x27;dart:math&#x27; as math;
+import &#x27;dart:ui&#x27; as ui;
+
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+
+import &#x27;engine.dart&#x27;;
+
+const Color kInk2 = Color(0xFF22307A);
+const Color kSkyTop = Color(0xFF45C4FF);
+const Color kSkyBottom = Color(0xFF0B84F3);
+const Color kSeaTop = Color(0xFF1B9CFC);
+const Color kSeaBottom = Color(0xFF0B5FD0);
+const Color kGrass = Color(0xFF35D07F);
+const Color kSand = Color(0xFFFFF3D6);
+const Color kPurple = Color(0xFF8B5CF6);
+const Color kPurpleDeep = Color(0xFF5B21B6);
+const Color kBtnYellow = Color(0xFFFFD63D);
+const Color kBtnYellowDeep = Color(0xFFFFA800);
+
+// ------------------------------------------------------------------ الفواكه
+
+class FruitLook {
+  const FruitLook(this.light, this.main, this.dark, this.edge);
+  final Color light;
+  final Color main;
+  final Color dark;
+  final Color edge;
+}
+
+FruitLook fruitLook(Fruit f) {
+  switch (f) {
+    case Fruit.orange:
+      return const FruitLook(
+          Color(0xFFFFE07A), Color(0xFFFFA726), Color(0xFFF57C00), Color(0xFF9A4000));
+    case Fruit.watermelon:
+      return const FruitLook(
+          Color(0xFFA8F5A0), Color(0xFF2BD44F), Color(0xFF12923A), Color(0xFF06601F));
+    case Fruit.grapes:
+      return const FruitLook(
+          Color(0xFFD8B4FF), Color(0xFF9B4DFF), Color(0xFF6D28D9), Color(0xFF3F1078));
+    case Fruit.apple:
+      return const FruitLook(
+          Color(0xFFFF9E93), Color(0xFFFF3B30), Color(0xFFD01C12), Color(0xFF7A0A07));
+  }
+}
+
+/// فاكهة اللاعب: جسم متدرّج + لمعة + ظل داخلي + حدود ناعمة + وش معبّر.
+void paintFruit(Canvas canvas, Offset c, double r, Fruit fruit, {bool withEyes = true}) {
+  final look = fruitLook(fruit);
+
+  // ظل ناعم تحت الشخصية
+  canvas.drawOval(
+    Rect.fromCenter(center: c.translate(0, r * 0.92), width: r * 1.7, height: r * 0.52),
+    Paint()
+      ..color = const Color(0x33000000)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.16),
+  );
+
+  // الحد الخارجي الغامق (ناعم، مش خط حاد)
+  final edge = Paint()
+    ..color = look.edge
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = math.max(1.6, r * 0.13)
+    ..maskFilter = MaskFilter.blur(BlurStyle.normal, math.max(0.4, r * 0.02));
+
+  if (fruit == Fruit.grapes) {
+    _paintGrapes(canvas, c, r, look, edge, withEyes);
+    return;
+  }
+
+  // الجسم: دايرة بتدرّج من فوق شمال (فاتح) لتحت يمين (غامق)
+  final bodyRect = Rect.fromCircle(center: c, radius: r);
+  canvas.drawCircle(
+    c,
+    r,
+    Paint()
+      ..shader = ui.Gradient.radial(
+        c.translate(-r * 0.35, -r * 0.42),
+        r * 1.75,
+        &lt;Color&gt;[look.light, look.main, look.dark],
+        &lt;double&gt;[0.0, 0.62, 1.0],
+      ),
+  );
+
+  // ظل داخلي تحت (يخلي الشكل مدوّر مش مسطّح)
+  canvas.save();
+  canvas.clipPath(Path()..addOval(bodyRect));
+  canvas.drawCircle(
+    c.translate(r * 0.25, r * 0.68),
+    r * 1.05,
+    Paint()
+      ..color = look.edge.withValues(alpha: 0.18)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.5),
+  );
+  // لمعة كبيرة فوق شمال
+  canvas.drawOval(
+    Rect.fromCenter(
+      center: c.translate(-r * 0.34, -r * 0.46),
+      width: r * 0.78,
+      height: r * 0.5,
+    ),
+    Paint()
+      ..color = Colors.white.withValues(alpha: 0.55)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.08),
+  );
+  // لمعة صغيرة عاكسة تحت يمين (إضاءة مرتدة)
+  canvas.drawOval(
+    Rect.fromCenter(
+      center: c.translate(r * 0.46, r * 0.42),
+      width: r * 0.34,
+      height: r * 0.2,
+    ),
+    Paint()
+      ..color = Colors.white.withValues(alpha: 0.22)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.07),
+  );
+  canvas.restore();
+
+  canvas.drawCircle(c, r, edge);
+
+  // تفاصيل حسب النوع
+  if (fruit == Fruit.watermelon) {
+    final stripe = Paint()
+      ..color = look.edge.withValues(alpha: 0.55)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.6, r * 0.16)
+      ..strokeCap = StrokeCap.round;
+    for (final k in &lt;double&gt;[-0.5, 0.0, 0.5]) {
+      final p = Path()
+        ..moveTo(c.dx + r * k, c.dy - r * 0.9)
+        ..quadraticBezierTo(c.dx + r * k * 1.8, c.dy, c.dx + r * k, c.dy + r * 0.9);
+      canvas.drawPath(p, stripe);
+    }
+  }
+  if (fruit == Fruit.apple) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: c.translate(0, -r * 0.99), width: r * 0.16, height: r * 0.4),
+        Radius.circular(r * 0.08),
+      ),
+      Paint()..color = const Color(0xFF7A4A22),
+    );
+  }
+
+  // ورقة فوق: بتدرّج ولمعة
+  final leafCenter = c.translate(fruit == Fruit.apple ? r * 0.42 : r * 0.3, -r * 1.02);
+  final leafRect = Rect.fromCenter(center: leafCenter, width: r * 0.95, height: r * 0.46);
+  canvas.save();
+  canvas.translate(leafRect.center.dx, leafRect.center.dy);
+  canvas.rotate(-0.32);
+  final leafPath = Path()..addOval(Rect.fromCenter(center: Offset.zero, width: r * 0.95, height: r * 0.46));
+  canvas.drawPath(
+    leafPath,
+    Paint()
+      ..shader = ui.Gradient.linear(
+        Offset(-r * 0.48, 0),
+        Offset(r * 0.48, 0),
+        &lt;Color&gt;[const Color(0xFF9BFF6B), const Color(0xFF1FB84B)],
+      ),
+  );
+  canvas.drawPath(
+    leafPath,
+    Paint()
+      ..color = const Color(0xFF0C6B2A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.2, r * 0.07),
+  );
+  canvas.drawLine(
+    Offset(-r * 0.4, 0),
+    Offset(r * 0.4, 0),
+    Paint()
+      ..color = Colors.white.withValues(alpha: 0.5)
+      ..strokeWidth = math.max(1.0, r * 0.05)
+      ..strokeCap = StrokeCap.round,
+  );
+  canvas.restore();
+
+  if (withEyes) _paintFace(canvas, c, r, look);
+}
+
+void _paintFace(Canvas canvas, Offset c, double r, FruitLook look) {
+  final eyeDx = r * 0.33;
+  final eyeY = c.dy - r * 0.06;
+  final eyeR = r * 0.235;
+
+  for (final s in &lt;double&gt;[-1, 1]) {
+    final ec = Offset(c.dx + s * eyeDx, eyeY);
+    canvas.drawOval(
+      Rect.fromCenter(center: ec, width: eyeR * 1.8, height: eyeR * 2.1),
+      Paint()..color = Colors.white,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: ec, width: eyeR * 1.8, height: eyeR * 2.1),
+      Paint()
+        ..color = const Color(0xFF2A2140)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.2, r * 0.055),
+    );
+    final pupil = Offset(ec.dx + s * eyeR * 0.08, ec.dy + eyeR * 0.16);
+    canvas.drawCircle(pupil, eyeR * 0.62, Paint()..color = const Color(0xFF232043));
+    canvas.drawCircle(
+      pupil.translate(-eyeR * 0.22, -eyeR * 0.28),
+      eyeR * 0.26,
+      Paint()..color = Colors.white,
+    );
+    canvas.drawCircle(
+      pupil.translate(eyeR * 0.24, eyeR * 0.3),
+      eyeR * 0.12,
+      Paint()..color = Colors.white.withValues(alpha: 0.7),
+    );
+  }
+
+  // خدود وردية
+  for (final s in &lt;double&gt;[-1, 1]) {
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(c.dx + s * r * 0.62, c.dy + r * 0.3),
+        width: r * 0.34,
+        height: r * 0.2,
+      ),
+      Paint()
+        ..color = const Color(0xFFFF5D8F).withValues(alpha: 0.45)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.09),
+    );
+  }
+
+  // فم
+  final mouth = Path()
+    ..moveTo(c.dx - r * 0.24, c.dy + r * 0.38)
+    ..quadraticBezierTo(c.dx, c.dy + r * 0.66, c.dx + r * 0.24, c.dy + r * 0.38)
+    ..quadraticBezierTo(c.dx, c.dy + r * 0.48, c.dx - r * 0.24, c.dy + r * 0.38)
+    ..close();
+  canvas.drawPath(mouth, Paint()..color = const Color(0xFF3A1230));
+  canvas.drawPath(
+    mouth,
+    Paint()
+      ..color = const Color(0xFF2A2140)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.0, r * 0.04),
+  );
+  // لسان صغير
+  canvas.save();
+  canvas.clipPath(mouth);
+  canvas.drawOval(
+    Rect.fromCenter(
+      center: Offset(c.dx, c.dy + r * 0.62),
+      width: r * 0.24,
+      height: r * 0.16,
+    ),
+    Paint()..color = const Color(0xFFFF7BA8),
+  );
+  canvas.restore();
+}
+
+void _paintGrapes(Canvas canvas, Offset c, double r, FruitLook look, Paint edge, bool withEyes) {
+  final pts = &lt;Offset&gt;[
+    c.translate(-r * 0.5, -r * 0.34),
+    c.translate(0, -r * 0.44),
+    c.translate(r * 0.5, -r * 0.34),
+    c.translate(-r * 0.26, r * 0.1),
+    c.translate(r * 0.26, r * 0.1),
+    c.translate(0, r * 0.56),
+    c.translate(0, r * 1.0),
+  ];
+  for (final o in pts) {
+    final rad = r * 0.37;
+    canvas.drawCircle(
+      o,
+      rad,
+      Paint()
+        ..shader = ui.Gradient.radial(
+          o.translate(-rad * 0.4, -rad * 0.45),
+          rad * 1.7,
+          &lt;Color&gt;[look.light, look.main, look.dark],
+          &lt;double&gt;[0.0, 0.6, 1.0],
+        ),
+    );
+    canvas.drawCircle(
+      o.translate(-rad * 0.3, -rad * 0.35),
+      rad * 0.32,
+      Paint()..color = Colors.white.withValues(alpha: 0.5),
+    );
+    canvas.drawCircle(o, rad, edge);
+  }
+  // ورقة
+  final leafPath = Path()
+    ..addOval(Rect.fromCenter(
+      center: c.translate(0, -r * 1.02),
+      width: r * 0.9,
+      height: r * 0.44,
+    ));
+  canvas.drawPath(
+    leafPath,
+    Paint()
+      ..shader = ui.Gradient.linear(
+        c.translate(-r * 0.45, -r * 1.02),
+        c.translate(r * 0.45, -r * 1.02),
+        &lt;Color&gt;[const Color(0xFF9BFF6B), const Color(0xFF1FB84B)],
+      ),
+  );
+  canvas.drawPath(
+    leafPath,
+    Paint()
+      ..color = const Color(0xFF0C6B2A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.2, r * 0.07),
+  );
+
+  if (withEyes) {
+    final eyeR = r * 0.2;
+    for (final s in &lt;double&gt;[-1, 1]) {
+      final ec = Offset(c.dx + s * r * 0.3, c.dy - r * 0.08);
+      canvas.drawCircle(ec, eyeR, Paint()..color = Colors.white);
+      canvas.drawCircle(ec, eyeR, Paint()
+        ..color = const Color(0xFF2A2140)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.1, r * 0.05));
+      canvas.drawCircle(ec.translate(eyeR * 0.1, eyeR * 0.2), eyeR * 0.55,
+          Paint()..color = const Color(0xFF232043));
+      canvas.drawCircle(ec.translate(-eyeR * 0.3, -eyeR * 0.3), eyeR * 0.24,
+          Paint()..color = Colors.white);
+    }
+    final mouth = Path()
+      ..moveTo(c.dx - r * 0.2, c.dy + r * 0.34)
+      ..quadraticBezierTo(c.dx, c.dy + r * 0.56, c.dx + r * 0.2, c.dy + r * 0.34);
+    canvas.drawPath(
+      mouth,
+      Paint()
+        ..color = const Color(0xFF2A2140)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.4, r * 0.07)
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+}
+
+// ------------------------------------------------------------------ الأعلام
+
+void paintFlag(Canvas canvas, Rect rect, String id) {
+  canvas.save();
+  final rr = RRect.fromRectAndRadius(rect, Radius.circular(rect.height * 0.22));
+  canvas.clipRRect(rr);
+  final w = rect.width;
+  final h = rect.height;
+  final third = h / 3;
+
+  void band(Color color, int i) {
+    canvas.drawRect(Rect.fromLTWH(rect.left, rect.top + third * i, w, third + 0.6), Paint()..color = color);
+  }
+
+  switch (id) {
+    case &#x27;EG&#x27;:
+      band(const Color(0xFFE4322B), 0);
+      band(const Color(0xFFFFFFFF), 1);
+      band(const Color(0xFF1B1B1B), 2);
+      // نسر ذهبي مبسّط
+      final ec = Offset(rect.center.dx, rect.top + h * 0.5);
+      final gold = Paint()..color = const Color(0xFFD4A017);
+      canvas.drawCircle(ec, h * 0.13, gold);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: ec.translate(0, h * 0.02), width: h * 0.26, height: h * 0.1),
+          Radius.circular(h * 0.05),
+        ),
+        Paint()..color = const Color(0xFFFFF3C4),
+      );
+      break;
+    case &#x27;SA&#x27;:
+      canvas.drawRect(rect, Paint()..color = const Color(0xFF0E7A3C));
+      final white = Paint()..color = Colors.white;
+      // سيف
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(rect.left + w * 0.16, rect.top + h * 0.62, w * 0.66, h * 0.07),
+          Radius.circular(h * 0.04),
+        ),
+        white,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(rect.left + w * 0.1, rect.top + h * 0.5, w * 0.07, h * 0.26),
+          Radius.circular(h * 0.03),
+        ),
+        white,
+      );
+      // سطور الشهادة (مبسّطة)
+      for (var i = 0; i &lt; 2; i++) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(rect.left + w * 0.18, rect.top + h * (0.26 + i * 0.16), w * 0.62, h * 0.08),
+            Radius.circular(h * 0.04),
+          ),
+          white,
+        );
+      }
+      break;
+    case &#x27;AE&#x27;:
+      band(const Color(0xFF0E8F3C), 0);
+      band(const Color(0xFFFFFFFF), 1);
+      band(const Color(0xFF1B1B1B), 2);
+      canvas.drawRect(Rect.fromLTWH(rect.left, rect.top, w * 0.26, h), Paint()..color = const Color(0xFFE4322B));
+      break;
+    case &#x27;MA&#x27;:
+      canvas.drawRect(rect, Paint()..color = const Color(0xFFC1272D));
+      _star(canvas, Offset(rect.center.dx, rect.top + h * 0.5), h * 0.26, const Color(0xFF0E6B33), 5, outline: true);
+      break;
+    case &#x27;DZ&#x27;:
+      canvas.drawRect(Rect.fromLTWH(rect.left, rect.top, w / 2, h), Paint()..color = const Color(0xFF0E8F3C));
+      canvas.drawRect(Rect.fromLTWH(rect.left + w / 2, rect.top, w / 2, h), Paint()..color = Colors.white);
+      final cc = Offset(rect.center.dx, rect.top + h * 0.5);
+      canvas.drawCircle(cc, h * 0.24, Paint()..color = const Color(0xFFD21034));
+      canvas.drawCircle(cc.translate(h * 0.1, 0), h * 0.2, Paint()..color = Colors.white);
+      _star(canvas, cc.translate(h * 0.1, 0), h * 0.12, const Color(0xFFD21034), 5);
+      break;
+    case &#x27;TN&#x27;:
+      canvas.drawRect(rect, Paint()..color = const Color(0xFFE4322B));
+      final cc = Offset(rect.center.dx, rect.top + h * 0.5);
+      canvas.drawCircle(cc, h * 0.34, Paint()..color = Colors.white);
+      canvas.drawCircle(cc, h * 0.22, Paint()..color = const Color(0xFFE4322B));
+      canvas.drawCircle(cc.translate(h * 0.09, 0), h * 0.18, Paint()..color = Colors.white);
+      _star(canvas, cc.translate(h * 0.09, 0), h * 0.11, const Color(0xFFE4322B), 5);
+      break;
+    case &#x27;QA&#x27;:
+      canvas.drawRect(rect, Paint()..color = const Color(0xFF8A1538));
+      final p = Path()..moveTo(rect.left, rect.top);
+      final teeth = 9;
+      final step = h / teeth;
+      for (var i = 0; i &lt; teeth; i++) {
+        p.lineTo(rect.left + w * 0.34, rect.top + step * (i + 0.5));
+        p.lineTo(rect.left + w * 0.22, rect.top + step * (i + 1));
+      }
+      p
+        ..lineTo(rect.left, rect.bottom)
+        ..close();
+      canvas.drawPath(p, Paint()..color = Colors.white);
+      break;
+    case &#x27;KW&#x27;:
+      band(const Color(0xFF0E8F3C), 0);
+      band(const Color(0xFFFFFFFF), 1);
+      band(const Color(0xFFE4322B), 2);
+      final p = Path()
+        ..moveTo(rect.left, rect.top)
+        ..lineTo(rect.left + w * 0.3, rect.top)
+        ..lineTo(rect.left + w * 0.16, rect.top + h * 0.5)
+        ..lineTo(rect.left + w * 0.3, rect.bottom)
+        ..lineTo(rect.left, rect.bottom)
+        ..close();
+      canvas.drawPath(p, Paint()..color = const Color(0xFF1B1B1B));
+      break;
+    default:
+      canvas.drawRect(rect, Paint()..color = const Color(0xFF8B5CF6));
+  }
+  canvas.restore();
+}
+
+void _star(Canvas canvas, Offset c, double r, Color color, int points, {bool outline = false}) {
+  final path = Path();
+  for (var i = 0; i &lt; points * 2; i++) {
+    final rad = i.isEven ? r : r * 0.45;
+    final a = -math.pi / 2 + i * math.pi / points;
+    final p = Offset(c.dx + math.cos(a) * rad, c.dy + math.sin(a) * rad);
+    if (i == 0) {
+      path.moveTo(p.dx, p.dy);
+    } else {
+      path.lineTo(p.dx, p.dy);
+    }
+  }
+  path.close();
+  if (outline) {
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.18
+        ..strokeJoin = StrokeJoin.round,
+    );
+  } else {
+    canvas.drawPath(path, Paint()..color = color);
+  }
+}
+
+// ------------------------------------------------- خلفية الشاشة الرئيسية
+
+/// سماء وأرض وجزيرة والبطل — كل الشاشة الرئيسية في رسمة واحدة.
+class HomeScenePainter extends CustomPainter {
+  const HomeScenePainter({required this.fruit, required this.landFraction});
+
+  final Fruit fruit;
+  final double landFraction; // نسبة الأرض اللي اللاعب كسبها
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final horizon = h * 0.52;
+
+    // سما
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, w, horizon + 2),
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset(0, 0),
+          Offset(0, horizon),
+          &lt;Color&gt;[const Color(0xFF29B6FF), const Color(0xFF8BE0FF)],
+        ),
+    );
+
+    // شمس بلمعة
+    canvas.drawCircle(
+      Offset(w * 0.16, h * 0.1),
+      w * 0.3,
+      Paint()
+        ..shader = ui.Gradient.radial(
+          Offset(w * 0.16, h * 0.1),
+          w * 0.3,
+          &lt;Color&gt;[const Color(0x99FFF6B0), const Color(0x00FFF6B0)],
+        ),
+    );
+    canvas.drawCircle(Offset(w * 0.16, h * 0.1), w * 0.09, Paint()..color = const Color(0xFFFFF7C9));
+
+    // سحاب
+    _cloud(canvas, Offset(w * 0.74, h * 0.11), w * 0.2);
+    _cloud(canvas, Offset(w * 0.22, h * 0.26), w * 0.15);
+    _cloud(canvas, Offset(w * 0.86, h * 0.33), w * 0.13);
+    _cloud(canvas, Offset(w * 0.5, h * 0.44), w * 0.11);
+
+    // جزر بعيدة عند الأفق
+    _farIsland(canvas, Offset(w * 0.12, horizon), w * 0.3, h * 0.06);
+    _farIsland(canvas, Offset(w * 0.82, horizon + h * 0.005), w * 0.26, h * 0.05);
+
+    // بحر
+    canvas.drawRect(
+      Rect.fromLTWH(0, horizon, w, h - horizon),
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset(0, horizon),
+          Offset(0, h),
+          &lt;Color&gt;[const Color(0xFF1FA8FF), const Color(0xFF0A5BD8)],
+        ),
+    );
+
+    // موجات
+    final wave = Paint()
+      ..color = Colors.white.withValues(alpha: 0.16)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(2, h * 0.0025)
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i &lt; 7; i++) {
+      final y = horizon + (h - horizon) * (0.1 + i * 0.13);
+      final amp = h * 0.006;
+      final p = Path()..moveTo(-20, y);
+      for (double x = -20; x &lt; w + 20; x += w / 4) {
+        p.quadraticBezierTo(x + w / 8, y - amp, x + w / 4, y);
+      }
+      canvas.drawPath(p, wave);
+    }
+
+    // الجزيرة
+    final ic = Offset(w * 0.5, h * 0.74);
+    final rx = w * 0.42;
+    final ry = h * 0.075;
+
+    // ظل الجزيرة في الماء
+    canvas.drawOval(
+      Rect.fromCenter(center: ic.translate(0, ry * 0.9), width: rx * 2.05, height: ry * 1.7),
+      Paint()
+        ..color = const Color(0x33002A66)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, ry * 0.5),
+    );
+    // جسم الجزيرة (سُمك)
+    canvas.drawOval(
+      Rect.fromCenter(center: ic.translate(0, ry * 0.34), width: rx * 2, height: ry * 2),
+      Paint()..color = const Color(0xFFE8D3A6),
+    );
+    // سطح الجزيرة
+    final top = Rect.fromCenter(center: ic, width: rx * 2, height: ry * 2);
+    canvas.drawOval(top, Paint()..color = const Color(0xFFFFF7E3));
+    canvas.drawOval(
+      top,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(3, w * 0.012)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.006),
+    );
+
+    // أرض اللاعب (بنفسجي) جوه الجزيرة
+    final landW = (rx * 1.9) * landFraction.clamp(0.0, 1.0);
+    if (landW &gt; 2) {
+      canvas.save();
+      canvas.clipPath(Path()..addOval(top));
+      final l = ic.dx - rx * 0.95;
+      final t = ic.dy - ry;
+      final b = ic.dy + ry;
+      final blob = Path()
+        ..moveTo(l, t + ry * 0.5)
+        ..cubicTo(l + landW * 0.08, t - ry * 0.12, l + landW * 0.52, t + ry * 0.02,
+            l + landW * 0.78, t + ry * 0.34)
+        ..cubicTo(l + landW * 1.02, t + ry * 0.82, l + landW * 0.66, b - ry * 0.1,
+            l + landW * 0.32, b - ry * 0.08)
+        ..cubicTo(l + landW * 0.04, b - ry * 0.06, l - rx * 0.06, b - ry * 0.55, l, t + ry * 0.5)
+        ..close();
+      canvas.drawPath(blob, Paint()..color = kPurple);
+      canvas.drawPath(
+        blob,
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.9)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(2, w * 0.008),
+      );
+      canvas.restore();
+    }
+
+    // نجيل صغير على حرف الجزيرة
+    final grass = Paint()..color = kGrass;
+    for (final dx in &lt;double&gt;[-0.86, -0.5, 0.62, 0.9]) {
+      final p = Path()
+        ..moveTo(ic.dx + rx * dx, ic.dy + ry * 0.5)
+        ..quadraticBezierTo(ic.dx + rx * dx - w * 0.01, ic.dy + ry * 0.1,
+            ic.dx + rx * dx - w * 0.02, ic.dy + ry * 0.02)
+        ..quadraticBezierTo(ic.dx + rx * dx + w * 0.005, ic.dy + ry * 0.2,
+            ic.dx + rx * dx + w * 0.012, ic.dy + ry * 0.5)
+        ..close();
+      canvas.drawPath(p, grass);
+    }
+
+    // البطل
+    final heroR = w * 0.145;
+    paintFruit(canvas, Offset(w * 0.5, h * 0.74 - heroR * 1.05), heroR, fruit);
+  }
+
+  void _cloud(Canvas canvas, Offset c, double r) {
+    final paint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.92)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.1);
+    canvas.drawCircle(c, r * 0.52, paint);
+    canvas.drawCircle(c.translate(-r * 0.55, r * 0.12), r * 0.38, paint);
+    canvas.drawCircle(c.translate(r * 0.55, r * 0.1), r * 0.42, paint);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: c.translate(0, r * 0.3), width: r * 1.7, height: r * 0.5),
+        Radius.circular(r * 0.25),
+      ),
+      paint,
+    );
+  }
+
+  void _farIsland(Canvas canvas, Offset c, double w, double h) {
+    final sand = Paint()..color = const Color(0xFFB9E8FF);
+    final land = Paint()..color = const Color(0xFF8FE3B4);
+    canvas.drawOval(Rect.fromCenter(center: c, width: w, height: h), sand);
+    canvas.drawOval(
+      Rect.fromCenter(center: c.translate(0, -h * 0.18), width: w * 0.82, height: h * 0.95),
+      land,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant HomeScenePainter oldDelegate) =&gt;
+      oldDelegate.fruit != fruit || oldDelegate.landFraction != landFraction;
+}
+</code></pre></details>
+</div>
+<div class="file" id="f22">
+  <div class="fhead">
+    <div><span class="path">lib/countries.dart</span>
+      <div class="meta"><span class="lines">١٥٦ سطر · ١٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c22">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c22">// أشكال الدول — مأخوذة من Natural Earth (50m) ومبسّطة عشان تبقى ملعب.
+// الأشكال بمقاس نسبي 0..1 جوه مستطيل الدولة (y من فوق).
+
+class CountryInfo {
+  const CountryInfo({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    required this.continent,
+    required this.accent,
+    required this.aspect,
+    required this.pts,
+  });
+
+  final String id;
+  final String nameAr;
+  final String nameEn;
+  final String continent;
+  final int accent;
+  final double aspect; // العرض / الطول
+  final List&lt;double&gt; pts; // أزواج x,y نسبية
+}
+
+const List&lt;CountryInfo&gt; kCountries = &lt;CountryInfo&gt;[
+  CountryInfo(
+    id: &#x27;EG&#x27;, nameAr: &#x27;مصر&#x27;, nameEn: &#x27;Egypt&#x27;, continent: &#x27;africa&#x27;,
+    accent: 0xFFFF7A2F, aspect: 1.1157,
+    pts: &lt;double&gt;[
+      1.0000, 0.9998, 0.5532, 0.9999, 0.5574, 0.9842, 0.5556, 0.9796, 0.5504, 0.9785, 0.5469, 0.9799, 0.5389, 0.9992, 0.5347, 1.0000,
+      0.0228, 0.9999, 0.0228, 0.2560, 0.0000, 0.1505, 0.0143, 0.1240, 0.0212, 0.1011, 0.0222, 0.0909, 0.0143, 0.0615, 0.0123, 0.0331,
+      0.0368, 0.0000, 0.0429, 0.0125, 0.0558, 0.0147, 0.0978, 0.0035, 0.2091, 0.0287, 0.2331, 0.0458, 0.2570, 0.0476, 0.2683, 0.0577,
+      0.3132, 0.0626, 0.3590, 0.0854, 0.3883, 0.0753, 0.4295, 0.0443, 0.4394, 0.0403, 0.4536, 0.0411, 0.4678, 0.0204, 0.4822, 0.0188,
+      0.5112, 0.0091, 0.5080, 0.0137, 0.4816, 0.0246, 0.4929, 0.0260, 0.5176, 0.0199, 0.5243, 0.0053, 0.5606, 0.0204, 0.5673, 0.0206,
+      0.5905, 0.0118, 0.6108, 0.0325, 0.6059, 0.0321, 0.5908, 0.0179, 0.5895, 0.0250, 0.5808, 0.0375, 0.6004, 0.0450, 0.6080, 0.0582,
+      0.6166, 0.0555, 0.6228, 0.0470, 0.6174, 0.0374, 0.6262, 0.0413, 0.6492, 0.0607, 0.6925, 0.0504, 0.6978, 0.0591, 0.7129, 0.0542,
+      0.7366, 0.0543, 0.7560, 0.0491, 0.7803, 0.0344, 0.8076, 0.1251, 0.8181, 0.1515, 0.8383, 0.2254, 0.8245, 0.2468, 0.8147, 0.2999,
+      0.8007, 0.3414, 0.7969, 0.3767, 0.7821, 0.4028, 0.7677, 0.3961, 0.7443, 0.3734, 0.7307, 0.3519, 0.7022, 0.3196, 0.6925, 0.2771,
+      0.6712, 0.2452, 0.6590, 0.2208, 0.6462, 0.1740, 0.6385, 0.1790, 0.6399, 0.1867, 0.6292, 0.2096, 0.6323, 0.2196, 0.6489, 0.2415,
+      0.6521, 0.2560, 0.6516, 0.2756, 0.6735, 0.3198, 0.6985, 0.3568, 0.7225, 0.3810, 0.7268, 0.3889, 0.7270, 0.4190, 0.7391, 0.4466,
+      0.7477, 0.4541, 0.7516, 0.4627, 0.7607, 0.5182, 0.7681, 0.5284, 0.7911, 0.5829, 0.8105, 0.6174, 0.8622, 0.7432, 0.8855, 0.7764,
+      0.9106, 0.7989, 0.8981, 0.7976, 0.8907, 0.8006, 0.8877, 0.8153, 0.8892, 0.8501, 0.9036, 0.9015, 0.9213, 0.9229, 0.9473, 0.9344,
+      0.9625, 0.9587, 0.9966, 0.9894, 0.9999, 0.9978,
+    ],
+  ),
+  CountryInfo(
+    id: &#x27;SA&#x27;, nameAr: &#x27;السعودية&#x27;, nameEn: &#x27;Saudi Arabia&#x27;, continent: &#x27;asia&#x27;,
+    accent: 0xFF12B76A, aspect: 1.2239,
+    pts: &lt;double&gt;[
+      0.8257, 0.8334, 0.6860, 0.8597, 0.6446, 0.8867, 0.6164, 0.9317, 0.6099, 0.9530, 0.5957, 0.9635, 0.5877, 0.9631, 0.5759, 0.9433,
+      0.5560, 0.9454, 0.5191, 0.9409, 0.5007, 0.9330, 0.4535, 0.9348, 0.4421, 0.9395, 0.4184, 0.9273, 0.4076, 0.9373, 0.4098, 0.9432,
+      0.4059, 0.9471, 0.4040, 0.9638, 0.4064, 0.9798, 0.3890, 1.0000, 0.3842, 0.9768, 0.3692, 0.9523, 0.3649, 0.9325, 0.3390, 0.9039,
+      0.3143, 0.8536, 0.3089, 0.8279, 0.2919, 0.7852, 0.2596, 0.7528, 0.2428, 0.7449, 0.2213, 0.7078, 0.2126, 0.6865, 0.2152, 0.6732,
+      0.2076, 0.6502, 0.2127, 0.6178, 0.2111, 0.6051, 0.1827, 0.5340, 0.1568, 0.5040, 0.1388, 0.4972, 0.1216, 0.4637, 0.1257, 0.4548,
+      0.1201, 0.4338, 0.1092, 0.4116, 0.1017, 0.4046, 0.0976, 0.3863, 0.0901, 0.3821, 0.0773, 0.3510, 0.0264, 0.2596, 0.0046, 0.2535,
+      0.0000, 0.2577, 0.0155, 0.1759, 0.0687, 0.1856, 0.0881, 0.1669, 0.0989, 0.1456, 0.1353, 0.1352, 0.1439, 0.1139, 0.1596, 0.1031,
+      0.1110, 0.0402, 0.2064, 0.0082, 0.2151, 0.0000, 0.2733, 0.0118, 0.3545, 0.0663, 0.4790, 0.1855, 0.6094, 0.1990, 0.6208, 0.2280,
+      0.6575, 0.2274, 0.6749, 0.2684, 0.6744, 0.2793, 0.6953, 0.2940, 0.6923, 0.2975, 0.7033, 0.3138, 0.7096, 0.3157, 0.7387, 0.3467,
+      0.7320, 0.3457, 0.7329, 0.3553, 0.7418, 0.3692, 0.7390, 0.3824, 0.7331, 0.3817, 0.7354, 0.3912, 0.7723, 0.4726, 0.7776, 0.4793,
+      0.7987, 0.4795, 0.7939, 0.4941, 0.8062, 0.4976, 0.8074, 0.5107, 0.8532, 0.5835, 0.9745, 0.6033, 0.9783, 0.5980, 1.0000, 0.6426,
+      0.9684, 0.7699, 0.8324, 0.8304,
+    ],
+  ),
+  CountryInfo(
+    id: &#x27;AE&#x27;, nameAr: &#x27;الإمارات&#x27;, nameEn: &#x27;UAE&#x27;, continent: &#x27;asia&#x27;,
+    accent: 0xFF2E90FA, aspect: 1.2787,
+    pts: &lt;double&gt;[
+      0.9813, 0.1198, 0.9949, 0.1434, 1.0000, 0.3151, 0.9327, 0.3850, 0.9133, 0.3500, 0.9230, 0.3359, 0.9196, 0.3226, 0.9020, 0.3172,
+      0.8771, 0.3474, 0.8788, 0.4148, 0.8714, 0.4572, 0.8792, 0.4981, 0.8699, 0.5293, 0.9047, 0.5373, 0.9164, 0.5814, 0.8257, 0.6023,
+      0.8092, 0.6170, 0.8223, 0.6525, 0.8175, 0.6799, 0.7535, 0.8805, 0.7506, 0.9767, 0.7368, 1.0000, 0.2047, 0.9102, 0.0050, 0.5769,
+      0.0000, 0.5166, 0.0077, 0.5014, 0.0200, 0.5270, 0.0413, 0.5259, 0.0463, 0.5781, 0.0701, 0.6041, 0.1142, 0.6082, 0.1416, 0.6012,
+      0.2241, 0.5549, 0.4824, 0.5774, 0.5869, 0.5189, 0.6155, 0.4454, 0.6595, 0.3641, 0.7324, 0.2969, 0.8205, 0.1642, 0.9073, 0.0781,
+      0.9362, 0.0000, 0.9542, 0.0044, 0.9495, 0.1082, 0.9576, 0.1215, 0.9773, 0.1265,
+    ],
+  ),
+  CountryInfo(
+    id: &#x27;MA&#x27;, nameAr: &#x27;المغرب&#x27;, nameEn: &#x27;Morocco&#x27;, continent: &#x27;africa&#x27;,
+    accent: 0xFFE4453A, aspect: 0.9656,
+    pts: &lt;double&gt;[
+      0.9276, 0.0569, 0.9542, 0.0812, 0.9508, 0.0912, 0.9581, 0.1008, 0.9544, 0.1077, 0.9645, 0.1629, 0.9615, 0.1800, 0.9759, 0.2168,
+      1.0000, 0.2386, 0.9890, 0.2476, 0.9899, 0.2635, 0.9132, 0.2619, 0.8872, 0.2657, 0.8775, 0.2823, 0.8510, 0.2912, 0.8304, 0.2923,
+      0.8255, 0.2971, 0.8263, 0.3261, 0.8394, 0.3352, 0.8368, 0.3423, 0.8168, 0.3457, 0.7956, 0.3605, 0.7551, 0.3766, 0.7418, 0.3972,
+      0.7250, 0.4117, 0.6901, 0.4203, 0.6603, 0.4211, 0.6577, 0.4321, 0.6505, 0.4384, 0.6187, 0.4349, 0.5483, 0.4790, 0.5223, 0.4990,
+      0.5220, 0.5702, 0.5136, 0.5702, 0.5150, 0.6071, 0.4762, 0.6094, 0.4508, 0.6258, 0.4374, 0.6216, 0.4236, 0.6250, 0.3919, 0.6141,
+      0.3520, 0.6235, 0.3555, 0.6407, 0.3316, 0.6772, 0.3101, 0.6850, 0.2869, 0.7650, 0.2517, 0.7898, 0.2317, 0.8235, 0.1953, 0.8435,
+      0.1821, 0.8842, 0.1745, 0.9387, 0.1488, 0.9697, 0.1501, 0.9773, 0.1413, 0.9945, 0.1275, 0.9986, 0.0604, 0.9945, 0.0000, 1.0000,
+      0.0045, 0.9670, 0.0132, 0.9491, 0.0307, 0.9371, 0.0404, 0.9191, 0.0523, 0.8890, 0.0497, 0.8844, 0.0762, 0.8365, 0.0754, 0.8331,
+      0.0641, 0.8450, 0.0693, 0.8330, 0.1317, 0.7726, 0.1386, 0.7255, 0.1625, 0.6669, 0.2150, 0.6337, 0.2401, 0.5703, 0.2544, 0.5525,
+      0.3148, 0.5376, 0.3420, 0.5252, 0.3716, 0.4973, 0.4089, 0.4731, 0.4268, 0.4514, 0.4603, 0.4012, 0.4612, 0.3779, 0.4472, 0.3592,
+      0.4514, 0.3105, 0.4598, 0.2908, 0.4804, 0.2649, 0.4867, 0.2314, 0.5327, 0.1845, 0.6339, 0.1351, 0.6682, 0.0795, 0.6951, 0.0099,
+      0.7282, 0.0000, 0.7357, 0.0019, 0.7319, 0.0127, 0.7373, 0.0217, 0.7633, 0.0447, 0.7765, 0.0499, 0.7952, 0.0530, 0.8351, 0.0448,
+      0.8539, 0.0495, 0.8657, 0.0476, 0.8804, 0.0360, 0.8887, 0.0553, 0.9148, 0.0556,
+    ],
+  ),
+  CountryInfo(
+    id: &#x27;DZ&#x27;, nameAr: &#x27;الجزائر&#x27;, nameEn: &#x27;Algeria&#x27;, continent: &#x27;africa&#x27;,
+    accent: 0xFF13B5A6, aspect: 0.9956,
+    pts: &lt;double&gt;[
+      0.8358, 0.0086, 0.8370, 0.0143, 0.8179, 0.0317, 0.8247, 0.0400, 0.8198, 0.0713, 0.8270, 0.1043, 0.8198, 0.1303, 0.7843, 0.1664,
+      0.7837, 0.1801, 0.7949, 0.2112, 0.8133, 0.2230, 0.8240, 0.2513, 0.8584, 0.2773, 0.8814, 0.3791, 0.8713, 0.3854, 0.8873, 0.4118,
+      0.8953, 0.4372, 0.9006, 0.5141, 0.8925, 0.5392, 0.8996, 0.5659, 0.8991, 0.5779, 0.8979, 0.5822, 0.8801, 0.5943, 0.8767, 0.6046,
+      0.9047, 0.6496, 0.9061, 0.6651, 0.9171, 0.6905, 0.9239, 0.6964, 0.9379, 0.6927, 0.9777, 0.7058, 1.0000, 0.7498, 0.7828, 0.8959,
+      0.7031, 0.9729, 0.5852, 1.0000, 0.5715, 0.9937, 0.5781, 0.9767, 0.5756, 0.9557, 0.5721, 0.9524, 0.5370, 0.9406, 0.5279, 0.9304,
+      0.5054, 0.9258, 0.4985, 0.9134, 0.4769, 0.8990, 0.4759, 0.8832, 0.2017, 0.6787, 0.0000, 0.5417, 0.0002, 0.4642, 0.0483, 0.4277,
+      0.0580, 0.4253, 0.0738, 0.4132, 0.0992, 0.4156, 0.1067, 0.4017, 0.1297, 0.4011, 0.1566, 0.3941, 0.1696, 0.3826, 0.1799, 0.3661,
+      0.2111, 0.3532, 0.2275, 0.3413, 0.2429, 0.3385, 0.2450, 0.3329, 0.2349, 0.3256, 0.2342, 0.3023, 0.2380, 0.2984, 0.2539, 0.2976,
+      0.2744, 0.2904, 0.2818, 0.2772, 0.3019, 0.2741, 0.3611, 0.2754, 0.3604, 0.2626, 0.3689, 0.2554, 0.3503, 0.2379, 0.3392, 0.2084,
+      0.3415, 0.1947, 0.3337, 0.1505, 0.3365, 0.1450, 0.3309, 0.1373, 0.3335, 0.1293, 0.3130, 0.1098, 0.3278, 0.1104, 0.3394, 0.1055,
+      0.3678, 0.0836, 0.3998, 0.0680, 0.4181, 0.0696, 0.4356, 0.0514, 0.4814, 0.0316, 0.5461, 0.0272, 0.5644, 0.0170, 0.5910, 0.0164,
+      0.6035, 0.0108, 0.6509, 0.0108, 0.6769, 0.0245, 0.7142, 0.0126, 0.7346, 0.0004, 0.7559, 0.0096, 0.7710, 0.0068, 0.7693, 0.0000,
+      0.8035, 0.0130, 0.8140, 0.0101,
+    ],
+  ),
+  CountryInfo(
+    id: &#x27;TN&#x27;, nameAr: &#x27;تونس&#x27;, nameEn: &#x27;Tunisia&#x27;, continent: &#x27;africa&#x27;,
+    accent: 0xFFF2B21B, aspect: 0.4689,
+    pts: &lt;double&gt;[
+      0.9928, 0.5848, 0.9802, 0.6606, 1.0000, 0.6772, 0.9929, 0.6928, 0.8246, 0.7397, 0.7707, 0.7609, 0.7377, 0.7881, 0.6878, 0.7953,
+      0.6482, 0.8264, 0.6835, 0.9000, 0.6734, 0.9221, 0.5937, 0.9778, 0.5004, 1.0000, 0.3827, 0.7408, 0.2066, 0.6746, 0.1762, 0.6207,
+      0.1518, 0.6026, 0.0573, 0.5726, 0.0000, 0.4933, 0.0034, 0.4584, 0.0616, 0.4340, 0.0838, 0.4120, 0.1545, 0.3904, 0.1717, 0.3789,
+      0.1848, 0.3665, 0.2013, 0.3172, 0.2216, 0.3005, 0.2024, 0.2724, 0.2028, 0.2370, 0.1852, 0.2164, 0.2104, 0.1367, 0.1990, 0.1244,
+      0.1754, 0.1155, 0.2155, 0.0995, 0.2340, 0.0815, 0.2730, 0.0712, 0.2669, 0.0567, 0.3281, 0.0482, 0.4070, 0.0205, 0.5424, 0.0000,
+      0.5797, 0.0044, 0.5662, 0.0181, 0.5777, 0.0288, 0.5941, 0.0223, 0.5889, 0.0121, 0.6414, 0.0125, 0.6684, 0.0189, 0.6665, 0.0431,
+      0.7026, 0.0668, 0.6925, 0.0786, 0.7220, 0.0856, 0.7482, 0.0772, 0.7614, 0.0648, 0.8097, 0.0577, 0.8556, 0.0395, 0.8810, 0.0377,
+      0.8991, 0.0656, 0.8595, 0.0840, 0.8176, 0.1191, 0.7501, 0.1430, 0.7379, 0.1639, 0.7451, 0.1839, 0.7662, 0.2043, 0.7906, 0.2167,
+      0.8687, 0.2400, 0.8784, 0.2820, 0.8974, 0.2953, 0.7910, 0.3743, 0.6491, 0.4304, 0.6297, 0.4500, 0.6592, 0.4908, 0.6954, 0.5080,
+      0.7324, 0.5172, 0.7966, 0.5135, 0.7989, 0.5380, 0.8425, 0.5353, 0.8573, 0.5223, 0.8886, 0.5312, 0.9049, 0.5585, 0.9315, 0.5669,
+      0.9346, 0.5701, 0.9179, 0.5753, 0.9515, 0.5809, 0.9670, 0.5787,
+    ],
+  ),
+  CountryInfo(
+    id: &#x27;QA&#x27;, nameAr: &#x27;قطر&#x27;, nameEn: &#x27;Qatar&#x27;, continent: &#x27;asia&#x27;,
+    accent: 0xFF8B5CF6, aspect: 0.4865,
+    pts: &lt;double&gt;[
+      0.6009, 0.9732, 0.4957, 0.9861, 0.3965, 1.0000, 0.3139, 0.9996, 0.2475, 0.9942, 0.2034, 0.9808, 0.1183, 0.9276, 0.0583, 0.8586,
+      0.0952, 0.8201, 0.1079, 0.7961, 0.0266, 0.6143, 0.0000, 0.4746, 0.0097, 0.4460, 0.0562, 0.4131, 0.1335, 0.3403, 0.1747, 0.2702,
+      0.2909, 0.1082, 0.4138, 0.0458, 0.5943, 0.0000, 0.7427, 0.0895, 0.9230, 0.1579, 0.9571, 0.2343, 0.9041, 0.2966, 0.8554, 0.3957,
+      0.8845, 0.4412, 0.8954, 0.4806, 0.9444, 0.5469, 0.9919, 0.6328, 1.0000, 0.6927, 0.9743, 0.7481, 0.9116, 0.7947, 0.7882, 0.9348,
+      0.7514, 0.9493,
+    ],
+  ),
+  CountryInfo(
+    id: &#x27;KW&#x27;, nameAr: &#x27;الكويت&#x27;, nameEn: &#x27;Kuwait&#x27;, continent: &#x27;asia&#x27;,
+    accent: 0xFF0EA5E9, aspect: 1.0649,
+    pts: &lt;double&gt;[
+      1.0000, 0.9938, 0.7944, 0.9972, 0.5965, 1.0000, 0.5503, 0.9394, 0.5347, 0.8732, 0.5180, 0.8052, 0.4719, 0.7082, 0.2359, 0.6723,
+      0.0000, 0.6400, 0.0849, 0.5355, 0.1245, 0.4794, 0.1959, 0.3579, 0.2326, 0.2714, 0.2680, 0.1754, 0.2986, 0.1006, 0.3050, 0.0869,
+      0.3228, 0.0616, 0.3620, 0.0357, 0.4186, 0.0113, 0.5146, 0.0005, 0.5820, 0.0000, 0.5972, 0.0011, 0.6397, 0.0132, 0.7573, 0.0732,
+      0.7547, 0.0968, 0.7714, 0.1672, 0.8397, 0.3064, 0.8435, 0.3355, 0.8153, 0.3313, 0.7938, 0.3195, 0.7526, 0.3073, 0.6730, 0.3899,
+      0.6247, 0.4350, 0.6233, 0.4503, 0.6875, 0.4677, 0.7346, 0.4672, 0.7675, 0.4550, 0.7954, 0.4743, 0.8136, 0.5254, 0.8210, 0.5668,
+      0.8646, 0.7147, 0.9008, 0.7647, 0.9460, 0.8529, 0.9627, 0.8985, 0.9724, 0.9371,
+    ],
+  ),
+];
+
+CountryInfo countryById(String id) =&gt;
+    kCountries.firstWhere((CountryInfo c) =&gt; c.id == id, orElse: () =&gt; kCountries.first);
+</code></pre></details>
+</div>
+<div class="file" id="f23">
+  <div class="fhead">
+    <div><span class="path">lib/engine.dart</span>
+      <div class="meta"><span class="lines">٦٨١ سطر · ١٩ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c23">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c23">// محرّك اللعبة: أرض شبكية دقيقة، استحواذ، مسارات، بوتات، مقتنيات.
 // Game engine: fine grid territory, trails, claiming, bots, pickups.
 import &#x27;dart:math&#x27; as math;
 import &#x27;dart:typed_data&#x27;;
+
+import &#x27;countries.dart&#x27;;
 
 const int kCols = 100;
 const int kRows = 150;
@@ -721,6 +1572,82 @@ const int kBaseRadius = 4;
 
 /// أنواع الشخصيات (فواكه) — كل لاعب له فاكهة ولون.
 enum Fruit { watermelon, orange, grapes, apple }
+
+/// شكل الملعب: مضلّع الدولة + قناع الخلايا اللي جوّه الدولة.
+/// الخلايا اللي بره حدود الدولة مش ملعب أصلًا (بحر).
+class ArenaShape {
+  ArenaShape({
+    required this.px,
+    required this.py,
+    required this.mask,
+    required this.count,
+  });
+
+  final List&lt;double&gt; px; // إحداثيات المضلّع بوحدات الخلايا
+  final List&lt;double&gt; py;
+  final Uint8List mask;
+  final int count;
+  bool playable(int idx) =&gt; idx &gt;= 0 &amp;&amp; idx &lt; mask.length &amp;&amp; mask[idx] == 1;
+}
+
+ArenaShape shapeForCountry(CountryInfo c, {int cols = kCols, int rows = kRows}) {
+  // نحط شكل الدولة جوه الشبكة بنفس النسبة (من غير تمطيط)
+  double w;
+  double h;
+  if (c.aspect &gt;= cols / rows) {
+    w = cols.toDouble();
+    h = cols / c.aspect;
+  } else {
+    h = rows.toDouble();
+    w = rows * c.aspect;
+  }
+  final ox = (cols - w) / 2;
+  final oy = (rows - h) / 2;
+  final px = &lt;double&gt;[];
+  final py = &lt;double&gt;[];
+  for (var i = 0; i + 1 &lt; c.pts.length; i += 2) {
+    px.add(ox + c.pts[i] * w);
+    py.add(oy + c.pts[i + 1] * h);
+  }
+  final mask = Uint8List(cols * rows);
+  var count = 0;
+  for (var y = 0; y &lt; rows; y++) {
+    for (var x = 0; x &lt; cols; x++) {
+      if (_insidePoly(px, py, x + 0.5, y + 0.5)) {
+        mask[y * cols + x] = 1;
+        count++;
+      }
+    }
+  }
+  // أمان: لو الشكل ضاع لأي سبب، نلعب على مستطيل جوّه الحدود بدل ما اللعبة تتقفل
+  if (count &lt; 800) {
+    for (var y = 0; y &lt; rows; y++) {
+      for (var x = 0; x &lt; cols; x++) {
+        final edge = x &lt; cols * 0.08 || x &gt; cols * 0.92 || y &lt; rows * 0.08 || y &gt; rows * 0.92;
+        mask[y * cols + x] = edge ? 0 : 1;
+      }
+    }
+    count = 0;
+    for (var i = 0; i &lt; mask.length; i++) {
+      if (mask[i] == 1) count++;
+    }
+  }
+  return ArenaShape(px: px, py: py, mask: mask, count: count);
+}
+
+bool _insidePoly(List&lt;double&gt; px, List&lt;double&gt; py, double x, double y) {
+  var hit = false;
+  final n = px.length;
+  for (var i = 0, j = n - 1; i &lt; n; j = i++) {
+    final yi = py[i];
+    final yj = py[j];
+    if ((yi &gt; y) != (yj &gt; y)) {
+      final xCross = px[i] + (y - yi) / (yj - yi) * (px[j] - px[i]);
+      if (x &lt; xCross) hit = !hit;
+    }
+  }
+  return hit;
+}
 
 class GameItem {
   GameItem(this.cx, this.cy, this.isBox);
@@ -766,7 +1693,10 @@ class Player {
   // الخلايا اللي اتاخدت من الخصم في الخروجة الحالية (مش أرض أصلية)
   final Set&lt;int&gt; claimedThisRun = &lt;int&gt;{};
 
-  double get percent =&gt; territory.length * 100 / kCellCount;
+  /// عدد خلايا الملعب (بيتغيّر حسب شكل الدولة)
+  int totalCells = kCellCount;
+
+  double get percent =&gt; territory.length * 100 / math.max(1, totalCells);
 
   int get cell {
     final cx = x.floor().clamp(0, kCols - 1);
@@ -780,7 +1710,10 @@ class Player {
 }
 
 class Game {
-  Game({int seed = 7}) : rnd = math.Random(seed) {
+  Game({int seed = 7, CountryInfo? country})
+      : country = country ?? kCountries.first,
+        rnd = math.Random(seed) {
+    shape = shapeForCountry(this.country);
     players = &lt;Player&gt;[
       Player(
           id: 0,
@@ -811,10 +1744,15 @@ class Game {
           fruit: Fruit.apple,
           isBot: true),
     ];
+    for (final p in players) {
+      p.totalCells = shape.count;
+    }
     _placePlayers();
     _seedItems();
   }
 
+  final CountryInfo country;
+  late final ArenaShape shape;
   final math.Random rnd;
   late final List&lt;Player&gt; players;
   final List&lt;GameItem&gt; items = &lt;GameItem&gt;[];
@@ -826,8 +1764,7 @@ class Game {
 
   // ترتيب المتصدرين ثابت: بيتحدّث كل شوية مش كل فريم، ولو النسب متساوية
   // الترتيب بيتحسم بالـ id، فالليستة مش بترقص قدام اللاعب.
-  final List&lt;int&gt; rankIds = &lt;int&gt;[];
-  double _rankTimer = 0;
+  // ترتيب المتصدرين بيتحسب من ranking مباشرة؛ مش محتاجين نسخة محفوظة.
 
   List&lt;Player&gt; get ranking {
     final list = List&lt;Player&gt;.from(players)
@@ -836,17 +1773,6 @@ class Game {
         return c != 0 ? c : a.id.compareTo(b.id);
       });
     return list;
-  }
-
-  void _rebuildRank() {
-    final list = List&lt;Player&gt;.from(players)
-      ..sort((a, b) {
-        final c = b.percent.compareTo(a.percent);
-        return c != 0 ? c : a.id.compareTo(b.id);
-      });
-    rankIds
-      ..clear()
-      ..addAll(list.map((p) =&gt; p.id));
   }
 
   // كاميرا ناعمة: بتلحق اللاعب بدل ما تنطّ عليه كل فريم
@@ -871,11 +1797,42 @@ class Game {
     }
   }
 
+  /// أقرب خلية جوّه الملعب (عشان ما نبدأش أبدًا بره حدود الدولة)
+  int nearestPlayable(int cx, int cy) {
+    cx = cx.clamp(0, kCols - 1);
+    cy = cy.clamp(0, kRows - 1);
+    final start = cy * kCols + cx;
+    if (shape.playable(start)) return start;
+    for (var r = 1; r &lt; math.max(kCols, kRows); r++) {
+      for (var dy = -r; dy &lt;= r; dy++) {
+        for (var dx = -r; dx &lt;= r; dx++) {
+          if (dx.abs() != r &amp;&amp; dy.abs() != r) continue;
+          final x = cx + dx;
+          final y = cy + dy;
+          if (x &lt; 0 || y &lt; 0 || x &gt;= kCols || y &gt;= kRows) continue;
+          final idx = y * kCols + x;
+          if (shape.playable(idx)) return idx;
+        }
+      }
+    }
+    return start;
+  }
+
+  bool playableAt(double x, double y) {
+    final cx = x.floor().clamp(0, kCols - 1);
+    final cy = y.floor().clamp(0, kRows - 1);
+    return shape.playable(cy * kCols + cx);
+  }
+
+  int randomPlayableCell() =&gt;
+      nearestPlayable(rnd.nextInt(kCols), rnd.nextInt(kRows));
+
   void _spawn(Player p, int rawCx, int rawCy) {
-    final cx = rawCx.clamp(10, kCols - 10);
-    final cy = rawCy.clamp(10, kRows - 10);
-    p.x = cx.toDouble();
-    p.y = cy.toDouble();
+    final startCell = nearestPlayable(rawCx, rawCy);
+    final cx = startCell % kCols;
+    final cy = startCell ~/ kCols;
+    p.x = cx + 0.5;
+    p.y = cy + 0.5;
     p.territory.clear();
     p.territoryOrder.clear();
     p.trail.clear();
@@ -886,7 +1843,8 @@ class Game {
         final x = cx + dx;
         final y = cy + dy;
         if (x &gt;= 0 &amp;&amp; x &lt; kCols &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; kRows) {
-          p.claim(y * kCols + x);
+          final idx = y * kCols + x;
+          if (shape.playable(idx)) p.claim(idx);
         }
       }
     }
@@ -911,6 +1869,7 @@ class Game {
       final cx = 4 + rnd.nextInt(kCols - 8);
       final cy = 4 + rnd.nextInt(kRows - 8);
       final idx = cy * kCols + cx;
+      if (!shape.playable(idx)) continue;
       var taken = false;
       for (final p in players) {
         if (p.territory.contains(idx)) {
@@ -926,8 +1885,9 @@ class Game {
         return;
       }
     }
-    it.cx = 8 + rnd.nextInt(kCols - 16);
-    it.cy = 8 + rnd.nextInt(kRows - 16);
+    final fallback = randomPlayableCell();
+    it.cx = fallback % kCols;
+    it.cy = fallback ~/ kCols;
     it.alive = true;
   }
 
@@ -957,9 +1917,8 @@ class Game {
       if (!p.alive) {
         p.respawnIn -= dt;
         if (p.respawnIn &lt;= 0) {
-          final cx = 10 + rnd.nextInt(kCols - 20);
-          final cy = 10 + rnd.nextInt(kRows - 20);
-          _spawn(p, cx, cy);
+          final cell = randomPlayableCell();
+          _spawn(p, cell % kCols, cell ~/ kCols);
         }
         continue;
       }
@@ -989,20 +1948,44 @@ class Game {
 
   void _move(Player p, double dt) {
     final prevCell = p.cell;
-    p.x += p.dirX * kSpeed * dt;
-    p.y += p.dirY * kSpeed * dt;
+    var nx = p.x + p.dirX * kSpeed * dt;
+    var ny = p.y + p.dirY * kSpeed * dt;
 
     // الحيطة مش قاتلة: اللاعب بيقف عند الحرف ويكمل لما يغيّر اتجاهه
-    if (p.x &lt; 1) {
-      p.x = 1;
-    } else if (p.x &gt; kCols - 2) {
-      p.x = kCols - 2;
+    nx = nx.clamp(1.0, kCols - 2.0);
+    ny = ny.clamp(1.0, kRows - 2.0);
+
+    // حدود الدولة: بره الحدود بحر مش ملعب، فبنزحلق جنب الحد بدل ما نخرج
+    if (!playableAt(nx, ny)) {
+      final step = kSpeed * dt;
+      // نجرّب نزحلق على طول الساحل يمين أو شمال
+      final sx1 = p.x + p.dirY * step;
+      final sy1 = p.y - p.dirX * step;
+      final sx2 = p.x - p.dirY * step;
+      final sy2 = p.y + p.dirX * step;
+      if (playableAt(sx1, sy1)) {
+        nx = sx1.clamp(1.0, kCols - 2.0);
+        ny = sy1.clamp(1.0, kRows - 2.0);
+        final t = p.dirX;
+        p.dirX = p.dirY;
+        p.dirY = -t;
+      } else if (playableAt(sx2, sy2)) {
+        nx = sx2.clamp(1.0, kCols - 2.0);
+        ny = sy2.clamp(1.0, kRows - 2.0);
+        final t = p.dirX;
+        p.dirX = -p.dirY;
+        p.dirY = t;
+      } else if (playableAt(nx, p.y)) {
+        ny = p.y;
+      } else if (playableAt(p.x, ny)) {
+        nx = p.x;
+      } else {
+        nx = p.x;
+        ny = p.y;
+      }
     }
-    if (p.y &lt; 1) {
-      p.y = 1;
-    } else if (p.y &gt; kRows - 2) {
-      p.y = kRows - 2;
-    }
+    p.x = nx;
+    p.y = ny;
 
     final c = p.cell;
     if (c == prevCell) return;
@@ -1023,7 +2006,7 @@ class Game {
           final n = ny * kCols + nx;
           if (other.territory.remove(n)) {
             other.territoryOrder.remove(n);
-            p.claim(n);
+            if (shape.playable(n)) p.claim(n);
           }
         }
       }
@@ -1049,6 +2032,9 @@ class Game {
 
   void _closeArea(Player p) {
     final blocked = Uint8List(kCellCount);
+    for (var i = 0; i &lt; kCellCount; i++) {
+      if (!shape.playable(i)) blocked[i] = 1; // البحر مش جزء من الحلقة
+    }
     for (final c in p.territory) {
       blocked[c] = 1;
     }
@@ -1062,7 +2048,7 @@ class Game {
           if (nx &lt; 0 || ny &lt; 0 || nx &gt;= kCols || ny &gt;= kRows) continue;
           final n = ny * kCols + nx;
           blocked[n] = 1;
-          p.claim(n);
+          if (shape.playable(n)) p.claim(n);
         }
       }
     }
@@ -1077,13 +2063,21 @@ class Game {
       }
     }
 
-    for (var cx = 0; cx &lt; kCols; cx++) {
-      seed(cx);
-      seed((kRows - 1) * kCols + cx);
-    }
+    // نبدأ التعبئة من حرف الملعب (أي خلية ملاصقة للبحر)
     for (var cy = 0; cy &lt; kRows; cy++) {
-      seed(cy * kCols);
-      seed(cy * kCols + kCols - 1);
+      for (var cx = 0; cx &lt; kCols; cx++) {
+        final idx = cy * kCols + cx;
+        if (!shape.playable(idx)) continue;
+        final edge = cx == 0 ||
+            cy == 0 ||
+            cx == kCols - 1 ||
+            cy == kRows - 1 ||
+            !shape.playable(idx - 1) ||
+            !shape.playable(idx + 1) ||
+            !shape.playable(idx - kCols) ||
+            !shape.playable(idx + kCols);
+        if (edge) seed(idx);
+      }
     }
 
     while (queue.isNotEmpty) {
@@ -1097,7 +2091,7 @@ class Game {
     }
 
     for (var i = 0; i &lt; kCellCount; i++) {
-      if (seen[i] == 0) p.claim(i);
+      if (seen[i] == 0 &amp;&amp; shape.playable(i)) p.claim(i);
     }
     p.trail.clear();
     p.trailSet.clear();
@@ -1202,6 +2196,7 @@ class Game {
       final cy = y.round();
       if (cx &lt; 1 || cy &lt; 1 || cx &gt;= kCols - 1 || cy &gt;= kRows - 1) return true;
       final c = cy * kCols + cx;
+      if (!shape.playable(c)) return true;
       for (final o in players) {
         if (o == p || !o.alive || o.territory.isEmpty) continue;
         if (o.territory.contains(c)) return true;
@@ -1242,19 +2237,22 @@ class DeathFx {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f22">
+<div class="file" id="f24">
   <div class="fhead">
     <div><span class="path">lib/main.dart</span>
-      <div class="meta"><span class="lines">١٦٧٢ سطر · ٥٣ ك.ب</span></div>
+      <div class="meta"><span class="lines">٢٢٣٥ سطر · ٦٩ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c22">انسخ الكود</button>
+    <button class="copy" data-copy="c24">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c22">// مملكتي — واجهة اللعبة (شاشات + رسم + HUD).
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c24">// مملكتي — واجهة اللعبة (شاشات + رسم + HUD).
 import &#x27;dart:math&#x27; as math;
+import &#x27;dart:ui&#x27; as ui;
 
-import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:flutter/scheduler.dart&#x27;;
 
+import &#x27;art.dart&#x27;;
+import &#x27;countries.dart&#x27;;
 import &#x27;engine.dart&#x27;;
 import &#x27;strings.dart&#x27;;
 
@@ -1273,6 +2271,18 @@ class AppSettings extends ChangeNotifier {
   String lang = &#x27;ar&#x27;;
   bool sound = true;
   String playerName = &#x27;&#x27;;
+  String countryId = &#x27;EG&#x27;;
+  double lastPercent = 0;
+
+  void setCountry(String v) {
+    countryId = v;
+    notifyListeners();
+  }
+
+  void setLastPercent(double v) {
+    lastPercent = v;
+    notifyListeners();
+  }
 
   void setLang(String v) {
     lang = v;
@@ -1346,102 +2356,101 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = SettingsScope.of(context);
     final s = S(settings.lang);
-    final name = settings.playerName.trim().isEmpty ? s.you : settings.playerName.trim();
+    final country = countryById(settings.countryId);
+    // تصغير العناصر على الشاشات القصيرة عشان مفيش حاجة تخرج بره الشاشة
+    final h = MediaQuery.sizeOf(context).height;
+    final k = (h / 1560).clamp(0.62, 1.0);
 
     return Scaffold(
+      backgroundColor: kSeaBottom,
       body: Stack(
-        children: [
-          const Positioned.fill(child: CustomPaint(painter: _HomeArenaPainter())),
+        children: &lt;Widget&gt;[
+          Positioned.fill(
+            child: CustomPaint(
+              painter: HomeScenePainter(
+                fruit: Fruit.orange,
+                landFraction: (settings.lastPercent / 100).clamp(0.30, 0.92),
+              ),
+            ),
+          ),
           SafeArea(
             child: Column(
-              children: [
+              children: &lt;Widget&gt;[
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
-                  child: Row(
-                    children: [
+                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.center,
+                    child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    textDirection: TextDirection.ltr,
+                    children: &lt;Widget&gt;[
+                      _HudAvatar(fruit: Fruit.orange),
+                      const SizedBox(width: 8),
+                      const _HudCapsule(kind: _CapsuleKind.coin, value: &#x27;1000&#x27;),
+                      const SizedBox(width: 6),
+                      const _HudCapsule(kind: _CapsuleKind.gem, value: &#x27;0&#x27;),
+                      const SizedBox(width: 14),
                       _RoundIconButton(
                         icon: Icons.settings_rounded,
                         onTap: () =&gt; showSettingsSheet(context, settings),
                       ),
-                      const Spacer(),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Text(
-                            s.appName,
-                            style: const TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.w900,
-                              color: kInk,
-                              height: 1.1,
-                            ),
-                          ),
-                          Text(
-                            s.tagline,
-                            style: const TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: kMuted,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const Spacer(),
-                      _RoundIconButton(
-                        icon: Icons.translate_rounded,
-                        onTap: () =&gt; settings.setLang(s.isAr ? &#x27;en&#x27; : &#x27;ar&#x27;),
-                      ),
                     ],
-                  ),
-                ),
-                Expanded(
-                  child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _NamePill(text: name, percent: &#x27;0%&#x27;),
-                        const SizedBox(height: 14),
-                        const _FruitBadge(size: 150, fruit: Fruit.grapes),
-                        const SizedBox(height: 22),
-                        Text(
-                          s.howTo,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: kMuted,
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 34),
-                  child: Column(
-                    children: [
-                      _PlayButton(
-                        label: s.play,
-                        onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute&lt;void&gt;(
-                              builder: (_) =&gt; GameScreen(settings: settings),
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        s.matchLength,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: kMuted,
-                        ),
-                      ),
+                SizedBox(height: 22 * k),
+                Text(
+                  s.appName,
+                  style: TextStyle(
+                    fontFamily: &#x27;Tajawal&#x27;,
+                    fontSize: 42 * k,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    height: 1.05,
+                    shadows: const &lt;Shadow&gt;[
+                      Shadow(color: Color(0x5522307A), offset: Offset(0, 4), blurRadius: 0),
+                      Shadow(color: Color(0x3322307A), offset: Offset(0, 6), blurRadius: 14),
                     ],
                   ),
                 ),
+                const SizedBox(height: 2),
+                Text(
+                  s.tagline,
+                  style: TextStyle(
+                    fontFamily: &#x27;Tajawal&#x27;,
+                    fontSize: 15 * k,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFFEAF7FF),
+                  ),
+                ),
+                SizedBox(height: 14 * k),
+                _LandPill(label: s.yourLand, percent: settings.lastPercent, scale: k),
+                const Spacer(),
+                _CountryChip(
+                  country: country,
+                  hint: s.changeCountry,
+                  onTap: () =&gt; Navigator.of(context).push(
+                    MaterialPageRoute&lt;void&gt;(
+                      builder: (_) =&gt; CountryScreen(settings: settings),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 14 * k),
+                _BigPlayButton(
+                  size: 122 * k,
+                  label: s.play,
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute&lt;void&gt;(
+                        builder: (_) =&gt; GameScreen(settings: settings),
+                      ),
+                    );
+                  },
+                ),
+                SizedBox(height: 14 * k),
+                _HomeBottomBar(scale: k),
+                SizedBox(height: 6 * k),
               ],
             ),
           ),
@@ -1451,37 +2460,674 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _NamePill extends StatelessWidget {
-  const _NamePill({required this.text, required this.percent});
-  final String text;
-  final String percent;
+// ---------------------------------------------------------------- اختيار الدولة
+
+class CountryScreen extends StatefulWidget {
+  const CountryScreen({super.key, required this.settings});
+  final AppSettings settings;
+
+  @override
+  State&lt;CountryScreen&gt; createState() =&gt; _CountryScreenState();
+}
+
+class _CountryScreenState extends State&lt;CountryScreen&gt; {
+  String continent = &#x27;africa&#x27;;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S(widget.settings.lang);
+    final list = kCountries.where((c) =&gt; c.continent == continent).toList();
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFEAF7FF),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: &lt;Color&gt;[Color(0xFF8FE0FF), Color(0xFFEAF7FF)],
+            stops: &lt;double&gt;[0.0, 0.55],
+          ),
+        ),
+        child: SafeArea(
+        child: Column(
+          children: &lt;Widget&gt;[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
+              child: Row(
+                children: &lt;Widget&gt;[
+                  _RoundIconButton(
+                    icon: Icons.arrow_back_rounded,
+                    onTap: () =&gt; Navigator.of(context).pop(),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      s.chooseCountry,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: &#x27;Tajawal&#x27;,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w900,
+                        color: kInk,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 46,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                children: &lt;Widget&gt;[
+                  _ContinentChip(
+                    label: s.africa,
+                    active: continent == &#x27;africa&#x27;,
+                    onTap: () =&gt; setState(() =&gt; continent = &#x27;africa&#x27;),
+                  ),
+                  _ContinentChip(
+                    label: s.asia,
+                    active: continent == &#x27;asia&#x27;,
+                    onTap: () =&gt; setState(() =&gt; continent = &#x27;asia&#x27;),
+                  ),
+                  _ContinentChip(
+                    label: s.europe,
+                    active: continent == &#x27;europe&#x27;,
+                    onTap: () =&gt; setState(() =&gt; continent = &#x27;europe&#x27;),
+                  ),
+                  _ContinentChip(
+                    label: s.america,
+                    active: continent == &#x27;america&#x27;,
+                    onTap: () =&gt; setState(() =&gt; continent = &#x27;america&#x27;),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 6),
+            Expanded(
+              child: list.isEmpty
+                  ? Center(
+                      child: Text(
+                        s.comingSoonOnline,
+                        style: const TextStyle(
+                          fontFamily: &#x27;Tajawal&#x27;,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                          color: kMuted,
+                        ),
+                      ),
+                    )
+                  : GridView(
+                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 12,
+                        crossAxisSpacing: 12,
+                        mainAxisExtent: 98,
+                      ),
+                      children: &lt;Widget&gt;[
+                        for (final c in list)
+                          _CountryCard(
+                            country: c,
+                            selected: c.id == widget.settings.countryId,
+                            soon: s.comingSoonOnline,
+                            onTap: () {
+                              widget.settings.setCountry(c.id);
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                        for (var i = list.length; i &lt; 6; i++)
+                          const _SoonCard(),
+                      ],
+                    ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: const Color(0xFFCFE9FF), width: 2),
+                ),
+                child: Row(
+                  children: &lt;Widget&gt;[
+                    const Icon(Icons.public_rounded, color: kViolet),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        s.mapIsCountry,
+                        style: const TextStyle(
+                          fontFamily: &#x27;Tajawal&#x27;,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: kInk,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      ),
+    );
+  }
+}
+
+class _ContinentChip extends StatelessWidget {
+  const _ContinentChip({required this.label, required this.active, required this.onTap});
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          decoration: BoxDecoration(
+            color: active ? kViolet : Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: active ? kVioletDeep : const Color(0xFFCFE9FF), width: 2),
+            boxShadow: &lt;BoxShadow&gt;[
+              if (active)
+                const BoxShadow(color: Color(0x336C4BF6), blurRadius: 10, offset: Offset(0, 4)),
+            ],
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontFamily: &#x27;Tajawal&#x27;,
+              fontSize: 14,
+              fontWeight: FontWeight.w900,
+              color: active ? Colors.white : kInk,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CountryCard extends StatelessWidget {
+  const _CountryCard({
+    required this.country,
+    required this.selected,
+    required this.soon,
+    required this.onTap,
+  });
+  final CountryInfo country;
+  final bool selected;
+  final String soon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = Color(country.accent);
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+              color: selected ? accent : const Color(0xFFE3EEF8), width: selected ? 3 : 2),
+          boxShadow: const &lt;BoxShadow&gt;[
+            BoxShadow(color: Color(0x14000000), blurRadius: 10, offset: Offset(0, 4)),
+          ],
+        ),
+        child: Row(
+          children: &lt;Widget&gt;[
+            SizedBox(
+              width: 52,
+              height: 36,
+              child: CustomPaint(painter: _FlagPainter(country.id)),
+            ),
+            const SizedBox(width: 9),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: &lt;Widget&gt;[
+                  Text(
+                    country.nameAr,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: &#x27;Tajawal&#x27;,
+                      fontSize: 18.5,
+                      fontWeight: FontWeight.w900,
+                      color: kInk,
+                      height: 1.25,
+                    ),
+                  ),
+                  Text(
+                    soon,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: &#x27;Tajawal&#x27;,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: kMuted,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (selected)
+              Icon(Icons.check_circle_rounded, color: accent, size: 20)
+            else
+              const Icon(Icons.chevron_left_rounded, color: Color(0xFFB9CBDA), size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SoonCard extends StatelessWidget {
+  const _SoonCard();
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: kCardBorder, width: 2),
-        boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 10, offset: Offset(0, 4))],
+        color: Colors.white.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFCFE9FF), width: 2),
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: kInk)),
-          const SizedBox(width: 8),
+        children: &lt;Widget&gt;[
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(color: kViolet, borderRadius: BorderRadius.circular(8)),
-            child: Text(percent,
-                textDirection: TextDirection.ltr,
-                style: const TextStyle(
-                    fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white)),
+            width: 52,
+            height: 36,
+            decoration: BoxDecoration(
+              color: const Color(0xFFE3F2FF),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Icon(Icons.public_rounded, color: Color(0xFF8FC4E8), size: 22),
+          ),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Text(
+              &#x27;دول تانية قريبًا&#x27;,
+              maxLines: 2,
+              style: const TextStyle(
+                fontFamily: &#x27;Tajawal&#x27;,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF9AA9BE),
+                height: 1.3,
+              ),
+            ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _FlagPainter extends CustomPainter {
+  const _FlagPainter(this.id);
+  final String id;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    paintFlag(canvas, Offset.zero &amp; size, id);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Offset.zero &amp; size, Radius.circular(size.height * 0.22)),
+      Paint()
+        ..color = const Color(0x33000000)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _FlagPainter oldDelegate) =&gt; oldDelegate.id != id;
+}
+
+// ---------------------------------------------------------------- عناصر الواجهة
+
+enum _CapsuleKind { coin, gem }
+
+class _HudCapsule extends StatelessWidget {
+  const _HudCapsule({required this.kind, required this.value});
+  final _CapsuleKind kind;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final isCoin = kind == _CapsuleKind.coin;
+    return Container(
+      height: 40,
+      padding: const EdgeInsetsDirectional.only(start: 5, end: 14, top: 4, bottom: 4),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: &lt;Color&gt;[Color(0xFF3F6FE8), Color(0xFF1B3E96)],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white, width: 2.5),
+        boxShadow: const &lt;BoxShadow&gt;[
+          BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 3)),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        textDirection: TextDirection.ltr,
+        children: &lt;Widget&gt;[
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: isCoin
+                    ? const &lt;Color&gt;[Color(0xFFFFE57A), Color(0xFFFFB300)]
+                    : const &lt;Color&gt;[Color(0xFFFF9EE8), Color(0xFFD629A8)],
+              ),
+              border: Border.all(
+                  color: isCoin ? const Color(0xFFC98A00) : const Color(0xFFB3157A), width: 2),
+            ),
+            child: Icon(
+              isCoin ? Icons.star_rounded : Icons.diamond_rounded,
+              size: 16,
+              color: Colors.white.withValues(alpha: 0.95),
+            ),
+          ),
+          const SizedBox(width: 7),
+          Text(
+            value,
+            textDirection: TextDirection.ltr,
+            style: const TextStyle(
+              fontFamily: &#x27;Tajawal&#x27;,
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HudAvatar extends StatelessWidget {
+  const _HudAvatar({required this.fruit});
+  final Fruit fruit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 52,
+      height: 52,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white, width: 2),
+        boxShadow: const &lt;BoxShadow&gt;[
+          BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 4)),
+        ],
+      ),
+      child: Center(
+        child: SizedBox(
+          width: 40,
+          height: 40,
+          child: CustomPaint(painter: _FruitPainter(fruit)),
+        ),
+      ),
+    );
+  }
+}
+
+class _LandPill extends StatelessWidget {
+  const _LandPill({required this.label, required this.percent, this.scale = 1});
+  final String label;
+  final double percent;
+  final double scale;
+
+  @override
+  Widget build(BuildContext context) {
+    final pct = percent.clamp(0.0, 100.0);
+    final w = 260 * scale;
+    return Container(
+      width: w,
+      height: 40 * scale,
+      decoration: BoxDecoration(
+        color: const Color(0xFF12327A).withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white, width: 3),
+        boxShadow: const &lt;BoxShadow&gt;[
+          BoxShadow(color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 5)),
+        ],
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: &lt;Widget&gt;[
+          PositionedDirectional(
+            start: 6,
+            top: 5,
+            bottom: 5,
+            child: Container(
+              width: (w - 12) * (pct / 100),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: &lt;Color&gt;[Color(0xFF9B6BFF), Color(0xFF6C4BF6)],
+                ),
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+          ),
+          Text(
+            &#x27;$label ${pct.round()}%&#x27;,
+            textDirection: TextDirection.rtl,
+            style: TextStyle(
+              fontFamily: &#x27;Tajawal&#x27;,
+              fontSize: 15 * scale,
+              fontWeight: FontWeight.w900,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CountryChip extends StatelessWidget {
+  const _CountryChip({required this.country, required this.hint, required this.onTap});
+  final CountryInfo country;
+  final String hint;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 8, 6),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.95),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: Colors.white, width: 2),
+          boxShadow: const &lt;BoxShadow&gt;[
+            BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 4)),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: &lt;Widget&gt;[
+            SizedBox(
+              width: 38,
+              height: 26,
+              child: CustomPaint(painter: _FlagPainter(country.id)),
+            ),
+            const SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: &lt;Widget&gt;[
+                Text(
+                  country.nameAr,
+                  style: const TextStyle(
+                    fontFamily: &#x27;Tajawal&#x27;,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w900,
+                    color: kInk,
+                    height: 1.1,
+                  ),
+                ),
+                Text(
+                  hint,
+                  style: const TextStyle(
+                    fontFamily: &#x27;Tajawal&#x27;,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: kMuted,
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(width: 6),
+            const Icon(Icons.expand_more_rounded, color: kInk, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BigPlayButton extends StatelessWidget {
+  const _BigPlayButton({required this.label, required this.onTap, this.size = 122});
+  final String label;
+  final VoidCallback onTap;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: &lt;Color&gt;[Color(0xFFFFE45C), Color(0xFFFFAE00)],
+          ),
+          border: Border.all(color: const Color(0xFF22307A), width: 6),
+          boxShadow: const &lt;BoxShadow&gt;[
+            BoxShadow(color: Color(0x44000000), blurRadius: 18, offset: Offset(0, 9)),
+          ],
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: &lt;Widget&gt;[
+            Positioned(
+              top: 12,
+              child: Container(
+                width: 54,
+                height: 26,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(26),
+                ),
+              ),
+            ),
+            Icon(
+              Icons.play_arrow_rounded,
+              size: 62 * (size / 122),
+              color: Colors.white,
+              shadows: &lt;Shadow&gt;[
+                Shadow(color: Color(0x5522307A), offset: Offset(0, 3), blurRadius: 2),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HomeBottomBar extends StatelessWidget {
+  const _HomeBottomBar({this.scale = 1});
+  final double scale;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      height: 62 * scale,
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF7E3),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: const Color(0xFFE8D3A6), width: 2),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: &lt;Widget&gt;[
+          _BottomSlot(
+            child: Container(
+              width: 40,
+              height: 30,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: &lt;Color&gt;[Color(0xFFFFE57A), Color(0xFFFFB300)],
+                ),
+                borderRadius: BorderRadius.circular(7),
+                border: Border.all(color: const Color(0xFFC98A00), width: 2),
+              ),
+            ),
+          ),
+          _BottomSlot(
+            child: Container(
+              width: 34,
+              height: 34,
+              decoration: const BoxDecoration(color: Color(0xFFFF9A3C), shape: BoxShape.circle),
+            ),
+          ),
+          const _BottomSlot(child: Icon(Icons.lock_rounded, size: 22, color: Color(0xFF9AA9BE))),
+          const _BottomSlot(child: Icon(Icons.lock_rounded, size: 22, color: Color(0xFF9AA9BE))),
+        ],
+      ),
+    );
+  }
+}
+
+class _BottomSlot extends StatelessWidget {
+  const _BottomSlot({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 62,
+      height: 46,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE8D3A6), width: 2),
+      ),
+      child: Center(child: child),
     );
   }
 }
@@ -1509,67 +3155,6 @@ class _RoundIconButton extends StatelessWidget {
           child: Icon(icon, size: 22, color: kInk),
         ),
       ),
-    );
-  }
-}
-
-class _PlayButton extends StatelessWidget {
-  const _PlayButton({required this.label, required this.onTap});
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 96,
-        height: 96,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFFFFD75E), kGold],
-          ),
-          boxShadow: [
-            BoxShadow(color: Color(0x33000000), blurRadius: 18, offset: Offset(0, 8)),
-          ],
-        ),
-        child: Center(
-          child: Container(
-            width: 74,
-            height: 74,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white.withValues(alpha: 0.22),
-              border: Border.all(color: Colors.white, width: 3),
-            ),
-            child: Icon(
-              Directionality.of(context) == TextDirection.rtl
-                  ? Icons.play_arrow_rounded
-                  : Icons.play_arrow_rounded,
-              size: 44,
-              color: Colors.white,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _FruitBadge extends StatelessWidget {
-  const _FruitBadge({required this.size, required this.fruit});
-  final double size;
-  final Fruit fruit;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(painter: _FruitPainter(fruit)),
     );
   }
 }
@@ -1619,7 +3204,10 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
   @override
   void initState() {
     super.initState();
-    game = Game(seed: DateTime.now().millisecondsSinceEpoch % 100000);
+    game = Game(
+      seed: DateTime.now().millisecondsSinceEpoch % 100000,
+      country: countryById(widget.settings.countryId),
+    );
     _ticker = createTicker(_onTick)..start();
     Future&lt;void&gt;.delayed(const Duration(seconds: 5), () {
       if (mounted) setState(() =&gt; _showHint = false);
@@ -1636,7 +3224,7 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
   void _steer() {
     final ptr = _pointer;
     if (ptr == null || _screen == Size.zero) return;
-    final cell = _screen.width / ArenaPainter.viewCols;
+    final cell = _screen.width / arenaViewCols(game, _screen);
     final worldW = kCols * cell;
     final worldH = kRows * cell;
     double offX;
@@ -1675,20 +3263,40 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
     if (_paused || _ended) return;
     if (game.over) {
       _ticker.stop();
-      setState(() =&gt; _ended = true);
+      _finish();
       return;
     }
     _steer();
     setState(() =&gt; game.update(dt));
     if (game.over) {
       _ticker.stop();
-      setState(() =&gt; _ended = true);
+      _finish();
     }
+  }
+
+  // نحفظ نسبة الأرض عشان تبان على الشاشة الرئيسية
+  void _finish() {
+    widget.settings.setLastPercent(game.you.percent);
+    setState(() =&gt; _ended = true);
+  }
+
+  void _setPaused(bool value) {
+    if (_paused == value) return;
+    if (value) {
+      _ticker.stop();
+    } else {
+      _last = Duration.zero;
+      _ticker.start();
+    }
+    setState(() =&gt; _paused = value);
   }
 
   void _restart() {
     setState(() {
-      game = Game(seed: DateTime.now().millisecondsSinceEpoch % 100000);
+      game = Game(
+        seed: DateTime.now().millisecondsSinceEpoch % 100000,
+        country: countryById(widget.settings.countryId),
+      );
       _ended = false;
       _paused = false;
       _showHint = true;
@@ -1709,7 +3317,12 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
     final hudTop = _hudTop!;
     final hudBottom = _hudBottom!;
 
-    return Scaffold(
+    return PopScope(
+      canPop: _ended,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (!didPop) _setPaused(true);
+      },
+      child: Scaffold(
       body: LayoutBuilder(builder: (context, box) {
         _screen = box.biggest;
         return GestureDetector(
@@ -1722,60 +3335,16 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
           fit: StackFit.expand,
           children: [
             Positioned.fill(
-              child: CustomPaint(
-                painter: ArenaPainter(game: game, isAr: s.isAr),
-                willChange: true,
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  painter: ArenaPainter(game: game, isAr: s.isAr),
+                  willChange: true,
+                ),
               ),
             ),
-            // شريط النسبة فوق في النص
+            // الوقت فوق في النص
             Positioned(
-              top: hudTop,
-              left: 16,
-              right: 16,
-              child: _PercentBar(
-                key: const ValueKey(&#x27;hud-percent&#x27;),
-                percent: you.percent,
-                isAr: s.isAr,
-              ),
-            ),
-            // المتصدرين يمين
-            Positioned(
-              top: hudTop + 70,
-              right: 12,
-              width: 156,
-              child: _Leaderboard(
-                key: const ValueKey(&#x27;hud-leaderboard&#x27;),
-                players: top3,
-                youId: you.id,
-                isAr: s.isAr,
-              ),
-            ),
-            // الجمجمة والعملات شمال
-            Positioned(
-              top: hudTop + 76,
-              left: 14,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _StatPill(
-                    icon: const CustomPaint(size: Size(18, 18), painter: SkullPainter()),
-                    value: &#x27;${you.kills}&#x27;,
-                  ),
-                  const SizedBox(height: 8),
-                  _StatPill(
-                    icon: Container(
-                      width: 16,
-                      height: 16,
-                      decoration: const BoxDecoration(color: kGold, shape: BoxShape.circle),
-                    ),
-                    value: &#x27;${you.coins}&#x27;,
-                  ),
-                ],
-              ),
-            ),
-            // الوقت
-            Positioned(
-              top: hudTop + 40,
+              top: hudTop - 4,
               left: 0,
               right: 0,
               child: Center(
@@ -1798,6 +3367,53 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
                 ),
               ),
             ),
+            // شريط النسبة تحت الوقت
+            Positioned(
+              top: hudTop + 28,
+              left: 16,
+              right: 16,
+              child: _PercentBar(
+                key: const ValueKey(&#x27;hud-percent&#x27;),
+                percent: you.percent,
+                isAr: s.isAr,
+              ),
+            ),
+            // المتصدرين يمين
+            Positioned(
+              top: hudTop + 96,
+              right: 12,
+              width: 156,
+              child: _Leaderboard(
+                key: const ValueKey(&#x27;hud-leaderboard&#x27;),
+                players: top3,
+                youId: you.id,
+                isAr: s.isAr,
+              ),
+            ),
+            // الجمجمة والعملات شمال
+            Positioned(
+              top: hudTop + 102,
+              left: 14,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _StatPill(
+                    icon: const CustomPaint(size: Size(18, 18), painter: SkullPainter()),
+                    value: &#x27;${you.kills}&#x27;,
+                  ),
+                  const SizedBox(height: 8),
+                  _StatPill(
+                    icon: Container(
+                      width: 16,
+                      height: 16,
+                      decoration: const BoxDecoration(color: kGold, shape: BoxShape.circle),
+                    ),
+                    value: &#x27;${you.coins}&#x27;,
+                  ),
+                ],
+              ),
+            ),
+            // الوقت القديم (اتشال من فوق شريط النسبة)
             // رسالة آخر حدث: مين مات ومين قتل
             if (game.eventKind != null &amp;&amp; game.eventAge &lt; 2.0)
               Positioned(
@@ -1837,7 +3453,7 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
               child: _RoundIconButton(
                 key: const ValueKey(&#x27;hud-pause&#x27;),
                 icon: Icons.pause_rounded,
-                onTap: () =&gt; setState(() =&gt; _paused = true),
+                onTap: () =&gt; _setPaused(true),
               ),
             ),
             if (_ended)
@@ -1849,7 +3465,7 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
               ),
             if (_paused &amp;&amp; !_ended) _PauseOverlay(
               s: s,
-              onResume: () =&gt; setState(() =&gt; _paused = false),
+              onResume: () =&gt; _setPaused(false),
               onHome: () {
                 Navigator.of(context).pop();
               },
@@ -1866,6 +3482,7 @@ class _GameScreenState extends State&lt;GameScreen&gt; with SingleTickerProvider
         ),
         );
       }),
+      ),
     );
   }
 
@@ -2319,107 +3936,119 @@ void showSettingsSheet(BuildContext context, AppSettings settings) {
     context: context,
     backgroundColor: kCream,
     showDragHandle: true,
+    isScrollControlled: true,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
     ),
-    builder: (context) {
-      final s = S(settings.lang);
-      final controller = TextEditingController(text: settings.playerName);
-      return StatefulBuilder(
-        builder: (context, setSheet) {
-          return Padding(
-            padding: EdgeInsets.only(
-              left: 20,
-              right: 20,
-              top: 4,
-              bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+    builder: (context) =&gt; _SettingsSheet(settings: settings),
+  );
+}
+
+class _SettingsSheet extends StatefulWidget {
+  const _SettingsSheet({required this.settings});
+  final AppSettings settings;
+
+  @override
+  State&lt;_SettingsSheet&gt; createState() =&gt; _SettingsSheetState();
+}
+
+class _SettingsSheetState extends State&lt;_SettingsSheet&gt; {
+  late final TextEditingController _controller =
+      TextEditingController(text: widget.settings.playerName);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = widget.settings;
+    final s = S(settings.lang);
+    return Padding(
+      padding: EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 4,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s.settings,
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: kInk)),
+            const SizedBox(height: 16),
+            Text(s.playerName,
+                style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: kMuted)),
+            const SizedBox(height: 6),
+            TextField(
+              controller: _controller,
+              onChanged: settings.setName,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Colors.white,
+                hintText: s.you,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: kCardBorder),
+                ),
+              ),
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            const SizedBox(height: 16),
+            Text(s.language,
+                style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: kMuted)),
+            const SizedBox(height: 6),
+            Row(
               children: [
-                Text(s.settings,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: kInk)),
-                const SizedBox(height: 16),
-                Text(s.playerName,
-                    style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: kMuted)),
-                const SizedBox(height: 6),
-                TextField(
-                  controller: controller,
-                  onChanged: settings.setName,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Colors.white,
-                    hintText: s.you,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: kCardBorder),
-                    ),
+                Expanded(
+                  child: _ChoiceChip(
+                    label: s.arabic,
+                    selected: settings.lang == &#x27;ar&#x27;,
+                    onTap: () =&gt; setState(() =&gt; settings.setLang(&#x27;ar&#x27;)),
                   ),
                 ),
-                const SizedBox(height: 16),
-                Text(s.language,
-                    style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: kMuted)),
-                const SizedBox(height: 6),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _ChoiceChip(
-                        label: s.arabic,
-                        selected: settings.lang == &#x27;ar&#x27;,
-                        onTap: () {
-                          settings.setLang(&#x27;ar&#x27;);
-                          setSheet(() {});
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _ChoiceChip(
-                        label: s.english,
-                        selected: settings.lang == &#x27;en&#x27;,
-                        onTap: () {
-                          settings.setLang(&#x27;en&#x27;);
-                          setSheet(() {});
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(s.sound,
-                          style: const TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w800, color: kInk)),
-                    ),
-                    Switch(
-                      value: settings.sound,
-                      activeThumbColor: kViolet,
-                      onChanged: (v) {
-                        settings.setSound(v);
-                        setSheet(() {});
-                      },
-                    ),
-                  ],
-                ),
-                const Divider(height: 26),
-                _LinkRow(
-                  label: s.privacy,
-                  onTap: () =&gt; _showInfoDialog(context, s.privacy, s.privacyBody),
-                ),
-                _LinkRow(
-                  label: s.about,
-                  onTap: () =&gt; _showInfoDialog(context, s.about, s.aboutBody),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _ChoiceChip(
+                    label: s.english,
+                    selected: settings.lang == &#x27;en&#x27;,
+                    onTap: () =&gt; setState(() =&gt; settings.setLang(&#x27;en&#x27;)),
+                  ),
                 ),
               ],
             ),
-          );
-        },
-      );
-    },
-  );
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(s.sound,
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w800, color: kInk)),
+                ),
+                Switch(
+                  value: settings.sound,
+                  activeThumbColor: kViolet,
+                  onChanged: (v) =&gt; setState(() =&gt; settings.setSound(v)),
+                ),
+              ],
+            ),
+            const Divider(height: 26),
+            _LinkRow(
+              label: s.privacy,
+              onTap: () =&gt; _showInfoDialog(context, s.privacy, s.privacyBody),
+            ),
+            _LinkRow(
+              label: s.about,
+              onTap: () =&gt; _showInfoDialog(context, s.about, s.aboutBody),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 void _showInfoDialog(BuildContext context, String title, String body) {
@@ -2573,7 +4202,7 @@ class ArenaPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const viewCols = ArenaPainter.viewCols;
+    final viewCols = arenaViewCols(game, size);
     final cell = size.width / viewCols;
     final worldW = kCols * cell;
     final worldH = kRows * cell;
@@ -2591,15 +4220,38 @@ class ArenaPainter extends CustomPainter {
       offY = (size.height / 2 - game.camY * cell).clamp(size.height - worldH, 0.0);
     }
 
-    canvas.drawRect(Offset.zero &amp; size, Paint()..color = kCream);
+    // البحر: كل اللي بره حدود الدولة
+    canvas.drawRect(
+      Offset.zero &amp; size,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset(0, 0),
+          Offset(0, size.height),
+          &lt;Color&gt;[const Color(0xFF1FA8FF), const Color(0xFF0A5BD8)],
+        ),
+    );
 
     canvas.save();
     canvas.translate(offX, offY);
     canvas.clipRect(Rect.fromLTWH(-offX, -offY, size.width, size.height));
 
-    // شبكة خفيفة جدًا
+    // شكل الدولة نفسه هو الملعب
+    final land = Path();
+    final sh = game.shape;
+    if (sh.px.isNotEmpty) {
+      land.moveTo(sh.px[0] * cell, sh.py[0] * cell);
+      for (var i = 1; i &lt; sh.px.length; i++) {
+        land.lineTo(sh.px[i] * cell, sh.py[i] * cell);
+      }
+      land.close();
+    }
+    canvas.drawPath(land, Paint()..color = const Color(0xFFFFF3D6));
+
+    // شبكة خفيفة جوه الدولة بس
+    canvas.save();
+    canvas.clipPath(land);
     final grid = Paint()
-      ..color = const Color(0xFFF3ECDF)
+      ..color = const Color(0xFFF0E4CC)
       ..strokeWidth = 1;
     for (double gx = 0; gx &lt;= worldW; gx += cell * 4) {
       canvas.drawLine(Offset(gx, 0), Offset(gx, worldH), grid);
@@ -2607,6 +4259,17 @@ class ArenaPainter extends CustomPainter {
     for (double gy = 0; gy &lt;= worldH; gy += cell * 4) {
       canvas.drawLine(Offset(0, gy), Offset(worldW, gy), grid);
     }
+    canvas.restore();
+
+    // ساحل أبيض واضح (زي حدود الأرض في المرجع)
+    canvas.drawPath(
+      land,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = cell * 1.8
+        ..strokeJoin = StrokeJoin.round,
+    );
 
     // الأرض (رسم تدريجي + حواف ناعمة)
     for (final p in game.players) {
@@ -2786,6 +4449,21 @@ class ArenaPainter extends CustomPainter {
   bool shouldRepaint(covariant ArenaPainter oldDelegate) =&gt; true;
 }
 
+// تقريب الكاميرا حسب طول الملعب عشان البحر مياكلش نص الشاشة
+// على الموبايل الطويل.
+double arenaViewCols(Game game, Size size) {
+  final sh = game.shape;
+  var minY = 0.0;
+  var maxY = 1.0;
+  if (sh.py.isNotEmpty) {
+    minY = sh.py.reduce(math.min);
+    maxY = sh.py.reduce(math.max);
+  }
+  final arenaH = math.max(20.0, maxY - minY);
+  final aspect = size.width / math.max(1.0, size.height);
+  return (arenaH * aspect * 1.35).clamp(40.0, 58.0);
+}
+
 Path _smoothPath(List&lt;Offset&gt; pts) {
   final path = Path();
   if (pts.isEmpty) return path;
@@ -2801,136 +4479,16 @@ Path _smoothPath(List&lt;Offset&gt; pts) {
   path.lineTo(pts.last.dx, pts.last.dy);
   return path;
 }
-
-// شخصيات اللعبة: فواكه مسطّحة بسيطة مرسومة بالكود.
-void paintFruit(Canvas canvas, Offset c, double r, Fruit fruit, {bool withEyes = true}) {
-  final outline = Paint()
-    ..color = const Color(0xFF2A2140)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = math.max(1.2, r * 0.16);
-  final leaf = Paint()..color = const Color(0xFF3FA34D);
-
-  switch (fruit) {
-    case Fruit.watermelon:
-      canvas.drawCircle(c, r, Paint()..color = const Color(0xFF3FA34D));
-      canvas.drawCircle(c, r, outline);
-      final stripe = Paint()
-        ..color = const Color(0xFF2A7A38)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1.4, r * 0.22)
-        ..strokeCap = StrokeCap.round;
-      for (final k in [-0.55, 0.0, 0.55]) {
-        final p = Path()
-          ..moveTo(c.dx + r * k, c.dy - r * 0.92)
-          ..quadraticBezierTo(c.dx + r * k * 1.7, c.dy, c.dx + r * k, c.dy + r * 0.92);
-        canvas.drawPath(p, stripe);
-      }
-      break;
-    case Fruit.orange:
-      canvas.drawCircle(c, r, Paint()..color = const Color(0xFFFF9F1C));
-      canvas.drawCircle(c, r, outline);
-      canvas.drawCircle(c.translate(-r * 0.3, -r * 0.32), r * 0.3,
-          Paint()..color = const Color(0x33FFFFFF));
-      canvas.drawOval(
-        Rect.fromCenter(center: c.translate(r * 0.15, -r * 0.98), width: r * 0.9, height: r * 0.42),
-        leaf,
-      );
-      break;
-    case Fruit.grapes:
-      final grape = Paint()..color = const Color(0xFF7A4BD6);
-      final pts = &lt;Offset&gt;[
-        c.translate(-r * 0.45, -r * 0.35),
-        c.translate(0, -r * 0.42),
-        c.translate(r * 0.45, -r * 0.35),
-        c.translate(-r * 0.24, r * 0.05),
-        c.translate(r * 0.24, r * 0.05),
-        c.translate(0, r * 0.45),
-        c.translate(0, r * 0.9),
-      ];
-      for (final o in pts) {
-        canvas.drawCircle(o, r * 0.34, grape);
-        canvas.drawCircle(o, r * 0.34, outline);
-      }
-      canvas.drawOval(
-        Rect.fromCenter(center: c.translate(0, -r * 0.95), width: r * 0.8, height: r * 0.4),
-        leaf,
-      );
-      break;
-    case Fruit.apple:
-      canvas.drawCircle(c, r, Paint()..color = const Color(0xFFE4453A));
-      canvas.drawCircle(c, r, outline);
-      canvas.drawCircle(c.translate(-r * 0.3, -r * 0.3), r * 0.26,
-          Paint()..color = const Color(0x33FFFFFF));
-      canvas.drawRect(
-        Rect.fromCenter(center: c.translate(0, -r * 0.98), width: r * 0.16, height: r * 0.42),
-        Paint()..color = const Color(0xFF6B4A2F),
-      );
-      canvas.drawOval(
-        Rect.fromCenter(center: c.translate(r * 0.28, -r * 1.05), width: r * 0.7, height: r * 0.34),
-        leaf,
-      );
-      break;
-  }
-
-  if (withEyes) {
-    final eyeR = r * 0.19;
-    for (final dx in [-0.32, 0.32]) {
-      canvas.drawCircle(c.translate(r * dx, r * 0.02), eyeR, Paint()..color = Colors.white);
-      canvas.drawCircle(
-        c.translate(r * dx + eyeR * 0.25, r * 0.02),
-        eyeR * 0.55,
-        Paint()..color = const Color(0xFF2A2140),
-      );
-    }
-  }
-}
-
-class _HomeArenaPainter extends CustomPainter {
-  const _HomeArenaPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero &amp; size, Paint()..color = kCream);
-    const cell = 34.0;
-    final grid = Paint()
-      ..color = kGrid
-      ..strokeWidth = 1.2;
-    for (double x = 0; x &lt;= size.width; x += cell) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
-    }
-    for (double y = 0; y &lt;= size.height; y += cell) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
-    }
-    // لمسات أرض ملوّنة للخلفية
-    final blobs = &lt;List&lt;double&gt;&gt;[
-      [size.width * 0.08, size.height * 0.16, 120, 150, 0x33FF7A45],
-      [size.width * 0.62, size.height * 0.72, 150, 130, 0x2E1FBFA8],
-      [size.width * 0.02, size.height * 0.82, 110, 110, 0x22F2B21B],
-    ];
-    for (final b in blobs) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(b[0], b[1], b[2], b[3]),
-          const Radius.circular(16),
-        ),
-        Paint()..color = Color(b[4].toInt()),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) =&gt; false;
-}
 </code></pre></details>
 </div>
-<div class="file" id="f23">
+<div class="file" id="f25">
   <div class="fhead">
     <div><span class="path">lib/strings.dart</span>
-      <div class="meta"><span class="lines">٥٨ سطر · ٤ ك.ب</span></div>
+      <div class="meta"><span class="lines">٦٨ سطر · ٤ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c23">انسخ الكود</button>
+    <button class="copy" data-copy="c25">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c23">// نصوص اللعبة بالعربي والإنجليزي.
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c25">// نصوص اللعبة بالعربي والإنجليزي.
 class S {
   S(this.lang);
   final String lang; // &#x27;ar&#x27; أو &#x27;en&#x27;
@@ -2987,17 +4545,27 @@ class S {
   String get howTo =&gt; _t(&#x27;اسحب في أي مكان على الشاشة واتجاه سحبك هو اتجاه الحركة.&#x27;,
       &#x27;Drag anywhere on the screen; the direction you drag is the direction you move.&#x27;);
   String get matchLength =&gt; _t(&#x27;الماتش دقيقتين&#x27;, &#x27;Two-minute match&#x27;);
+  String get yourLand =&gt; _t(&#x27;أرضك&#x27;, &#x27;Your land&#x27;);
+  String get changeCountry =&gt; _t(&#x27;تغيير الدولة&#x27;, &#x27;Change country&#x27;);
+  String get chooseCountry =&gt; _t(&#x27;اختار الدولة&#x27;, &#x27;Choose your country&#x27;);
+  String get africa =&gt; _t(&#x27;أفريقيا&#x27;, &#x27;Africa&#x27;);
+  String get asia =&gt; _t(&#x27;آسيا&#x27;, &#x27;Asia&#x27;);
+  String get europe =&gt; _t(&#x27;أوروبا&#x27;, &#x27;Europe&#x27;);
+  String get america =&gt; _t(&#x27;أمريكا&#x27;, &#x27;America&#x27;);
+  String get comingSoonOnline =&gt; _t(&#x27;قريبًا: لاعبين أونلاين&#x27;, &#x27;Coming soon: online players&#x27;);
+  String get mapIsCountry =&gt; _t(&#x27;الملعب بيبقى شكل الدولة اللي تختارها.&#x27;,
+      &#x27;The arena takes the shape of the country you pick.&#x27;);
 }
 </code></pre></details>
 </div>
-<div class="file" id="f24">
+<div class="file" id="f26">
   <div class="fhead">
     <div><span class="path">pubspec.lock</span>
-      <div class="meta"><span class="lines">٢١٣ سطر · ٦ ك.ب</span></div>
+      <div class="meta"><span class="lines">٢٤٢ سطر · ٧ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c24">انسخ الكود</button>
+    <button class="copy" data-copy="c26">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c24"># Generated by pub
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c26"># Generated by pub
 # See https://dart.dev/tools/pub/glossary#lockfile
 packages:
   async:
@@ -3040,6 +4608,14 @@ packages:
       url: &quot;https://pub.dev&quot;
     source: hosted
     version: &quot;1.19.1&quot;
+  cupertino_ui:
+    dependency: transitive
+    description:
+      name: cupertino_ui
+      sha256: &quot;97e193a476a8aae209594f9378dfffe4912ab9a4fe9616a8caacdcb788a8133f&quot;
+      url: &quot;https://pub.dev&quot;
+    source: hosted
+    version: &quot;1.1.8&quot;
   fake_async:
     dependency: transitive
     description:
@@ -3061,11 +4637,24 @@ packages:
       url: &quot;https://pub.dev&quot;
     source: hosted
     version: &quot;5.0.0&quot;
+  flutter_localizations:
+    dependency: transitive
+    description: flutter
+    source: sdk
+    version: &quot;0.0.0&quot;
   flutter_test:
     dependency: &quot;direct dev&quot;
     description: flutter
     source: sdk
     version: &quot;0.0.0&quot;
+  intl:
+    dependency: transitive
+    description:
+      name: intl
+      sha256: &quot;1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867&quot;
+      url: &quot;https://pub.dev&quot;
+    source: hosted
+    version: &quot;0.20.3&quot;
   leak_tracker:
     dependency: transitive
     description:
@@ -3122,6 +4711,14 @@ packages:
       url: &quot;https://pub.dev&quot;
     source: hosted
     version: &quot;0.13.0&quot;
+  material_ui:
+    dependency: &quot;direct main&quot;
+    description:
+      name: material_ui
+      sha256: &quot;78e38fa3f51c5210da9f4880a5ced6104286d03bec9852bc36339f204e80c626&quot;
+      url: &quot;https://pub.dev&quot;
+    source: hosted
+    version: &quot;1.14.0&quot;
   meta:
     dependency: transitive
     description:
@@ -3208,21 +4805,21 @@ packages:
     source: hosted
     version: &quot;15.4.0&quot;
 sdks:
-  dart: &quot;&gt;=3.13.0-0 &lt;4.0.0&quot;
-  flutter: &quot;&gt;=3.18.0-18.0.pre.54&quot;
+  dart: &quot;&gt;=3.13.0 &lt;4.0.0&quot;
+  flutter: &quot;&gt;=3.47.0&quot;
 </code></pre></details>
 </div>
-<div class="file" id="f25">
+<div class="file" id="f27">
   <div class="fhead">
     <div><span class="path">pubspec.yaml</span>
-      <div class="meta"><span class="lines">٢٩ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span class="lines">٣٠ سطر · ١ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c25">انسخ الكود</button>
+    <button class="copy" data-copy="c27">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c25">name: mamlakati
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c27">name: mamlakati
 description: &quot;مملكتي - لعبة استحواذ على المساحة (أوفلاين ضد 3 بوتات)&quot;
 publish_to: &#x27;none&#x27;
-version: 1.0.0+1
+version: 2.0.0+10
 
 environment:
   sdk: &#x27;&gt;=3.4.0 &lt;4.0.0&#x27;
@@ -3230,6 +4827,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
@@ -3250,14 +4848,68 @@ flutter:
           weight: 900
 </code></pre></details>
 </div>
-<div class="file" id="f26">
+<div class="file" id="f28">
+  <div class="fhead">
+    <div><span class="path">test/arena_shape_test.dart</span>
+      <div class="meta"><span class="lines">٤٥ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c28">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c28">// حدود الدولة: اللاعب وأرضه ما يخرجوش أبدًا بره شكل الدولة.
+import &#x27;dart:math&#x27; as math;
+
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:mamlakati/countries.dart&#x27;;
+import &#x27;package:mamlakati/engine.dart&#x27;;
+
+void main() {
+  test(&#x27;كل أرض اللاعبين جوه حدود الدولة وكل اللاعبين واقفين على ملعب&#x27;, () {
+    for (final c in kCountries) {
+      final g = Game(seed: 11, country: c);
+      expect(g.shape.count, greaterThan(1200), reason: &#x27;${c.id} مساحة صغيرة&#x27;);
+      for (var i = 0; i &lt; 1200; i++) {
+        if (i % 90 == 0) {
+          final a = (i / 90) * 1.1;
+          g.you.dirX = math.cos(a);
+          g.you.dirY = math.sin(a);
+        }
+        g.update(0.05);
+      }
+      for (final p in g.players) {
+        expect(g.playableAt(p.x, p.y), isTrue,
+            reason: &#x27;${c.id}: ${p.nameAr} خرج بره الدولة&#x27;);
+        for (final cell in p.territory) {
+          expect(g.shape.playable(cell), isTrue,
+              reason: &#x27;${c.id}: ${p.nameAr} أخد خلية بحر&#x27;);
+        }
+        expect(p.percent, lessThanOrEqualTo(100.0), reason: c.id);
+      }
+    }
+  });
+
+  test(&#x27;كل دولة ليها شكل مختلف ومساحة معقولة&#x27;, () {
+    final counts = &lt;String, int&gt;{};
+    for (final c in kCountries) {
+      final g = Game(seed: 1, country: c);
+      counts[c.id] = g.shape.count;
+    }
+    expect(counts.length, kCountries.length);
+    for (final v in counts.values) {
+      expect(v, greaterThan(1200));
+      expect(v, lessThan(kCols * kRows));
+    }
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f29">
   <div class="fhead">
     <div><span class="path">test/death_rules_test.dart</span>
       <div class="meta"><span class="lines">١١٤ سطر · ٣ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c26">انسخ الكود</button>
+    <button class="copy" data-copy="c29">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c26">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c29">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:mamlakati/engine.dart&#x27;;
 
 Game _fresh() {
@@ -3373,14 +5025,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f27">
+<div class="file" id="f30">
   <div class="fhead">
     <div><span class="path">test/hud_test.dart</span>
       <div class="meta"><span class="lines">٥٣ سطر · ٢ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c27">انسخ الكود</button>
+    <button class="copy" data-copy="c30">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c27">import &#x27;package:flutter/material.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c30">import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:mamlakati/main.dart&#x27;;
 
@@ -3435,14 +5087,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f28">
+<div class="file" id="f31">
   <div class="fhead">
     <div><span class="path">test/loop_fill_test.dart</span>
       <div class="meta"><span class="lines">٨١ سطر · ٣ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c28">انسخ الكود</button>
+    <button class="copy" data-copy="c31">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c28">import &#x27;dart:math&#x27; as math;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c31">import &#x27;dart:math&#x27; as math;
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:mamlakati/engine.dart&#x27;;
 
@@ -3525,14 +5177,97 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f29">
+<div class="file" id="f32">
+  <div class="fhead">
+    <div><span class="path">test/screens_test.dart</span>
+      <div class="meta"><span class="lines">٧٤ سطر · ٣ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c32">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c32">// الشاشات على مقاسات مختلفة: مفيش overflow ولا استثناءات.
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:mamlakati/main.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+
+Widget wrap(Widget child, AppSettings settings, {TextDirection dir = TextDirection.rtl}) {
+  return SettingsScope(
+    settings: settings,
+    child: MaterialApp(
+      home: Directionality(textDirection: dir, child: child),
+    ),
+  );
+}
+
+void main() {
+  const sizes = &lt;Size&gt;[
+    Size(320, 568),
+    Size(360, 640),
+    Size(412, 915),
+    Size(480, 1040),
+    Size(720, 1560),
+  ];
+
+  for (final size in sizes) {
+    testWidgets(&#x27;الشاشة الرئيسية ${size.width.toInt()}x${size.height.toInt()}&#x27;,
+        (WidgetTester tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(wrap(const HomeScreen(), AppSettings()));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.takeException(), isNull);
+      expect(find.text(&#x27;مملكتي&#x27;), findsOneWidget);
+    });
+
+    testWidgets(&#x27;اختيار الدولة ${size.width.toInt()}x${size.height.toInt()}&#x27;,
+        (WidgetTester tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final settings = AppSettings();
+      await tester.pumpWidget(wrap(CountryScreen(settings: settings), settings));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.takeException(), isNull);
+      expect(find.text(&#x27;مصر&#x27;), findsOneWidget);
+    });
+  }
+
+  testWidgets(&#x27;اللعب: الشاشة بتفتح والوقت بيمشي من غير استثناء&#x27;, (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final settings = AppSettings();
+    await tester.pumpWidget(wrap(GameScreen(settings: settings), settings));
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(tester.takeException(), isNull);
+    // نسيب المؤقت بتاع التلميح يخلص عشان التست يقفل نضيف
+    await tester.pump(const Duration(seconds: 6));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(&#x27;تبديل اللغة لإنجليزي مش بيكسر الشاشة&#x27;, (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final settings = AppSettings()..setLang(&#x27;en&#x27;);
+    await tester.pumpWidget(
+        wrap(const HomeScreen(), settings, dir: TextDirection.ltr));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+    expect(find.text(&#x27;Mamlakati&#x27;), findsOneWidget);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f33">
   <div class="fhead">
     <div><span class="path">test/sim_test.dart</span>
-      <div class="meta"><span class="lines">٤٤ سطر · ٢ ك.ب</span></div>
+      <div class="meta"><span class="lines">٣٩ سطر · ١ ك.ب</span></div>
     </div>
-    <button class="copy" data-copy="c29">انسخ الكود</button>
+    <button class="copy" data-copy="c33">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c29">import &#x27;dart:math&#x27; as math;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c33">import &#x27;dart:math&#x27; as math;
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:mamlakati/engine.dart&#x27;;
 
@@ -3544,10 +5279,7 @@ void main() {
     final lastAlive = &lt;int, bool&gt;{for (final p in g.players) p.id: p.alive};
     var conquests = 0;
     final lastOwn = &lt;int, int&gt;{for (final p in g.players) p.id: p.territory.length};
-    var steps = 0;
-
     for (var step = 0; step &lt; 60 * 120; step++) {
-      steps++;
       final t = step / 60.0;
       me.dirX = math.cos(t);
       me.dirY = math.sin(t);
@@ -3570,126 +5302,13 @@ void main() {
       }
       if (g.over) break;
     }
-    print(&#x27;steps=$steps deaths=$deaths conquestFrames=$conquests &#x27;
-        &#x27;myPercent=${me.percent.toStringAsFixed(1)} kills=${me.kills}&#x27;);
     expect(deaths, greaterThan(0), reason: &#x27;لازم يحصل موت في الماتش&#x27;);
     expect(conquests, greaterThan(0), reason: &#x27;لازم يحصل استحواذ على أرض الخصم&#x27;);
   });
 }
 </code></pre></details>
 </div>
-<div class="file" id="f30">
-  <div class="fhead">
-    <div><span class="path">web/index.html</span>
-      <div class="meta"><span class="lines">٥٨ سطر · ٢ ك.ب</span></div>
-    </div>
-    <button class="copy" data-copy="c30">انسخ الكود</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c30">&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-  &lt;!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash &quot;/&quot; in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  --&gt;
-  &lt;base href=&quot;$FLUTTER_BASE_HREF&quot;&gt;
-
-  &lt;meta charset=&quot;UTF-8&quot;&gt;
-  &lt;meta content=&quot;IE=Edge&quot; http-equiv=&quot;X-UA-Compatible&quot;&gt;
-  &lt;meta name=&quot;description&quot; content=&quot;A new Flutter project.&quot;&gt;
-
-  &lt;!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  --&gt;
-  &lt;!-- &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, viewport-fit=cover&quot;&gt; --&gt;
-
-  &lt;!-- iOS meta tags &amp; icons --&gt;
-  &lt;meta name=&quot;mobile-web-app-capable&quot; content=&quot;yes&quot;&gt;
-  &lt;meta name=&quot;apple-mobile-web-app-status-bar-style&quot; content=&quot;black&quot;&gt;
-  &lt;meta name=&quot;apple-mobile-web-app-title&quot; content=&quot;hawsh&quot;&gt;
-  &lt;link rel=&quot;apple-touch-icon&quot; href=&quot;icons/Icon-192.png&quot;&gt;
-
-  &lt;!-- Favicon --&gt;
-  &lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; href=&quot;favicon.png&quot;/&gt;
-
-  &lt;title&gt;hawsh&lt;/title&gt;
-  &lt;link rel=&quot;manifest&quot; href=&quot;manifest.json&quot;&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;!--
-    You can customize the &quot;flutter_bootstrap.js&quot; script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  --&gt;
-  &lt;script src=&quot;flutter_bootstrap.js&quot; async&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre></details>
-</div>
-<div class="file" id="f31">
-  <div class="fhead">
-    <div><span class="path">web/manifest.json</span>
-      <div class="meta"><span class="lines">٣٥ سطر · ١ ك.ب</span></div>
-    </div>
-    <button class="copy" data-copy="c31">انسخ الكود</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c31">{
-    &quot;name&quot;: &quot;hawsh&quot;,
-    &quot;short_name&quot;: &quot;hawsh&quot;,
-    &quot;start_url&quot;: &quot;.&quot;,
-    &quot;display&quot;: &quot;standalone&quot;,
-    &quot;background_color&quot;: &quot;#0175C2&quot;,
-    &quot;theme_color&quot;: &quot;#0175C2&quot;,
-    &quot;description&quot;: &quot;A new Flutter project.&quot;,
-    &quot;orientation&quot;: &quot;portrait-primary&quot;,
-    &quot;prefer_related_applications&quot;: false,
-    &quot;icons&quot;: [
-        {
-            &quot;src&quot;: &quot;icons/Icon-192.png&quot;,
-            &quot;sizes&quot;: &quot;192x192&quot;,
-            &quot;type&quot;: &quot;image/png&quot;
-        },
-        {
-            &quot;src&quot;: &quot;icons/Icon-512.png&quot;,
-            &quot;sizes&quot;: &quot;512x512&quot;,
-            &quot;type&quot;: &quot;image/png&quot;
-        },
-        {
-            &quot;src&quot;: &quot;icons/Icon-maskable-192.png&quot;,
-            &quot;sizes&quot;: &quot;192x192&quot;,
-            &quot;type&quot;: &quot;image/png&quot;,
-            &quot;purpose&quot;: &quot;maskable&quot;
-        },
-        {
-            &quot;src&quot;: &quot;icons/Icon-maskable-512.png&quot;,
-            &quot;sizes&quot;: &quot;512x512&quot;,
-            &quot;type&quot;: &quot;image/png&quot;,
-            &quot;purpose&quot;: &quot;maskable&quot;
-        }
-    ]
-}
-</code></pre></details>
-</div>
-<div class="card"><b style="font-size:13.5px">ملفات تانية جوه الحزمة مش معروضة ككود (صور/أصوات/خطوط/ملفات بناء):</b><ul class="plain"><li><code>.gitignore</code></li><li><code>.metadata</code></li><li><code>android/.gitignore</code></li><li><code>android/app/src/main/res/mipmap-hdpi/ic_launcher.png</code></li><li><code>android/app/src/main/res/mipmap-mdpi/ic_launcher.png</code></li><li><code>android/app/src/main/res/mipmap-xhdpi/ic_launcher.png</code></li><li><code>android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png</code></li><li><code>android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png</code></li><li><code>android/gradle/wrapper/gradle-wrapper.jar</code></li><li><code>android/gradlew</code></li><li><code>assets/fonts/Tajawal-Black.ttf</code></li><li><code>assets/fonts/Tajawal-Bold.ttf</code></li><li><code>assets/fonts/Tajawal-ExtraBold.ttf</code></li><li><code>assets/fonts/Tajawal-Regular.ttf</code></li><li><code>web/favicon.png</code></li><li><code>web/icons/Icon-192.png</code></li><li><code>web/icons/Icon-512.png</code></li><li><code>web/icons/Icon-maskable-192.png</code></li><li><code>web/icons/Icon-maskable-512.png</code></li></ul></div>
+<div class="card"><b style="font-size:13.5px">ملفات تانية جوه الحزمة مش معروضة ككود (صور/أصوات/خطوط/ملفات بناء):</b><ul class="plain"><li><code>android/.gitignore</code></li><li><code>android/app/src/main/res/mipmap-hdpi/ic_launcher.png</code></li><li><code>android/app/src/main/res/mipmap-mdpi/ic_launcher.png</code></li><li><code>android/app/src/main/res/mipmap-xhdpi/ic_launcher.png</code></li><li><code>android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png</code></li><li><code>android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png</code></li><li><code>android/gradle/wrapper/gradle-wrapper.jar</code></li><li><code>android/gradlew</code></li><li><code>android/hawsh_android.iml</code></li><li><code>android/local.properties</code></li><li><code>assets/fonts/Tajawal-Black.ttf</code></li><li><code>assets/fonts/Tajawal-Bold.ttf</code></li><li><code>assets/fonts/Tajawal-ExtraBold.ttf</code></li><li><code>assets/fonts/Tajawal-Regular.ttf</code></li></ul></div>
 </div>
 <script>
 document.addEventListener('click',function(e){
