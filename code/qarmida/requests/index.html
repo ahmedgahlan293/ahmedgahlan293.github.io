@@ -61,7 +61,7 @@
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: 77</span>
+  <span class="pill done">تم: 80</span>
   <span class="pill doing">شغال عليه: 1</span>
   <span class="pill todo">لسه: 3</span>
   <span class="pill canceled">اتلغى: 1</span>
@@ -70,6 +70,33 @@
 <h2>المرحلة الأولى</h2>
 <p class="h2sub">معرض واحد كامل: حسابات وصلاحيات، أصناف ومخزن، بيع وفاتورة، وخزنة ومصروفات. مرتبة من الأحدث للأقدم.</p>
 <ul class="reqs">
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">حسابات الموظفين والصلاحيات — مدير / محاسب / بائع / عامل، والصلاحيات بتتنفّذ على السيرفر مش في الواجهة بس</p>
+      <p class="d">٢٣ ديسمبر ٢٠٢٦ · ٢:٣٦ ص</p>
+      
+      <p class="n">اتعملت في نسخة v6.0 — access_policy + member + member_service + employee_login + firestore.rules، مع اختبارات access_policy وmember وmember_service وrules</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">تسجيل المعرض بإيميل وباسورد واحد وربطه بالسحابة من أول يوم، ومزامنة بين الأجهزة</p>
+      <p class="d">٢٣ ديسمبر ٢٠٢٦ · ٢:٣٦ ص</p>
+      
+      <p class="n">اتعملت في نسخة v6.0 — create_showroom + login + cloud_account + sync، مع اختبار signup_link</p>
+    </div>
+  </li>
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">منع الخزنة إنها تبقى بالسالب</p>
+      <p class="d">٢٣ ديسمبر ٢٠٢٦ · ٢:٣٦ ص</p>
+      
+      <p class="n">اتعملت في نسخة v6.0 — cash_guard + cash_box + الشاشات اللي بتصرف، مع اختبار cash_guard</p>
+    </div>
+  </li>
   <li class="req done">
     <span class="st done">تم</span>
     <div class="rb">
