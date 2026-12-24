@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٨</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٩</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +154,7 @@
 .badge.v66{background:#7A2E8A;color:#fff;border:1px solid #7A2E8A}
 .badge.v67{background:#8A2E5A;color:#fff;border:1px solid #8A2E5A}
 .badge.v68{background:#2E5A8A;color:#fff;border:1px solid #2E5A8A}
+.badge.v69{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 </style>
 </head>
 <body>
@@ -2967,14 +2968,16 @@ class CashGuard {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/cloud/member_service.dart</span>
-      <div class="meta"><span class="badge v67">متغير في ٦٫٧</span><span class="lines">٥٦٨ سطر · ٢٠ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٨٠٧ سطر · ٢٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c211">انسخ الكود</button>
   </div>
   <p class="fdesc">ملف جديد: خدمة أعضاء المعرض على السيرفر — إضافة حساب موظف ودخوله وربطه بالمعرض.</p>
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c211">import &#x27;package:cloud_firestore/cloud_firestore.dart&#x27;;
 
+import &#x27;../models/invite.dart&#x27;;
 import &#x27;../models/member.dart&#x27;;
+import &#x27;../models/permission.dart&#x27;;
 import &#x27;../models/role.dart&#x27;;
 import &#x27;cloud_models.dart&#x27;;
 import &#x27;cloud_service.dart&#x27;;
@@ -3034,10 +3037,116 @@ abstract class MemberGateway {
 
   /// سماع حي لمستند العضو (لو صاحب المعرض غيّر الصلاحيات أو وقّف الحساب).
   Stream&lt;Member?&gt; watchMember({required String showroomId, required String email});
+
+  /// بيحفظ كود المعرض على مستند المعرض نفسه (المالك بس) — عشان أي جهاز
+  /// يعمل استعادة ياخد نفس الكود بدل ما يعمل كود جديد.
+  Future&lt;CloudResult&lt;void&gt;&gt; saveShowroomCode({
+    required String showroomId,
+    required String code,
+  });
+
+  Future&lt;CloudResult&lt;void&gt;&gt; saveInvite({
+    required String showroomId,
+    required MemberInvite invite,
+  });
+
+  Future&lt;CloudResult&lt;MemberInvite?&gt;&gt; fetchInvite({
+    required String showroomId,
+    required String token,
+  });
+
+  Future&lt;CloudResult&lt;void&gt;&gt; markInviteUsed({
+    required String showroomId,
+    required String token,
+    required String usedBy,
+  });
 }
 
 /// تنفيذ فايربيس لمستندات الفريق.
 class FirestoreMemberGateway implements MemberGateway {
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveShowroomCode({
+    required String showroomId,
+    required String code,
+  }) async {
+    try {
+      await FirebaseFirestore.instance
+          .collection(&#x27;showrooms&#x27;)
+          .doc(showroomId)
+          .set(&lt;String, dynamic&gt;{&#x27;code&#x27;: code.trim().toUpperCase()}, SetOptions(merge: true));
+      return const CloudResult&lt;void&gt;.ok(null);
+    } on FirebaseException catch (error) {
+      return CloudResult&lt;void&gt;.fail(_firestoreMessage(error));
+    } catch (_) {
+      return const CloudResult&lt;void&gt;.fail(_noNet);
+    }
+  }
+
+  CollectionReference&lt;Map&lt;String, dynamic&gt;&gt; _invites(String showroomId) =&gt;
+      FirebaseFirestore.instance.collection(&#x27;showrooms&#x27;).doc(showroomId).collection(&#x27;invites&#x27;);
+
+  String _firestoreMessage(FirebaseException error) {
+    if (error.code == &#x27;permission-denied&#x27;) {
+      return &#x27;مش مسموح بالعملية دي — كلّم صاحب المعرض.&#x27;;
+    }
+    return _noNet;
+  }
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveInvite({
+    required String showroomId,
+    required MemberInvite invite,
+  }) async {
+    try {
+      await _invites(showroomId).doc(invite.token).set(&lt;String, dynamic&gt;{
+        ...invite.toJson(),
+        &#x27;updatedAt&#x27;: FieldValue.serverTimestamp(),
+      });
+      return const CloudResult&lt;void&gt;.ok(null);
+    } on FirebaseException catch (error) {
+      return CloudResult&lt;void&gt;.fail(_firestoreMessage(error));
+    } catch (_) {
+      return const CloudResult&lt;void&gt;.fail(_noNet);
+    }
+  }
+
+  @override
+  Future&lt;CloudResult&lt;MemberInvite?&gt;&gt; fetchInvite({
+    required String showroomId,
+    required String token,
+  }) async {
+    try {
+      final DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; doc =
+          await _invites(showroomId).doc(token).get();
+      final Map&lt;String, dynamic&gt;? data = doc.data();
+      if (data == null) return const CloudResult&lt;MemberInvite?&gt;.ok(null);
+      return CloudResult&lt;MemberInvite?&gt;.ok(MemberInvite.fromJson(data, token: doc.id));
+    } on FirebaseException catch (error) {
+      return CloudResult&lt;MemberInvite?&gt;.fail(_firestoreMessage(error));
+    } catch (_) {
+      return const CloudResult&lt;MemberInvite?&gt;.fail(_noNet);
+    }
+  }
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; markInviteUsed({
+    required String showroomId,
+    required String token,
+    required String usedBy,
+  }) async {
+    try {
+      await _invites(showroomId).doc(token).update(&lt;String, dynamic&gt;{
+        &#x27;usedAt&#x27;: DateTime.now().toIso8601String(),
+        &#x27;usedBy&#x27;: usedBy,
+      });
+      return const CloudResult&lt;void&gt;.ok(null);
+    } on FirebaseException catch (error) {
+      return CloudResult&lt;void&gt;.fail(_firestoreMessage(error));
+    } catch (_) {
+      return const CloudResult&lt;void&gt;.fail(_noNet);
+    }
+  }
+
   FirebaseFirestore get _db =&gt; FirebaseFirestore.instance;
 
   static const String _noNet = &#x27;مش قادر أوصل للسيرفر دلوقتي — جرّب تاني لما النت يرجع.&#x27;;
@@ -3245,6 +3354,93 @@ class MemberService {
 
   String get showroomId =&gt; cloud.link?.showroomId ?? &#x27;&#x27;;
 
+  /// انضمام موظف بكود QR: المالك بيعمل دعوة بدور، والموظف بيمسحها فبيبقى
+  /// عضو بالدور ده على طول (من غير كود معرض ولا موافقة).
+  Future&lt;CloudResult&lt;MemberSession&gt;&gt; joinWithInvite({
+    required String showroomId,
+    required String token,
+    required String email,
+    required String password,
+  }) async {
+    if (!configured) {
+      return const CloudResult&lt;MemberSession&gt;.fail(
+        &#x27;المزامنة لسه مش مفعّلة على النسخة دي — كلّم صاحب المعرض.&#x27;,
+      );
+    }
+    if (showroomId.isEmpty || token.isEmpty) {
+      return const CloudResult&lt;MemberSession&gt;.fail(&#x27;الكود مش مقروء — جرّب تمسحه تاني.&#x27;);
+    }
+    CloudResult&lt;CloudUser&gt; auth = await cloud.signIn(email, password);
+    bool created = false;
+    if (!auth.isOk) {
+      final CloudResult&lt;CloudUser&gt; signUp = await cloud.signUp(email, password);
+      if (signUp.isOk) {
+        auth = signUp;
+        created = true;
+      } else if ((signUp.error ?? &#x27;&#x27;).contains(&#x27;متسجل&#x27;)) {
+        return const CloudResult&lt;MemberSession&gt;.fail(&#x27;كلمة السر غلط.&#x27;);
+      } else {
+        return CloudResult&lt;MemberSession&gt;.fail(signUp.error!);
+      }
+    }
+    final String uid = auth.value?.uid ?? &#x27;&#x27;;
+    if (uid.isEmpty) {
+      return const CloudResult&lt;MemberSession&gt;.fail(&#x27;الدخول ما كمّلش — جرّب تاني.&#x27;);
+    }
+
+    final CloudResult&lt;MemberInvite?&gt; found =
+        await members.fetchInvite(showroomId: showroomId, token: token);
+    if (!found.isOk) {
+      await _abandon(created: created);
+      return CloudResult&lt;MemberSession&gt;.fail(found.error!);
+    }
+    final MemberInvite? invite = found.value;
+    if (invite == null) {
+      await _abandon(created: created);
+      return const CloudResult&lt;MemberSession&gt;.fail(
+        &#x27;الكود ده مش موجود — اطلب من صاحب المعرض كود جديد.&#x27;,
+      );
+    }
+    if (invite.isUsed) {
+      await _abandon(created: created);
+      return const CloudResult&lt;MemberSession&gt;.fail(&#x27;الكود ده اتستخدم قبل كده.&#x27;);
+    }
+    if (invite.isExpired) {
+      await _abandon(created: created);
+      return const CloudResult&lt;MemberSession&gt;.fail(
+        &#x27;الكود انتهى — اطلب من صاحب المعرض كود جديد.&#x27;,
+      );
+    }
+
+    final Member self = Member(
+      email: Member.normalizeEmail(email),
+      name: email.contains(&#x27;@&#x27;) ? email.split(&#x27;@&#x27;).first : email,
+      role: invite.role,
+      permissions: invite.permissions,
+      uid: uid,
+      active: true,
+      joinedAt: DateTime.now(),
+      joinCode: &#x27;&#x27;,
+      approval: &#x27;approved&#x27;,
+    );
+    final CloudResult&lt;void&gt; saved = await members.saveMember(
+      showroomId: showroomId,
+      member: self,
+      createOnly: true,
+    );
+    if (!saved.isOk) {
+      await _abandon(created: created);
+      return CloudResult&lt;MemberSession&gt;.fail(saved.error!);
+    }
+    await members.markInviteUsed(showroomId: showroomId, token: token, usedBy: email);
+    return CloudResult&lt;MemberSession&gt;.ok(MemberSession(
+      showroomId: showroomId,
+      showroomName: invite.showroomName,
+      showroomCode: &#x27;&#x27;,
+      member: self,
+    ));
+  }
+
   /// دخول موظف من أي موبايل.
   ///
   /// الخطوات: كود المعرض → هوية حقيقية على فايربيس (دخول أو إنشاء) →
@@ -3411,6 +3607,37 @@ class MemberService {
     await cloud.signOut();
   }
 
+  /// المالك بيعمل دعوة QR بدور مختار (وصلاحيات الدور الافتراضية).
+  Future&lt;CloudResult&lt;MemberInvite&gt;&gt; createInvite({
+    required String showroomId,
+    required Role role,
+    Set&lt;Permission&gt;? permissions,
+    String createdBy = &#x27;&#x27;,
+    String showroomName = &#x27;&#x27;,
+  }) async {
+    if (showroomId.isEmpty) {
+      return const CloudResult&lt;MemberInvite&gt;.fail(&#x27;المعرض مش مربوط بحساب سحابي.&#x27;);
+    }
+    if (role == Role.owner) {
+      return const CloudResult&lt;MemberInvite&gt;.fail(&#x27;مينفعش تدعو مالك تاني.&#x27;);
+    }
+    final MemberInvite invite = MemberInvite(
+      token: newInviteToken(),
+      showroomId: showroomId,
+      role: role,
+      permissions: permissions ?? role.defaultPermissions,
+      expiresAt: DateTime.now().add(kInviteLifetime),
+      createdBy: createdBy,
+      showroomName: showroomName,
+    );
+    final CloudResult&lt;void&gt; saved = await members.saveInvite(
+      showroomId: showroomId,
+      invite: invite,
+    );
+    if (!saved.isOk) return CloudResult&lt;MemberInvite&gt;.fail(saved.error!);
+    return CloudResult&lt;MemberInvite&gt;.ok(invite);
+  }
+
   /// موافقة صاحب المعرض على انضمام عضو (أو رفضه).
   Future&lt;CloudResult&lt;void&gt;&gt; decideJoin({
     required String showroomId,
@@ -3508,6 +3735,19 @@ class MemberService {
 
   /// تسجيل كود المعرض في الفهرس — من غير كده الموظف مش هيعرف يوصل
   /// لمعرّف المعرض من الكود.
+  /// كود المعرض على مستند المعرض (اللي الاستعادة بتقراه).
+  Future&lt;CloudResult&lt;void&gt;&gt; saveCode({
+    required String showroomId,
+    required String code,
+  }) {
+    if (showroomId.isEmpty || code.trim().isEmpty) {
+      return Future&lt;CloudResult&lt;void&gt;&gt;.value(
+        const CloudResult&lt;void&gt;.fail(&#x27;بيانات المعرض ناقصة.&#x27;),
+      );
+    }
+    return members.saveShowroomCode(showroomId: showroomId, code: code);
+  }
+
   Future&lt;CloudResult&lt;void&gt;&gt; registerCode({
     required String showroomId,
     required String code,
@@ -3584,7 +3824,7 @@ class Phone {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/auth/employee_login_screen.dart</span>
-      <div class="meta"><span class="badge v60">جديد</span><span class="lines">١٧٣ سطر · ٦ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">١٨٢ سطر · ٧ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c213">انسخ الكود</button>
   </div>
@@ -3601,6 +3841,7 @@ import &#x27;../../core/widgets/info_banner.dart&#x27;;
 import &#x27;../../core/widgets/screen_header.dart&#x27;;
 import &#x27;../../models/member.dart&#x27;;
 import &#x27;../../state/app_state.dart&#x27;;
+import &#x27;scan_join_screen.dart&#x27;;
 
 /// دخول الموظف بحسابه السحابي من أي موبايل.
 ///
@@ -3684,6 +3925,14 @@ class _EmployeeLoginScreenState extends State&lt;EmployeeLoginScreen&gt; {
                   controller: _code,
                   hint: &#x27;ABC123&#x27;,
                   icon: Icons.qr_code_2_rounded,
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () =&gt; Navigator.of(context).push(
+                    MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const ScanJoinScreen()),
+                  ),
+                  icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
+                  label: const Text(&#x27;معاك كود دعوة؟ امسحه هنا&#x27;),
                 ),
                 const SizedBox(height: 14),
                 Row(
@@ -4105,7 +4354,7 @@ void main() {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">test/member_service_test.dart</span>
-      <div class="meta"><span class="badge v67">متغير في ٦٫٧</span><span class="lines">٤٩٠ سطر · ١٧ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٦٧٣ سطر · ٢٣ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c216">انسخ الكود</button>
   </div>
@@ -4114,6 +4363,7 @@ void main() {
 import &#x27;package:qarmida/cloud/cloud_models.dart&#x27;;
 import &#x27;package:qarmida/cloud/cloud_service.dart&#x27;;
 import &#x27;package:qarmida/cloud/member_service.dart&#x27;;
+import &#x27;package:qarmida/models/invite.dart&#x27;;
 import &#x27;package:qarmida/models/member.dart&#x27;;
 import &#x27;package:qarmida/models/permission.dart&#x27;;
 import &#x27;package:qarmida/models/role.dart&#x27;;
@@ -4171,6 +4421,7 @@ class _FakeCloud implements CloudGateway {
     required String name,
     required String phone,
     required List&lt;Map&lt;String, dynamic&gt;&gt; items,
+    String code = &#x27;&#x27;,
   }) async =&gt;
       const CloudResult&lt;int&gt;.ok(0);
 
@@ -4262,6 +4513,58 @@ class _FakeMembers implements MemberGateway {
   @override
   Stream&lt;Member?&gt; watchMember({required String showroomId, required String email}) =&gt;
       const Stream&lt;Member?&gt;.empty();
+
+  final Map&lt;String, String&gt; codes = &lt;String, String&gt;{};
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveShowroomCode({
+    required String showroomId,
+    required String code,
+  }) async {
+    codes[showroomId] = code;
+    return const CloudResult&lt;void&gt;.ok(null);
+  }
+
+  final Map&lt;String, MemberInvite&gt; invites = &lt;String, MemberInvite&gt;{};
+  final List&lt;String&gt; usedInvites = &lt;String&gt;[];
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveInvite({
+    required String showroomId,
+    required MemberInvite invite,
+  }) async {
+    invites[invite.token] = invite;
+    return const CloudResult&lt;void&gt;.ok(null);
+  }
+
+  @override
+  Future&lt;CloudResult&lt;MemberInvite?&gt;&gt; fetchInvite({
+    required String showroomId,
+    required String token,
+  }) async =&gt;
+      CloudResult&lt;MemberInvite?&gt;.ok(invites[token]);
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; markInviteUsed({
+    required String showroomId,
+    required String token,
+    required String usedBy,
+  }) async {
+    usedInvites.add(token);
+    final MemberInvite? invite = invites[token];
+    if (invite != null) {
+      invites[token] = MemberInvite(
+        token: invite.token,
+        showroomId: invite.showroomId,
+        role: invite.role,
+        permissions: invite.permissions,
+        expiresAt: invite.expiresAt,
+        usedAt: DateTime.now(),
+        createdBy: invite.createdBy,
+      );
+    }
+    return const CloudResult&lt;void&gt;.ok(null);
+  }
 }
 
 void main() {
@@ -4599,6 +4902,135 @@ void main() {
     expect(rejected.isOk, isTrue);
     expect(members.docs.containsKey(&#x27;other@qarmida.test&#x27;), isFalse);
   });
+
+  test(&#x27;دعوة QR: المالك بيعمل توكن ٦٤ حرف بدور مختار&#x27;, () async {
+    final _FakeMembers members = _FakeMembers();
+    final MemberService service = MemberService(
+      cloud: CloudService.test(_FakeCloud()),
+      members: members,
+    );
+
+    final CloudResult&lt;MemberInvite&gt; made = await service.createInvite(
+      showroomId: &#x27;shop-1&#x27;,
+      role: Role.accountant,
+    );
+
+    expect(made.isOk, isTrue, reason: made.error ?? &#x27;&#x27;);
+    final MemberInvite invite = made.value!;
+    expect(invite.token.length, 64);
+    expect(RegExp(r&#x27;^[0-9a-f]{64}$&#x27;).hasMatch(invite.token), isTrue);
+    expect(invite.role, Role.accountant);
+    expect(invite.permissions, Role.accountant.defaultPermissions);
+    expect(invite.isUsable, isTrue);
+    expect(members.invites.containsKey(invite.token), isTrue);
+  });
+
+  test(&#x27;دعوة QR: مينفعش دعوة بدور مالك&#x27;, () async {
+    final MemberService service = MemberService(
+      cloud: CloudService.test(_FakeCloud()),
+      members: _FakeMembers(),
+    );
+    final CloudResult&lt;MemberInvite&gt; made =
+        await service.createInvite(showroomId: &#x27;shop-1&#x27;, role: Role.owner);
+    expect(made.isOk, isFalse);
+  });
+
+  test(&#x27;دعوة QR: الموظف بينضم بالدور اللي في الدعوة والتوكن بيتقفل&#x27;, () async {
+    final _FakeCloud cloud = _FakeCloud();
+    final _FakeMembers members = _FakeMembers();
+    final MemberService service =
+        MemberService(cloud: CloudService.test(cloud), members: members);
+    final MemberInvite invite = MemberInvite(
+      token: &#x27;a&#x27; * 64,
+      showroomId: &#x27;shop-1&#x27;,
+      role: Role.accountant,
+      permissions: Role.accountant.defaultPermissions,
+      expiresAt: DateTime.now().add(const Duration(minutes: 10)),
+    );
+    members.invites[invite.token] = invite;
+
+    final CloudResult&lt;MemberSession&gt; joined = await service.joinWithInvite(
+      showroomId: &#x27;shop-1&#x27;,
+      token: invite.token,
+      email: &#x27;new@qarmida.app&#x27;,
+      password: &#x27;123456&#x27;,
+    );
+
+    expect(joined.isOk, isTrue, reason: joined.error ?? &#x27;&#x27;);
+    expect(joined.value!.member.role, Role.accountant);
+    expect(joined.value!.member.permissions, Role.accountant.defaultPermissions);
+    expect(joined.value!.member.approval, &#x27;approved&#x27;);
+    expect(members.docs.containsKey(&#x27;new@qarmida.app&#x27;), isTrue);
+    expect(members.usedInvites, contains(invite.token));
+  });
+
+  test(&#x27;دعوة QR: توكن مستخدم أو منتهي أو مش موجود بيترفض&#x27;, () async {
+    final _FakeCloud cloud = _FakeCloud();
+    final _FakeMembers members = _FakeMembers();
+    final MemberService service =
+        MemberService(cloud: CloudService.test(cloud), members: members);
+
+    members.invites[&#x27;used&#x27;] = MemberInvite(
+      token: &#x27;used&#x27;,
+      showroomId: &#x27;shop-1&#x27;,
+      role: Role.salesperson,
+      permissions: Role.salesperson.defaultPermissions,
+      expiresAt: DateTime.now().add(const Duration(minutes: 10)),
+      usedAt: DateTime.now().subtract(const Duration(minutes: 1)),
+    );
+    members.invites[&#x27;old&#x27;] = MemberInvite(
+      token: &#x27;old&#x27;,
+      showroomId: &#x27;shop-1&#x27;,
+      role: Role.salesperson,
+      permissions: Role.salesperson.defaultPermissions,
+      expiresAt: DateTime.now().subtract(const Duration(minutes: 1)),
+    );
+
+    final CloudResult&lt;MemberSession&gt; used = await service.joinWithInvite(
+      showroomId: &#x27;shop-1&#x27;,
+      token: &#x27;used&#x27;,
+      email: &#x27;a@qarmida.app&#x27;,
+      password: &#x27;123456&#x27;,
+    );
+    expect(used.isOk, isFalse);
+    expect(used.error, contains(&#x27;اتستخدم&#x27;));
+
+    final CloudResult&lt;MemberSession&gt; old = await service.joinWithInvite(
+      showroomId: &#x27;shop-1&#x27;,
+      token: &#x27;old&#x27;,
+      email: &#x27;b@qarmida.app&#x27;,
+      password: &#x27;123456&#x27;,
+    );
+    expect(old.isOk, isFalse);
+    expect(old.error, contains(&#x27;انتهى&#x27;));
+
+    final CloudResult&lt;MemberSession&gt; missing = await service.joinWithInvite(
+      showroomId: &#x27;shop-1&#x27;,
+      token: &#x27;nope&#x27;,
+      email: &#x27;c@qarmida.app&#x27;,
+      password: &#x27;123456&#x27;,
+    );
+    expect(missing.isOk, isFalse);
+    expect(missing.error, contains(&#x27;مش موجود&#x27;));
+  });
+
+  test(&#x27;كود QR: بيتقرا صح والكود الغريب بيترفض&#x27;, () {
+    final MemberInvite invite = MemberInvite(
+      token: &#x27;b&#x27; * 64,
+      showroomId: &#x27;shop-9&#x27;,
+      role: Role.salesperson,
+      permissions: Role.salesperson.defaultPermissions,
+      expiresAt: DateTime.now().add(const Duration(minutes: 10)),
+    );
+    final ({String showroomId, String token})? parsed =
+        parseInviteLink(invite.link);
+    expect(parsed, isNotNull);
+    expect(parsed!.showroomId, &#x27;shop-9&#x27;);
+    expect(parsed.token, &#x27;b&#x27; * 64);
+    expect(parseInviteLink(&#x27;https://example.com&#x27;), isNull);
+    expect(parseInviteLink(&#x27;qarmida://join&#x27;), isNull);
+    expect(parseInviteLink(&#x27;qarmida://join?s=shop-9&#x27;), isNull);
+  });
 }
 </code></pre></details>
 </div>
@@ -4844,7 +5276,7 @@ class _Host extends StatelessWidget {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">test/signup_link_test.dart</span>
-      <div class="meta"><span class="badge v60">جديد</span><span class="lines">٢٥٠ سطر · ٨ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٢٨٧ سطر · ٩ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c218">انسخ الكود</button>
   </div>
@@ -4853,6 +5285,7 @@ class _Host extends StatelessWidget {
 import &#x27;package:qarmida/cloud/cloud_models.dart&#x27;;
 import &#x27;package:qarmida/cloud/cloud_service.dart&#x27;;
 import &#x27;package:qarmida/cloud/member_service.dart&#x27;;
+import &#x27;package:qarmida/models/invite.dart&#x27;;
 import &#x27;package:qarmida/models/member.dart&#x27;;
 import &#x27;package:qarmida/state/app_state.dart&#x27;;
 
@@ -4912,6 +5345,7 @@ class _Cloud implements CloudGateway {
     required String name,
     required String phone,
     required List&lt;Map&lt;String, dynamic&gt;&gt; items,
+    String code = &#x27;&#x27;,
   }) async {
     linkedShowroomId = showroomId;
     linkedOwnerUid = ownerUid;
@@ -4983,6 +5417,41 @@ class _Members implements MemberGateway {
   @override
   Stream&lt;Member?&gt; watchMember({required String showroomId, required String email}) =&gt;
       const Stream&lt;Member?&gt;.empty();
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveShowroomCode({
+    required String showroomId,
+    required String code,
+  }) async {
+    codes[code] = showroomId;
+    return const CloudResult&lt;void&gt;.ok(null);
+  }
+
+  final Map&lt;String, MemberInvite&gt; invites = &lt;String, MemberInvite&gt;{};
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveInvite({
+    required String showroomId,
+    required MemberInvite invite,
+  }) async {
+    invites[invite.token] = invite;
+    return const CloudResult&lt;void&gt;.ok(null);
+  }
+
+  @override
+  Future&lt;CloudResult&lt;MemberInvite?&gt;&gt; fetchInvite({
+    required String showroomId,
+    required String token,
+  }) async =&gt;
+      CloudResult&lt;MemberInvite?&gt;.ok(invites[token]);
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; markInviteUsed({
+    required String showroomId,
+    required String token,
+    required String usedBy,
+  }) async =&gt;
+      const CloudResult&lt;void&gt;.ok(null);
 }
 
 void main() {
@@ -5332,7 +5801,7 @@ enum MoneyApplyResult {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">test/rules/firestore.rules.test.mjs</span>
-      <div class="meta"><span class="badge v67">متغير في ٦٫٧</span><span class="lines">٣٢٣ سطر · ١٨ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٣٦١ سطر · ٢١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c221">انسخ الكود</button>
   </div>
@@ -5655,6 +6124,44 @@ async function main() {
   await expectDeny(&#x27;other showroom balance is isolated&#x27;,
     await commit([upd(`showrooms/s2/balances/cash`, bal(&#x27;cash&#x27;, 5000, &#x27;x&#x27;))], TOK.owner));
 
+  // ── ١٢) دعوة QR: المالك بس بيعملها، والتوكن بيتقفل بعد أول استخدام ──
+  const inv = (token, role, extra = {}) =&gt; ({
+    token, showroomId: &#x27;s1&#x27;, role, permissions: permsOf({ salesperson: &#x27;sales&#x27;, stockWorker: &#x27;stock&#x27;, owner: &#x27;manager&#x27; }[role] || role),
+    expiresAt: &#x27;2026-12-24T12:00:00.000Z&#x27;, usedAt: null, createdBy: &#x27;owner@qarmida.test&#x27;, ...extra,
+  });
+  await expectAllow(&#x27;invite: owner creates invite&#x27;,
+    await commit([upd(`${S}/invites/tk1`, inv(&#x27;tk1&#x27;, &#x27;salesperson&#x27;))], TOK.owner));
+  await expectDeny(&#x27;invite: salesperson cannot create invite&#x27;,
+    await commit([upd(`${S}/invites/tk2`, inv(&#x27;tk2&#x27;, &#x27;salesperson&#x27;))], TOK.sales));
+  await expectDeny(&#x27;invite: manager cannot create invite (no teamManage for accountant)&#x27;,
+    await commit([upd(`${S}/invites/tk3`, inv(&#x27;tk3&#x27;, &#x27;salesperson&#x27;))], TOK.accountant));
+  await expectDeny(&#x27;invite: owner cannot invite an owner role&#x27;,
+    await commit([upd(`${S}/invites/tk4`, inv(&#x27;tk4&#x27;, &#x27;owner&#x27;))], TOK.owner));
+  await expectDeny(&#x27;invite: token field must match the document id&#x27;,
+    await commit([upd(`${S}/invites/tk5`, inv(&#x27;other&#x27;, &#x27;salesperson&#x27;))], TOK.owner));
+  await expectDeny(&#x27;invite: permissions outside the whitelist are refused&#x27;,
+    await commit([upd(`${S}/invites/tk6`, inv(&#x27;tk6&#x27;, &#x27;salesperson&#x27;, { permissions: { sellCreate: true, nuke: true } }))], TOK.owner));
+
+  // الموظف الجديد (مش عضو لسه) بيقرا التوكن ويقفله.
+  await expectAllow(&#x27;invite: signed-in newcomer reads the invite&#x27;,
+    await getDoc(`${S}/invites/tk1`, TOK.stranger));
+  await expectDeny(&#x27;invite: listing invites is refused&#x27;,
+    await req(&#x27;GET&#x27;, `${DOCS}/${S}/invites`, { tok: TOK.owner }));
+  await expectAllow(&#x27;invite: newcomer marks the token used once&#x27;,
+    await commit([upd(`${S}/invites/tk1`, { usedAt: &#x27;2026-12-24T11:00:00.000Z&#x27;, usedBy: &#x27;stranger@qarmida.test&#x27; },
+      { updateTime: null }, [&#x27;usedAt&#x27;, &#x27;usedBy&#x27;])], TOK.stranger));
+  await expectDeny(&#x27;invite: a used token cannot be claimed again&#x27;,
+    await commit([upd(`${S}/invites/tk1`, { usedAt: &#x27;2026-12-24T11:05:00.000Z&#x27;, usedBy: &#x27;x@qarmida.test&#x27; },
+      { updateTime: null }, [&#x27;usedAt&#x27;, &#x27;usedBy&#x27;])], TOK.sales));
+  await expectDeny(&#x27;invite: the token role cannot be rewritten&#x27;,
+    await commit([upd(`${S}/invites/tk1`, inv(&#x27;tk1&#x27;, &#x27;manager&#x27;))], TOK.owner));
+  await expectDeny(&#x27;invite: a member cannot delete the invite&#x27;,
+    await commit([{ delete: docName(`${S}/invites/tk1`) }], TOK.sales));
+  await expectAllow(&#x27;invite: the lead deletes the invite&#x27;,
+    await commit([{ delete: docName(`${S}/invites/tk1`) }], TOK.owner));
+  await expectDeny(&#x27;invite: other showroom is isolated&#x27;,
+    await commit([upd(`showrooms/s2/invites/tk9`, inv(&#x27;tk9&#x27;, &#x27;salesperson&#x27;))], TOK.owner));
+
   console.log(`\n${pass}/${pass + fail} حالة عدّت`);
   if (fail) { console.log(&#x27;فشل:&#x27;); for (const f of failures) console.log(&#x27; - &#x27; + f); }
   process.exit(fail ? 1 : 0);
@@ -5912,29 +6419,708 @@ void main() {
 -dontwarn io.flutter.**
 </code></pre></details>
 </div>
+<h2 class="sec">جديد في ٦٫٩ <small>(٤ ملف)</small></h2>
+<div class="file" id="f224">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/features/auth/scan_join_screen.dart</span>
+      <div class="meta"><span class="badge v69">جديد</span><span class="lines">١٩٩ سطر · ٧ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c224">انسخ الكود</button>
+  </div>
+  <p class="fdesc">شاشة جديدة: الموظف يمسح كود الدعوة بالكاميرا ويكتب إيميله وكلمة السر، فينضم على طول.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c224">import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:mobile_scanner/mobile_scanner.dart&#x27;;
+import &#x27;package:provider/provider.dart&#x27;;
+
+import &#x27;../../core/theme/app_colors.dart&#x27;;
+import &#x27;../../core/widgets/app_button.dart&#x27;;
+import &#x27;../../core/widgets/app_field.dart&#x27;;
+import &#x27;../../core/widgets/app_snack.dart&#x27;;
+import &#x27;../../core/widgets/screen_header.dart&#x27;;
+import &#x27;../../models/invite.dart&#x27;;
+import &#x27;../../state/app_state.dart&#x27;;
+
+/// الموظف بيمسح كود الدعوة اللي صاحب المعرض وراه، وبيدخل بإيميله.
+///
+/// التوكن نفسه هو الإذن: بيقول المعرض والدور، وعمره ١٠ دقايق، وبيتقفل
+/// بعد أول استخدام.
+class ScanJoinScreen extends StatefulWidget {
+  const ScanJoinScreen({super.key});
+
+  @override
+  State&lt;ScanJoinScreen&gt; createState() =&gt; _ScanJoinScreenState();
+}
+
+class _ScanJoinScreenState extends State&lt;ScanJoinScreen&gt; {
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
+  MobileScannerController? _camera;
+  ({String showroomId, String token})? _scanned;
+  String? _error;
+  bool _busy = false;
+  bool _obscure = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _camera = MobileScannerController(
+      detectionSpeed: DetectionSpeed.noDuplicates,
+      formats: const &lt;BarcodeFormat&gt;[BarcodeFormat.qrCode],
+    );
+  }
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    _camera?.dispose();
+    super.dispose();
+  }
+
+  void _onDetect(BarcodeCapture capture) {
+    if (_scanned != null) return;
+    for (final Barcode barcode in capture.barcodes) {
+      final String? raw = barcode.rawValue;
+      if (raw == null) continue;
+      final ({String showroomId, String token})? parsed = parseInviteLink(raw);
+      if (parsed == null) continue;
+      setState(() {
+        _scanned = parsed;
+        _error = null;
+      });
+      _camera?.stop();
+      return;
+    }
+  }
+
+  Future&lt;void&gt; _join() async {
+    final ({String showroomId, String token})? scanned = _scanned;
+    if (scanned == null) return;
+    final AppState state = context.read&lt;AppState&gt;();
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final String? error = await state.joinWithInvite(
+      showroomId: scanned.showroomId,
+      token: scanned.token,
+      email: _email.text.trim(),
+      password: _password.text,
+    );
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _error = error;
+    });
+    if (error == null) {
+      Navigator.of(context).popUntil((Route&lt;dynamic&gt; route) =&gt; route.isFirst);
+      showSnack(context, &#x27;أهلاً بيك — بقيت في فريق المعرض.&#x27;);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ({String showroomId, String token})? scanned = _scanned;
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      body: Column(
+        children: &lt;Widget&gt;[
+          ScreenHeader(
+            title: &#x27;دخول بكود الدعوة&#x27;,
+            subtitle: &#x27;امسح الكود اللي صاحب المعرض وراه، وبعدها اكتب إيميلك.&#x27;,
+            leading: IconButton(
+              onPressed: () =&gt; Navigator.of(context).pop(),
+              icon: const Icon(Icons.arrow_forward, color: Colors.white),
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: &lt;Widget&gt;[
+                if (scanned == null)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: SizedBox(
+                      height: 280,
+                      child: MobileScanner(
+                        controller: _camera,
+                        onDetect: _onDetect,
+                      ),
+                    ),
+                  )
+                else
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: AppColors.card,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: AppColors.line),
+                    ),
+                    child: Row(
+                      children: &lt;Widget&gt;[
+                        const Icon(Icons.qr_code_2, color: AppColors.navy),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            &#x27;الكود اتقرا — اكتب إيميلك وكلمة السر.&#x27;,
+                            style: TextStyle(
+                              fontFamily: &#x27;Almarai&#x27;,
+                              fontSize: 12.5,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            setState(() =&gt; _scanned = null);
+                            _camera?.start();
+                          },
+                          child: const Text(&#x27;امسح تاني&#x27;),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (scanned != null) ...&lt;Widget&gt;[
+                  const SizedBox(height: 16),
+                  AppField(
+                    controller: _email,
+                    label: &#x27;الإيميل&#x27;,
+                    hint: &#x27;name@example.com&#x27;,
+                    keyboardType: TextInputType.emailAddress,
+                  ),
+                  const SizedBox(height: 12),
+                  AppField(
+                    controller: _password,
+                    label: &#x27;كلمة السر&#x27;,
+                    hint: &#x27;٦ حروف على الأقل&#x27;,
+                    obscureText: _obscure,
+                    trailing: IconButton(
+                      onPressed: () =&gt; setState(() =&gt; _obscure = !_obscure),
+                      icon: Icon(
+                        _obscure ? Icons.visibility_off : Icons.visibility,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  PrimaryButton(
+                    label: _busy ? &#x27;بندخل...&#x27; : &#x27;دخول المعرض&#x27;,
+                    onPressed: _busy ? null : _join,
+                  ),
+                ],
+                if (_error != null) ...&lt;Widget&gt;[
+                  const SizedBox(height: 12),
+                  Text(
+                    _error!,
+                    style: TextStyle(
+                      fontFamily: &#x27;Almarai&#x27;,
+                      fontSize: 12.5,
+                      color: AppColors.danger,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f225">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/features/team/invite_qr_screen.dart</span>
+      <div class="meta"><span class="badge v69">جديد</span><span class="lines">١٩٢ سطر · ٧ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c225">انسخ الكود</button>
+  </div>
+  <p class="fdesc">شاشة جديدة: دعوة موظف بكود QR — صاحب المعرض يختار الوظيفة ويوري الكود للموظف يمسحه بموبايله، ولو الكود انتهى يعمل واحد جديد بزرار.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c225">import &#x27;dart:async&#x27;;
+
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:provider/provider.dart&#x27;;
+import &#x27;package:qr_flutter/qr_flutter.dart&#x27;;
+
+import &#x27;../../cloud/cloud_models.dart&#x27;;
+import &#x27;../../core/theme/app_colors.dart&#x27;;
+import &#x27;../../core/widgets/app_button.dart&#x27;;
+import &#x27;../../core/widgets/app_snack.dart&#x27;;
+import &#x27;../../core/widgets/choice_pill.dart&#x27;;
+import &#x27;../../core/widgets/screen_header.dart&#x27;;
+import &#x27;../../models/invite.dart&#x27;;
+import &#x27;../../models/role.dart&#x27;;
+import &#x27;../../state/app_state.dart&#x27;;
+
+/// صاحب المعرض بيعمل كود QR لدور معيّن، والموظف بيمسحه فبينضم على طول.
+///
+/// الكود عمره ١٠ دقايق وبيتقفل بعد أول استخدام — لو اتأخر أو استخدمه حد،
+/// بنعمل واحد جديد بزر واحد.
+class InviteQrScreen extends StatefulWidget {
+  const InviteQrScreen({super.key});
+
+  @override
+  State&lt;InviteQrScreen&gt; createState() =&gt; _InviteQrScreenState();
+}
+
+class _InviteQrScreenState extends State&lt;InviteQrScreen&gt; {
+  Role _role = Role.salesperson;
+  MemberInvite? _invite;
+  String? _error;
+  bool _busy = false;
+  Timer? _tick;
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  Future&lt;void&gt; _make() async {
+    final AppState state = context.read&lt;AppState&gt;();
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final CloudResult&lt;MemberInvite&gt; result = await state.createInvite(_role);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (result.isOk) {
+        _invite = result.value;
+      } else {
+        _error = result.error;
+        _invite = null;
+      }
+    });
+    if (result.isOk) {
+      _tick?.cancel();
+      _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) return;
+        setState(() {});
+        if (_invite != null &amp;&amp; !_invite!.isUsable) _tick?.cancel();
+      });
+    }
+  }
+
+  String get _remaining {
+    final MemberInvite? invite = _invite;
+    if (invite == null) return &#x27;&#x27;;
+    final int seconds = invite.expiresAt.difference(DateTime.now()).inSeconds;
+    if (seconds &lt;= 0) return &#x27;الكود انتهى — اعمل واحد جديد.&#x27;;
+    final int minutes = seconds ~/ 60;
+    final int rest = seconds % 60;
+    return &#x27;باقي $minutes:${rest.toString().padLeft(2, &#x27;0&#x27;)}&#x27;;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final MemberInvite? invite = _invite;
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      body: Column(
+        children: &lt;Widget&gt;[
+          ScreenHeader(
+            title: &#x27;دعوة موظف بكود QR&#x27;,
+            subtitle: &#x27;اختار الوظيفة، وورّي الكود للموظف يمسحه بموبايله.&#x27;,
+            leading: IconButton(
+              onPressed: () =&gt; Navigator.of(context).pop(),
+              icon: const Icon(Icons.arrow_forward, color: Colors.white),
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: &lt;Widget&gt;[
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: &lt;Widget&gt;[
+                    for (final Role role in Role.assignable)
+                      ChoicePill(
+                        label: role.label,
+                        dense: true,
+                        selected: _role == role,
+                        onTap: () =&gt; setState(() =&gt; _role = role),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                PrimaryButton(
+                  label: _busy
+                      ? &#x27;بنجهّز...&#x27;
+                      : (invite == null ? &#x27;اعمل كود دعوة&#x27; : &#x27;كود جديد&#x27;),
+                  onPressed: _busy ? null : _make,
+                ),
+                if (_error != null) ...&lt;Widget&gt;[
+                  const SizedBox(height: 12),
+                  Text(
+                    _error!,
+                    style: TextStyle(
+                      fontFamily: &#x27;Almarai&#x27;,
+                      fontSize: 12.5,
+                      color: AppColors.danger,
+                    ),
+                  ),
+                ],
+                if (invite != null) ...&lt;Widget&gt;[
+                  const SizedBox(height: 18),
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: AppColors.card,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: AppColors.line),
+                    ),
+                    child: Column(
+                      children: &lt;Widget&gt;[
+                        Opacity(
+                          opacity: invite.isUsable ? 1 : 0.25,
+                          child: QrImageView(
+                            data: invite.link,
+                            size: 220,
+                            backgroundColor: Colors.white,
+                            version: QrVersions.auto,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          &#x27;${invite.role.label} — ${invite.isUsable ? _remaining : &#x27;الكود مش صالح&#x27;}&#x27;,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: &#x27;Almarai&#x27;,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          &#x27;الموظف يفتح التطبيق ← «دخول موظف» ← «امسح كود الدعوة».&#x27;,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: &#x27;Almarai&#x27;,
+                            fontSize: 11.5,
+                            height: 1.6,
+                            color: AppColors.inkSoft,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        TextButton.icon(
+                          onPressed: () async {
+                            await Clipboard.setData(ClipboardData(text: invite.link));
+                            if (!context.mounted) return;
+                            showSnack(context, &#x27;اتنسخ — تقدر تبعته للموظف.&#x27;);
+                          },
+                          icon: const Icon(Icons.copy_all, size: 18),
+                          label: const Text(&#x27;انسخ الكود&#x27;),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f226">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/models/invite.dart</span>
+      <div class="meta"><span class="badge v69">جديد</span><span class="lines">١١١ سطر · ٤ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c226">انسخ الكود</button>
+  </div>
+  <p class="fdesc">ملف جديد: موديل كود دعوة الموظف بكود QR — الكود بيحدد المعرض والدور والصلاحيات، وعمره ١٠ دقايق، وبيتقفل بعد أول استخدام.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c226">import &#x27;dart:math&#x27;;
+
+import &#x27;permission.dart&#x27;;
+import &#x27;role.dart&#x27;;
+
+/// دعوة موظف بكود QR: توكن مؤقت بيفتح معرض واحد بدور واحد.
+///
+/// - التوكن عشوائي ٣٢ بايت (مستحيل يتخمّن)، وعمره ١٠ دقايق.
+/// - بيتقفل أول استخدام (usedAt)، فمينفعش يتقرا مرتين.
+/// - مربوط بمعرض واحد، فكود معرض تاني ما يفتحش غير معرضه.
+class MemberInvite {
+  const MemberInvite({
+    required this.token,
+    required this.showroomId,
+    required this.role,
+    required this.permissions,
+    required this.expiresAt,
+    this.usedAt,
+    this.createdBy = &#x27;&#x27;,
+    this.showroomName = &#x27;&#x27;,
+  });
+
+  final String token;
+  final String showroomId;
+  final Role role;
+  final Set&lt;Permission&gt; permissions;
+  final DateTime expiresAt;
+  final DateTime? usedAt;
+  final String createdBy;
+
+  /// اسم المعرض وقت عمل الدعوة — الموظف بيشوفه وهو بيدخل.
+  final String showroomName;
+
+  bool get isExpired =&gt; DateTime.now().isAfter(expiresAt);
+  bool get isUsed =&gt; usedAt != null;
+  bool get isUsable =&gt; !isExpired &amp;&amp; !isUsed;
+
+  /// اللي بيتحول لـQR — التوكن + معرّف المعرض (الموظف مش عارف المعرض قبل
+  /// ما ينضم، فالمعرّف لازم يبقى جوه الكود).
+  String get link =&gt; &#x27;qarmida://join?s=$showroomId&amp;t=$token&#x27;;
+
+  Map&lt;String, dynamic&gt; toJson() =&gt; &lt;String, dynamic&gt;{
+        &#x27;token&#x27;: token,
+        &#x27;showroomId&#x27;: showroomId,
+        &#x27;role&#x27;: role.name,
+        &#x27;permissions&#x27;: &lt;String, bool&gt;{
+          for (final Permission permission in permissions) permission.name: true,
+        },
+        &#x27;expiresAt&#x27;: expiresAt.toIso8601String(),
+        &#x27;usedAt&#x27;: usedAt?.toIso8601String(),
+        &#x27;createdBy&#x27;: createdBy,
+        &#x27;showroomName&#x27;: showroomName,
+      };
+
+  static MemberInvite? fromJson(Map&lt;String, dynamic&gt; json, {String? token}) {
+    final String id = token ?? (json[&#x27;token&#x27;] as String? ?? &#x27;&#x27;);
+    if (id.isEmpty) return null;
+    final Set&lt;Permission&gt; permissions = &lt;Permission&gt;{};
+    final Object? raw = json[&#x27;permissions&#x27;];
+    if (raw is Map) {
+      for (final Permission permission in Permission.values) {
+        if (raw[permission.name] == true) permissions.add(permission);
+      }
+    }
+    return MemberInvite(
+      token: id,
+      showroomId: json[&#x27;showroomId&#x27;] as String? ?? &#x27;&#x27;,
+      role: Role.values.firstWhere(
+        (Role value) =&gt; value.name == (json[&#x27;role&#x27;] as String? ?? &#x27;&#x27;),
+        orElse: () =&gt; Role.salesperson,
+      ),
+      permissions: permissions,
+      expiresAt: DateTime.tryParse(json[&#x27;expiresAt&#x27;] as String? ?? &#x27;&#x27;) ??
+          DateTime.now().subtract(const Duration(hours: 1)),
+      usedAt: DateTime.tryParse(json[&#x27;usedAt&#x27;] as String? ?? &#x27;&#x27;),
+      createdBy: json[&#x27;createdBy&#x27;] as String? ?? &#x27;&#x27;,
+      showroomName: json[&#x27;showroomName&#x27;] as String? ?? &#x27;&#x27;,
+    );
+  }
+}
+
+/// توكن عشوائي آمن (٣٢ بايت → ٦٤ حرف هيكس).
+String newInviteToken([Random? random]) {
+  final Random source = random ?? Random.secure();
+  final List&lt;int&gt; bytes = List&lt;int&gt;.generate(32, (_) =&gt; source.nextInt(256));
+  return bytes.map((int byte) =&gt; byte.toRadixString(16).padLeft(2, &#x27;0&#x27;)).join();
+}
+
+/// مدة صلاحية الدعوة.
+const Duration kInviteLifetime = Duration(minutes: 10);
+
+/// قراءة كود QR: بيرجّع (معرّف المعرض، التوكن) أو null لو الكود مش بتاعنا.
+({String showroomId, String token})? parseInviteLink(String raw) {
+  final String text = raw.trim();
+  if (!text.startsWith(&#x27;qarmida://join&#x27;)) return null;
+  final int query = text.indexOf(&#x27;?&#x27;);
+  if (query &lt; 0) return null;
+  final Map&lt;String, String&gt; params = &lt;String, String&gt;{};
+  for (final String pair in text.substring(query + 1).split(&#x27;&amp;&#x27;)) {
+    final int eq = pair.indexOf(&#x27;=&#x27;);
+    if (eq &lt;= 0) continue;
+    params[pair.substring(0, eq)] = Uri.decodeComponent(pair.substring(eq + 1));
+  }
+  final String showroomId = params[&#x27;s&#x27;] ?? &#x27;&#x27;;
+  final String token = params[&#x27;t&#x27;] ?? &#x27;&#x27;;
+  if (showroomId.isEmpty || token.isEmpty) return null;
+  return (showroomId: showroomId, token: token);
+}
+
+/// الاسم الظاهر للدور في شاشة الدعوة.
+String inviteRoleTitle(Role role) =&gt; role.label;
+</code></pre></details>
+</div>
+<div class="file" id="f227">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/cloud_restore_newest_test.dart</span>
+      <div class="meta"><span class="badge v69">جديد</span><span class="lines">١٣٢ سطر · ٥ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c227">انسخ الكود</button>
+  </div>
+  <p class="fdesc">اختبار جديد: الاستعادة من السيرفر بتنزّل أحدث نسخة وكل حاجة (خزنة ودفعات ومصاريف وعملاء) وبتسيب كود المعرض زي ما هو.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c227">import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/cloud/cloud_models.dart&#x27;;
+import &#x27;package:qarmida/core/money.dart&#x27;;
+import &#x27;package:qarmida/data/local/local_database.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/account_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/accounting_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/activity_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/backup_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/catalog_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/expense_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/invoice_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/item_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/preferences_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/session_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/showroom_repository.dart&#x27;;
+import &#x27;package:qarmida/data/repositories/stock_move_repository.dart&#x27;;
+import &#x27;package:qarmida/models/item.dart&#x27;;
+import &#x27;package:qarmida/state/app_state.dart&#x27;;
+
+/// استعادة معرض من السيرفر: لازم تنزّل نفس اللي على السيرفر — بنفس كود
+/// المعرض، وبفلوس الخزنة زي ما هي (مش نسخة أقدم).
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late Directory temp;
+  late File dbFile;
+
+  setUp(() async {
+    temp = await Directory.systemTemp.createTemp(&#x27;qarmida_cloud_restore&#x27;);
+    dbFile = File(&#x27;${temp.path}/showroom_data.json&#x27;);
+  });
+
+  tearDown(() async {
+    if (await temp.exists()) await temp.delete(recursive: true);
+  });
+
+  Future&lt;AppState&gt; fresh() async {
+    final LocalDatabase db = await LocalDatabase.forFile(dbFile);
+    final AppState state = AppState(
+      applyScope: db.useScope,
+      showroomRepository: LocalShowroomRepository(db),
+      accountRepository: LocalAccountRepository(db),
+      itemRepository: LocalItemRepository(db),
+      invoiceRepository: LocalInvoiceRepository(db),
+      catalogRepository: LocalCatalogRepository(db),
+      accountingRepository: LocalAccountingRepository(db),
+      expenseRepository: LocalExpenseRepository(db),
+      activityRepository: LocalActivityRepository(db),
+      sessionRepository: LocalSessionRepository(db),
+      stockMoveRepository: LocalStockMoveRepository(db),
+      backupRepository: LocalBackupRepository(db),
+      preferencesRepository: LocalPreferencesRepository(db),
+    );
+    await state.bootstrap();
+    return state;
+  }
+
+  Map&lt;String, dynamic&gt; tileJson() =&gt; Item(
+        id: &#x27;itm-r1&#x27;,
+        name: &#x27;سيراميك ٦٠×٦٠&#x27;,
+        code: &#x27;R-1&#x27;,
+        category: &#x27;أرضيات&#x27;,
+        kind: ItemKind.area,
+        pricePerUnit: Money.egp(200),
+        lowStockThreshold: Qty.from(5),
+        stock: Qty.from(20),
+        createdAt: DateTime(2026, 12, 20),
+        updatedAt: DateTime(2026, 12, 20),
+        widthCm: 60,
+        lengthCm: 60,
+        piecesPerCarton: 4,
+      ).toJson();
+
+  /// حركة خزنة «سحب» زي اللي بتطلع للسيرفر في مجموعة cash.
+  Map&lt;String, dynamic&gt; withdrawalJson() =&gt; &lt;String, dynamic&gt;{
+        &#x27;id&#x27;: &#x27;cash-r1&#x27;,
+        &#x27;kind&#x27;: &#x27;withdrawal&#x27;,
+        &#x27;amount&#x27;: 200000,
+        &#x27;method&#x27;: &#x27;cash&#x27;,
+        &#x27;at&#x27;: &#x27;2026-12-24T10:00:00.000Z&#x27;,
+        &#x27;note&#x27;: &#x27;سحب للخزنة&#x27;,
+      };
+
+  CloudSnapshot snapshot({
+    String code = &#x27;Q8XYUU&#x27;,
+    List&lt;Map&lt;String, dynamic&gt;&gt; cash = const &lt;Map&lt;String, dynamic&gt;&gt;[],
+    DateTime? serverUpdatedAt,
+  }) =&gt;
+      CloudSnapshot(
+        showroomId: &#x27;shop-r1&#x27;,
+        name: &#x27;معرض السيرفر&#x27;,
+        phone: &#x27;01000000003&#x27;,
+        items: &lt;Map&lt;String, dynamic&gt;&gt;[tileJson()],
+        invoices: const &lt;Map&lt;String, dynamic&gt;&gt;[],
+        stockMoves: const &lt;Map&lt;String, dynamic&gt;&gt;[],
+        catalog: const &lt;Map&lt;String, dynamic&gt;&gt;[],
+        code: code,
+        cash: cash,
+        serverUpdatedAt: serverUpdatedAt,
+      );
+
+  test(&#x27;الاستعادة بتاخد كود المعرض زي ما هو على السيرفر&#x27;, () async {
+    final AppState state = await fresh();
+    final String? error = await state.restoreShowroom(snapshot: snapshot());
+
+    expect(error, isNull, reason: error ?? &#x27;&#x27;);
+    expect(state.showroom!.code, &#x27;Q8XYUU&#x27;);
+    expect(state.showroom!.id, &#x27;shop-r1&#x27;);
+  });
+
+  test(&#x27;الاستعادة بتجيب حركات الخزنة اللي على السيرفر (مش خزنة فاضية)&#x27;, () async {
+    final AppState state = await fresh();
+    final String? error = await state.restoreShowroom(
+      snapshot: snapshot(cash: &lt;Map&lt;String, dynamic&gt;&gt;[withdrawalJson()]),
+    );
+
+    expect(error, isNull, reason: error ?? &#x27;&#x27;);
+    expect(state.cashEntries.map((dynamic e) =&gt; e.id), contains(&#x27;cash-r1&#x27;));
+    expect(state.drawerBalance, Money.egp(-2000),
+        reason: &#x27;الدرج لازم يعكس حركة السحب اللي على السيرفر&#x27;);
+  });
+
+  test(&#x27;لو السيرفر أقدم من الفيتشر ومفيهوش كود، بنعمل كود بدل ما نقف&#x27;, () async {
+    final AppState state = await fresh();
+    final String? error = await state.restoreShowroom(snapshot: snapshot(code: &#x27;&#x27;));
+
+    expect(error, isNull, reason: error ?? &#x27;&#x27;);
+    expect(state.showroom!.code.trim().isNotEmpty, isTrue);
+  });
+}
+</code></pre></details>
+</div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/qarmida-v6-8.zip" download="qarmida-v6-8.zip">حمّل المشروع كامل (qarmida-v6-8.zip)</a>
-  <p class="dlnote" style="margin:6px 0 0"><span class="badge v68">جديد</span></p>
-  <a class="bigdl2" href="assets/qarmida-changed-2026-12-24-v6-8.zip" download="qarmida-changed-2026-12-24-v6-8.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-24-v6-8.zip)</a>
-  <p class="dlnote" style="margin:6px 0 0"><span class="badge v68">جديد</span> ٦ ملف · md5: 5ba5dd443f057d1964e5bba9ba8e7114</p>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٤ ديسمبر ٢٠٢٦ · ١١:٣٩ ص — نسخة ٦٫٨</p>
-  <p class="dlnote">المشروع كامل: ٣٦١ ملف في الـzip (14741462 بايت) · 14٫06 ميجا — منهم ٢٢١ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
-  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٨:</b></p>
+  <a class="bigdl" href="assets/qarmida-v6-9.zip" download="qarmida-v6-9.zip">حمّل المشروع كامل (qarmida-v6-9.zip)</a>
+  <p class="dlnote" style="margin:6px 0 0"><span class="badge v69">جديد</span></p>
+  <a class="bigdl2" href="assets/qarmida-changed-2026-12-24-v6-9.zip" download="qarmida-changed-2026-12-24-v6-9.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-24-v6-9.zip)</a>
+  <p class="dlnote" style="margin:6px 0 0"><span class="badge v69">جديد</span> ١٩ ملف · md5: 3d9cb9107618a79c7e28ccd44f3bc057</p>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٤ ديسمبر ٢٠٢٦ · ١:١٨ م — نسخة ٦٫٩</p>
+  <p class="dlnote">المشروع كامل: ٣٦٥ ملف في الـzip (14754547 بايت) · 14٫07 ميجا — منهم ٢٢٥ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٩:</b></p>
   <ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
-    <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">شريط في الرئيسية لصاحب المعرض: «في حد انضم لفريقك ومستني موافقتك» — ولما يبقى أكتر من واحد بيكتب العدد («٢ انضموا لفريقك ومستنيين موافقتك»)</li>
-    <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">دوسة على الشريط بتفتح شاشة الفريق على قايمة «طلبات انضمام» وفيها موافق ورفض</li>
-    <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">الفريق بيتحدّث لوحده كل مرة تفتح التطبيق — مش محتاج تعمل تحديث بإيدك</li>
+    <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">الاستعادة من السحابة بقت تجيب كل حاجة — الخزنة والدفعات والمصاريف والعملاء — مش جزء بس، فالدرج مش هيطلع بأرقام قديمة</li>
+    <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">كود المعرض بيفضل زي ما هو بعد الاستعادة، مش بيتغير</li>
+    <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">ربط المعرض أول مرة بيرفع كل البيانات، مش جزء منها</li>
   </ul>
   <div style="margin:14px 0 0"><img src="assets/qarmida-home-joins.png" alt="شريط طلبات الانضمام على الشاشة الرئيسية" style="max-width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.35)"><div class="dlnote" style="font-size:12px;margin-top:6px">الشريط على الرئيسية: «٢ انضموا لفريقك ومستنيين موافقتك» — دوسة عليه تفتح طلبات الانضمام.</div></div>
   <p class="dlnote" style="margin-top:14px"><b>خطوات التشغيل:</b></p>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
     <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">نزّل الزيب وفكّه في أي مجلد على جهازك — هتلاقي جوه مجلد qarmida.</li>
-    <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">افتح مجلد qarmida في VS Code.</li>
+    <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">افتح مجلد qarmida في VS Code — فيه مجلد android جاهز، مش محتاج تعمل flutter create.</li>
     <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">في الترمنال اكتب flutter pub get واستنى لما يخلص.</li>
     <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.75">بعدها اكتب flutter run والموبايل يتوصل أو المحاكي يفتح.</li>
   </ol>
   <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-sample-backup.zip" download="qarmida-sample-backup.zip">ملف نسخة تجريبية للتجربة</a> — نفس العيّنة اللي زرار «جرّب ببيانات تجريبية» بيستخدمها.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 2619ca35d1ea5f8b766e31eb3809b019<br>sha256: <span style="word-break:break-all">123d6f247a1d0e2185211f1ccfd8f2e699867683232bfa22197ec098711f28e8</span></p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 7944282f341cd85fab5a8b448c002939<br>sha256: <span style="word-break:break-all">9cbedca1153d686d97e9326006aa2edd3f917f6efefce37eb6dfc8ec1c1e1a31</span></p>
   <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6-0.zip">v6.0</a> · <a href="assets/qarmida-fix-v5-12.zip">v5.12</a> · <a href="assets/qarmida-fix-v5-11.zip">v5.11</a> · <a href="assets/qarmida-fix-v5-10.zip">v5.10</a> · <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
 </div>
 <!-- test-steps:start -->
@@ -5981,13 +7167,14 @@ void main() {
 <!-- errors-card:start -->
 <div class="card" id="errors" style="border:1px solid #F0D9A8;background:#FFFBF2">
   <h2 style="font-size:17px;margin:0 0 8px;color:#7A4B00">لو ظهرلك خطأ</h2>
-  <p style="margin:0 0 10px;font-size:13px;color:#3F5B57">دي الرسائل اللي بتظهر للموظف وقت الدخول، وكل واحدة معاها اللي تعمله:</p>
+  <p style="margin:0 0 10px;font-size:13px;color:#3F5B57">دي الرسائل اللي بتظهر للموظف وصاحب المعرض، وكل واحدة معاها اللي تعمله:</p>
   <ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:0">
     <li style="margin:0 0 8px;font-size:13.5px;color:#22403C;line-height:1.75"><b style="color:#0B3B36">«كود المعرض غلط — اتأكد منه من صاحب المعرض»</b> — راجع الكود من الإعدادات عند المالك (٦ حروف/أرقام).</li>
     <li style="margin:0 0 8px;font-size:13.5px;color:#22403C;line-height:1.75"><b style="color:#0B3B36">«الإيميل شكله مش مظبوط»</b> — اكتب إيميل كامل فيه @ ونقطة بعدها.</li>
     <li style="margin:0 0 8px;font-size:13.5px;color:#22403C;line-height:1.75"><b style="color:#0B3B36">«الحساب ده مفتوح على جهاز تاني — كلّم صاحب المعرض»</b> — كلّم صاحب المعرض عشان يعمل لك دخول جديد.</li>
     <li style="margin:0 0 8px;font-size:13.5px;color:#22403C;line-height:1.75"><b style="color:#0B3B36">«المعرض مش مربوط بحساب سحابي»</b> — صاحب المعرض يفتح التطبيق والنت شغال ويسجّل دخول مرة.</li>
-    <li style="margin:0 0 8px;font-size:13.5px;color:#22403C;line-height:1.75"><b style="color:#0B3B36">«محتاج تسجيل دخول الأول عشان نتأكد من كود المعرض»</b> — سجّل الدخول الأول وبعدها اكتب كود المعرض.</li>
+    <li style="margin:0 0 8px;font-size:13.5px;color:#22403C;line-height:1.75"><b style="color:#0B3B36">«مقدرناش نقرا معرضك من السيرفر» / «مفيش نت»</b> — اتأكد من الاتصال وجرّب تاني — بياناتك على الموبايل زي ما هي.</li>
+    <li style="margin:0 0 8px;font-size:13.5px;color:#22403C;line-height:1.75"><b style="color:#0B3B36">«الكود انتهى — اعمل واحد جديد» / «الكود مش صالح»</b> — دي كود الدعوة (QR): صاحب المعرض يعمل كود جديد من شاشة الفريق.</li>
   </ul>
   <p style="margin:14px 0 0;font-size:12.5px;color:#7A4B00;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:8px 10px">أي مشكلة تانية: صورة شاشة، واسم الموبايل، والوقت.</p>
 </div>
@@ -5995,7 +7182,7 @@ void main() {
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
 <ul class="newlist">
-<li>إجمالي <b>٢٢١</b> ملف على الصفحة: <b>٥</b> ملفات اتعدّلوا في تحديث ٦٫٨ (<code style="direction:ltr;display:inline-block">assets/samples/sample_backup.json</code>، <code style="direction:ltr;display:inline-block">lib/features/home/home_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/home/home_shell.dart</code>، <code style="direction:ltr;display:inline-block">lib/main.dart</code>، <code style="direction:ltr;display:inline-block">test/screens_golden_test.dart</code>)، وفيه صورة مرجعية جديدة في الحزمة (<code style="direction:ltr;display:inline-block">test/goldens/31-home-joins.png</code>) ومفيش ملفات كود جديدة ولا ملفات اتشالت في النسخة دي.</li>
+<li>إجمالي <b>٢٢٥</b> ملف على الصفحة: <b>١٣</b> ملفات اتعدّلوا في تحديث ٦٫٩ (<code style="direction:ltr;display:inline-block">assets/samples/sample_backup.json</code>، <code style="direction:ltr;display:inline-block">firestore.rules</code>، <code style="direction:ltr;display:inline-block">lib/cloud/cloud_models.dart</code>، <code style="direction:ltr;display:inline-block">lib/cloud/cloud_service.dart</code>، <code style="direction:ltr;display:inline-block">lib/cloud/member_service.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/auth/employee_login_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/team/team_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code>، <code style="direction:ltr;display:inline-block">pubspec.yaml</code>، <code style="direction:ltr;display:inline-block">test/cloud_test.dart</code>، <code style="direction:ltr;display:inline-block">test/member_service_test.dart</code>، <code style="direction:ltr;display:inline-block">test/rules/firestore.rules.test.mjs</code>، <code style="direction:ltr;display:inline-block">test/signup_link_test.dart</code>)، و<b>٤</b> ملفات جديدة اتضافوا (<code style="direction:ltr;display:inline-block">lib/features/auth/scan_join_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/team/invite_qr_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/models/invite.dart</code>، <code style="direction:ltr;display:inline-block">test/cloud_restore_newest_test.dart</code>)، ومفيش ملفات اتشالت في النسخة دي.</li>
 <li>صفحة الخصوصية: <a href="/qarmida/privacy/">/qarmida/privacy/</a> — ونص السياسة كامل فيها بالعربي والإنجليزي.</li>
 <li>الحزمة فيها ملفات الاختبارات (test/) وصور الشاشات المرجعية (test/goldens/*.png — ٦٦ صورة، مش معروضة ككروت لأنها صور مش كود).</li>
 <li>وملفات تانية جوه الحزمة مش معروضة كروت لأنها مش كود: <code style="direction:ltr;display:inline-block">assets/samples/sample_invoice.pdf</code><br><code style="direction:ltr;display:inline-block">test/fonts/MaterialIcons-Regular.otf</code> · <code style="direction:ltr;display:inline-block">pubspec.lock</code> · <code style="direction:ltr;display:inline-block">android/app/build.gradle.kts</code> · <code style="direction:ltr;display:inline-block">android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java</code>. وفي ٦٫٣ اتشال كمان <code style="direction:ltr;display:inline-block">test/goldens/28-invoice-scan.png</code>.</li>
@@ -6108,7 +7295,7 @@ void main() {
 <li><span class="n">١٠٤</span><a href="#f104"><span class="ip">lib/features/accounting/cash_movements_screen.dart</span></a></li>
 <li><span class="n">١٠٥</span><a href="#f105"><span class="ip">lib/cloud/firebase_options.dart</span></a></li>
 <li><span class="n">١٠٦</span><a href="#f106"><span class="ip">lib/cloud/cloud_service.dart</span></a> <span class="tag rep">معدّل</span></li>
-<li><span class="n">١٠٧</span><a href="#f107"><span class="ip">lib/cloud/cloud_models.dart</span></a></li>
+<li><span class="n">١٠٧</span><a href="#f107"><span class="ip">lib/cloud/cloud_models.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٠٨</span><a href="#f108"><span class="ip">lib/features/cloud/cloud_account_screen.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٠٩</span><a href="#f109"><span class="ip">firestore.rules</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١١٠</span><a href="#f110"><span class="ip">firebase.json</span></a></li>
@@ -6168,7 +7355,7 @@ void main() {
 <li><span class="n">١٦٤</span><a href="#f164"><span class="ip">test/screens_golden_test.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٦٥</span><a href="#f165"><span class="ip">test/barcode_golden_test.dart</span></a></li>
 <li><span class="n">١٦٦</span><a href="#f166"><span class="ip">test/qr_golden_test.dart</span></a></li>
-<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٥</span><a href="#f205"><span class="ip">lib/cloud/firebase_ready.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٦</span><a href="#f206"><span class="ip">test/firebase_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٧</span><a href="#f207"><span class="ip">docs/phase2-permissions.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٨</span><a href="#f208"><span class="ip">lib/models/access_policy.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠٩</span><a href="#f209"><span class="ip">lib/models/member.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٠</span><a href="#f210"><span class="ip">lib/models/cash_guard.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١١</span><a href="#f211"><span class="ip">lib/cloud/member_service.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٢</span><a href="#f212"><span class="ip">lib/core/utils/phone.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٣</span><a href="#f213"><span class="ip">lib/features/auth/employee_login_screen.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٤</span><a href="#f214"><span class="ip">test/access_policy_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٥</span><a href="#f215"><span class="ip">test/member_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٦</span><a href="#f216"><span class="ip">test/member_service_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٧</span><a href="#f217"><span class="ip">test/cash_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٨</span><a href="#f218"><span class="ip">test/signup_link_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٩</span><a href="#f219"><span class="ip">docs/phase2-money-sync.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٠</span><a href="#f220"><span class="ip">lib/sync/money_ledger.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢١</span><a href="#f221"><span class="ip">test/rules/firestore.rules.test.mjs</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٢</span><a href="#f222"><span class="ip">test/money_sync_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٣</span><a href="#f223"><span class="ip">android/app/proguard-rules.pro</span></a> <span class="tag new">جديد</span></li></ol></div>
+<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٥</span><a href="#f205"><span class="ip">lib/cloud/firebase_ready.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٦</span><a href="#f206"><span class="ip">test/firebase_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٧</span><a href="#f207"><span class="ip">docs/phase2-permissions.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٨</span><a href="#f208"><span class="ip">lib/models/access_policy.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠٩</span><a href="#f209"><span class="ip">lib/models/member.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٠</span><a href="#f210"><span class="ip">lib/models/cash_guard.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١١</span><a href="#f211"><span class="ip">lib/cloud/member_service.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٢</span><a href="#f212"><span class="ip">lib/core/utils/phone.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٣</span><a href="#f213"><span class="ip">lib/features/auth/employee_login_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٤</span><a href="#f214"><span class="ip">test/access_policy_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٥</span><a href="#f215"><span class="ip">test/member_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٦</span><a href="#f216"><span class="ip">test/member_service_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٧</span><a href="#f217"><span class="ip">test/cash_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٨</span><a href="#f218"><span class="ip">test/signup_link_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٩</span><a href="#f219"><span class="ip">docs/phase2-money-sync.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٠</span><a href="#f220"><span class="ip">lib/sync/money_ledger.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢١</span><a href="#f221"><span class="ip">test/rules/firestore.rules.test.mjs</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٢</span><a href="#f222"><span class="ip">test/money_sync_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٣</span><a href="#f223"><span class="ip">android/app/proguard-rules.pro</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٤</span><a href="#f224"><span class="ip">lib/features/auth/scan_join_screen.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٥</span><a href="#f225"><span class="ip">lib/features/team/invite_qr_screen.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٦</span><a href="#f226"><span class="ip">lib/models/invite.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٧</span><a href="#f227"><span class="ip">test/cloud_restore_newest_test.dart</span></a> <span class="tag new">جديد</span></li></ol></div>
 <div class="card note"><b>الجديد في النسخة دي:</b>
 <ul class="newlist">
 <li><b>الكتالوج جوه التطبيق:</b> ١١٨ صنف سيراميك وأدوات صحية جاهزين جوه التطبيق — أرضيات وحوائط وبورسلين وأدوات صحية وخلاطات — بسعر الشراء وسعر البيع، وبيشتغل أوفلاين من أول تشغيل.</li>
@@ -6372,7 +7559,7 @@ void main() {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">pubspec.yaml</span>
-      <div class="meta"><span class="badge v63">متغير في ٦٫٣</span><span class="lines">٥١ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٥٢ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c1">انسخ الكود</button>
   </div>
@@ -6406,6 +7593,7 @@ dependencies:
   firebase_core: ^5.3.0
   firebase_auth: ^7.2.0
   cloud_firestore: ^7.3.0
+  qr_flutter: ^4.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -10480,7 +11668,7 @@ class LocalOnlyCloudSync implements CloudSync {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/state/app_state.dart</span>
-      <div class="meta"><span class="badge v67">متغير في ٦٫٧</span><span class="lines">٣٠٨٥ سطر · ١٢١ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٣١٩٠ سطر · ١٢٥ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c33">انسخ الكود</button>
   </div>
@@ -10515,6 +11703,7 @@ import &#x27;../data/repositories/showroom_repository.dart&#x27;;
 import &#x27;../cloud/member_service.dart&#x27;;
 import &#x27;../models/access_policy.dart&#x27;;
 import &#x27;../models/account.dart&#x27;;
+import &#x27;../models/invite.dart&#x27;;
 import &#x27;../models/member.dart&#x27;;
 import &#x27;../models/activity.dart&#x27;;
 import &#x27;../models/due.dart&#x27;;
@@ -11150,7 +12339,11 @@ class AppState extends ChangeNotifier {
       name: snapshot.name.trim().isEmpty ? &#x27;المعرض&#x27; : snapshot.name.trim(),
       tagline: ShowroomSpecialty.both.defaultSubtitle,
       specialty: ShowroomSpecialty.both,
-      code: Ids.showroomCode(),
+      // الكود زي ما هو على السيرفر — الاستعادة مش بتغيّر كود المعرض.
+      // (كود جديد بس لو السيرفر أقدم من الفيتشر دي ومفيهوش كود أصلًا.)
+      code: snapshot.code.trim().isEmpty
+          ? Ids.showroomCode()
+          : snapshot.code.trim().toUpperCase(),
       createdAt: now,
       phone: snapshot.phone,
     );
@@ -11188,6 +12381,12 @@ class AppState extends ChangeNotifier {
       for (final StockMove move in moveRows) {
         await stockMoveRepository.upsert(move);
       }
+      // الفلوس: دفتر الخزنة والدفعات والمصاريف والعملاء. من غيرهم النسخة
+      // اللي بترجع مش نسخة السيرفر — الخزنة تفضل صفر والحركات تضيع.
+      await applyRemoteCash(snapshot.cash);
+      await applyRemotePayments(snapshot.payments);
+      await applyRemoteExpenses(snapshot.expenses);
+      await applyRemoteParties(snapshot.parties);
       await bootstrap();
       // الأصناف اللي ليها حركات: الرصيد بيتحسب من الحركات عشان يبقى زي
       // سجل المخزن بالظبط. الأصناف اللي ملهاش حركات بتاخد حركة افتتاحية
@@ -12491,6 +13690,7 @@ class AppState extends ChangeNotifier {
       name: showroom.name,
       phone: _current?.phone ?? showroom.phone,
       items: &lt;Map&lt;String, dynamic&gt;&gt;[for (final Item item in _items) item.toJson()],
+      code: showroom.code,
     );
     if (!linked.isOk) {
       return &#x27;الحساب اتعمل، بس المعرض ما اتربطش: &#x27;
@@ -12512,6 +13712,17 @@ class AppState extends ChangeNotifier {
         ],
         &#x27;stockMoves&#x27;: &lt;Map&lt;String, dynamic&gt;&gt;[
           for (final StockMove move in _stockMoves) move.toJson(),
+        ],
+        // الفلوس والشركاء: من غيرهم السيرفر يبقى ناقص، وأي جهاز يعمل
+        // استعادة يرجع بخزنة صفر — يعني نسخة قديمة.
+        &#x27;parties&#x27;: &lt;Map&lt;String, dynamic&gt;&gt;[
+          for (final Party party in _parties) party.toJson(),
+        ],
+        &#x27;payments&#x27;: &lt;Map&lt;String, dynamic&gt;&gt;[
+          for (final PartyPayment payment in _payments) payment.toJson(),
+        ],
+        &#x27;expenses&#x27;: &lt;Map&lt;String, dynamic&gt;&gt;[
+          for (final Expense expense in _expenses) expense.toJson(),
         ],
       },
     );
@@ -12540,6 +13751,8 @@ class AppState extends ChangeNotifier {
         code: room.code,
         name: room.name,
       );
+      // ونفس الكود على مستند المعرض — ده اللي أي جهاز تاني بياخده بالاستعادة.
+      await service.saveCode(showroomId: room.id, code: room.code);
     } catch (_) {
       // لو فشل، المحاولة الجاية (أو زرار الربط) هيعيدها.
     }
@@ -12612,6 +13825,86 @@ class AppState extends ChangeNotifier {
     try {
       await showroomRepository.save(showroom);
       // بيانات المعرض بتنزل من السيرفر — مش بنضم بيانات جهاز قديم للمعرض ده.
+      await applyScope?.call(showroom.id);
+      _homeOrder = &lt;String&gt;[];
+      await accountRepository.upsert(account);
+      await bootstrap();
+      final Account? loaded = _findAccount(account.id);
+      if (loaded == null) throw StateError(&#x27;account&#x27;);
+      await _setCurrent(loaded);
+      notifyListeners();
+      return null;
+    } catch (_) {
+      try {
+        await deleteLocalShowroom();
+      } catch (_) {
+        // لو التراجع نفسه فشل، بنقول للمستخدم الحقيقة.
+      }
+      notifyListeners();
+      return &#x27;الدخول ما كمّلش على الجهاز — جرّب تاني.&#x27;;
+    }
+  }
+
+  /// المالك بيعمل دعوة QR بدور مختار — الموظف بيمسحها فبينضم على طول.
+  Future&lt;CloudResult&lt;MemberInvite&gt;&gt; createInvite(Role role) async {
+    final MemberService? service = memberService;
+    final Showroom? showroom = _showroom;
+    if (service == null || !service.linked || showroom == null) {
+      return const CloudResult&lt;MemberInvite&gt;.fail(&#x27;المعرض مش مربوط بالسيرفر.&#x27;);
+    }
+    if (!access.isOwner) {
+      return const CloudResult&lt;MemberInvite&gt;.fail(&#x27;الدعوات لصاحب المعرض بس.&#x27;);
+    }
+    return service.createInvite(
+      showroomId: service.showroomId,
+      role: role,
+      createdBy: _current?.cloudEmail ?? &#x27;&#x27;,
+      showroomName: showroom.name,
+    );
+  }
+
+  /// الموظف بينضم بمسح كود QR: التوكن بيحدد المعرض والدور.
+  Future&lt;String?&gt; joinWithInvite({
+    required String showroomId,
+    required String token,
+    required String email,
+    required String password,
+  }) async {
+    final MemberService? service = memberService;
+    if (service == null) {
+      return &#x27;المزامنة مش مفعّلة على النسخة دي.&#x27;;
+    }
+    if (_showroom != null) return &#x27;الجهاز ده فيه معرض بالفعل.&#x27;;
+    final CloudResult&lt;MemberSession&gt; result = await service.joinWithInvite(
+      showroomId: showroomId,
+      token: token,
+      email: email,
+      password: password,
+    );
+    if (!result.isOk) return result.error;
+    final MemberSession session = result.value!;
+    final DateTime now = DateTime.now();
+    final Showroom showroom = Showroom(
+      id: session.showroomId,
+      name: session.showroomName.trim().isEmpty ? &#x27;المعرض&#x27; : session.showroomName.trim(),
+      tagline: ShowroomSpecialty.both.defaultSubtitle,
+      specialty: ShowroomSpecialty.both,
+      code: session.showroomCode,
+      createdAt: now,
+    );
+    final Account account = Account(
+      id: Ids.next(&#x27;acc-&#x27;),
+      showroomId: showroom.id,
+      name: session.member.name,
+      phone: normalizePhone(session.member.phone),
+      role: session.member.role,
+      permissions: session.member.permissions,
+      createdAt: now,
+      cloudEmail: session.member.email,
+      active: session.member.active,
+    );
+    try {
+      await showroomRepository.save(showroom);
       await applyScope?.call(showroom.id);
       _homeOrder = &lt;String&gt;[];
       await accountRepository.upsert(account);
@@ -24038,7 +25331,7 @@ class _AddItemScreenState extends State&lt;AddItemScreen&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/team/team_screen.dart</span>
-      <div class="meta"><span class="badge v67">متغير في ٦٫٧</span><span class="lines">٥٣٠ سطر · ٢٢ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٥٤٠ سطر · ٢٢ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c65">انسخ الكود</button>
   </div>
@@ -24063,6 +25356,7 @@ import &#x27;../../state/app_state.dart&#x27;;
 import &#x27;../home/account_sheet.dart&#x27;;
 import &#x27;../settings/settings_screen.dart&#x27;;
 import &#x27;add_account_screen.dart&#x27;;
+import &#x27;invite_qr_screen.dart&#x27;;
 
 class TeamScreen extends StatefulWidget {
   const TeamScreen({super.key});
@@ -24260,6 +25554,15 @@ class _TeamScreenState extends State&lt;TeamScreen&gt; {
                     ],
                   ),
                 ),
+                if (state.access.isOwner) ...&lt;Widget&gt;[
+                  const SizedBox(height: 14),
+                  DashedButton(
+                    label: &#x27;دعوة موظف بكود QR&#x27;,
+                    onPressed: () =&gt; Navigator.of(context).push(
+                      MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const InviteQrScreen()),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 14),
                 DashedButton(
                   label: &#x27;إضافة حساب جديد&#x27;,
@@ -32413,7 +33716,7 @@ class FirebaseOptionsHolder {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/cloud/cloud_service.dart</span>
-      <div class="meta"><span class="badge v512">متغير في v5.12</span><span class="lines">٦٨٧ سطر · ٢٧ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٧١١ سطر · ٢٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c106">انسخ الكود</button>
   </div>
@@ -32449,6 +33752,7 @@ abstract class CloudGateway {
     required String name,
     required String phone,
     required List&lt;Map&lt;String, dynamic&gt;&gt; items,
+    String code = &#x27;&#x27;,
   });
 
   /// قراءة عدد الأصناف من السيرفر لمعرض معيّن (قراءة بس في الجولة دي).
@@ -32588,6 +33892,7 @@ class FirebaseCloudGateway implements CloudGateway, CloudRestoreGateway {
     required String name,
     required String phone,
     required List&lt;Map&lt;String, dynamic&gt;&gt; items,
+    String code = &#x27;&#x27;,
   }) async {
     final CloudResult&lt;void&gt; ready = await ensureReady();
     if (!ready.isOk) return CloudResult&lt;int&gt;.fail(ready.error!);
@@ -32597,6 +33902,7 @@ class FirebaseCloudGateway implements CloudGateway, CloudRestoreGateway {
         &#x27;ownerUid&#x27;: ownerUid,
         &#x27;name&#x27;: name,
         &#x27;phone&#x27;: phone,
+        if (code.trim().isNotEmpty) &#x27;code&#x27;: code.trim().toUpperCase(),
         &#x27;updatedAt&#x27;: FieldValue.serverTimestamp(),
         &#x27;itemsCount&#x27;: items.length,
       });
@@ -32771,6 +34077,12 @@ class FirebaseCloudGateway implements CloudGateway, CloudRestoreGateway {
     &#x27;invoices&#x27;,
     &#x27;stockMoves&#x27;,
     &#x27;catalog&#x27;,
+    // الفلوس: من غيرها الاستعادة بترجّع معرض من غير خزنة — يعني نسخة قديمة.
+    &#x27;cash&#x27;,
+    &#x27;balances&#x27;,
+    &#x27;payments&#x27;,
+    &#x27;expenses&#x27;,
+    &#x27;parties&#x27;,
   ];
 
   @override
@@ -32804,6 +34116,12 @@ class FirebaseCloudGateway implements CloudGateway, CloudRestoreGateway {
     }
   }
 
+  static DateTime? _asDate(Object? raw) {
+    if (raw is DateTime) return raw;
+    if (raw is String) return DateTime.tryParse(raw);
+    return null;
+  }
+
   @override
   Future&lt;CloudResult&lt;CloudSnapshot&gt;&gt; fetchShowroom(String showroomId) async {
     final CloudResult&lt;void&gt; ready = await ensureReady();
@@ -32827,6 +34145,13 @@ class FirebaseCloudGateway implements CloudGateway, CloudRestoreGateway {
         ];
       }
       return CloudResult&lt;CloudSnapshot&gt;.ok(CloudSnapshot(
+        code: head[&#x27;code&#x27;] as String? ?? &#x27;&#x27;,
+        serverUpdatedAt: _asDate(head[&#x27;updatedAt&#x27;]),
+        cash: rows[&#x27;cash&#x27;] ?? const &lt;Map&lt;String, dynamic&gt;&gt;[],
+        balances: rows[&#x27;balances&#x27;] ?? const &lt;Map&lt;String, dynamic&gt;&gt;[],
+        payments: rows[&#x27;payments&#x27;] ?? const &lt;Map&lt;String, dynamic&gt;&gt;[],
+        expenses: rows[&#x27;expenses&#x27;] ?? const &lt;Map&lt;String, dynamic&gt;&gt;[],
+        parties: rows[&#x27;parties&#x27;] ?? const &lt;Map&lt;String, dynamic&gt;&gt;[],
         showroomId: showroomId,
         name: head[&#x27;name&#x27;] as String? ?? &#x27;&#x27;,
         phone: head[&#x27;phone&#x27;] as String? ?? &#x27;&#x27;,
@@ -32993,6 +34318,7 @@ class CloudService {
     required String name,
     required String phone,
     required List&lt;Map&lt;String, dynamic&gt;&gt; items,
+    String code = &#x27;&#x27;,
   }) async {
     final CloudUser? user = _user;
     if (user == null) {
@@ -33004,6 +34330,7 @@ class CloudService {
       name: name,
       phone: phone,
       items: items,
+      code: code,
     );
     if (pushed.isOk) {
       _link = ShowroomLink(
@@ -33110,7 +34437,7 @@ class CloudService {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/cloud/cloud_models.dart</span>
-      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">١٠٧ سطر · ٣ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">١٣٦ سطر · ٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c107">انسخ الكود</button>
   </div>
@@ -33209,6 +34536,13 @@ class CloudSnapshot {
     required this.invoices,
     required this.stockMoves,
     required this.catalog,
+    this.code = &#x27;&#x27;,
+    this.cash = const &lt;Map&lt;String, dynamic&gt;&gt;[],
+    this.balances = const &lt;Map&lt;String, dynamic&gt;&gt;[],
+    this.payments = const &lt;Map&lt;String, dynamic&gt;&gt;[],
+    this.expenses = const &lt;Map&lt;String, dynamic&gt;&gt;[],
+    this.parties = const &lt;Map&lt;String, dynamic&gt;&gt;[],
+    this.serverUpdatedAt,
   });
 
   final String showroomId;
@@ -33219,8 +34553,30 @@ class CloudSnapshot {
   final List&lt;Map&lt;String, dynamic&gt;&gt; stockMoves;
   final List&lt;Map&lt;String, dynamic&gt;&gt; catalog;
 
+  /// كود المعرض زي ما هو على السيرفر — الاستعادة بتستخدمه زي ما هو،
+  /// مش بتعمل كود جديد (الكود بيتغيّر بس لما صاحب المعرض يطلبه).
+  final String code;
+
+  /// دفتر الخزنة والأرصدة: من غيرهم الجهاز الجديد بيرجع صفر في الدرج.
+  final List&lt;Map&lt;String, dynamic&gt;&gt; cash;
+  final List&lt;Map&lt;String, dynamic&gt;&gt; balances;
+  final List&lt;Map&lt;String, dynamic&gt;&gt; payments;
+  final List&lt;Map&lt;String, dynamic&gt;&gt; expenses;
+  final List&lt;Map&lt;String, dynamic&gt;&gt; parties;
+
+  /// وقت آخر تعديل على مستند المعرض نفسه على السيرفر — بيتعرض للمستخدم
+  /// عشان يعرف النسخة اللي نزلت عمرها كام.
+  final DateTime? serverUpdatedAt;
+
   int get total =&gt;
-      items.length + invoices.length + stockMoves.length + catalog.length;
+      items.length +
+      invoices.length +
+      stockMoves.length +
+      catalog.length +
+      cash.length +
+      payments.length +
+      expenses.length +
+      parties.length;
 }
 </code></pre></details>
 </div><div class="file" id="f108">
@@ -33779,7 +35135,7 @@ class _CloudAccountScreenState extends State&lt;CloudAccountScreen&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">firestore.rules</span>
-      <div class="meta"><span class="badge v67">متغير في ٦٫٧</span><span class="lines">٤٥٣ سطر · ٢٢ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٤٨٣ سطر · ٢٣ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c109">انسخ الكود</button>
   </div>
@@ -34138,6 +35494,36 @@ service cloud.firestore {
 
       // ─────────────────── بيانات لسه مش بتتزامن (الخطوة الجاية) ───────────────────
 
+      // ─────────────────── دعوات الانضمام بالـQR ───────────────────
+      //
+      // المالك (أو المدير) بيعمل توكن عشوائي بصلاحية محددة وعمر ١٠ دقايق.
+      // التوكن هو المفتاح: أي حد مسجّل دخول يعرف التوكن بيقراه — ومفيش سرد.
+      // أول استخدام بيقفله (usedAt) والقواعد بتمنع استخدامه تاني.
+      match /invites/{token} {
+        allow get: if signedIn();
+        allow list: if false;
+
+        allow create: if canTeam(showroomId)
+          &amp;&amp; request.resource.data.token == token
+          &amp;&amp; request.resource.data.showroomId == showroomId
+          &amp;&amp; request.resource.data.role in [&#x27;manager&#x27;, &#x27;accountant&#x27;, &#x27;salesperson&#x27;, &#x27;stockWorker&#x27;]
+          &amp;&amp; request.resource.data.permissions is map
+          &amp;&amp; request.resource.data.permissions.keys().hasOnly([
+               &#x27;sellCreate&#x27;, &#x27;stockView&#x27;, &#x27;discountLimited&#x27;, &#x27;priceEdit&#x27;,
+               &#x27;reportsView&#x27;, &#x27;itemsManage&#x27;, &#x27;stockAdjust&#x27;, &#x27;teamManage&#x27;,
+             ])
+          &amp;&amp; request.resource.data.expiresAt is string
+          &amp;&amp; request.resource.data.usedAt == null;
+
+        // الاستخدام: تعليم التوكن مقفول — مرة واحدة بس.
+        allow update: if signedIn()
+          &amp;&amp; resource.data.usedAt == null
+          &amp;&amp; request.resource.data.diff(resource.data).affectedKeys().hasOnly([&#x27;usedAt&#x27;, &#x27;usedBy&#x27;])
+          &amp;&amp; request.resource.data.usedAt != null;
+
+        allow delete: if isLead(showroomId);
+      }
+
       // العملاء والموردين.
       match /parties/{partyId} {
         allow get, list: if canReports(showroomId) || canSell(showroomId);
@@ -34359,7 +35745,7 @@ firebase deploy --only firestore:rules --project qarmida
   <div class="fhead">
     <div class="ftitle">
       <span class="path">test/cloud_test.dart</span>
-      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">١٥٠ سطر · ٥ ك.ب</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">١٥١ سطر · ٥ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c112">انسخ الكود</button>
   </div>
@@ -34402,6 +35788,7 @@ class _FakeGateway implements CloudGateway {
     required String name,
     required String phone,
     required List&lt;Map&lt;String, dynamic&gt;&gt; items,
+    String code = &#x27;&#x27;,
   }) async {
     pushed = items.length;
     lastShowroom = &lt;String, dynamic&gt;{
@@ -40717,7 +42104,7 @@ class AutoBackupService {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">assets/samples/sample_backup.json</span>
-      <div class="meta"><span class="badge v68">متغير في ٦٫٨</span><span class="lines">٢٤٤٥ سطر · ٦٩ ك.ب</span><span class="tag rep">معدّل</span></div>
+      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٢٤٤٥ سطر · ٦٩ ك.ب</span><span class="tag rep">معدّل</span></div>
     </div>
     <button class="copy" data-copy="c132">انسخ الكود</button>
   </div>
@@ -40740,7 +42127,7 @@ class AutoBackupService {
       &quot;lengthCm&quot;: 60.0,
       &quot;piecesPerCarton&quot;: 4,
       &quot;createdAt&quot;: &quot;2026-12-01T00:00:00.000&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.614402&quot;
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.193413&quot;
     },
     {
       &quot;id&quot;: &quot;itm-t2&quot;,
@@ -40758,7 +42145,7 @@ class AutoBackupService {
       &quot;lengthCm&quot;: 80.0,
       &quot;piecesPerCarton&quot;: 3,
       &quot;createdAt&quot;: &quot;2026-12-01T00:00:00.000&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.622228&quot;
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.199504&quot;
     },
     {
       &quot;id&quot;: &quot;itm-t3&quot;,
@@ -40776,15 +42163,15 @@ class AutoBackupService {
       &quot;lengthCm&quot;: 0.0,
       &quot;piecesPerCarton&quot;: 0,
       &quot;createdAt&quot;: &quot;2026-12-01T00:00:00.000&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.615454&quot;
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.194157&quot;
     }
   ],
   &quot;invoices&quot;: [
     {
-      &quot;id&quot;: &quot;inv-hpdi2fq3ye6diz24&quot;,
+      &quot;id&quot;: &quot;inv-hpdksjtwc4bzc7cr&quot;,
       &quot;serial&quot;: 1001,
       &quot;createdAt&quot;: &quot;2026-12-18T16:30:00.000&quot;,
-      &quot;cashierId&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;,
+      &quot;cashierId&quot;: &quot;acc-hpdksjtii85l1hul&quot;,
       &quot;cashierName&quot;: &quot;أحمد عبدالوهاب&quot;,
       &quot;customerName&quot;: &quot;عميل التجربة&quot;,
       &quot;customerPhone&quot;: &quot;01098765432&quot;,
@@ -40834,10 +42221,10 @@ class AutoBackupService {
       ]
     },
     {
-      &quot;id&quot;: &quot;pur-hpdi2fqbkl207q5&quot;,
+      &quot;id&quot;: &quot;pur-hpdksju24t82r53r&quot;,
       &quot;serial&quot;: 2001,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.619431&quot;,
-      &quot;cashierId&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.197527&quot;,
+      &quot;cashierId&quot;: &quot;acc-hpdksjtii85l1hul&quot;,
       &quot;cashierName&quot;: &quot;أحمد عبدالوهاب&quot;,
       &quot;customerName&quot;: &quot;مورد التجربة&quot;,
       &quot;customerPhone&quot;: null,
@@ -40882,7 +42269,7 @@ class AutoBackupService {
       &quot;note&quot;: &quot;&quot;,
       &quot;archived&quot;: false,
       &quot;createdAt&quot;: &quot;2026-12-01T00:00:00.000&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.601675&quot;
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.185329&quot;
     },
     {
       &quot;id&quot;: &quot;pty-t2&quot;,
@@ -40894,7 +42281,7 @@ class AutoBackupService {
       &quot;note&quot;: &quot;&quot;,
       &quot;archived&quot;: false,
       &quot;createdAt&quot;: &quot;2026-12-01T00:00:00.000&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.603836&quot;
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.186884&quot;
     }
   ],
   &quot;partyPayments&quot;: [],
@@ -40915,8 +42302,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1101&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1102&quot;,
@@ -40933,8 +42320,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1102&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1103&quot;,
@@ -40951,8 +42338,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1103&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1104&quot;,
@@ -40969,8 +42356,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1104&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1105&quot;,
@@ -40987,8 +42374,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1105&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1106&quot;,
@@ -41005,8 +42392,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1106&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1107&quot;,
@@ -41023,8 +42410,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1107&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1108&quot;,
@@ -41041,8 +42428,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1108&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1109&quot;,
@@ -41059,8 +42446,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1109&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1110&quot;,
@@ -41077,8 +42464,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1110&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1111&quot;,
@@ -41095,8 +42482,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1111&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1112&quot;,
@@ -41113,8 +42500,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1112&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1113&quot;,
@@ -41131,8 +42518,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1113&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1114&quot;,
@@ -41149,8 +42536,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1114&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1115&quot;,
@@ -41167,8 +42554,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1115&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1116&quot;,
@@ -41185,8 +42572,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1116&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1117&quot;,
@@ -41203,8 +42590,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1117&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1118&quot;,
@@ -41221,8 +42608,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1118&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1119&quot;,
@@ -41239,8 +42626,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1119&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1120&quot;,
@@ -41257,8 +42644,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1120&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1121&quot;,
@@ -41275,8 +42662,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1121&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1122&quot;,
@@ -41293,8 +42680,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1122&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1123&quot;,
@@ -41311,8 +42698,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1123&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1124&quot;,
@@ -41329,8 +42716,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1124&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1125&quot;,
@@ -41347,8 +42734,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1125&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1126&quot;,
@@ -41365,8 +42752,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1126&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1127&quot;,
@@ -41383,8 +42770,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1127&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-1128&quot;,
@@ -41401,8 +42788,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-1128&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2101&quot;,
@@ -41419,8 +42806,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2101&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2102&quot;,
@@ -41437,8 +42824,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2102&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2103&quot;,
@@ -41455,8 +42842,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2103&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2104&quot;,
@@ -41473,8 +42860,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2104&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2105&quot;,
@@ -41491,8 +42878,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2105&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2106&quot;,
@@ -41509,8 +42896,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2106&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2107&quot;,
@@ -41527,8 +42914,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2107&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2108&quot;,
@@ -41545,8 +42932,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2108&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2109&quot;,
@@ -41563,8 +42950,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2109&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2110&quot;,
@@ -41581,8 +42968,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2110&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2111&quot;,
@@ -41599,8 +42986,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2111&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2112&quot;,
@@ -41617,8 +43004,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2112&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2113&quot;,
@@ -41635,8 +43022,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2113&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2114&quot;,
@@ -41653,8 +43040,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2114&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2115&quot;,
@@ -41671,8 +43058,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2115&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2116&quot;,
@@ -41689,8 +43076,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2116&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2117&quot;,
@@ -41707,8 +43094,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2117&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-2118&quot;,
@@ -41725,8 +43112,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-2118&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3101&quot;,
@@ -41743,8 +43130,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3101&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3102&quot;,
@@ -41761,8 +43148,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3102&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3103&quot;,
@@ -41779,8 +43166,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3103&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3104&quot;,
@@ -41797,8 +43184,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3104&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3105&quot;,
@@ -41815,8 +43202,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3105&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3106&quot;,
@@ -41833,8 +43220,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3106&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3107&quot;,
@@ -41851,8 +43238,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3107&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3108&quot;,
@@ -41869,8 +43256,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3108&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3109&quot;,
@@ -41887,8 +43274,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3109&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3110&quot;,
@@ -41905,8 +43292,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3110&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3111&quot;,
@@ -41923,8 +43310,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3111&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3112&quot;,
@@ -41941,8 +43328,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3112&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3113&quot;,
@@ -41959,8 +43346,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3113&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-3114&quot;,
@@ -41977,8 +43364,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-3114&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5101&quot;,
@@ -41995,8 +43382,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5101&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5102&quot;,
@@ -42013,8 +43400,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5102&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5103&quot;,
@@ -42031,8 +43418,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5103&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5104&quot;,
@@ -42049,8 +43436,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5104&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5105&quot;,
@@ -42067,8 +43454,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5105&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5106&quot;,
@@ -42085,8 +43472,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5106&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5107&quot;,
@@ -42103,8 +43490,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5107&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5108&quot;,
@@ -42121,8 +43508,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5108&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5109&quot;,
@@ -42139,8 +43526,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5109&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5110&quot;,
@@ -42157,8 +43544,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5110&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5111&quot;,
@@ -42175,8 +43562,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5111&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5112&quot;,
@@ -42193,8 +43580,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5112&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5113&quot;,
@@ -42211,8 +43598,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5113&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5114&quot;,
@@ -42229,8 +43616,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5114&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5115&quot;,
@@ -42247,8 +43634,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5115&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5116&quot;,
@@ -42265,8 +43652,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5116&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5117&quot;,
@@ -42283,8 +43670,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5117&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5118&quot;,
@@ -42301,8 +43688,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5118&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5119&quot;,
@@ -42319,8 +43706,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5119&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5120&quot;,
@@ -42337,8 +43724,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5120&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5121&quot;,
@@ -42355,8 +43742,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5121&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5122&quot;,
@@ -42373,8 +43760,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5122&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5123&quot;,
@@ -42391,8 +43778,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5123&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5124&quot;,
@@ -42409,8 +43796,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5124&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5125&quot;,
@@ -42427,8 +43814,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5125&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5126&quot;,
@@ -42445,8 +43832,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5126&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5127&quot;,
@@ -42463,8 +43850,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5127&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5128&quot;,
@@ -42481,8 +43868,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5128&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5129&quot;,
@@ -42499,8 +43886,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5129&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5130&quot;,
@@ -42517,8 +43904,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5130&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5131&quot;,
@@ -42535,8 +43922,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5131&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5132&quot;,
@@ -42553,8 +43940,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5132&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5133&quot;,
@@ -42571,8 +43958,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5133&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5134&quot;,
@@ -42589,8 +43976,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5134&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5135&quot;,
@@ -42607,8 +43994,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5135&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5136&quot;,
@@ -42625,8 +44012,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5136&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5137&quot;,
@@ -42643,8 +44030,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5137&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5138&quot;,
@@ -42661,8 +44048,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5138&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5139&quot;,
@@ -42679,8 +44066,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5139&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5140&quot;,
@@ -42697,8 +44084,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5140&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5141&quot;,
@@ -42715,8 +44102,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5141&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-5142&quot;,
@@ -42733,8 +44120,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-5142&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6101&quot;,
@@ -42751,8 +44138,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6101&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6102&quot;,
@@ -42769,8 +44156,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6102&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6103&quot;,
@@ -42787,8 +44174,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6103&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6104&quot;,
@@ -42805,8 +44192,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6104&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6105&quot;,
@@ -42823,8 +44210,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6105&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6106&quot;,
@@ -42841,8 +44228,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6106&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6107&quot;,
@@ -42859,8 +44246,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6107&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6108&quot;,
@@ -42877,8 +44264,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6108&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6109&quot;,
@@ -42895,8 +44282,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6109&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6110&quot;,
@@ -42913,8 +44300,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6110&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6111&quot;,
@@ -42931,8 +44318,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6111&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6112&quot;,
@@ -42949,8 +44336,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6112&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6113&quot;,
@@ -42967,8 +44354,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6113&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6114&quot;,
@@ -42985,8 +44372,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6114&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6115&quot;,
@@ -43003,8 +44390,8 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6115&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     },
     {
       &quot;id&quot;: &quot;cat-seed-6116&quot;,
@@ -43021,17 +44408,17 @@ class AutoBackupService {
       &quot;seedKey&quot;: &quot;seed-6116&quot;,
       &quot;archived&quot;: false,
       &quot;edited&quot;: false,
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;,
-      &quot;updatedAt&quot;: &quot;2026-12-24T11:37:54.476819&quot;
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-24T13:16:47.090950&quot;
     }
   ],
   &quot;catalogRemovedSeeds&quot;: [],
   &quot;expenses&quot;: [],
   &quot;activityLog&quot;: [
     {
-      &quot;id&quot;: &quot;log-hpdi2fq9gg4t4v75&quot;,
+      &quot;id&quot;: &quot;log-hpdksju0gr4j0ln&quot;,
       &quot;at&quot;: &quot;2026-12-18T16:30:00.000&quot;,
-      &quot;accountId&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;,
+      &quot;accountId&quot;: &quot;acc-hpdksjtii85l1hul&quot;,
       &quot;accountName&quot;: &quot;أحمد عبدالوهاب&quot;,
       &quot;action&quot;: &quot;saleCreated&quot;,
       &quot;title&quot;: &quot;فاتورة بيع رقم 1001&quot;,
@@ -43039,9 +44426,9 @@ class AutoBackupService {
       &quot;amount&quot;: 260000
     },
     {
-      &quot;id&quot;: &quot;log-hpdi2fqfdow27wz&quot;,
-      &quot;at&quot;: &quot;2026-12-24T11:37:54.619431&quot;,
-      &quot;accountId&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;,
+      &quot;id&quot;: &quot;log-hpdksju6kebyyltd&quot;,
+      &quot;at&quot;: &quot;2026-12-24T13:16:47.197527&quot;,
+      &quot;accountId&quot;: &quot;acc-hpdksjtii85l1hul&quot;,
       &quot;accountName&quot;: &quot;أحمد عبدالوهاب&quot;,
       &quot;action&quot;: &quot;purchaseCreated&quot;,
       &quot;title&quot;: &quot;فاتورة شراء رقم 2001&quot;,
@@ -43051,8 +44438,8 @@ class AutoBackupService {
   ],
   &quot;accounts&quot;: [
     {
-      &quot;id&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;,
-      &quot;showroomId&quot;: &quot;shop-hpdi2fpjiz1q7upu&quot;,
+      &quot;id&quot;: &quot;acc-hpdksjtii85l1hul&quot;,
+      &quot;showroomId&quot;: &quot;shop-hpdksjti6l9ou9l7&quot;,
       &quot;name&quot;: &quot;أحمد عبدالوهاب&quot;,
       &quot;phone&quot;: &quot;1000000001&quot;,
       &quot;role&quot;: &quot;owner&quot;,
@@ -43066,9 +44453,9 @@ class AutoBackupService {
         &quot;stockAdjust&quot;,
         &quot;teamManage&quot;
       ],
-      &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.583066&quot;,
-      &quot;passwordHash&quot;: &quot;19047806d00a4bedd8aad35051eaaf376cd9793198d2e288a8a005a4d5478833&quot;,
-      &quot;salt&quot;: &quot;jiH8-U5EkWSd4Tz-aR2ZBQ==&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.171659&quot;,
+      &quot;passwordHash&quot;: &quot;5dfa2ad877b10d4047e2eae4af7e6d1ae8cdb510ebc0671962f0f488fad3c22f&quot;,
+      &quot;salt&quot;: &quot;JQz_ocub4XPDzJ3XOdrI-A==&quot;,
       &quot;inviteCode&quot;: null,
       &quot;active&quot;: true,
       &quot;cloudEmail&quot;: &quot;&quot;
@@ -43076,15 +44463,15 @@ class AutoBackupService {
   ],
   &quot;schemaVersion&quot;: 1,
   &quot;prefs&quot;: {
-    &quot;trialStartedAt&quot;: &quot;2026-12-24T11:37:54.475285&quot;
+    &quot;trialStartedAt&quot;: &quot;2026-12-24T13:16:47.089608&quot;
   },
   &quot;catalogSeedVersion&quot;: 1,
   &quot;showroom&quot;: {
-    &quot;id&quot;: &quot;shop-hpdi2fpjiz1q7upu&quot;,
+    &quot;id&quot;: &quot;shop-hpdksjti6l9ou9l7&quot;,
     &quot;name&quot;: &quot;معرض التجربة&quot;,
     &quot;tagline&quot;: &quot;سيراميك وأدوات صحية · الأقصر&quot;,
-    &quot;code&quot;: &quot;23U7V2&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-24T11:37:54.583066&quot;,
+    &quot;code&quot;: &quot;U6XYKG&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-24T13:16:47.171659&quot;,
     &quot;specialty&quot;: &quot;both&quot;,
     &quot;phone&quot;: &quot;&quot;,
     &quot;whatsapp&quot;: &quot;&quot;,
@@ -43093,7 +44480,7 @@ class AutoBackupService {
     &quot;arabicDigits&quot;: false
   },
   &quot;session&quot;: {
-    &quot;accountId&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;
+    &quot;accountId&quot;: &quot;acc-hpdksjtii85l1hul&quot;
   },
   &quot;stockMoves&quot;: [
     {
@@ -43130,37 +44517,37 @@ class AutoBackupService {
       &quot;updatedAtClient&quot;: &quot;2000-01-01T00:00:00.000&quot;
     },
     {
-      &quot;id&quot;: &quot;sale-inv-hpdi2fq3ye6diz24-0&quot;,
+      &quot;id&quot;: &quot;sale-inv-hpdksjtwc4bzc7cr-0&quot;,
       &quot;itemId&quot;: &quot;itm-t1&quot;,
       &quot;at&quot;: &quot;2026-12-18T16:30:00.000&quot;,
       &quot;delta&quot;: -10000000,
       &quot;reason&quot;: &quot;sale&quot;,
-      &quot;refId&quot;: &quot;inv-hpdi2fq3ye6diz24&quot;,
-      &quot;accountId&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;,
+      &quot;refId&quot;: &quot;inv-hpdksjtwc4bzc7cr&quot;,
+      &quot;accountId&quot;: &quot;acc-hpdksjtii85l1hul&quot;,
       &quot;note&quot;: &quot;&quot;,
       &quot;updatedAtClient&quot;: &quot;2026-12-18T16:30:00.000&quot;
     },
     {
-      &quot;id&quot;: &quot;sale-inv-hpdi2fq3ye6diz24-1&quot;,
+      &quot;id&quot;: &quot;sale-inv-hpdksjtwc4bzc7cr-1&quot;,
       &quot;itemId&quot;: &quot;itm-t3&quot;,
       &quot;at&quot;: &quot;2026-12-18T16:30:00.000&quot;,
       &quot;delta&quot;: -1000000,
       &quot;reason&quot;: &quot;sale&quot;,
-      &quot;refId&quot;: &quot;inv-hpdi2fq3ye6diz24&quot;,
-      &quot;accountId&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;,
+      &quot;refId&quot;: &quot;inv-hpdksjtwc4bzc7cr&quot;,
+      &quot;accountId&quot;: &quot;acc-hpdksjtii85l1hul&quot;,
       &quot;note&quot;: &quot;&quot;,
       &quot;updatedAtClient&quot;: &quot;2026-12-18T16:30:00.000&quot;
     },
     {
-      &quot;id&quot;: &quot;purchase-pur-hpdi2fqbkl207q5-0&quot;,
+      &quot;id&quot;: &quot;purchase-pur-hpdksju24t82r53r-0&quot;,
       &quot;itemId&quot;: &quot;itm-t2&quot;,
-      &quot;at&quot;: &quot;2026-12-24T11:37:54.619431&quot;,
+      &quot;at&quot;: &quot;2026-12-24T13:16:47.197527&quot;,
       &quot;delta&quot;: 6000000,
       &quot;reason&quot;: &quot;purchase&quot;,
-      &quot;refId&quot;: &quot;pur-hpdi2fqbkl207q5&quot;,
-      &quot;accountId&quot;: &quot;acc-hpdi2fpjxf3gapeh&quot;,
+      &quot;refId&quot;: &quot;pur-hpdksju24t82r53r&quot;,
+      &quot;accountId&quot;: &quot;acc-hpdksjtii85l1hul&quot;,
       &quot;note&quot;: &quot;&quot;,
-      &quot;updatedAtClient&quot;: &quot;2026-12-24T11:37:54.619431&quot;
+      &quot;updatedAtClient&quot;: &quot;2026-12-24T13:16:47.197527&quot;
     }
   ],
   &quot;cashOpeningPias-cash&quot;: 200000,
