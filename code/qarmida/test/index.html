@@ -56,6 +56,9 @@
   .cmp .lb { font-weight:600; }
   .cmp .exp { font-weight:800; color:var(--mint-dark); white-space:nowrap; }
   .cmp .blank { background:var(--write); min-width:62px; height:34px; }
+  table.sum { font-size:13.5px; }
+  table.sum th, table.sum td { white-space:nowrap; padding:6px 7px; }
+  .scrollhint { font-size:13px; color:var(--ink-soft); margin:6px 0 0; }
   .sn { font-size:14px; color:var(--amber); background:var(--amber-bg); border-radius:12px; padding:7px 10px; margin:10px 0 0; }
   .res { margin:10px 0 0; font-size:15px; }
   .bx { display:inline-block; width:15px; height:15px; border:1.5px solid var(--ink-soft); border-radius:3px; vertical-align:-2px; }
@@ -81,6 +84,8 @@
     .noprint { display:none; }
     a { color:#000; text-decoration:none; }
     .sc { page-break-before:auto; }
+    table.sum { font-size:8.5pt; }
+    table.sum th, table.sum td { padding:3px 3px; }
   }
 </style>
 </head>
@@ -715,7 +720,7 @@
   <div class="card">
     <p style="font-size:14.5px;color:var(--ink-soft);margin-bottom:10px">ده المرجع السريع. أي رقم في التطبيق مختلف عن السطر بتاعه = بلوكر.</p>
     <div class="tw">
-    <table>
+    <table class="sum">
       <thead><tr><th>#</th><th>الدرج</th><th>فيزا</th><th>فودافون</th><th>الخزنة</th><th>أرضيات</th><th>حائط</th><th>خلاط</th><th>العميل</th><th>المورد</th><th>المبيعات</th><th>الربح</th></tr></thead>
       <tbody><tr><td>1</td><td>5,700 ج</td><td>0 ج</td><td>0 ج</td><td>5,700 ج</td><td>28</td><td>15</td><td>8</td><td>0 ج</td><td>0 ج</td><td>3,700 ج</td><td>1,300 ج</td></tr>
 <tr><td>2</td><td>6,100 ج</td><td>0 ج</td><td>0 ج</td><td>6,100 ج</td><td>25</td><td>15</td><td>7</td><td>600 ج</td><td>0 ج</td><td>4,700 ج</td><td>1,600 ج</td></tr>
@@ -741,6 +746,7 @@
 <tr><td>22</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr></tbody>
     </table>
     </div>
+    <p class="scrollhint">على الموبايل اسحب الجدول يمين وشمال — أو افتح الصفحة على الكمبيوتر واطبعها.</p>
     <p style="font-size:14px;color:var(--ink-soft);margin-top:10px">المخزون بالمتر (أرضيات وحائط) وبالقطعة (خلاط). «الخزنة» = الدرج + فيزا + فودافون.</p>
   </div>
 
