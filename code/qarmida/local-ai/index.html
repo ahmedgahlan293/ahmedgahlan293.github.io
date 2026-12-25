@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>موديل AI محلي على لابتوبك — خطوات التشغيل</title>
+<meta name="description" content="تشغيل موديل AI على ويندوز من غير كارت شاشة: LM Studio، الموديل المناسب لـ ٢٤ جيجا رام، الإعدادات، وبرومبت جاهز لمراجعة ملف كود واحد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F; --mint-dark:#0B7A5C;
+    --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF; --amber:#8A6100; --amber-bg:#FFF3D6;
+    --red:#9B2C1F; --red-bg:#FDECE9; --red-bd:#F3C6BE;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size:18px; line-height:1.95; padding:16px 12px 70px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1 { font-size:28px; font-weight:800; margin:0 0 8px; line-height:1.45; }
+  h2 { font-size:22px; font-weight:800; margin:30px 0 10px; color:var(--mint-dark); line-height:1.5; }
+  .sub { color:var(--ink-soft); font-size:16px; margin:0 0 16px; }
+  .back { font-size:15px; margin:0 0 14px; }
+  .back a { color:var(--mint-dark); font-weight:700; text-decoration:none; border-bottom:1px dashed var(--border); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 8px; font-size:20px; }
+  .card p { margin:0 0 10px; font-size:17px; }
+  .card ul, .card ol { margin:0 0 6px; padding-inline-start:24px; font-size:17px; }
+  .card li { margin:0 0 8px; }
+  .warn { border:1px solid var(--amber); background:var(--amber-bg); }
+  .warn h2 { color:#6B4B00; }
+  .stop { border:1px solid var(--red-bd); background:var(--red-bg); }
+  .stop h2 { color:var(--red); }
+  .big { font-size:19px; font-weight:700; }
+  .muted { color:var(--ink-soft); font-size:15.5px; }
+  .step { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:14px 16px; margin-bottom:14px; }
+  .step .head { display:flex; align-items:center; gap:10px; margin:0 0 8px; }
+  .step .n { flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:var(--mint); color:#fff;
+    font-weight:800; font-size:17px; display:flex; align-items:center; justify-content:center; }
+  .step .t { font-size:19px; font-weight:800; margin:0; line-height:1.4; }
+  .step p { margin:0 0 8px; font-size:17px; }
+  .step ul { margin:0 0 4px; padding-inline-start:22px; font-size:17px; }
+  .step li { margin:0 0 6px; }
+  .kbd { display:inline-block; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border);
+    border-radius:8px; padding:1px 8px; font-weight:700; font-size:16px; direction:ltr; }
+  .ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:16px; margin:6px 0 4px; }
+  th, td { border:1px solid var(--border); padding:8px; text-align:right; vertical-align:top; }
+  th { background:var(--mint-pale); font-weight:700; font-size:15.5px; }
+  .btn { display:block; width:100%; border:0; border-radius:16px; padding:16px 20px; font-family:inherit;
+    font-size:19px; font-weight:800; background:var(--mint); color:#fff; cursor:pointer; margin:6px 0 10px; }
+  .btn:active { transform:scale(.99); }
+  .btn.done { background:var(--mint-dark); }
+  #prompt { background:#0F2B27; color:#DCEFE7; border-radius:16px; padding:14px; font-size:16px; line-height:1.9;
+    white-space:pre-wrap; word-break:break-word; margin:0; font-family:inherit; }
+  .foot { color:var(--ink-soft); font-size:14px; margin-top:22px; text-align:center; }
+  .foot a { color:var(--mint-dark); }
+  @media (max-width:430px) {
+    body { font-size:17px; padding:12px 10px 60px; }
+    h1 { font-size:24px; }
+    .card h2, .step .t { font-size:18px; }
+    .card p, .card li, .step p, .step li { font-size:16.5px; }
+    #prompt { font-size:15.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="back"><a href="/code/qarmida/">→ رجوع لصفحة كود قرميدة</a></p>
+
+<h1>موديل AI على لابتوبك — من غير نت ومن غير كارت شاشة</h1>
+<p class="sub">خطوات التشغيل على ويندوز، لابتوب ٢٤ جيجا رام من غير كارت نفيديا. الهدف: تسأل الموديل في ملف كود واحد من قرميدة (حسابات الفلوس أو الصلاحيات) وتاخد رأي تاني قبل ما تجرّب على الموبايل.</p>
+
+<div class="card warn">
+  <h2>اعرف المتوقع قبل ما تبدأ</h2>
+  <p>الموديل على المعالج مش سريع زي ChatGPT. سرعة الرد بتتحسب بحسبة بسيطة: <b>سرعة الرام ÷ حجم الموديل</b>، والواقع بيطلع ٥٠–٧٠٪ من الحسبة دي.</p>
+  <table>
+    <tr><th>الموديل</th><th>الحجم على الديسك</th><th>المتوقع على ٢٤ جيجا رام</th></tr>
+    <tr><td>الأساسي (٩B)</td><td>حوالي ٥٫٦ جيجا</td><td>٤–٧ كلمة في الثانية (DDR4) — ١٠–١٣ لو الرام DDR5</td></tr>
+    <tr><td>البديل (٤B)</td><td>حوالي ٢٫٧ جيجا</td><td>ضعف السرعة تقريبًا: ٨–١٢ كلمة في الثانية</td></tr>
+  </table>
+  <p class="muted">قارن بـ ٥–١٠ كلمات في الثانية = سرعة قراءة إنسان. يعني الأساسي مقبول لملف واحد، والبديل أريح لو استعجلت.</p>
+</div>
+
+<div class="card">
+  <h2>البرنامج: LM Studio — إصدار 0.4.32</h2>
+  <p>ده آخر إصدار، نزل ١٩ ديسمبر ٢٠٢٦ (بناء ٣)، من الموقع الرسمي <span class="ltr">lmstudio.ai/download</span>.</p>
+  <ul>
+    <li><b>ليه هو:</b> برنامج بواجهة جاهزة — بتدوّر على الموديل وتنزّله من جوه البرنامج نفسه، وبتشوف الشات والإعدادات من غير أوامر. وبيشتغل أوفلاين تمامًا بعد ما الموديل ينزل عندك.</li>
+    <li><b>متطلباته على ويندوز:</b> ويندوز ٦٤ بت ومعالج فيه <span class="ltr">AVX2</span> (أي معالج حديث فيه)، والموقع بيوصي بـ ١٦ جيجا رام على الأقل — عندك ٢٤، تمام.</li>
+    <li><b>كارت الشاشة:</b> الموقع بيوصي بكارت ٤ جيجا، بس مش شرط. من غير كارت نفيديا البرنامج بيشغّل الموديل على المعالج والرام — وده مسارنا هنا.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>الموديل: Qwen3.5-9B (Q4) — والبديل Qwen3.5-4B</h2>
+  <ul>
+    <li><b>الأساسي:</b> <span class="ltr">Qwen3.5-9B</span> بنسخة <span class="ltr">Q4_K_M</span>، حجمها <b>٥٫٦٣ جيجا</b>. ليه؟ لأن ٩B هو أكبر حجم لسه بيتحرك على المعالج بسرعة معقولة، وعائلة Qwen من أقوى الموديلات المفتوحة في الكود، وبتفهم عربي (٢٠١ لغة). نسخة Q4 مضغوطة ٤ بت: بتاخد رام أقل من غير خسارة كبيرة في الجودة.</li>
+    <li><b>البديل:</b> <span class="ltr">Qwen3.5-4B</span> بنفس النسخة <span class="ltr">Q4_K_M</span>، حجمها <b>٢٫٧١ جيجا</b>. لو الأساسي طلع بطيء على لابتوبك، نزّل ده — نفس الخطوات ونفس البرومبت، بس أسرع وذكاؤه أقل شوية.</li>
+    <li class="muted">الرام: الموديل ٥٫٦ جيجا + سياق المحادثة + ويندوز = بعيد عن ٢٤ جيجا بمساحة مريحة.</li>
+  </ul>
+</div>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <div class="head"><div class="n">١</div><p class="t">نزّل LM Studio وثبّته</p></div>
+  <p>افتح <span class="ltr">lmstudio.ai/download</span> من اللابتوب، اختار <b>Windows</b> (نسخة x64، إصدار 0.4.32)، ونزّل الملف وشغّله. التثبيت عادي: Next وNext لحد Finish.</p>
+  <p class="muted">الملف كبير شوية، فسيب التنزيل يخلص براحته. محتاج مساحة فاضية على الديسك حوالي ١٠ جيجا (البرنامج + الموديل).</p>
+</div>
+
+<div class="step">
+  <div class="head"><div class="n">٢</div><p class="t">شغّل وضع المطوّر</p></div>
+  <p>من <b>Settings</b> ← <b>Developer</b>، فعّل <b>Developer mode</b>. ده اللي بيوريك إعدادات تحميل الموديل (زي عدد الطبقات على كارت الشاشة وحجم السياق) بدل ما البرنامج يظبط كل حاجة لوحده.</p>
+</div>
+
+<div class="step">
+  <div class="head"><div class="n">٣</div><p class="t">نزّل الموديل من جوه البرنامج</p></div>
+  <ul>
+    <li>روح تاب <b>Discover</b> (اختصار <span class="kbd">Ctrl</span> + <span class="kbd">2</span>).</li>
+    <li>اكتب في البحث: <span class="ltr">qwen3.5-9b</span>.</li>
+    <li>اختار النتيجة، وفي قايمة النسخ اختار <span class="ltr">Q4_K_M</span> — دي اللي حجمها ٥٫٦٣ جيجا تقريبًا. متختارش نسخ أكبر (Q6 أو Q8) عشان هتبقى أبطأ على المعالج.</li>
+    <li>اضغط <b>Download</b> واستنى لحد ما يخلص.</li>
+  </ul>
+</div>
+
+<div class="step">
+  <div class="head"><div class="n">٤</div><p class="t">حمّل الموديل في الرام بالإعدادات الصح</p></div>
+  <ul>
+    <li>روح تاب <b>Chat</b>، وافتح نافذة تحميل الموديل (Model loader).</li>
+    <li>اختار <span class="ltr">Qwen3.5-9B</span>.</li>
+    <li><b>GPU Offload = 0</b> (أو Off). مفيش كارت نفيديا، فكل حاجة على المعالج والرام.</li>
+    <li><b>Context Length = 8192</b>. ملف كود واحد بيدخل فيها بسهولة، والسياق الأكبر بياكل رام وبطّأ.</li>
+    <li>حمّل الموديل، ولو ظهرتلك خيارات تانية سيبها زي ما هي.</li>
+  </ul>
+  <p class="muted">تحب الإعدادات دي تفضل محفوظة؟ من تاب <b>My Models</b>، جنب الموديل فيه أيقونة ترس ⚙️، منها بتخلي الإعدادات دي الافتراضية.</p>
+</div>
+
+<div class="step">
+  <div class="head"><div class="n">٥</div><p class="t">اقفل «التفكير» قبل ما تسأل</p></div>
+  <p>الموديل ده بيفكر بصوت عالي قبل ما يرد — بيكتب صفحة كلام لنفسه الأول. على المعالج ده معناه انتظار طويل. في صندوق الرسالة في الشات فيه زرار <b>Thinking</b> (أو التفكير) — اقفله. الرد ييجي أسرع بكتير، وكفاية لمراجعة ملف واحد.</p>
+  <p class="muted">لو الزرار مش ظاهر عندك، الموديل لسه محتاج تحميل صح من داخل البرنامج — نزّله من Discover زي الخطوة ٣.</p>
+</div>
+
+<div class="step">
+  <div class="head"><div class="n">٦</div><p class="t">اختبر السرعة قبل ما تدخل في ملف حقيقي</p></div>
+  <p>ابعت رسالة قصيرة: «اكتب ٥ أسطر عن قرميدة». احسبها بالساعة: لو ١٠٠ كلمة ردّت في أقل من ٤٠ ثانية، السرعة كويسة. لو أخدت دقيقتين أو أكتر، انزل للبديل <span class="ltr">Qwen3.5-4B</span>.</p>
+  <p class="muted">بعض نسخ LM Studio بتعرض أرقام السرعة تحت الرد (كلمة/ثانية). لو مش ظاهرة عندك، الساعة والتقدير بالكلمات كفاية.</p>
+</div>
+
+<div class="card">
+  <h2>إزاي تفتح ملف كود واحد وتسأله</h2>
+  <ol>
+    <li>افتح الملف في VS Code (مثلًا ملف الحسابات أو الصلاحيات في قرميدة).</li>
+    <li><span class="kbd">Ctrl</span> + <span class="kbd">A</span> بعدين <span class="kbd">Ctrl</span> + <span class="kbd">C</span> — الملف كله اتحفظ في الكليبورد.</li>
+    <li>في شات LM Studio، الصق البرومبت الجاهز اللي تحت، وبعد كلمة «ابدأ النص» الصق الكود، واضغط Enter.</li>
+  </ol>
+  <p class="muted">بديل: البرنامج بيقبل إرفاق ملفات <span class="ltr">.txt</span> و<span class="ltr">.pdf</span> و<span class="ltr">.docx</span> — انسخ ملف الـ dart واحفظه بامتداد <span class="ltr">.txt</span> وارفقه. اللصق أسرع وأبسط.</p>
+</div>
+
+<div class="card">
+  <h2>البرومبت الجاهز</h2>
+  <p>دوس الزرار، وبعدين الصق الكود مكان العلامة.</p>
+  <button class="btn" id="copybtn" type="button">انسخ البرومبت</button>
+<pre id="prompt">اقرأ النص اللي تحت كله قبل ما ترد. ده ملف واحد من تطبيق Flutter اسمه «قرميدة» لإدارة معارض السيراميك والأدوات الصحية.
+
+المطلوب منك بالترتيب:
+1. اشرح في ٣ سطور بس الملف بيعمل إيه.
+2. راجع حسابات الفلوس والصلاحيات في الملف: هل فيه حالة ممكن تطلع فيها رقم غلط، أو تسمح لحد مش من حقه يعمل حاجة، أو ترفض حد من حقه؟ اذكر كل حالة في سطر واحد.
+3. لكل مشكلة: اسم الدالة أو رقم السطر، وليه دي مشكلة، وإيه أسوأ حاجة ممكن تحصل في معرض حقيقي.
+4. رتّب المشاكل من الأخطر للأقل.
+5. في الآخر اكتب «مش متأكد» وتحتها الحاجات اللي محتاجة أتأكد منها بنفسي.
+
+قواعد:
+- ما تكتبش كود كامل، وما تعدّلش الملف. اقتراح بسطر أو اتنين كفاية.
+- ما تخترعش أسماء دوال أو ملفات مش موجودة في النص.
+- لو النص مقطوع أو ناقص، قول كده صريح وما تخمنش.
+- رد بالعربي المصري، جمل قصيرة، ومن غير مقدمات.
+
+الملف: (المسار: lib/... .dart)
+--- ابدأ النص ---
+[الصق الكود هنا]
+--- انتهى النص ---</pre>
+</div>
+
+<div class="card stop">
+  <h2>الحدود — إيه ينفع وإيه ماينفعش</h2>
+  <p class="big">ينفع فيه:</p>
+  <ul>
+    <li>ملف واحد في المرة: مراجعة منطق، حسابات، شروط صلاحيات.</li>
+    <li>شرح كود مش فاهمه، أو سؤال عن دالة أو مكتبة.</li>
+    <li>اقتراح تحسينات وأسماء أوضح، وترتيب الأفكار قبل ما تكتب.</li>
+    <li>أسئلة عامة وأنت أوفلاين.</li>
+  </ul>
+  <p class="big">ماينفعش فيه:</p>
+  <ul>
+    <li>المشروع كامل أو عشر ملفات مرة واحدة — هيتوه وهيتقطع.</li>
+    <li>قرارات كبيرة: تغيير معماري، اختيار مكتبة، مراجعة أمان نهائية. ده يفضل لـ Claude أو لمراجعة معايا.</li>
+    <li>الثقة الكاملة: ممكن يخترع اسم دالة أو يفهم غلط. أي حاجة خطيرة، راجعها بنفسك قبل ما تحطها.</li>
+    <li>يشتغل جوه المشروع أو يعدّل ملفات لوحده — هو شات بس، مش أداة تعديل.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>خصوصية وسرعة</h2>
+  <ul>
+    <li>الكود بيفضل على جهازك. بعد ما الموديل ينزل، البرنامج بيشتغل من غير نت.</li>
+    <li>الرام هي الحد الحقيقي: لو فتحت البرامج كتير، اقفل الموديل من الشات الأول.</li>
+    <li>معالج فيه ٤ أو ٦ أنوية كفاية — زيادة الأنوية مش هتسرّع الموديل، السرعة محكومة بسرعة الرام.</li>
+    <li>لو الرام عندك DDR5، السرعة هتبقى حوالي الضعف؛ لو DDR4، ارجع لجدول المتوقع فوق.</li>
+  </ul>
+</div>
+
+<p class="foot">آخر تحديث للصفحة: ٢٥ ديسمبر ٢٠٢٦ · <a href="/code/qarmida/">صفحة كود قرميدة</a></p>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('copybtn');
+  var pre = document.getElementById('prompt');
+  btn.addEventListener('click', function(){
+    var text = pre.innerText;
+    function done(){ btn.textContent = 'اتنسخ ✓'; btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = 'انسخ البرومبت'; btn.classList.remove('done'); }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) { alert('اختار النص وانسخه بإيدك'); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
