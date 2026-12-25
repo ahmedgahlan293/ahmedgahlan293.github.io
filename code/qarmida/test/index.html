@@ -93,15 +93,16 @@
 <div class="wrap">
 
   <h1>اختبار قرميدة — قائمة تنفيذ</h1>
-  <p class="sub">نسخة 6.21 · بيانات اختبارية بالكامل (مفيش معرض حقيقي ولا عميل حقيقي) · 23 سيناريو، 21 منهم بلوكر · آخر تحديث 25 ديسمبر 2026</p>
+  <p class="sub">نسخة 6.22 · بيانات اختبارية بالكامل (مفيش معرض حقيقي ولا عميل حقيقي) · 28 سيناريو، 26 منهم بلوكر · آخر تحديث 25 ديسمبر 2026</p>
 
   <div class="card warn">
-    <h2>قبل ما تبدأ — 6 حاجات</h2>
+    <h2>قبل ما تبدأ — 7 حاجات</h2>
     <ul>
-      <li>النسخة <b>6.21</b> متثبتة على الموبايلين، والاتنين داخلين على نفس المعرض، وفيه نت.</li>
+      <li>النسخة <b>6.22</b> متثبتة على الموبايلين، والاتنين داخلين على نفس المعرض، وفيه نت.</li>
       <li>القواعد الجديدة على السيرفر (<b>قفل الموافقة وتثبيت نوع الفاتورة</b>) <b>منشورة وشغالة دلوقتي</b> — اختبارات البائع تحت نهائية عليها، والرفض بييجي من السيرفر مش من الشاشة بس.</li>
-      <li>أي موبايل بائع لسه على <b>6.19</b> مش هيستقبل فواتير البيع من الأجهزة التانية — لازم يتحدّث لـ6.21 قبل الاختبار.</li>
-      <li>أي موظف <b>«بانتظار الموافقة»</b> الدخول مقفول عنه لحد ما المالك يوافق عليه من شاشة «الفريق».</li>
+      <li>أي موبايل بائع لسه على نسخة أقدم من <b>6.20</b> مش هيستقبل فواتير البيع من الأجهزة التانية — لازم يتحدّث لـ6.22 قبل الاختبار.</li>
+      <li>أي موظف <b>«بانتظار الموافقة»</b> الدخول والكتابة مقفولين عنه لحد ما المالك يوافق من شاشة «الفريق» — وتغيير وظيفته ما بيعتمدوش لوحده.</li>
+      <li>«تسجيل الخروج» بقى بيقفل الجلسة السحابية، والمزامنة بترجع لوحدها أول ما تدخل تاني من غير ربط جديد.</li>
       <li>التجربة <b>30 يوم</b> من أول تشغيل على الجهاز. اختبار القفل في آخر القسم 2 وبيتعمل بتغيير تاريخ الموبايل ورجوعه زي ما كان.</li>
       <li>كل الأرقام اللي تحت <b>محسوبة مقدمًا</b>. لو أي رقم مختلف، اكتب اللي ظهر في خانة «على التطبيق» والفرق في خانته.</li>
     </ul>
@@ -118,12 +119,13 @@
   </div>
 
   <div class="card top">
-    <h2>أخطر 4 اختبارات — لو واحد فيهم غلط، وقف البيع</h2>
+    <h2>أخطر 5 اختبارات — لو واحد فيهم غلط، وقف البيع</h2>
     <ul>
       <li><a href="#s16">16 — مزامنة في الاتجاهين</a>: جهاز بيبعت وجهاز ما بيستقبلش = حسابين مختلفين لنفس المعرض.</li>
       <li><a href="#s17">17 — أوفلاين</a>: فاتورة ضاعت أو اتكررت معناها فلوس مش متسجلة.</li>
       <li><a href="#s18">18 — سحب متزامن من الدرج</a>: صرف من نفس الدرج مرتين = خزنة بالسالب.</li>
       <li><a href="#s19">19 — صلاحيات البائع</a>: سعر شراء ظاهر على جهاز بائع = التطبيق مش آمن للتجارة.</li>
+      <li><a href="#s28">28 — عزل بيانات معرضين</a>: أي حركة أو رصيد من معرض تاني على نفس الموبايل = فلوس مختلطة.</li>
     </ul>
   </div>
 
@@ -144,6 +146,7 @@
         <tr><td>عميل تجربة — محمد</td><td>01000000001 · رصيده في الأول 0</td></tr>
         <tr><td>مورد تجربة — شركة النيل</td><td>01000000002 · رصيده في الأول 0</td></tr>
         <tr><td>بائع تجربة — سامح</td><td>وظيفة «موظف مبيعات» (بيع + مخزن + خصم لحد 5%)</td></tr>
+        <tr><td>موظف تجربة — هدى</td><td>01000000003 · بتنضم بكود المعرض وتستنى موافقة المالك، وبتبقى «محاسب» في السيناريو 26</td></tr>
       </tbody>
     </table>
     <p style="margin-top:12px"><b>رصيد البداية قبل أي سيناريو:</b> الدرج 2,000 ج نقدي · فيزا 0 · فودافون كاش 0 · إجمالي الخزنة 2,000 ج · سيراميك أرضيات 40 م² · سيراميك حائط 20 م² · خلاط 10 قطع · رصيد العميل 0 · رصيد المورد 0.</p>
@@ -531,7 +534,8 @@
 <tr><td class="lb">عدد الأصناف</td><td class="exp">3</td><td class="blank"></td><td class="blank"></td></tr>
 <tr><td class="lb">عدد الفواتير</td><td class="exp">7</td><td class="blank"></td><td class="blank"></td></tr>
 <tr><td class="lb">رصيد العميل</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
-<tr><td class="lb">رصيد المورد</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+<tr><td class="lb">رصيد المورد</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد أول المدة في الخزنة بعد الاستعادة</td><td class="exp">2,000 ج (مش صفر)</td><td class="blank"></td><td class="blank"></td></tr></tbody>
   </table>
   </div>
   
@@ -539,7 +543,7 @@
 </article>
 
   <h2>القسم 2 — سيناريوهات يختبرها الوكيل ويراجعها</h2>
-  <p class="sub" style="margin-top:-4px">8 سيناريوهات على الجهازين مع بعض. بتبدأ من رصيد نهاية القسم 1: الدرج 4,250 ج · فيزا 1,100 ج · فودافون 400 ج · إجمالي 5,750 ج.</p>
+  <p class="sub" style="margin-top:-4px">13 سيناريو على الجهازين مع بعض. بتبدأ من رصيد نهاية القسم 1: الدرج 4,250 ج · فيزا 1,100 ج · فودافون 400 ج · إجمالي 5,750 ج.</p>
   
 <article class="sc blocker-card" id="s16">
   <div class="sch">
@@ -658,7 +662,7 @@
   <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
   <p class="why">جهاز بائع على 6.19 مش بيستقبل فواتير البيع من الأجهزة التانية، وأسعار الشراء لسه على جهازه.</p>
   <ol class="steps"><li>على موبايل البائع: افتح «المبيعات» واكتب عدد الفواتير.</li>
-<li>ثبّت نسخة 6.21 على موبايل البائع.</li>
+<li>ثبّت نسخة 6.22 على موبايل البائع.</li>
 <li>افتح التطبيق واستنى المزامنة تخلص.</li>
 <li>افتح «المبيعات» تاني وعدّ الفواتير.</li>
 <li>دوّر في «المخزن» و«الأصناف» على أي سعر شراء ظاهر.</li></ol>
@@ -749,7 +753,156 @@
 <tr><td class="lb">سيراميك حائط</td><td class="exp">23 م²</td><td class="blank"></td><td class="blank"></td></tr></tbody>
   </table>
   </div>
-  <p class="sn">⚠️ لو البيع عدّى والتجربة خلصت، ده بلوكر. ولو القفل قفل الطباعة أو التقارير أو النسخة الاحتياطية، ده بلوكر كمان. تغيير تاريخ الموبايل للاختبار بس — رجّعه بعدها على طول. ملاحظة معروفة في 6.21: إضافة عميل من شاشة العملاء لسه بتفتح بعد التجربة — سجّلها، مش بلوكر.</p>
+  <p class="sn">⚠️ لو البيع عدّى والتجربة خلصت، ده بلوكر. ولو القفل قفل الطباعة أو التقارير أو النسخة الاحتياطية، ده بلوكر كمان. تغيير تاريخ الموبايل للاختبار بس — رجّعه بعدها على طول. ملاحظة معروفة في 6.22: إضافة عميل من شاشة العملاء لسه بتفتح بعد التجربة — سجّلها، مش بلوكر.</p>
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s24">
+  <div class="sch">
+    <span class="num">24</span>
+    <h3>مصاريف فاتورة الشراء بعد المزامنة والاستعادة</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">6.22 بتصلّح إن النولون والتحميل كانوا بيرجعوا ناقصين بعد المزامنة أو الاستعادة، فالفاتورة كانت بترجع بإجمالي أقل من الحقيقي.</p>
+  <ol class="steps"><li>افتح «المشتريات» واختار «مورد تجربة — شركة النيل».</li>
+<li>ضيف 5 م² «سيراميك حائط» بسعر شراء 80.</li>
+<li>دوس «إضافة مصروف» ← «نقل» 150، وضيف «نولون تنزيل وتحميل» 100.</li>
+<li>اكتب المدفوع للمورد 400 «نقدي (الدرج)» واحفظ.</li>
+<li>اقفل التطبيق من الخلفية وافتحه، وافتح الفاتورة.</li>
+<li>اعمل نسخة احتياطية، وبعدها استعادة من نفس الملف.</li>
+<li>افتح الفاتورة بعد الاستعادة واكتب المصاريف والإجمالي.</li>
+<li>على جهاز تاني بحساب المالك أو المحاسب: افتح نفس الفاتورة واكتب الإجمالي.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">قيمة البضاعة</td><td class="exp">400 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المصاريف الإضافية</td><td class="exp">250 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي الفاتورة</td><td class="exp">650 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد المورد</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">4,290 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك حائط</td><td class="exp">28 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الفواتير</td><td class="exp">13</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">بعد إعادة فتح التطبيق</td><td class="exp">650 ج زي ما هو</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">بعد الاستعادة</td><td class="exp">650 ج زي ما هو</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">على الجهاز التاني</td><td class="exp">650 ج زي ما هو</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s25">
+  <div class="sch">
+    <span class="num">25</span>
+    <h3>دخول موظف بكود المعرض</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">الكود هو طريق أي موظف جديد. لو وقف عنده، المعرض بيفضل على موبايل واحد.</p>
+  <ol class="steps"><li>على موبايل المالك: «الإعدادات» ← انسخ «كود المعرض».</li>
+<li>على جهاز نضيف (أو على موبايل البائع بعد «تسجيل الخروج»): اختار «دخول موظف».</li>
+<li>اكتب كود المعرض.</li>
+<li>اختار «بالموبايل» واكتب 01000000003 واسم «موظف تجربة — هدى» وكلمة سر 6 حروف على الأقل.</li>
+<li>دوس «دخول» واستنى.</li>
+<li>اكتب اللي ظهر: دخل على طول ولا «بانتظار موافقة صاحب المعرض».</li>
+<li>على موبايل المالك: افتح «الفريق».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الدخول بالكود</td><td class="exp">عدّى من غير رسالة خطأ</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">حالة العضو الجديد</td><td class="exp">بانتظار موافقة صاحب المعرض</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">موبايل المالك</td><td class="exp">شريط «في حد انضم لفريقك ومستني موافقتك» ظاهر</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">شاشة الفريق</td><td class="exp">العضو ظاهر بوظيفة «موظف مبيعات»</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s26">
+  <div class="sch">
+    <span class="num">26</span>
+    <h3>الموظف المعلّق مايقدرش يوافق على نفسه</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">لو العضو المعلّق قدر يوافق على نفسه أو يكتب قبل موافقتك، قفل الموافقة كله بيبقى شكلي.</p>
+  <ol class="steps"><li>على جهاز هدى (لسه بانتظار الموافقة): جرّب تسجّل بيع 1 قطعة «خلاط حمام كروم» نقدي.</li>
+<li>جرّب تسجّل مصروف.</li>
+<li>على موبايل المالك: «الفريق» ← افتح العضو وغيّر وظيفته لـ«محاسب» واحفظ.</li>
+<li>على موبايل المالك: اتأكد إن العضو لسه «بانتظار الموافقة» بعد تغيير الوظيفة.</li>
+<li>على جهاز هدى: استنى المزامنة وجرّب تسجّل بيع تاني.</li>
+<li>على موبايل المالك: دوس «موافق».</li>
+<li>على جهاز هدى: اقفل التطبيق وافتحه، وجرّب تسجّل بيع 1 قطعة «خلاط» نقدي.</li>
+<li>على موبايل المالك: افتح «المبيعات» و«الخزنة».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">البيع قبل الموافقة</td><td class="exp">مرفوض — مفيش فاتورة</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المصروف قبل الموافقة</td><td class="exp">مرفوض</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">تغيير الوظيفة قبل الموافقة</td><td class="exp">لسه «بانتظار الموافقة» — ما اتعتمدش لوحده</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">بعد موافقة المالك</td><td class="exp">البيع عدّى</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الفاتورة على موبايل المالك</td><td class="exp">ظاهرة</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">4,940 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">مخزون خلاط حمام كروم</td><td class="exp">5 قطع</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s27">
+  <div class="sch">
+    <span class="num">27</span>
+    <h3>حركات الخزنة الجاية من السيرفر</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">6.22 بتصلّح إن الحركة الجاية من جهاز تاني كانت بترجع بصفر، والتحويل كان بيتقري سحب.</p>
+  <ol class="steps"><li>على موبايل المالك: «الخزنة» ← سحب 200 من «الدرج (كاش)».</li>
+<li>«تحويل داخلي» 300 من «فيزا / ماستر» إلى «فودافون كاش».</li>
+<li>«إيداع في الخزنة» 500 على «الدرج (كاش)».</li>
+<li>استنى المزامنة، وبعدها افتح «حركات الخزنة» على جهاز هدى (محاسب).</li>
+<li>اكتب على جهازه المبلغ والنوع لكل حركة من التلاتة.</li>
+<li>افتح «الأرصدة بالطريقة» على الجهازين.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الدرج على الجهازين</td><td class="exp">5,240 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">فيزا / ماستر</td><td class="exp">800 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">فودافون كاش</td><td class="exp">700 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي الخزنة</td><td class="exp">6,740 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">حركة السحب</td><td class="exp">200 ج — سحب من الدرج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">التحويل</td><td class="exp">300 ج — تحويل من فيزا لفودافون (مش سحب)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الإيداع</td><td class="exp">500 ج — إيداع في الدرج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الحركات الجديدة</td><td class="exp">3</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s28">
+  <div class="sch">
+    <span class="num">28</span>
+    <h3>عزل بيانات كل معرض على نفس الجهاز</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">قبل 6.22 الدفعات والسجل وأرصدة الافتتاح كانوا بيتلخبطوا بين معرضين على نفس الموبايل.</p>
+  <ol class="steps"><li>على جهاز هدى: «تسجيل الخروج».</li>
+<li>اعمل معرض جديد اسمه «معرض الاختبار ب» بكود خاص بيه.</li>
+<li>اكتب اللي شايفه: الدرج والفواتير والأصناف والعملاء والسجل.</li>
+<li>سجّل حركة واحدة في المعرض ب: إيداع 100 في الدرج.</li>
+<li>سجّل خروج، وادخل تاني على «معرض الاختبار» الأول.</li>
+<li>اكتب الدرج والفواتير والأصناف ورصيد العميل والمورد، وافتح «السجل».</li>
+<li>افتح «الخزنة» واتأكد من رصيد أول المدة.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">في معرض الاختبار ب</td><td class="exp">الدرج 100 ج · مفيش فواتير ولا أصناف ولا عملاء</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سجل معرض ب</td><td class="exp">حركة واحدة بس (الإيداع)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">بعد الرجوع لمعرض أ — الدرج</td><td class="exp">5,240 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الفواتير</td><td class="exp">14</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الأصناف</td><td class="exp">3</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد العميل</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد المورد</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سجل معرض أ</td><td class="exp">حركاته القديمة بس — مفيش أي حركة من معرض ب</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد أول المدة في أ</td><td class="exp">2,000 ج (مش صفر)</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
   <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
 </article>
 
@@ -781,7 +934,12 @@
 <tr><td>20</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr>
 <tr><td>21</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr>
 <tr><td>22</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr>
-<tr><td>23</td><td>4,940 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,440 ج</td><td>21</td><td>23</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,990 ج</td><td>2,710 ج</td></tr></tbody>
+<tr><td>23</td><td>4,940 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,440 ج</td><td>21</td><td>23</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,990 ج</td><td>2,710 ج</td></tr>
+<tr><td>24</td><td>4,290 ج</td><td>1,100 ج</td><td>400 ج</td><td>5,790 ج</td><td>21</td><td>28</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,990 ج</td><td>2,710 ج</td></tr>
+<tr><td>25</td><td>4,290 ج</td><td>1,100 ج</td><td>400 ج</td><td>5,790 ج</td><td>21</td><td>28</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,990 ج</td><td>2,710 ج</td></tr>
+<tr><td>26</td><td>4,940 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,440 ج</td><td>21</td><td>28</td><td>5</td><td>0 ج</td><td>0 ج</td><td>8,640 ج</td><td>2,960 ج</td></tr>
+<tr><td>27</td><td>5,240 ج</td><td>800 ج</td><td>700 ج</td><td>6,740 ج</td><td>21</td><td>28</td><td>5</td><td>0 ج</td><td>0 ج</td><td>8,640 ج</td><td>2,960 ج</td></tr>
+<tr><td>28</td><td>5,240 ج</td><td>800 ج</td><td>700 ج</td><td>6,740 ج</td><td>21</td><td>28</td><td>5</td><td>0 ج</td><td>0 ج</td><td>8,640 ج</td><td>2,960 ج</td></tr></tbody>
     </table>
     </div>
     <p class="scrollhint">على الموبايل اسحب الجدول يمين وشمال — أو افتح الصفحة على الكمبيوتر واطبعها.</p>
@@ -823,7 +981,7 @@
   </div>
 
   <p class="foot">
-    <a href="/code/qarmida/">ملفات المشروع (نسخة 6.21)</a> ·
+    <a href="/code/qarmida/">ملفات المشروع (نسخة 6.22)</a> ·
     <a href="/code/qarmida/requests/">طلبات أحمد على قرميدة</a> ·
     <a href="/qarmida/privacy/">سياسة الخصوصية</a>
   </p>
