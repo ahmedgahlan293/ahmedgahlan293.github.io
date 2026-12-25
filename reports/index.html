@@ -33,6 +33,12 @@ h1 b{color:#22d3ee}
 .status{padding:20px;color:#aebbd6}
 footer{color:#7b8dab;font-size:14px;text-align:center;margin-top:30px}
 @media (min-width:700px){body{font-size:19px}.card{padding:24px 26px 16px}}
+.card.big{font-size:21px}
+.card.big h2{font-size:28px}
+.card.big .when{font-size:17px}
+.card.big li{padding:11px 24px 11px 0;font-size:21px}
+.card.big .lbl{font-size:21px}
+@media (min-width:700px){.card.big{font-size:22px}.card.big li{font-size:22px}.card.big .lbl{font-size:22px}.card.big h2{font-size:30px}}
 </style>
 </head>
 <body>
@@ -66,7 +72,7 @@ function block(b){
   return '<p>'+emph(b.text)+'</p>';
 }
 function card(r){
-  return '<article class="card" id="'+esc(r.id)+'"><h2>'+esc(r.title)+'</h2><div class="when">'+when(r.time)+'</div>'+r.blocks.map(block).join('')+'</article>';
+  return '<article class="card'+(r.big?' big':'')+'" id="'+esc(r.id)+'"><h2>'+esc(r.title)+'</h2><div class="when">'+when(r.time)+'</div>'+r.blocks.map(block).join('')+'</article>';
 }
 var box=document.getElementById('list');
 fetch('reports.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
