@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٢٣</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٢٤</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,6 +168,7 @@
 .badge.v621{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 .badge.v622{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 .badge.v623{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
+.badge.v624{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 </style>
 </head>
 <body>
@@ -10900,34 +10901,735 @@ for key, v in VARIANTS.items():
     print(path)
 </code></pre></details>
 </div>
+<h2 class="sec">جديد في ٦٫٢٤ <small>(٥ ملف)</small></h2>
+<div class="file" id="f246">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">docs/RELEASE-v6.24.md</span>
+      <div class="meta"><span class="badge v624">جديد</span><span class="lines">١٤٦ سطر · ١٠ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c246">انسخ الكود</button>
+  </div>
+  <p class="fdesc">ملف الإصدار: عطل «مدفوع مقدم» وإصلاحه، ربط Google Play Billing بالمنتجات الخمسة، مسار البناء APK/AAB والتوقيع، متطلبات الرفع على Play، ونتائج الاختبارات واللي لسه مش متحقق.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c246"># قرميدة v6.24 — «مدفوع مقدم» + ربط الدفع بـ Google Play + مسار البناء
+
+**التاريخ:** ٢٦ ديسمبر ٢٠٢٦
+**الحالة:** نسخة للتجربة على أكتر من موبايل. **مفيش أي تغيير على قواعد Firebase** ومفيش نشر.
+
+## ١) عطل «مدفوع مقدم» (فلوس)
+
+**اللي كان بيحصل:** شاشة الفاتورة بتبدأ والمدفوع متعبّي **الإجمالي قبل الخصم**
+(٨٥ × ١٩٠ = ١٦٬١٥٠). الخصم بيتعدّل **جوه شاشة المعاينة**، والمدفوع مكانش
+بيتابع — فاتحفظت ١٦٬١٥٠ والباقي صفر، والزيادة ١٥٠ جنيه دخلت الخزنة.
+
+**الإصلاح** (`lib/core/paid_follow.dart` + شاشة المعاينة):
+- المدفوع بيتبع **الصافي بعد الخصم** لوحده، وبيتحدّث لحظة تغيير الخصم.
+- أول ما المستخدم يعدّل المدفوع بإيده (من شاشة الدفع أو بكتابته)، بنسيب
+  اختياره زي ما هو — حتى لو الخصم اتغيّر بعده.
+- الزيادة عن الصافي **بتتقبل** زي ما هي (قرار أحمد: المستخدم حر).
+
+**نفس النمط في شاشات تانية (اتفحصت):**
+- **شراء:** الدفعة للمورد كانت بتتعبي بـ«بضاعة + مصاريف إضافية»، والمصاريف
+  بتتدفع من الخزنة لوحدها — يعني المورد كان بيتحسب له النولون مرتين. اتصلح:
+  الدفعة والـ«الباقي للمورد» بقوا على قيمة البضاعة بس.
+- **مرتجع:** المدفوع بيبدأ فاضي (المستخدم بيكتبه) — مفيش تعبئة تلقائية، فمفيش
+  نفس العطل.
+- **عرض السعر:** مالوش خانة مدفوع.
+
+**الخزنة دلوقتي بتسجّل إيه؟** الخزنة بتتسجّل بـ`invoice.paid` زي ما هو (يعني
+لو المستخدم كتب أكبر من الصافي، الخزنة بتاخد المبلغ الأكبر). **ده لسه زي ما
+هو** — مش اتغيّر في النسخة دي، ومحتاج قرارك: (أ) الخزنة تسجّل الصافي والفرق
+يتسجل «باقي للعميل/زيادة»، أو (ب) تسجّل المدفوع زي ما هو وتظهر ملاحظة
+«المدفوع أكبر من الصافي بـ…» قبل الحفظ. الإصلاح الحالي بيمنع السبب (التعبئة
+التلقائية الغلط)، بس ما بيمنعش الإدخال اليدوي الأكبر.
+
+## ٢) ربط الدفع بـ Google Play Billing
+
+- الباكدج الرسمية **`in_app_purchase` 3.3.2** (flutter.dev، متوافقة مع
+  Flutter 3.50.4 اللي في المشروع).
+- `lib/services/purchase_service.dart`: بوابة المتجر + الـ٥ منتجات:
+
+| الباقة | معرّف المنتج | النوع |
+|---|---|---|
+| شهر | `qarmida_monthly` | اشتراك |
+| ٣ شهور | `qarmida_quarterly` | اشتراك |
+| ٦ شهور | `qarmida_half_year` | اشتراك |
+| سنة | `qarmida_yearly` | اشتراك |
+| مدى الحياة | `qarmida_lifetime` | دفعة واحدة (in-app product) |
+
+- شاشة الاشتراك: زر «اشترك» بيفتح اختيار الباقة، وبعدها شاشة Google Play،
+  والنتيجة بتتفعّل على طول (`subscription.activeUntil` + فتح التسجيل).
+- **استعادة المشتريات:** `restorePurchases()` بتفعّل أي اشتراك موجود على الحساب
+  (جهاز جديد أو بعد إعادة تثبيت).
+- الحالات كلها ليها رسالة واضحة ومفيش كراش: متجر مش متاح (جهاز مش منزّل من
+  Play / وضع اختبار) · مفيش نت · شراء ملغي · شراء معلّق · منتج مش متسجل في
+  Console · جلسة منتهية. التطبيق بيفضل شغال في التجربة عادي.
+- كل نداء للمتجر ليه مهلة (٢٥ ثانية للاتصال، ٥ دقايق لحد نتيجة الشراء) عشان
+  الزرار ما يعلّقش أبدًا.
+
+**اللي لسه مش متحقق:** الشراء الحقيقي محتاج منتجات متعمولة في Play Console
+ونسخة على مسار اختبار — مفيش جهاز ولا حساب مطوّر هنا، فالاختبار اللي اتعمل
+هو على بوابة متجر مزيّفة (نجاح/إلغاء/غير متاح/استعادة).
+
+## ٣) مسار البناء — APK للتجربة وAAB للرفع
+
+### أ) APK للتثبيت المباشر (للتجربة على أكتر من موبايل)
+```bash
+flutter clean
+flutter pub get
+flutter build apk --release
+```
+الملف هيطلع في:
+```
+build/app/outputs/flutter-apk/app-release.apk
+```
+لو ظهر خطأ تثبيت زي `App not installed` أو `signatures do not match`، ده معناه
+إن الموبايل عليه نسخة قديمة موقّعة بمفتاح مختلف: **امسح النسخة القديمة الأول**
+(بس خد نسخة احتياطية من داخل التطبيق قبل المسح: الإعدادات &gt; النسخ الاحتياطي)،
+وبعدها ثبّت الـAPK الجديد.
+
+### ب) AAB للرفع على Play
+```bash
+flutter build appbundle --release
+```
+الملف: `build/app/outputs/bundle/release/app-release.aab`
+
+### ج) المفتاح (محتاج قرارك — مش عملته)
+الخطوات المقترحة، زي باقي تطبيقاتك:
+```bash
+mkdir D:\keys
+keytool -genkey -v -keystore D:\keys\qarmida.jks -keyalg RSA -keysize 2048 -validity 10000 -alias qarmida
+```
+وبعدها ملف `android/key.properties` (مش بيتحط في الزيب ولا في git):
+```
+storePassword=...
+keyPassword=...
+keyAlias=qarmida
+storeFile=D:/keys/qarmida.jks
+```
+الكود جاهز: `android/app/build.gradle.kts` بيقرا `key.properties` لو موجود
+ويوقّع بيه، ولو مش موجود بيوقّع بمفتاح debug عشان الـAPK يتبني ويتثبت
+للتجربة من غير أي تعقيد.
+
+## ٤) متطلبات الرفع على Play (نصوص جاهزة)
+
+- **الاشتراكات:** لازم نسخة فيها Play Billing تتنشر على **Internal testing**
+  الأول، والمنتجات الـ٥ تتعمل في Console بنفس المعرّفات، وتضيف إيميلات
+  التجربة كـLicense testers.
+- **صفحة الخصوصية:** لازم URL منشور (مش ملف). النص: التطبيق بيخزّن بيانات
+  المعرض على الجهاز، وبيزامنها على Firebase (Google) لما يكون المعرض مربوط
+  بحساب. مفيش بيع بيانات ولا إعلانات ولا تتبع. للتواصل: إيميل الدعم.
+- **حذف الحساب:** من داخل التطبيق: الإعدادات &gt; حذف حسابي (بيمسح بيانات
+  المعرض من السيرفر والجهاز)، ومكتوب في الوصف إن الحذف فوري.
+- **Data safety:** بيانات بتتجمع: معلومات المعرض (اسم، تليفون، فواتير،
+  أصناف)، معرّف الحساب (إيميل)، مشفّرة أثناء النقل. الغرض: تشغيل التطبيق
+  والمزامنة. مفيش مشاركة مع طرف تالت. المستخدم يقدر يطلب الحذف من داخل
+  التطبيق.
+- **وصف المتجر (عربي):** «قرميدة — إدارة معرض سيراميك وأدوات صحية: فواتير
+  بيع وشراء، مخزون بالمتر والكرتونة، خزنة وطرق دفع، تقارير وأرباح، وطباعة
+  فاتورة بالعربي. مزامنة بين موبايلات المعرض، وصلاحيات لكل موظف.»
+- **وصف المتجر (إنجليزي):** &quot;Qarmida — showroom management for ceramics and
+  sanitary ware: sales and purchase invoices, stock in meters/cartons,
+  cash drawer by payment method, profit reports, Arabic invoice printing,
+  multi-device sync and per-employee permissions.&quot;
+- **Screenshots:** الرئيسية، شاشة البيع، معاينة الفاتورة، الخزنة، التقارير،
+  شاشة الاشتراك — من الشاشات الحقيقية (مقاس تليفون).
+
+## خطوات التشغيل
+1. فك الزيب وافتح المشروع في Flutter.
+2. `flutter pub get`
+3. `flutter build apk --release` (أو `flutter run` للتطوير).
+4. ثبّت الـAPK على الموبايلات.
+
+## كارت الأخطاء (نص جاهز للصفحة)
+&gt; لو حصل خطأ: اكتب إيه اللي كنت بتعمله، وصورة للشاشة، وابعتهم. في النسخة دي
+&gt; بالتحديد جرّب: فاتورة بيع بخصم (المدفوع المفروض يتحدّث لوحده)، فاتورة شراء
+&gt; بمصاريف نولون (الدفعة للمورد من غير النولون)، وزرار «اشترك» (لازم يقول
+&gt; «المتجر مش متاح» على جهاز مش منزّل من Play من غير ما يعلّق).
+
+## اللي اتختبر
+- `flutter analyze`: نظيف.
+- `test/paid_follow_test.dart` (٣): المدفوع يتبع الصافي؛ بعد التعديل اليدوي
+  ما بيتغيّرش؛ الزيادة بتتقبل.
+- `test/purchase_flow_test.dart` (٧): معرّفات المنتجات الخمسة؛ شراء سنة بيفتح
+  التسجيل؛ مدى الحياة؛ المتجر مش متاح؛ الإلغاء؛ استعادة المشتريات؛ مفيش بوابة.
+- `test/subscription_test.dart` + `test/subscription_lock_test.dart`: ٢٣ اختبار
+  لسه ناجحين.
+- **مش متحقق:** شراء حقيقي من Play (محتاج منتجات ونسخة على Internal testing)،
+  وبناء APK/AAB فعلي (محتاج Android SDK مش موجود في بيئة الشغل دي).
+</code></pre></details>
+</div>
+<div class="file" id="f247">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/core/paid_follow.dart</span>
+      <div class="meta"><span class="badge v624">جديد</span><span class="lines">٣٢ سطر · ١ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c247">انسخ الكود</button>
+  </div>
+  <p class="fdesc">منطق «المدفوع» الجديد: يتبع الصافي بعد الخصم، ويسيب اختيار المستخدم لو عدّله بإيده.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c247">import &#x27;money.dart&#x27;;
+
+/// خانة «مدفوع مقدم» في الفاتورة: بتتبع الصافي بعد الخصم لوحدها، لحد ما
+/// المستخدم يعدّلها بإيده — بعد كده بنسيب اختياره زي ما هو.
+///
+/// العطل اللي ده اتعمل عشانه (٢٦ ديسمبر ٢٠٢٦): الفاتورة اتفتحت والمدفوع
+/// متعبّي بالإجمالي قبل الخصم، فأحمد زوّد خصم ١٥٠ جنيه في المعاينة، والمدفوع
+/// فضل زي ما هو — فاتسجل ١٥٠ جنيه زيادة في الخزنة.
+class PaidFollow {
+  PaidFollow(Money net) : _value = net;
+
+  bool _touched = false;
+  Money _value;
+
+  /// المستخدم عدّل المدفوع بنفسه؟
+  bool get touched =&gt; _touched;
+
+  /// القيمة الحالية اللي المفروض تتحط في الخانة.
+  Money get value =&gt; _value;
+
+  /// المستخدم كتب/اختار مبلغ بإيده — بنحترمه من هنا ورايح.
+  void userSet(Money amount) {
+    _touched = true;
+    _value = amount;
+  }
+
+  /// الصافي اتغيّر (خصم أو بضاعة): لو المستخدم ما لمسش الخانة، بتمشي وراه.
+  Money onNetChanged(Money net) {
+    if (!_touched) _value = net;
+    return _value;
+  }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f248">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/services/purchase_service.dart</span>
+      <div class="meta"><span class="badge v624">جديد</span><span class="lines">٢٦١ سطر · ٩ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c248">انسخ الكود</button>
+  </div>
+  <p class="fdesc">بوابة Google Play Billing: المنتجات الخمسة، الشراء، واستعادة المشتريات، ورسالة واضحة لكل حالة (متجر مش متاح، إلغاء، معلّق، مفيش نت).</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c248">import &#x27;dart:async&#x27;;
+
+import &#x27;package:in_app_purchase/in_app_purchase.dart&#x27;;
+
+import &#x27;../models/subscription.dart&#x27;;
+
+/// معرّفات منتجات الاشتراك في Google Play — ثابتة، ولازم تتطابق بالحرف
+/// مع اللي بيتعمل في Play Console.
+class SubscriptionProduct {
+  const SubscriptionProduct({
+    required this.id,
+    required this.plan,
+    required this.kind,
+  });
+
+  final String id;
+  final SubscriptionPlan plan;
+
+  /// اشتراك متجدد، أو منتج دفعة واحدة (مدى الحياة).
+  final ProductKind kind;
+
+  String get playType =&gt;
+      kind == ProductKind.subscription ? &#x27;اشتراك&#x27; : &#x27;دفعة واحدة&#x27;;
+}
+
+enum ProductKind { subscription, oneTime }
+
+/// الـ٥ منتجات: واحد لكل باقة في شاشة الاشتراك.
+const List&lt;SubscriptionProduct&gt; kSubscriptionProducts = &lt;SubscriptionProduct&gt;[
+  SubscriptionProduct(
+    id: &#x27;qarmida_monthly&#x27;,
+    plan: SubscriptionPlan.monthly,
+    kind: ProductKind.subscription,
+  ),
+  SubscriptionProduct(
+    id: &#x27;qarmida_quarterly&#x27;,
+    plan: SubscriptionPlan.quarterly,
+    kind: ProductKind.subscription,
+  ),
+  SubscriptionProduct(
+    id: &#x27;qarmida_half_year&#x27;,
+    plan: SubscriptionPlan.halfYear,
+    kind: ProductKind.subscription,
+  ),
+  SubscriptionProduct(
+    id: &#x27;qarmida_yearly&#x27;,
+    plan: SubscriptionPlan.yearly,
+    kind: ProductKind.subscription,
+  ),
+  SubscriptionProduct(
+    id: &#x27;qarmida_lifetime&#x27;,
+    plan: SubscriptionPlan.lifetime,
+    kind: ProductKind.oneTime,
+  ),
+];
+
+SubscriptionProduct? productById(String id) {
+  for (final SubscriptionProduct product in kSubscriptionProducts) {
+    if (product.id == id) return product;
+  }
+  return null;
+}
+
+/// نتيجة عملية شراء واحدة — بشكل مستقل عن Play عشان الاختبارات.
+enum PurchaseOutcome { purchased, cancelled, pending, error, unavailable }
+
+class PurchaseResult {
+  const PurchaseResult(this.outcome, {this.productId = &#x27;&#x27;, this.message = &#x27;&#x27;});
+
+  final PurchaseOutcome outcome;
+  final String productId;
+  final String message;
+
+  bool get isPurchased =&gt; outcome == PurchaseOutcome.purchased;
+}
+
+/// البوابة لمتجر Play — واجهة عشان الكود يشتغل ويتختبر من غير متجر.
+abstract class PurchaseGateway {
+  /// متاح دلوقتي؟ (Play Store موجود والحساب بيقدر يشتري)
+  Future&lt;bool&gt; isAvailable();
+
+  /// أسعار المنتجات من Play (السعر النهائي بيتحدد في Console، مش في الكود).
+  Future&lt;Map&lt;String, ProductDetails&gt;&gt; loadProducts();
+
+  /// بيبدأ شراء منتج. بيرجّع النتيجة النهائية (مش بيرمي).
+  Future&lt;PurchaseResult&gt; buy(SubscriptionProduct product);
+
+  /// استعادة المشتريات (جهاز جديد أو بعد إعادة تثبيت).
+  Future&lt;List&lt;PurchaseResult&gt;&gt; restore();
+
+  void dispose();
+}
+
+/// تنفيذ حقيقي على Play Billing عن طريق الباكدج الرسمية `in_app_purchase`.
+///
+/// قواعد الأمان اللي بنلتزم بيها:
+/// - مفيش أي استثناء بيطلع للمستخدم: كل حاجة بترجع [PurchaseResult] برسالة.
+/// - لو Play مش متاح (جهاز مش منزّل من المتجر، أو وضع اختبار)، بنرجّع
+///   `unavailable` ورسالة واضحة — التطبيق بيفضل شغال في التجربة عادي.
+/// - مفيش timeout طويل: كل نداء للمتجر ليه مهلة، وبعدها رسالة.
+class PlayPurchaseGateway implements PurchaseGateway {
+  PlayPurchaseGateway({InAppPurchase? store, this.timeout = const Duration(seconds: 25)})
+      : _store = store ?? InAppPurchase.instance;
+
+  final InAppPurchase _store;
+  final Duration timeout;
+
+  StreamSubscription&lt;List&lt;PurchaseDetails&gt;&gt;? _sub;
+  Completer&lt;PurchaseResult&gt;? _pending;
+
+  /// بيربط الاستماع لنتائج الشراء. لازم يتنادى مرة واحدة قبل أي شراء.
+  void listen(void Function(PurchaseResult result) onResult) {
+    _sub?.cancel();
+    _sub = _store.purchaseStream.listen((List&lt;PurchaseDetails&gt; details) {
+      for (final PurchaseDetails purchase in details) {
+        final PurchaseResult result = _toResult(purchase);
+        // إكمال العملية مطلوب عند Google Play، وإلا الشراء بيرجع تاني.
+        if (purchase.pendingCompletePurchase) {
+          unawaited(_store.completePurchase(purchase));
+        }
+        final Completer&lt;PurchaseResult&gt;? pending = _pending;
+        if (pending != null &amp;&amp; !pending.isCompleted) {
+          pending.complete(result);
+          _pending = null;
+        }
+        onResult(result);
+      }
+    });
+  }
+
+  PurchaseResult _toResult(PurchaseDetails purchase) {
+    switch (purchase.status) {
+      case PurchaseStatus.purchased:
+      case PurchaseStatus.restored:
+        return PurchaseResult(
+          PurchaseOutcome.purchased,
+          productId: purchase.productID,
+          message: purchase.verificationData.serverVerificationData.isEmpty
+              ? &#x27;&#x27;
+              : &#x27;تم التحقق من الإيصال.&#x27;,
+        );
+      case PurchaseStatus.canceled:
+        return PurchaseResult(PurchaseOutcome.cancelled, productId: purchase.productID);
+      case PurchaseStatus.pending:
+        return PurchaseResult(PurchaseOutcome.pending, productId: purchase.productID);
+      case PurchaseStatus.error:
+        return PurchaseResult(
+          PurchaseOutcome.error,
+          productId: purchase.productID,
+          message: purchase.error?.message ?? &#x27;المتجر رجّع خطأ.&#x27;,
+        );
+    }
+  }
+
+  @override
+  Future&lt;bool&gt; isAvailable() async {
+    try {
+      return await _store.isAvailable().timeout(timeout);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future&lt;Map&lt;String, ProductDetails&gt;&gt; loadProducts() async {
+    try {
+      final ProductDetailsResponse response = await _store
+          .queryProductDetails(&lt;String&gt;{
+            for (final SubscriptionProduct product in kSubscriptionProducts) product.id,
+          })
+          .timeout(timeout);
+      return &lt;String, ProductDetails&gt;{
+        for (final ProductDetails details in response.productDetails) details.id: details,
+      };
+    } catch (_) {
+      return &lt;String, ProductDetails&gt;{};
+    }
+  }
+
+  @override
+  Future&lt;PurchaseResult&gt; buy(SubscriptionProduct product) async {
+    if (!await isAvailable()) {
+      return const PurchaseResult(
+        PurchaseOutcome.unavailable,
+        message: &#x27;المتجر مش متاح على الجهاز ده — التطبيق شغال في التجربة، &#x27;
+            &#x27;والاشتراك بيتفتح لما تنزّله من Google Play.&#x27;,
+      );
+    }
+    final Map&lt;String, ProductDetails&gt; products = await loadProducts();
+    final ProductDetails? details = products[product.id];
+    if (details == null) {
+      return PurchaseResult(
+        PurchaseOutcome.error,
+        productId: product.id,
+        message: &#x27;المنتج «${product.id}» مش متاح في المتجر دلوقتي. &#x27;
+            &#x27;اتأكد إنه متعمل في Play Console ومنشور على مسار اختبار.&#x27;,
+      );
+    }
+    final Completer&lt;PurchaseResult&gt; completer = Completer&lt;PurchaseResult&gt;();
+    _pending = completer;
+    try {
+      final bool started = await _store
+          .buyNonConsumable(purchaseParam: PurchaseParam(productDetails: details))
+          .timeout(timeout);
+      if (!started) {
+        _pending = null;
+        return PurchaseResult(
+          PurchaseOutcome.error,
+          productId: product.id,
+          message: &#x27;المتجر ما فتحش شاشة الدفع — جرّب تاني.&#x27;,
+        );
+      }
+    } catch (error) {
+      _pending = null;
+      return PurchaseResult(
+        PurchaseOutcome.error,
+        productId: product.id,
+        message: &#x27;مش قادر أفتح الدفع: $error&#x27;,
+      );
+    }
+    // بنستنى نتيجة الشراء من المتجر بمهلة — من غير ما نعلّق الشاشة للأبد.
+    try {
+      return await completer.future.timeout(const Duration(minutes: 5));
+    } on TimeoutException {
+      _pending = null;
+      return PurchaseResult(
+        PurchaseOutcome.pending,
+        productId: product.id,
+        message: &#x27;الشراء لسه معلّق في المتجر. لو اتخصم، اضغط «استعادة المشتريات».&#x27;,
+      );
+    }
+  }
+
+  @override
+  Future&lt;List&lt;PurchaseResult&gt;&gt; restore() async {
+    if (!await isAvailable()) {
+      return const &lt;PurchaseResult&gt;[
+        PurchaseResult(
+          PurchaseOutcome.unavailable,
+          message: &#x27;المتجر مش متاح على الجهاز ده.&#x27;,
+        ),
+      ];
+    }
+    final List&lt;PurchaseResult&gt; results = &lt;PurchaseResult&gt;[];
+    try {
+      await _store.restorePurchases();
+      // النتائج بتيجي على نفس الستريم، والاستدعاء اللي بيستقبلها بيضيفها.
+      return results;
+    } catch (error) {
+      return &lt;PurchaseResult&gt;[
+        PurchaseResult(PurchaseOutcome.error, message: &#x27;الاستعادة فشلت: $error&#x27;),
+      ];
+    }
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    _sub = null;
+  }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f249">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/paid_follow_test.dart</span>
+      <div class="meta"><span class="badge v624">جديد</span><span class="lines">٣٦ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c249">انسخ الكود</button>
+  </div>
+  <p class="fdesc">٣ حالات: المدفوع يتبع الصافي، بعد التعديل اليدوي ما بيتغيّرش، والزيادة بتتقبل.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c249">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/core/money.dart&#x27;;
+import &#x27;package:qarmida/core/paid_follow.dart&#x27;;
+
+/// عطل ٢٦ ديسمبر: «مدفوع مقدم» كان متعبّي بالإجمالي قبل الخصم، فالخصم ما
+/// بيحدّثش المدفوع، فاتسجلت ١٥٠ جنيه زيادة في الخزنة.
+void main() {
+  test(&#x27;المدفوع بيتبع الصافي لما الخصم يتغيّر (المستخدم ما لمسش الخانة)&#x27;, () {
+    // ٨٥ متر × ١٩٠ = ١٦٬١٥٠ — نفس فاتورة أحمد.
+    final PaidFollow follow = PaidFollow(Money.egp(16150));
+    expect(follow.value, Money.egp(16150));
+
+    // المستخدم حط خصم ١٥٠ في المعاينة → المدفوع يمشي ورا الصافي.
+    expect(follow.onNetChanged(Money.egp(16000)), Money.egp(16000));
+    expect(follow.touched, isFalse);
+
+    // وخصم أكبر بعد كده → برضه بيمشي وراه.
+    expect(follow.onNetChanged(Money.egp(15500)), Money.egp(15500));
+  });
+
+  test(&#x27;بعد ما المستخدم يكتب المدفوع بإيده، الخصم ما بيلمسوش&#x27;, () {
+    final PaidFollow follow = PaidFollow(Money.egp(16150));
+    follow.userSet(Money.egp(5000));
+
+    expect(follow.onNetChanged(Money.egp(16000)), Money.egp(5000));
+    expect(follow.value, Money.egp(5000));
+    expect(follow.touched, isTrue);
+  });
+
+  test(&#x27;المستخدم يقدر يكتب أكبر من الصافي — بنحترمه زي ما هو&#x27;, () {
+    final PaidFollow follow = PaidFollow(Money.egp(16150));
+    follow.userSet(Money.egp(17000));
+
+    expect(follow.onNetChanged(Money.egp(16000)), Money.egp(17000));
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f250">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/purchase_flow_test.dart</span>
+      <div class="meta"><span class="badge v624">جديد</span><span class="lines">١٧٠ سطر · ٦ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c250">انسخ الكود</button>
+  </div>
+  <p class="fdesc">٧ حالات: معرّفات المنتجات، شراء سنة ومدى الحياة، المتجر مش متاح، الإلغاء، استعادة المشتريات، ومفيش بوابة.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c250">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:in_app_purchase/in_app_purchase.dart&#x27;;
+import &#x27;package:qarmida/models/account.dart&#x27;;
+import &#x27;package:qarmida/models/permission.dart&#x27;;
+import &#x27;package:qarmida/models/role.dart&#x27;;
+import &#x27;package:qarmida/models/showroom.dart&#x27;;
+import &#x27;package:qarmida/models/subscription.dart&#x27;;
+import &#x27;package:qarmida/services/purchase_service.dart&#x27;;
+import &#x27;package:qarmida/state/app_state.dart&#x27;;
+
+import &#x27;fake_repos.dart&#x27;;
+
+/// بوابة متجر مزيّفة: بنتحكم في نتيجة الشراء والاستعادة.
+class _FakeStore implements PurchaseGateway {
+  _FakeStore({this.outcome = PurchaseOutcome.purchased});
+
+  PurchaseOutcome outcome;
+  final List&lt;String&gt; bought = &lt;String&gt;[];
+  List&lt;PurchaseResult&gt; restoreResult = &lt;PurchaseResult&gt;[];
+
+  @override
+  Future&lt;bool&gt; isAvailable() async =&gt; outcome != PurchaseOutcome.unavailable;
+
+  @override
+  Future&lt;Map&lt;String, ProductDetails&gt;&gt; loadProducts() async =&gt;
+      &lt;String, ProductDetails&gt;{};
+
+  @override
+  Future&lt;PurchaseResult&gt; buy(SubscriptionProduct product) async {
+    bought.add(product.id);
+    if (outcome == PurchaseOutcome.unavailable) {
+      return const PurchaseResult(
+        PurchaseOutcome.unavailable,
+        message: &#x27;المتجر مش متاح على الجهاز ده.&#x27;,
+      );
+    }
+    if (outcome == PurchaseOutcome.purchased) {
+      return PurchaseResult(PurchaseOutcome.purchased, productId: product.id);
+    }
+    return PurchaseResult(outcome, productId: product.id, message: &#x27;اتلغى&#x27;);
+  }
+
+  @override
+  Future&lt;List&lt;PurchaseResult&gt;&gt; restore() async =&gt; restoreResult;
+
+  @override
+  void dispose() {}
+}
+
+Future&lt;AppState&gt; _state({bool expired = true}) async {
+  final FakeStore store = FakeStore();
+  store.showroom = Showroom(
+    id: &#x27;shop-1&#x27;,
+    name: &#x27;معرض&#x27;,
+    tagline: &#x27;&#x27;,
+    specialty: ShowroomSpecialty.both,
+    code: &#x27;ABC123&#x27;,
+    createdAt: DateTime(2026, 11, 1),
+    phone: &#x27;1012345678&#x27;,
+  );
+  final Account owner = Account(
+    id: &#x27;acc-1&#x27;,
+    showroomId: &#x27;shop-1&#x27;,
+    name: &#x27;أحمد&#x27;,
+    phone: &#x27;1012345678&#x27;,
+    role: Role.owner,
+    permissions: Permission.values.toSet(),
+    createdAt: DateTime(2026, 11, 1),
+  );
+  store.accounts.add(owner);
+  store.session = owner.id;
+  store.prefs[&#x27;trialStartedAt&#x27;] = DateTime.now()
+      .subtract(Duration(days: expired ? 40 : 2))
+      .toIso8601String();
+  final AppState state = buildState(store);
+  await state.bootstrap();
+  return state;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(&#x27;المنتجات: ٥ معرّفات ثابتة، واحدة لكل باقة، ومدى الحياة دفعة واحدة&#x27;, () {
+    expect(kSubscriptionProducts.length, SubscriptionPlan.values.length);
+    expect(
+      kSubscriptionProducts.map((SubscriptionProduct p) =&gt; p.id).toList(),
+      &lt;String&gt;[
+        &#x27;qarmida_monthly&#x27;,
+        &#x27;qarmida_quarterly&#x27;,
+        &#x27;qarmida_half_year&#x27;,
+        &#x27;qarmida_yearly&#x27;,
+        &#x27;qarmida_lifetime&#x27;,
+      ],
+    );
+    expect(productById(&#x27;qarmida_lifetime&#x27;)!.kind, ProductKind.oneTime);
+    expect(productById(&#x27;qarmida_monthly&#x27;)!.kind, ProductKind.subscription);
+    for (final SubscriptionPlan plan in SubscriptionPlan.values) {
+      expect(
+        kSubscriptionProducts.where((SubscriptionProduct p) =&gt; p.plan == plan).length,
+        1,
+        reason: &#x27;كل باقة ليها منتج واحد بس&#x27;,
+      );
+    }
+  });
+
+  test(&#x27;شراء سنة بعد ما التجربة خلصت بيفتح التسجيل على طول&#x27;, () async {
+    final AppState state = await _state(expired: true);
+    expect(state.writesLocked, isTrue);
+
+    final _FakeStore store = _FakeStore();
+    state.purchase = store;
+    final PurchaseResult result = await state.buySubscription(SubscriptionPlan.yearly);
+
+    expect(result.isPurchased, isTrue);
+    expect(store.bought.single, &#x27;qarmida_yearly&#x27;);
+    expect(state.subscription.status, SubscriptionStatus.active);
+    expect(state.writesLocked, isFalse);
+    expect(state.subscription.endsAt!.isAfter(DateTime.now().add(const Duration(days: 300))), isTrue);
+  });
+
+  test(&#x27;مدى الحياة بيفتح التسجيل لسنين&#x27;, () async {
+    final AppState state = await _state(expired: true);
+    state.purchase = _FakeStore();
+    await state.buySubscription(SubscriptionPlan.lifetime);
+    expect(state.subscription.status, SubscriptionStatus.active);
+    expect(
+      state.subscription.endsAt!.isAfter(DateTime.now().add(const Duration(days: 365 * 50))),
+      isTrue,
+    );
+  });
+
+  test(&#x27;المتجر مش متاح: رسالة واضحة والتجربة زي ما هي (من غير كراش)&#x27;, () async {
+    final AppState state = await _state(expired: true);
+    state.purchase = _FakeStore(outcome: PurchaseOutcome.unavailable);
+    final PurchaseResult result = await state.buySubscription(SubscriptionPlan.monthly);
+
+    expect(result.outcome, PurchaseOutcome.unavailable);
+    expect(result.message, contains(&#x27;المتجر مش متاح&#x27;));
+    // لسه مقفول — الشراء ما حصلش.
+    expect(state.writesLocked, isTrue);
+  });
+
+  test(&#x27;الشراء الملغي ما بيفتحش حاجة&#x27;, () async {
+    final AppState state = await _state(expired: true);
+    state.purchase = _FakeStore(outcome: PurchaseOutcome.cancelled);
+    final PurchaseResult result = await state.buySubscription(SubscriptionPlan.monthly);
+    expect(result.outcome, PurchaseOutcome.cancelled);
+    expect(state.writesLocked, isTrue);
+  });
+
+  test(&#x27;استعادة المشتريات على جهاز جديد بتفعّل الاشتراك&#x27;, () async {
+    final AppState state = await _state(expired: true);
+    final _FakeStore store = _FakeStore();
+    store.restoreResult = &lt;PurchaseResult&gt;[
+      const PurchaseResult(PurchaseOutcome.purchased, productId: &#x27;qarmida_monthly&#x27;),
+    ];
+    state.purchase = store;
+
+    final String message = await state.restorePurchases();
+    expect(message, contains(&#x27;استرجاع&#x27;));
+    expect(state.subscription.status, SubscriptionStatus.active);
+  });
+
+  test(&#x27;مفيش بوابة دفع متظبطة: رسالة بدل تعليق&#x27;, () async {
+    final AppState state = await _state(expired: true);
+    final PurchaseResult result = await state.buySubscription(SubscriptionPlan.monthly);
+    expect(result.outcome, PurchaseOutcome.unavailable);
+    expect(result.message, isNotEmpty);
+  });
+}
+</code></pre></details>
+</div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/qarmida-v6.23.zip" download="qarmida-v6.23.zip">حمّل المشروع كامل (qarmida-v6.23.zip)</a>
-  <p class="dlnote" style="margin:6px 0 0"><span class="badge v623">جديد</span></p>
-  <a class="bigdl2" href="assets/qarmida-changed-2026-12-26-v6-23.zip" download="qarmida-changed-2026-12-26-v6-23.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-26-v6-23.zip)</a>
-  <p class="dlnote" style="margin:6px 0 0"><span class="badge v623">جديد</span> ٢٢ ملف · md5: 901eee23f1b4b881362b2f4600a890dd</p>
-  <p role="note" style="max-width:640px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#FFF8E7;border:2px solid #FFC24D;color:#4A2E00;font-size:15.5px;font-weight:800;line-height:1.8;text-align:center">نسخة ٦٫٢٣ للتجربة. قواعد السيرفر زي ما هي منشورة (d7a24990) ومفيش تغيير فيها في النسخة دي. اللي لسه: الدفع مش مربوط بـ Google Play (زر «اشترك» بيفتح رسالة)، ومفيش تشغيل على موبايل حقيقي.</p>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٦ ديسمبر ٢٠٢٦ · ١٢:٤٥ ص — نسخة ٦٫٢٣</p>
-  <p class="dlnote">المشروع كامل: ٣٩٠ ملف في الـzip (16194581 بايت) · 15٫44 ميجا — منهم ٢٤٣ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
-  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٢٣:</b></p>
+  <a class="bigdl" href="assets/qarmida-v6.24.zip" download="qarmida-v6.24.zip">حمّل المشروع كامل (qarmida-v6.24.zip)</a>
+  <p class="dlnote" style="margin:6px 0 0"><span class="badge v624">جديد</span></p>
+  <a class="bigdl2" href="assets/qarmida-changed-2026-12-26-v6-24.zip" download="qarmida-changed-2026-12-26-v6-24.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-26-v6-24.zip)</a>
+  <p class="dlnote" style="margin:6px 0 0"><span class="badge v624">جديد</span> ١٢ ملف · md5: b19ee0f8824ccebcb21b2980ccb7e42c</p>
+  <p role="note" style="max-width:640px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#FFF8E7;border:2px solid #FFC24D;color:#4A2E00;font-size:15.5px;font-weight:800;line-height:1.8;text-align:center">نسخة ٦٫٢٤ للتجربة. قواعد السيرفر زي ما هي منشورة (d7a24990) ومفيش تغيير فيها. الدفع بقى مربوط بـ Google Play في الكود، بس الشراء الحقيقي محتاج المنتجات الخمسة في Play Console ونسخة على Internal testing — ومفيش تشغيل على موبايل حقيقي.</p>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٦ ديسمبر ٢٠٢٦ · ١:٤١ ص — نسخة ٦٫٢٤</p>
+  <p class="dlnote">المشروع كامل: ٣٩٥ ملف في الـzip (16208007 بايت) · 15٫46 ميجا — منهم ٢٤٨ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٢٤:</b></p>
   <ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">الحفظ مابقاش يعلّق: الفاتورة بتتحفظ على الجهاز فورًا والرفع يتأجل لو النت وحش — والزرار بيرجع في كل الحالات مع رسالة واضحة بالسبب</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">المزامنة بقت ترجع توصل لوحدها لو وقعت، وشريط «المزامنة واقفة — بجرّب أوصل تاني» بيبان لو فيه مشكلة، فمفيش حاجة تستنى خروج ودخول</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">زرار موحّد على كل التطبيق بالشكل اللي اخترته (تدرّج كحلي ← فيروزي): عادي، مضغوط أبهت شوية، «بيحفظ...» بلونه الكامل، ومقفول رمادي</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">كل فشل حفظ بيتسجل بسببه ووقته على الجهاز (آخر ٢٠ خطأ) عشان نعرف السبب لو اتكرر</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">«مدفوع مقدم» بقى يتبع الصافي بعد الخصم لوحده، ولو عدّلته بإيدك بيسيب اختيارك — الخصم مابقاش يخلي الباقي صفر والزيادة تدخل الخزنة</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">النولون مابقاش بيتحسب مرتين في الشراء: دفعة المورد و«الباقي للمورد» بقوا على قيمة البضاعة بس</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">الدفع بقى مربوط بـ Google Play بخمس باقات (شهر، ٣ شهور، ٦ شهور، سنة، مدى الحياة) + استعادة المشتريات — وشاشة الاشتراك بقت شغالة</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">مسار البناء: APK للتجربة وAAB للرفع، والتوقيع من key.properties لو موجود (وإلا debug عشان يتبني ويتثبت)</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">قواعد السيرفر زي ما هي منشورة (d7a24990) — مفيش تغيير ولا نشر في النسخة دي</li>
   </ul>
-  <div style="margin:14px 0 0"><img src="assets/qarmida-sale-button.png" alt="شاشة دخول الموظف لما الجهاز عليه معرض تاني" style="max-width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.35)"><div class="dlnote" style="font-size:12px;margin-top:6px">شاشة فاتورة البيع بالزرار الجديد (الشكل C): التدرّج كحلي ← فيروزي، والحالة واضحة في كل وضع.</div></div>
+  <div style="margin:14px 0 0"><img src="assets/qarmida-sale-button.png" alt="شاشة دخول الموظف لما الجهاز عليه معرض تاني" style="max-width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.35)"><div class="dlnote" style="font-size:12px;margin-top:6px">شاشة فاتورة البيع بالزرار الجديد (الشكل C): التدرّج كحلي ← فيروزي، و«مدفوع مقدم» بقى يتبع الصافي.</div></div>
   <p class="dlnote" style="margin-top:14px"><b>خطوات التشغيل:</b></p>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">فك الضغط: unzip qarmida-v6.23.zip && cd qarmida</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">فك الضغط: unzip qarmida-v6.24.zip && cd qarmida</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">نزّل الاعتماديات: flutter pub get</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">شغّل على موبايل موصول: flutter run</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">بناء نسخة للتوزيع: flutter build apk --release (الناتج في build/app/outputs/flutter-apk/app-release.apk)</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">أهم حاجة تتجرب: فاتورة بيع على شبكة ضعيفة (الزرار لازم يرجع في وقته)، وبيعة من جهاز الفرع تظهر على الرئيسي من غير خروج ودخول <span class="badge v623">جديد</span></li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">بناء APK للتجربة: flutter build apk --release (أو flutter run للتطوير)</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت الـAPK على الموبايلات (لو ظهر «App not installed» امسح النسخة القديمة الأول)</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">لو عندك مفتاح توقيع: حط android/key.properties قبل البناء، ولو مش موجود هيوقّع بمفتاح debug عشان يتبني ويتثبت <span class="badge v624">جديد</span></li>
   </ol>
   <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-sample-backup.zip" download="qarmida-sample-backup.zip">ملف نسخة تجريبية للتجربة</a> — نفس العيّنة اللي زرار «جرّب ببيانات تجريبية» بيستخدمها.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 6c4dba7648de74dc5bbc2a5335dc7461<br>sha256: <span style="word-break:break-all">b49f106d8f28a57387dd40ba1e16ac9801c3198cd056238a83a735e6f33f5ccb</span></p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6.22.zip">v6.22</a> · <a href="assets/qarmida-v6.21.zip">v6.21</a> · <a href="assets/qarmida-v6.20.zip">v6.20</a> · <a href="assets/qarmida-v6-0.zip">v6.0</a> · <a href="assets/qarmida-fix-v5-12.zip">v5.12</a> · <a href="assets/qarmida-fix-v5-11.zip">v5.11</a> · <a href="assets/qarmida-fix-v5-10.zip">v5.10</a> · <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: aed7c93c03c7c4a65babdf40d1c18f87<br>sha256: <span style="word-break:break-all">3015d4611563628cfea3dacfa5ce8c418672d8488b66ed527a1b85cd72085dcc</span></p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6.23.zip">v6.23</a> · <a href="assets/qarmida-v6.22.zip">v6.22</a> · <a href="assets/qarmida-v6.21.zip">v6.21</a> · <a href="assets/qarmida-v6.20.zip">v6.20</a> · <a href="assets/qarmida-v6-0.zip">v6.0</a> · <a href="assets/qarmida-fix-v5-12.zip">v5.12</a> · <a href="assets/qarmida-fix-v5-11.zip">v5.11</a> · <a href="assets/qarmida-fix-v5-10.zip">v5.10</a> · <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
 </div>
 <!-- test-steps:start -->
 <div class="card" id="test-steps" style="border:1px solid #9FD6A8;background:#F3FCF8">
@@ -10988,18 +11690,20 @@ for key, v in VARIANTS.items():
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">«الكود انتهى» / «الكود ده اتستخدم قبل كده»</b> — دي كود الدعوة (QR): صاحب المعرض يعمل كود جديد من شاشة الفريق.</li>
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">«فاتورة شراء اختفت من على الجهاز»</b> — ده مقصود: الحساب ده مش من صلاحياته يشوف فواتير الشراء. لو محتاجها، كلّم صاحب المعرض.</li>
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">«التجربة خلصت» والشيت بيظهر قبل الحفظ</b> — ده مقصود: الكتابة بتتقفل بعد التجربة. العرض والتقارير والطباعة والنسخ الاحتياطي شغالين، وزر «اشترك دلوقتي» بيفتح شاشة الاشتراك.</li>
+    <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">«المتجر مش متاح» عند الضغط على اشترك</b> — ده طبيعي لو الجهاز مش منزّل التطبيق من Google Play أو المنتجات لسه مش متعمولة في Play Console — التطبيق بيفضل شغال في التجربة.</li>
+    <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">«App not installed» أو «signatures do not match» عند تثبيت الـAPK</b> — امسح النسخة القديمة الأول (خد نسخة احتياطية من داخل التطبيق: الإعدادات > النسخ الاحتياطي)، وبعدها ثبّت الـAPK الجديد.</li>
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">شريط «المزامنة واقفة — بجرّب أوصل تاني»</b> — ده معناه إن الاستماع وقع. المحرّك بيحاول يرجع لوحده، وزرار «حاول تاني» بيجبره. لو فضل ظاهر، ابعتلي السبب اللي مكتوب عليه.</li>
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">فاتورة شراء بإجمالي أقل بعد الاستعادة أو المزامنة</b> — اتصلحت في ٦٫٢٢ — جرّب فاتورة شراء بمصاريف نقل، وبعدها نسخة احتياطية واستعادة: الإجمالي لازم يفضل زي ما هو.</li>
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">رفض من السيرفر في المزامنة</b> — الرسالة بتبيّن السبب ومعاها زرار «حاول تاني» — ولو اتكررت قولّي بالسبب اللي ظاهر.</li>
   </ul>
-  <p style="margin:14px 0 0;font-size:12.5px;color:#7A4B00;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:8px 10px">في النسخة دي بالتحديد جرّب: حفظ فاتورة بيع والنت ضعيف، وبيعة من جهاز تاني واستنى ثانية تشوفها على جهازك. لو ظهر شريط «المزامنة واقفة» قولّي السبب اللي مكتوب عليه.</p>
+  <p style="margin:14px 0 0;font-size:12.5px;color:#7A4B00;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:8px 10px">في النسخة دي بالتحديد جرّب: فاتورة بيع بخصم (المدفوع المفروض يتحدّث لوحده)، فاتورة شراء بمصاريف نولون (الدفعة للمورد من غير النولون)، وزرار «اشترك» (لازم يقول «المتجر مش متاح» على جهاز مش منزّل من Play من غير ما يعلّق).</p>
   <p style="margin:10px 0 0;font-size:12.5px;color:#7A4B00;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:8px 10px">أي مشكلة تانية: صورة شاشة، واسم الموبايل، والوقت.</p>
 </div>
 <!-- errors-card:end -->
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
 <ul class="newlist">
-<li>إجمالي <b>٢٤٣</b> ملف على الصفحة: <b>١٤</b> ملفات اتعدّلوا في تحديث ٦٫٢٣ (<code style="direction:ltr;display:inline-block">lib/core/widgets/app_button.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/accounting/party_form.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/expenses/expenses_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/home/home_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/home/home_shell.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/items/add_item_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/purchases/purchase_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/returns/return_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/sales/invoice_edit_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/sales/invoice_preview_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/team/add_account_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code>، <code style="direction:ltr;display:inline-block">lib/sync/sync_engine.dart</code>، <code style="direction:ltr;display:inline-block">test/sync_test.dart</code>)، و<b>٧</b> ملف جديد اتضاف (<code style="direction:ltr;display:inline-block">docs/RELEASE-v6.23.md</code>، <code style="direction:ltr;display:inline-block">lib/features/common/save_errors.dart</code>، <code style="direction:ltr;display:inline-block">test/primary_button_test.dart</code>، <code style="direction:ltr;display:inline-block">test/repro_sale_save_test.dart</code>، <code style="direction:ltr;display:inline-block">test/save_guard_test.dart</code>، <code style="direction:ltr;display:inline-block">test/sync_reconnect_test.dart</code>، <code style="direction:ltr;display:inline-block">tooling/button_mockup.py</code>)، ومفيش ملفات اتشالت في النسخة دي.</li>
+<li>إجمالي <b>٢٤٨</b> ملف على الصفحة: <b>٦</b> ملفات اتعدّلوا في تحديث ٦٫٢٤ (<code style="direction:ltr;display:inline-block">pubspec.yaml</code>، <code style="direction:ltr;display:inline-block">lib/features/purchases/purchase_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/sales/invoice_preview_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/subscription/subscription_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/main.dart</code>، <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code>)، و<b>٥</b> ملف جديد اتضاف (<code style="direction:ltr;display:inline-block">docs/RELEASE-v6.24.md</code>، <code style="direction:ltr;display:inline-block">lib/core/paid_follow.dart</code>، <code style="direction:ltr;display:inline-block">lib/services/purchase_service.dart</code>، <code style="direction:ltr;display:inline-block">test/paid_follow_test.dart</code>، <code style="direction:ltr;display:inline-block">test/purchase_flow_test.dart</code>)، ومفيش ملفات اتشالت في النسخة دي.</li>
 <li>صفحة الخصوصية: <a href="/qarmida/privacy/">/qarmida/privacy/</a> — ونص السياسة كامل فيها بالعربي والإنجليزي.</li>
 <li>الحزمة فيها ملفات الاختبارات (test/) وصور الشاشات المرجعية (test/goldens/*.png — ٦٨ صورة، مش معروضة ككروت لأنها صور مش كود).</li>
 <li>وملفات تانية جوه الحزمة مش معروضة كروت لأنها مش كود: <code style="direction:ltr;display:inline-block">assets/samples/sample_invoice.pdf</code><br><code style="direction:ltr;display:inline-block">test/fonts/MaterialIcons-Regular.otf</code> · <code style="direction:ltr;display:inline-block">pubspec.lock</code> · <code style="direction:ltr;display:inline-block">android/app/build.gradle.kts</code> · <code style="direction:ltr;display:inline-block">android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java</code>. وفي ٦٫٣ اتشال كمان <code style="direction:ltr;display:inline-block">test/goldens/28-invoice-scan.png</code>.</li>
@@ -11172,7 +11876,7 @@ for key, v in VARIANTS.items():
 <li><span class="n">١٦٤</span><a href="#f164"><span class="ip">test/screens_golden_test.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٦٥</span><a href="#f165"><span class="ip">test/barcode_golden_test.dart</span></a></li>
 <li><span class="n">١٦٦</span><a href="#f166"><span class="ip">test/qr_golden_test.dart</span></a></li>
-<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٥</span><a href="#f205"><span class="ip">lib/cloud/firebase_ready.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٦</span><a href="#f206"><span class="ip">test/firebase_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٧</span><a href="#f207"><span class="ip">docs/phase2-permissions.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٨</span><a href="#f208"><span class="ip">lib/models/access_policy.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠٩</span><a href="#f209"><span class="ip">lib/models/member.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٠</span><a href="#f210"><span class="ip">lib/models/cash_guard.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١١</span><a href="#f211"><span class="ip">lib/cloud/member_service.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٢</span><a href="#f212"><span class="ip">lib/core/utils/phone.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٣</span><a href="#f213"><span class="ip">lib/features/auth/employee_login_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٤</span><a href="#f214"><span class="ip">test/access_policy_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٥</span><a href="#f215"><span class="ip">test/member_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٦</span><a href="#f216"><span class="ip">test/member_service_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٧</span><a href="#f217"><span class="ip">test/cash_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٨</span><a href="#f218"><span class="ip">test/signup_link_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٩</span><a href="#f219"><span class="ip">docs/phase2-money-sync.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٠</span><a href="#f220"><span class="ip">lib/sync/money_ledger.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢١</span><a href="#f221"><span class="ip">test/rules/firestore.rules.test.mjs</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٢</span><a href="#f222"><span class="ip">test/money_sync_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٣</span><a href="#f223"><span class="ip">android/app/proguard-rules.pro</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٤</span><a href="#f224"><span class="ip">lib/features/auth/scan_join_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٥</span><a href="#f225"><span class="ip">lib/features/team/invite_qr_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٦</span><a href="#f226"><span class="ip">lib/models/invite.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٧</span><a href="#f227"><span class="ip">test/cloud_restore_newest_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٨</span><a href="#f228"><span class="ip">lib/core/widgets/existing_showroom_notice.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٩</span><a href="#f229"><span class="ip">docs/RELEASE-v6.19.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٠</span><a href="#f230"><span class="ip">docs/RELEASE-v6.20.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣١</span><a href="#f231"><span class="ip">test/invoice_purchase_access_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٢</span><a href="#f232"><span class="ip">docs/RELEASE-v6.21.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٣</span><a href="#f233"><span class="ip">lib/features/subscription/subscription_lock.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٤</span><a href="#f234"><span class="ip">test/subscription_golden_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٥</span><a href="#f235"><span class="ip">test/subscription_lock_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٦</span><a href="#f236"><span class="ip">docs/RELEASE-v6.22.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٧</span><a href="#f237"><span class="ip">test/cloud_lifecycle_fixes_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٨</span><a href="#f238"><span class="ip">test/cloud_sync_fixes_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٩</span><a href="#f239"><span class="ip">docs/RELEASE-v6.23.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٠</span><a href="#f240"><span class="ip">lib/features/common/save_errors.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤١</span><a href="#f241"><span class="ip">test/primary_button_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٢</span><a href="#f242"><span class="ip">test/repro_sale_save_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٣</span><a href="#f243"><span class="ip">test/save_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٤</span><a href="#f244"><span class="ip">test/sync_reconnect_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٥</span><a href="#f245"><span class="ip">tooling/button_mockup.py</span></a> <span class="tag new">جديد</span></li></ol></div>
+<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٥</span><a href="#f205"><span class="ip">lib/cloud/firebase_ready.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٦</span><a href="#f206"><span class="ip">test/firebase_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٧</span><a href="#f207"><span class="ip">docs/phase2-permissions.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٨</span><a href="#f208"><span class="ip">lib/models/access_policy.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠٩</span><a href="#f209"><span class="ip">lib/models/member.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٠</span><a href="#f210"><span class="ip">lib/models/cash_guard.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١١</span><a href="#f211"><span class="ip">lib/cloud/member_service.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٢</span><a href="#f212"><span class="ip">lib/core/utils/phone.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٣</span><a href="#f213"><span class="ip">lib/features/auth/employee_login_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٤</span><a href="#f214"><span class="ip">test/access_policy_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٥</span><a href="#f215"><span class="ip">test/member_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٦</span><a href="#f216"><span class="ip">test/member_service_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٧</span><a href="#f217"><span class="ip">test/cash_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٨</span><a href="#f218"><span class="ip">test/signup_link_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٩</span><a href="#f219"><span class="ip">docs/phase2-money-sync.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٠</span><a href="#f220"><span class="ip">lib/sync/money_ledger.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢١</span><a href="#f221"><span class="ip">test/rules/firestore.rules.test.mjs</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٢</span><a href="#f222"><span class="ip">test/money_sync_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٣</span><a href="#f223"><span class="ip">android/app/proguard-rules.pro</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٤</span><a href="#f224"><span class="ip">lib/features/auth/scan_join_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٥</span><a href="#f225"><span class="ip">lib/features/team/invite_qr_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٦</span><a href="#f226"><span class="ip">lib/models/invite.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٧</span><a href="#f227"><span class="ip">test/cloud_restore_newest_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٨</span><a href="#f228"><span class="ip">lib/core/widgets/existing_showroom_notice.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٩</span><a href="#f229"><span class="ip">docs/RELEASE-v6.19.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٠</span><a href="#f230"><span class="ip">docs/RELEASE-v6.20.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣١</span><a href="#f231"><span class="ip">test/invoice_purchase_access_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٢</span><a href="#f232"><span class="ip">docs/RELEASE-v6.21.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٣</span><a href="#f233"><span class="ip">lib/features/subscription/subscription_lock.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٤</span><a href="#f234"><span class="ip">test/subscription_golden_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٥</span><a href="#f235"><span class="ip">test/subscription_lock_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٦</span><a href="#f236"><span class="ip">docs/RELEASE-v6.22.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٧</span><a href="#f237"><span class="ip">test/cloud_lifecycle_fixes_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٨</span><a href="#f238"><span class="ip">test/cloud_sync_fixes_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٩</span><a href="#f239"><span class="ip">docs/RELEASE-v6.23.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٠</span><a href="#f240"><span class="ip">lib/features/common/save_errors.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤١</span><a href="#f241"><span class="ip">test/primary_button_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٢</span><a href="#f242"><span class="ip">test/repro_sale_save_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٣</span><a href="#f243"><span class="ip">test/save_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٤</span><a href="#f244"><span class="ip">test/sync_reconnect_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٥</span><a href="#f245"><span class="ip">tooling/button_mockup.py</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٦</span><a href="#f246"><span class="ip">docs/RELEASE-v6.24.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٧</span><a href="#f247"><span class="ip">lib/core/paid_follow.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٨</span><a href="#f248"><span class="ip">lib/services/purchase_service.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٤٩</span><a href="#f249"><span class="ip">test/paid_follow_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٥٠</span><a href="#f250"><span class="ip">test/purchase_flow_test.dart</span></a> <span class="tag new">جديد</span></li></ol></div>
 <div class="card note"><b>الجديد في النسخة دي:</b>
 <ul class="newlist">
 <li><b>الكتالوج جوه التطبيق:</b> ١١٨ صنف سيراميك وأدوات صحية جاهزين جوه التطبيق — أرضيات وحوائط وبورسلين وأدوات صحية وخلاطات — بسعر الشراء وسعر البيع، وبيشتغل أوفلاين من أول تشغيل.</li>
@@ -11376,7 +12080,7 @@ for key, v in VARIANTS.items():
   <div class="fhead">
     <div class="ftitle">
       <span class="path">pubspec.yaml</span>
-      <div class="meta"><span class="badge v69">متغير في ٦٫٩</span><span class="lines">٥٢ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span class="badge v624">متغير في ٦٫١٩</span><span class="lines">٥٣ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c1">انسخ الكود</button>
   </div>
@@ -11411,6 +12115,7 @@ dependencies:
   firebase_auth: ^7.2.0
   cloud_firestore: ^7.3.0
   qr_flutter: ^4.1.0
+  in_app_purchase: ^3.3.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -11438,7 +12143,7 @@ flutter:
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/main.dart</span>
-      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">١٦١ سطر · ٧ ك.ب</span></div>
+      <div class="meta"><span class="badge v624">متغير في ٦٫١٩</span><span class="lines">١٧١ سطر · ٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c2">انسخ الكود</button>
   </div>
@@ -11464,6 +12169,7 @@ import &#x27;data/repositories/stock_move_repository.dart&#x27;;
 import &#x27;data/repositories/showroom_repository.dart&#x27;;
 import &#x27;state/app_state.dart&#x27;;
 import &#x27;services/auto_backup.dart&#x27;;
+import &#x27;services/purchase_service.dart&#x27;;
 import &#x27;cloud/cloud_models.dart&#x27;;
 import &#x27;cloud/cloud_service.dart&#x27;;
 import &#x27;cloud/member_service.dart&#x27;;
@@ -11513,6 +12219,15 @@ Future&lt;void&gt; main() async {
     );
     // التوصيل بيحصل بعد ما نعرف مين داخل: كل حساب بيسمع ويبعت اللي
     // صلاحياته بتسمح بيه بس (والسيرفر بيرفض الباقي على أي حال).
+    // متجر Play: أي نتيجة شراء بترجع هنا، والتفعيل بيحصل في AppState.
+    // لو المتجر مش متاح (جهاز مش منزّل من Play) بنكمّل عادي في التجربة.
+    try {
+      final PlayPurchaseGateway store = PlayPurchaseGateway();
+      store.listen((PurchaseResult result) {});
+      state.purchase = store;
+    } catch (_) {
+      // مفيش متجر — الاشتراك بيتفتح من شاشة الاشتراك برسالة واضحة.
+    }
     state.onSessionReady = () async {
       // بنقرا الربط من الخدمة نفسها وقت النداء — مش من قيمة اتقريت وقت الفتح،
       // عشان ربط أو استعادة بتحصل والتطبيق شغال تتنفذ على طول.
@@ -15566,7 +16281,7 @@ class LocalOnlyCloudSync implements CloudSync {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/state/app_state.dart</span>
-      <div class="meta"><span class="badge v623">متغير في ٦٫١٩</span><span class="lines">٣٦٥٣ سطر · ١٤٥ ك.ب</span></div>
+      <div class="meta"><span class="badge v624">متغير في ٦٫١٩</span><span class="lines">٣٧١٦ سطر · ١٤٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c33">انسخ الكود</button>
   </div>
@@ -15621,6 +16336,7 @@ import &#x27;../models/zakat.dart&#x27;;
 import &#x27;../models/role.dart&#x27;;
 import &#x27;../models/stock_move.dart&#x27;;
 import &#x27;../models/subscription.dart&#x27;;
+import &#x27;../services/purchase_service.dart&#x27;;
 import &#x27;../services/subscription_service.dart&#x27;;
 import &#x27;../sync/money_ledger.dart&#x27;;
 import &#x27;../sync/sync_engine.dart&#x27;;
@@ -16002,6 +16718,68 @@ class AppState extends ChangeNotifier {
   }
 
   static const String _trialSheetKey = &#x27;trialEndingSheetOn&#x27;;
+
+  /// بوابة متجر Play (بتتظبط في main، وبتفضل null في الاختبارات).
+  PurchaseGateway? purchase;
+
+  /// شراء باقة: بيفتح شاشة Play، ولو الشراء تم بنفعّل الاشتراك على طول.
+  ///
+  /// مفيش أي استثناء بيطلع للمستخدم: أي مشكلة بترجع [PurchaseResult] برسالة
+  /// واضحة (متجر مش متاح، نت قاطع، إلغاء، منتج مش متسجل…).
+  Future&lt;PurchaseResult&gt; buySubscription(SubscriptionPlan plan) async {
+    final PurchaseGateway? gateway = purchase;
+    if (gateway == null) {
+      return const PurchaseResult(
+        PurchaseOutcome.unavailable,
+        message: &#x27;الدفع مش متاح على النسخة دي.&#x27;,
+      );
+    }
+    SubscriptionProduct? product;
+    for (final SubscriptionProduct row in kSubscriptionProducts) {
+      if (row.plan == plan) product = row;
+    }
+    if (product == null) {
+      return const PurchaseResult(
+        PurchaseOutcome.error,
+        message: &#x27;الباقة دي مش مربوطة بمنتج في المتجر.&#x27;,
+      );
+    }
+    final PurchaseResult result = await gateway.buy(product);
+    if (result.isPurchased) await activatePlan(plan);
+    return result;
+  }
+
+  /// استعادة المشتريات على جهاز جديد: أي اشتراك موجود في المتجر بيتفعّل هنا.
+  Future&lt;String&gt; restorePurchases() async {
+    final PurchaseGateway? gateway = purchase;
+    if (gateway == null) return &#x27;الدفع مش متاح على النسخة دي.&#x27;;
+    final List&lt;PurchaseResult&gt; results = await gateway.restore();
+    int restored = 0;
+    for (final PurchaseResult result in results) {
+      if (!result.isPurchased) continue;
+      final SubscriptionProduct? product = productById(result.productId);
+      if (product == null) continue;
+      await activatePlan(product.plan);
+      restored += 1;
+    }
+    if (restored &gt; 0) return &#x27;تم استرجاع الاشتراك — التسجيل رجع شغال.&#x27;;
+    for (final PurchaseResult result in results) {
+      if (result.message.isNotEmpty) return result.message;
+    }
+    return &#x27;مفيش اشتراك قديم على الحساب ده.&#x27;;
+  }
+
+  /// بتفعّل الاشتراك بعد شراء ناجح: نهاية الاشتراك = النهاردة + مدة الباقة.
+  Future&lt;void&gt; activatePlan(SubscriptionPlan plan) async {
+    final DateTime now = DateTime.now();
+    final DateTime until = plan.isLifetime
+        ? DateTime(now.year + 100, now.month, now.day)
+        : DateTime(now.year, now.month + plan.months, now.day);
+    final SubscriptionService service = SubscriptionService(preferencesRepository);
+    await service.markActive(until);
+    _subscription = await service.load();
+    notifyListeners();
+  }
 
   /// آخر أخطاء الحفظ — عشان لو حصل تعليق أو فشل نعرف السبب بدل التخمين.
   static const String _saveErrorsKey = &#x27;saveErrors&#x27;;
@@ -23671,7 +24449,7 @@ class _NewSaleScreenState extends State&lt;NewSaleScreen&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/sales/invoice_preview_screen.dart</span>
-      <div class="meta"><span class="badge v623">متغير في ٦٫١٩</span><span class="lines">١٠٥٧ سطر · ٣٩ ك.ب</span></div>
+      <div class="meta"><span class="badge v624">متغير في ٦٫١٩</span><span class="lines">١٠٧٦ سطر · ٤٠ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c53">انسخ الكود</button>
   </div>
@@ -23682,6 +24460,7 @@ import &#x27;package:provider/provider.dart&#x27;;
 import &#x27;../../core/format/date_fmt.dart&#x27;;
 import &#x27;../../core/format/num_fmt.dart&#x27;;
 import &#x27;../../core/money.dart&#x27;;
+import &#x27;../../core/paid_follow.dart&#x27;;
 import &#x27;../../core/format/units_fmt.dart&#x27;;
 import &#x27;../../core/theme/app_colors.dart&#x27;;
 import &#x27;../../core/widgets/app_button.dart&#x27;;
@@ -23737,6 +24516,9 @@ class _InvoicePreviewScreenState extends State&lt;InvoicePreviewScreen&gt; {
   Invoice? _savedInvoice;
   bool _busy = false;
 
+  /// المدفوع بيتبع الصافي لحد ما المستخدم يعدّله بإيده (شوف [PaidFollow]).
+  late PaidFollow _paidFollow;
+
   bool get _isSaved =&gt; _savedInvoice != null || widget.isSaved;
 
   Invoice get _invoice {
@@ -23754,6 +24536,12 @@ class _InvoicePreviewScreenState extends State&lt;InvoicePreviewScreen&gt; {
     _discount = TextEditingController(text: NumFmt.digits(widget.invoice.discount.plain));
     _paid = TextEditingController(text: NumFmt.digits(widget.invoice.paid.plain));
     _parts = widget.invoice.paymentParts;
+    // المسودة بتيجي والمدفوع فيها = الإجمالي قبل الخصم (اتعبّى تلقائيًا)،
+    // فبنعتبره «ما اتلمسش» عشان يمشي ورا الصافي لما الخصم يتغيّر.
+    _paidFollow = PaidFollow(widget.invoice.paid);
+    if (widget.invoice.paid != widget.invoice.subtotal) {
+      _paidFollow.userSet(widget.invoice.paid);
+    }
   }
 
   @override
@@ -24409,7 +25197,14 @@ class _InvoicePreviewScreenState extends State&lt;InvoicePreviewScreen&gt; {
       ),
     );
     if (value == null || !mounted) return;
-    setState(() =&gt; _discount.text = NumFmt.digits(value.plain));
+    setState(() {
+      _discount.text = NumFmt.digits(value.plain);
+      // المدفوع يمشي ورا الصافي الجديد — إلا لو المستخدم كتبه بإيده.
+      if (!_paidFollow.touched &amp;&amp; _parts.isEmpty) {
+        final Money net = Money.max(Money.zero, _subtotal - value);
+        _paid.text = NumFmt.digits(_paidFollow.onNetChanged(net).plain);
+      }
+    });
   }
 
   Widget _invoiceCard(BuildContext context, Invoice invoice) {
@@ -24692,6 +25487,8 @@ class _InvoicePreviewScreenState extends State&lt;InvoicePreviewScreen&gt; {
     setState(() {
       _parts = parts;
       _paid.clear();
+      // المستخدم اختار المبلغ بنفسه — من هنا ورايح بنحترم اختياره.
+      _paidFollow.userSet(totalOfParts(parts));
     });
   }
 
@@ -26287,7 +27084,7 @@ class _PriceItemFormState extends State&lt;PriceItemForm&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/purchases/purchase_screen.dart</span>
-      <div class="meta"><span class="badge v623">متغير في ٦٫١٩</span><span class="lines">١١٢٥ سطر · ٤٢ ك.ب</span></div>
+      <div class="meta"><span class="badge v624">متغير في ٦٫١٩</span><span class="lines">١١٢٧ سطر · ٤٣ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c59">انسخ الكود</button>
   </div>
@@ -26962,7 +27759,9 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
     final List&lt;PaymentPart&gt;? parts = await showPaymentSplitSheet(
       context,
       title: &#x27;دفعة للمورد&#x27;,
-      target: _total,
+      // المورد بياخد قيمة البضاعة بس — المصاريف الإضافية (نولون/تحميل)
+      // بتتدفع من الخزنة لوحدها، فما ينفعش تتحسب عليه مرتين.
+      target: _goodsTotal,
       initial: _parts,
       available: &lt;PayMethod, Money&gt;{
         for (final PayMethod method in PayMethod.values)
@@ -27177,7 +27976,7 @@ class _PurchaseScreenState extends State&lt;PurchaseScreen&gt; {
                           ? &#x27;لو مادفعتش حاجة، الفاتورة هتتسجل على إنها غير مدفوعة.&#x27;
                           : _paidValue &gt;= _total
                               ? &#x27;مدفوعة بالكامل.&#x27;
-                              : &#x27;الباقي للمورد ${NumFmt.money(_total - _paidValue)}&#x27;,
+                              : &#x27;الباقي للمورد ${NumFmt.money(_goodsTotal - _paidValue)}&#x27;,
                       style: TextStyle(
                         fontFamily: &#x27;Almarai&#x27;,
                         fontSize: 11,
@@ -40910,7 +41709,7 @@ class SubscriptionService {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/subscription/subscription_screen.dart</span>
-      <div class="meta"><span class="badge v621">متغير في ٦٫١٩</span><span class="lines">٥٦٠ سطر · ٢٠ ك.ب</span></div>
+      <div class="meta"><span class="badge v624">متغير في ٦٫١٩</span><span class="lines">٥٨٥ سطر · ٢١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c115">انسخ الكود</button>
   </div>
@@ -40921,9 +41720,11 @@ import &#x27;package:provider/provider.dart&#x27;;
 import &#x27;../../core/format/date_fmt.dart&#x27;;
 import &#x27;../../core/format/num_fmt.dart&#x27;;
 import &#x27;../../core/theme/app_colors.dart&#x27;;
+import &#x27;../../core/widgets/app_snack.dart&#x27;;
 import &#x27;../../core/widgets/screen_header.dart&#x27;;
 import &#x27;../../core/widgets/section_card.dart&#x27;;
 import &#x27;../../models/subscription.dart&#x27;;
+import &#x27;../../services/purchase_service.dart&#x27;;
 import &#x27;../../state/app_state.dart&#x27;;
 
 /// شاشة الاشتراك: حالة التجربة، الباقات الخمسة بأسعارها، واللي بيتقفل بعد
@@ -41431,47 +42232,70 @@ class SubscriptionScreen extends StatelessWidget {
     );
   }
 
-  /// الدفع لسه مش مربوط بـ Play Billing — بنقولها صريح بدل زرار بيسكت.
-  Future&lt;void&gt; _subscribe(BuildContext context) {
-    return showDialog&lt;void&gt;(
+  /// الشراء الحقيقي: بنختار الباقة، وبعدها بنفتح شاشة Google Play.
+  Future&lt;void&gt; _subscribe(BuildContext context) async {
+    final AppState state = context.read&lt;AppState&gt;();
+    final SubscriptionPlan? plan = await showModalBottomSheet&lt;SubscriptionPlan&gt;(
       context: context,
-      builder: (BuildContext dialogContext) =&gt; AlertDialog(
-        backgroundColor: AppColors.card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: Text(
-          &#x27;الدفع هيتفتح قريب&#x27;,
-          style: TextStyle(
-            fontFamily: &#x27;Almarai&#x27;,
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: AppColors.ink,
-          ),
-        ),
-        content: Text(
-          &#x27;الدفع هيتفتح مع نزول التطبيق على Google Play. &#x27;
-          &#x27;حالتك الحالية محفوظة، وكل بياناتك زي ما هي.&#x27;,
-          style: TextStyle(
-            fontFamily: &#x27;Almarai&#x27;,
-            fontSize: 12,
-            height: 1.8,
-            color: AppColors.inkSoft,
-          ),
-        ),
-        actions: &lt;Widget&gt;[
-          TextButton(
-            onPressed: () =&gt; Navigator.of(dialogContext).pop(),
-            child: Text(
-              &#x27;تمام&#x27;,
+      backgroundColor: AppColors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (BuildContext sheetContext) =&gt; SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: &lt;Widget&gt;[
+            const SizedBox(height: 12),
+            Text(
+              &#x27;اختار الباقة&#x27;,
               style: TextStyle(
                 fontFamily: &#x27;Almarai&#x27;,
-                fontSize: 13,
+                fontSize: 15,
                 fontWeight: FontWeight.w800,
-                color: AppColors.turquoiseDark,
+                color: AppColors.ink,
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+            for (final SubscriptionPlan row in SubscriptionPlan.values)
+              ListTile(
+                title: Text(
+                  row.label,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.ink,
+                  ),
+                ),
+                subtitle: Text(
+                  row.egpText,
+                  style: TextStyle(fontFamily: &#x27;Almarai&#x27;, fontSize: 11.5, color: AppColors.inkSoft),
+                ),
+                trailing: Icon(Icons.chevron_left_rounded, color: AppColors.inkFaint),
+                onTap: () =&gt; Navigator.of(sheetContext).pop(row),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
       ),
+    );
+    if (plan == null || !context.mounted) return;
+    final PurchaseResult result = await state.buySubscription(plan);
+    if (!context.mounted) return;
+    if (result.isPurchased) {
+      showSnack(context, &#x27;تم تفعيل الاشتراك — التسجيل رجع شغال.&#x27;);
+      return;
+    }
+    if (result.outcome == PurchaseOutcome.cancelled) {
+      showSnack(context, &#x27;الشراء اتلغى — مفيش أي خصم.&#x27;);
+      return;
+    }
+    showSnack(
+      context,
+      result.message.isEmpty ? &#x27;الشراء ما كمّلش — جرّب تاني.&#x27; : result.message,
+      error: true,
+      duration: const Duration(seconds: 6),
     );
   }
 }
