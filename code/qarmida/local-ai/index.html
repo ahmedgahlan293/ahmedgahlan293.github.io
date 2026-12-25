@@ -221,20 +221,41 @@
 (function(){
   var btn = document.getElementById('copybtn');
   var pre = document.getElementById('prompt');
+  var reset = null;
+  function done(msg){
+    clearTimeout(reset);
+    btn.textContent = msg; btn.classList.add('done');
+    reset = setTimeout(function(){ btn.textContent = 'انسخ البرومبت'; btn.classList.remove('done'); }, 2600);
+  }
+  function selectAll(){
+    var r = document.createRange(); r.selectNodeContents(pre);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  function tryExec(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='0'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
   btn.addEventListener('click', function(){
     var text = pre.innerText;
-    function done(){ btn.textContent = 'اتنسخ ✓'; btn.classList.add('done');
-      setTimeout(function(){ btn.textContent = 'انسخ البرومبت'; btn.classList.remove('done'); }, 2000); }
+    if (tryExec(text)) { done('اتنسخ ✓'); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch(e) { alert('اختار النص وانسخه بإيدك'); }
-      document.body.removeChild(ta);
+      btn.textContent = 'بينسخ…';
+      var settled = false;
+      var timer = setTimeout(function(){ if (!settled) { settled = true; selectAll(); done('اتحدد — اضغط Ctrl+C'); } }, 1200);
+      navigator.clipboard.writeText(text).then(function(){
+        if (settled) return; settled = true; clearTimeout(timer); done('اتنسخ ✓');
+      }, function(){
+        if (settled) return; settled = true; clearTimeout(timer); selectAll(); done('اتحدد — اضغط Ctrl+C');
+      });
+      return;
     }
+    selectAll(); done('اتحدد — اضغط Ctrl+C');
   });
 })();
 </script>
