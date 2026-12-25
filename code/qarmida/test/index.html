@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>اختبار قرميدة — قائمة تنفيذ على الموبايل</title>
+<meta name="description" content="قائمة اختبار قرميدة: سيناريوهات على موبايلين بأرقام متوقعة محسوبة مقدمًا، مقارنة على الورق وعلى التطبيق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F; --mint-dark:#0B7A5C;
+    --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF; --amber:#8A6100; --amber-bg:#FFF3D6;
+    --red:#9B2C1F; --red-bg:#FDECE9; --red-bd:#F3C6BE; --write:#FFFDF4;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size:17px; line-height:1.95; padding:16px 12px 70px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1 { font-size:27px; font-weight:800; margin:0 0 8px; line-height:1.4; }
+  h2 { font-size:21px; font-weight:800; margin:30px 0 10px; color:var(--mint-dark); }
+  .sub { color:var(--ink-soft); font-size:15px; margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:16px 16px; margin-bottom:14px; }
+  .card h2 { margin:0 0 8px; font-size:18px; }
+  .card p { margin:0 0 8px; font-size:15.5px; }
+  .card ul, .card ol { margin:0; padding-inline-start:22px; font-size:15.5px; }
+  .card li { margin:0 0 4px; }
+  .warn { border:1px solid var(--amber); background:var(--amber-bg); }
+  .warn b { color:#6B4B00; }
+  .top { border:1px solid var(--red-bd); background:var(--red-bg); }
+  .top h2 { color:var(--red); }
+  .top a { color:var(--red); font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { border:1px solid var(--border); padding:7px 8px; text-align:right; vertical-align:middle; }
+  th { background:var(--mint-pale); font-weight:700; font-size:14px; }
+  .data td:first-child { font-weight:700; }
+  .sc { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:14px 14px 12px; margin-bottom:16px; }
+  .blocker-card { border-right:6px solid var(--red); }
+  .sch { display:flex; align-items:flex-start; gap:9px; }
+  .num { flex:0 0 auto; width:32px; height:32px; border-radius:11px; background:var(--mint);
+    color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; }
+  .sc h3 { margin:0; font-size:18.5px; font-weight:800; line-height:1.5; }
+  .tags { margin:8px 0 6px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:9px; }
+  .tag.blocker { background:var(--red-bg); color:var(--red); border:1px solid var(--red-bd); }
+  .tag.note { background:var(--amber-bg); color:var(--amber); border:1px solid #EBD79B; }
+  .tag.who { background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border); }
+  .why { margin:0 0 8px; font-size:14.5px; color:var(--ink-soft); }
+  .steps { margin:0 0 12px; padding-inline-start:24px; font-size:16px; }
+  .steps li { margin:0 0 5px; }
+  .tw { overflow-x:auto; }
+  .cmp th:nth-child(1) { width:38%; }
+  .cmp .lb { font-weight:600; }
+  .cmp .exp { font-weight:800; color:var(--mint-dark); white-space:nowrap; }
+  .cmp .blank { background:var(--write); min-width:62px; height:34px; }
+  .sn { font-size:14px; color:var(--amber); background:var(--amber-bg); border-radius:12px; padding:7px 10px; margin:10px 0 0; }
+  .res { margin:10px 0 0; font-size:15px; }
+  .bx { display:inline-block; width:15px; height:15px; border:1.5px solid var(--ink-soft); border-radius:3px; vertical-align:-2px; }
+  .fill { display:inline-block; min-width:120px; border-bottom:1.5px dotted var(--ink-soft); }
+  .foot { color:var(--ink-soft); font-size:14px; text-align:center; margin-top:24px; }
+  .foot a { color:var(--mint-dark); }
+  @media (max-width:430px) {
+    body { font-size:16.5px; padding:12px 9px 60px; }
+    .cmp { font-size:13.5px; }
+    .cmp th { font-size:12px; padding:6px 5px; }
+    .cmp td { padding:6px 5px; }
+    .cmp .exp { white-space:normal; }
+    .sc h3 { font-size:17px; }
+  }
+  @media print {
+    body { background:#fff; padding:0; font-size:12pt; }
+    .card, .sc { break-inside:avoid; page-break-inside:avoid; border:1px solid #999; margin-bottom:10px; }
+    .blocker-card { border-right:4px solid #000; }
+    .top { border:1px solid #000; background:#fff; }
+    .top h2 { color:#000; }
+    h2 { color:#000; }
+    .tag { border:1px solid #666; }
+    .noprint { display:none; }
+    a { color:#000; text-decoration:none; }
+    .sc { page-break-before:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>اختبار قرميدة — قائمة تنفيذ</h1>
+  <p class="sub">نسخة 6.20 · بيانات اختبارية بالكامل (مفيش معرض حقيقي ولا عميل حقيقي) · 22 سيناريو، 20 منهم بلوكر · آخر تحديث 25 ديسمبر 2026</p>
+
+  <div class="card warn">
+    <h2>قبل ما تبدأ — 3 حاجات</h2>
+    <ul>
+      <li>النسخة <b>6.20</b> متثبتة على الموبايلين، والاتنين داخلين على نفس المعرض، وفيه نت.</li>
+      <li>قواعد Firestore الجديدة <b>لسه مش منشورة</b>. الترتيب: النسخة تتثبت على الموبايلين الأول، وبعدها تتنشر القواعد. اختبارات البائع في القسم 2 بتتأكد نهائي بعد النشر.</li>
+      <li>كل الأرقام اللي تحت <b>محسوبة مقدمًا</b>. لو أي رقم مختلف، اكتب اللي ظهر في خانة «على التطبيق» والفرق في خانته.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>إزاي تستخدم القائمة</h2>
+    <ol>
+      <li>نفّذ السيناريوهات بالترتيب — كل سيناريو بيبني على اللي قبله، والأرقام محسوبة على الترتيب ده.</li>
+      <li>في كل سيناريو: اعمل الحركة على التطبيق، واكتب الرقم اللي ظهر جنب الرقم المتوقع.</li>
+      <li>عمود «الفرق» لازم يطلع صفر. لو مش صفر، اكتب وصف قصير في سطر النتيجة.</li>
+      <li>الأرقام كلها لاتينية زي التطبيق، والفلوس بالجنيه.</li>
+    </ol>
+  </div>
+
+  <div class="card top">
+    <h2>أخطر 4 اختبارات — لو واحد فيهم غلط، وقف البيع</h2>
+    <ul>
+      <li><a href="#s16">16 — مزامنة في الاتجاهين</a>: جهاز بيبعت وجهاز ما بيستقبلش = حسابين مختلفين لنفس المعرض.</li>
+      <li><a href="#s17">17 — أوفلاين</a>: فاتورة ضاعت أو اتكررت معناها فلوس مش متسجلة.</li>
+      <li><a href="#s18">18 — سحب متزامن من الدرج</a>: صرف من نفس الدرج مرتين = خزنة بالسالب.</li>
+      <li><a href="#s19">19 — صلاحيات البائع</a>: سعر شراء ظاهر على جهاز بائع = التطبيق مش آمن للتجارة.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>بيانات الاختبار — تُدخل مرة واحدة في الأول</h2>
+    <p><b>الأصناف</b> (سعر الشراء للمتر أو للقطعة، والبيع زي ما هو):</p>
+    <table class="data">
+      <thead><tr><th>الصنف</th><th>المقاس</th><th>قطع/كرتونة</th><th>شراء</th><th>بيع</th><th>مخزون افتتاحي</th></tr></thead>
+      <tbody>
+        <tr><td>سيراميك أرضيات 50×50</td><td>50×50 سم</td><td>4 قطع = 1 م²</td><td>100 ج/م²</td><td>150 ج/م²</td><td>40 م² (40 كرتونة)</td></tr>
+        <tr><td>سيراميك حائط 25×40</td><td>25×40 سم</td><td>10 قطع = 1 م²</td><td>80 ج/م²</td><td>120 ج/م²</td><td>20 م² (20 كرتونة)</td></tr>
+        <tr><td>خلاط حمام كروم</td><td>—</td><td>بالقطعة</td><td>400 ج/قطعة</td><td>650 ج/قطعة</td><td>10 قطع</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><b>الأطراف والفريق:</b></p>
+    <table class="data">
+      <tbody>
+        <tr><td>عميل تجربة — محمد</td><td>01000000001 · رصيده في الأول 0</td></tr>
+        <tr><td>مورد تجربة — شركة النيل</td><td>01000000002 · رصيده في الأول 0</td></tr>
+        <tr><td>بائع تجربة — سامح</td><td>وظيفة «موظف مبيعات» (بيع + مخزن + خصم لحد 5%)</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><b>رصيد البداية قبل أي سيناريو:</b> الدرج 2,000 ج نقدي · فيزا 0 · فودافون كاش 0 · إجمالي الخزنة 2,000 ج · سيراميك أرضيات 40 م² · سيراميك حائط 20 م² · خلاط 10 قطع · رصيد العميل 0 · رصيد المورد 0.</p>
+    <p style="font-size:14px;color:var(--ink-soft)">لو المعرض فيه أي بيانات قديمة، امسحها أو ابدأ بمعرض جديد باسم «معرض الاختبار» — الأرقام كلها مبنية على البداية اللي فوق.</p>
+  </div>
+
+  <h2>القسم 1 — سيناريوهات على موبايلك (المالك)</h2>
+  <p class="sub" style="margin-top:-4px">15 سيناريو. نفّذهم بالترتيب: كل واحد بيبني على اللي قبله.</p>
+  
+<article class="sc blocker-card" id="s1">
+  <div class="sch">
+    <span class="num">1</span>
+    <h3>بيع نقدي: بالمتر والكرتونة والقطعة</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">أول فاتورة بتحرّك كل الأرقام بعدها. لو دي غلط، كل اللي بعدها هيطلع غلط.</p>
+  <ol class="steps"><li>من الرئيسية دوس «المبيعات».</li>
+<li>دوس «إضافة صنف» واختار «سيراميك أرضيات 50×50».</li>
+<li>اكتب الكمية 12 م² (12 كرتونة) والسعر 150 للمتر.</li>
+<li>ضيف «سيراميك حائط 25×40» كمية 5 م² بسعر 120.</li>
+<li>ضيف «خلاط حمام كروم» كمية 2 قطعة بسعر 650.</li>
+<li>سيب العميل فاضي (عميل نقدي) والخصم صفر.</li>
+<li>احفظ، وفي الدفع اختار «نقدي (الدرج)» بالمبلغ كامل.</li>
+<li>افتح «الخزنة» واكتب رقم الدرج.</li>
+<li>افتح «المخزن» واكتب المتاح للأصناف التلاتة.</li>
+<li>افتح «التقارير» واكتب ربح اليوم.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">إجمالي الفاتورة</td><td class="exp">3,700 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المدفوع</td><td class="exp">3,700 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الباقي على العميل</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">ربح الفاتورة</td><td class="exp">1,300 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج بعد البيع</td><td class="exp">5,700 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك أرضيات 50×50</td><td class="exp">28 م² = 28 كرتونة = 112 قطعة</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك حائط 25×40</td><td class="exp">15 م² = 15 كرتونة = 150 قطعة</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">خلاط حمام كروم</td><td class="exp">8 قطع</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s2">
+  <div class="sch">
+    <span class="num">2</span>
+    <h3>بيع آجل جزئي بخصم</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">الخصم والباقي على العميل أكتر حاجة بتتغلط.</p>
+  <ol class="steps"><li>«المبيعات» ← «سيراميك أرضيات 50×50» كمية 3 كرتونة بسعر 150.</li>
+<li>ضيف «خلاط حمام كروم» كمية 1 بسعر 650.</li>
+<li>دوس «اختار العميل» واكتب «عميل تجربة — محمد» ورقمه 01000000001.</li>
+<li>حط الخصم 100.</li>
+<li>احفظ، وفي الدفع اختار «نقدي (الدرج)» واكتب 400 بس.</li>
+<li>سيب «ميعاد الاستحقاق» زي المقترح (+30 يوم) واحفظ.</li>
+<li>افتح «العملاء» واكتب رصيد محمد.</li>
+<li>افتح كشف حسابه واكتب عدد الحركات.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الإجمالي قبل الخصم</td><td class="exp">1,100 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الخصم</td><td class="exp">100 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الصافي المستحق</td><td class="exp">1,000 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المدفوع</td><td class="exp">400 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الباقي على العميل</td><td class="exp">600 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">ربح الفاتورة</td><td class="exp">300 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">6,100 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك أرضيات 50×50</td><td class="exp">25 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">خلاط حمام كروم</td><td class="exp">7 قطع</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">كشف حساب العميل</td><td class="exp">حركة واحدة (فاتورة 1,000) والرصيد 600</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s3">
+  <div class="sch">
+    <span class="num">3</span>
+    <h3>تعديل فاتورة محفوظة</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">التعديل بيمس المخزن والباقي، وممنوع يلمس المدفوع.</p>
+  <ol class="steps"><li>افتح «المبيعات» ← قايمة الفواتير ← فاتورة محمد.</li>
+<li>دوس تعديل وغيّر كمية «سيراميك أرضيات» من 3 لـ2 كرتونة.</li>
+<li>اتأكد إن «المدفوع» مكتوب جنبه إنه ما بيتغيّرش ولسه 400.</li>
+<li>احفظ التعديل.</li>
+<li>افتح كشف حساب محمد واكتب الرصيد.</li>
+<li>افتح «المخزن» واكتب متاح «سيراميك أرضيات».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الإجمالي قبل التعديل</td><td class="exp">1,000 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الإجمالي بعد التعديل</td><td class="exp">850 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المدفوع</td><td class="exp">400 زي ما هو</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الباقي على العميل</td><td class="exp">450 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">مخزون سيراميك أرضيات</td><td class="exp">26 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">ربح الفاتورة بعد التعديل</td><td class="exp">250 ج</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s4">
+  <div class="sch">
+    <span class="num">4</span>
+    <h3>دفع مقسوم على 3 طرق</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">لو التقسيم اتسجل على طريقة واحدة، الخزنة كلها بتطلع غلط.</p>
+  <ol class="steps"><li>«المبيعات» ← «سيراميك أرضيات 50×50» كمية 10 م² بسعر 150، عميل نقدي.</li>
+<li>عند الدفع دوس «تقسيم على أكتر من طريقة».</li>
+<li>اكتب 500 على «الدرج (كاش)» و600 على «فيزا / ماستر» و400 على «فودافون كاش».</li>
+<li>اتأكد إن «الباقي على الدرج» صفر قبل الحفظ.</li>
+<li>احفظ، وافتح «الخزنة» واكتب «الأرصدة بالطريقة».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">إجمالي الفاتورة</td><td class="exp">1,500 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">ربح الفاتورة</td><td class="exp">500 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">6,600 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">فيزا / ماستر</td><td class="exp">600 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">فودافون كاش</td><td class="exp">400 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي الخزنة</td><td class="exp">7,600 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك أرضيات 50×50</td><td class="exp">16 م²</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s5">
+  <div class="sch">
+    <span class="num">5</span>
+    <h3>مرتجع بيع</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">المرتجع بيرجّع بضاعة ويفرّق فلوس، ولو اتجاهه اتعكس الخزنة بتقلب.</p>
+  <ol class="steps"><li>افتح «مرتجع مبيعات».</li>
+<li>ابحث برقم فاتورة السيناريو 1 واختارها.</li>
+<li>رجّع 2 م² من «سيراميك أرضيات» (2 كرتونة).</li>
+<li>اختار «رد نقدي من الخزنة» واكتب سبب «تجربة».</li>
+<li>احفظ، وبعدها افتح الفاتورة الأصلية.</li>
+<li>افتح «الخزنة» و«المخزن» و«التقارير».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">قيمة المرتجع</td><td class="exp">300 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي الفاتورة الأصلية</td><td class="exp">3,700 ج (ما اتغيّرش)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج بعد المرتجع</td><td class="exp">6,300 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك أرضيات</td><td class="exp">18 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي المبيعات</td><td class="exp">5,750 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي الربح</td><td class="exp">1,950 ج</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s6">
+  <div class="sch">
+    <span class="num">6</span>
+    <h3>فاتورة شراء بمصاريف إضافية</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">المصاريف بتتضاف على إجمالي الفاتورة، ومش بتتحسب على حساب المورد.</p>
+  <ol class="steps"><li>افتح «المشتريات».</li>
+<li>اختار المورد «مورد تجربة — شركة النيل» (01000000002).</li>
+<li>ضيف «سيراميك أرضيات 50×50» كمية 20 م² بسعر شراء 100.</li>
+<li>ضيف «سيراميك حائط 25×40» كمية 10 م² بسعر شراء 80.</li>
+<li>دوس «إضافة مصروف» ← «نقل» 150، وضيف كمان «نولون تنزيل وتحميل» 100.</li>
+<li>اكتب المدفوع للمورد 1,500 «نقدي (الدرج)».</li>
+<li>احفظ الفاتورة.</li>
+<li>افتح «الموردين» واكتب رصيد المورد، وبعدها كشف حسابه.</li>
+<li>افتح «الخزنة» و«المخزن».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">قيمة البضاعة</td><td class="exp">2,800 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المصاريف الإضافية</td><td class="exp">250 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي الفاتورة</td><td class="exp">3,050 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المدفوع للمورد</td><td class="exp">1,500 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الباقي على المورد</td><td class="exp">1,300 ج (المصاريف مش على حسابه)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">4,550 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك أرضيات</td><td class="exp">38 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك حائط</td><td class="exp">25 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">كشف حساب المورد</td><td class="exp">حركة واحدة (بضاعة 2,800) والرصيد 1,300</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s7">
+  <div class="sch">
+    <span class="num">7</span>
+    <h3>مرتجع شراء</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">مرتجع الشراء بيطلّع بضاعة من المخزن وبيقلل حق المورد، ومش بيدخل فلوس للدرج.</p>
+  <ol class="steps"><li>افتح «مرتجع مشتريات».</li>
+<li>ابحث بفاتورة الشراء واختارها.</li>
+<li>رجّع 5 م² من «سيراميك أرضيات».</li>
+<li>اختار «رصيد لصالحنا عند المورد».</li>
+<li>احفظ وافتح كشف حساب المورد.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">قيمة المرتجع</td><td class="exp">500 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد المورد بعد المرتجع</td><td class="exp">800 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">مخزون سيراميك أرضيات</td><td class="exp">33 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">4,550 ج (ما اتغيّرش)</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s8">
+  <div class="sch">
+    <span class="num">8</span>
+    <h3>توريد لمورد (دفعة)</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">الدفعة بتخرج من الخزنة وبتقلل حق المورد في نفس اللحظة.</p>
+  <ol class="steps"><li>افتح «الموردين» ← المورد ← «دفع للمورد».</li>
+<li>اكتب 800 واختار «الدرج (كاش)».</li>
+<li>احفظ وافتح كشف الحساب.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">رصيد المورد</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">3,750 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">كشف الحساب</td><td class="exp">3 حركات: بضاعة 2,800، مرتجع 500، دفعة 800 — الرصيد 0</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s9">
+  <div class="sch">
+    <span class="num">9</span>
+    <h3>تحصيل من عميل</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">التحصيل بيدخل فلوس للدرج وبيقفل رصيد العميل.</p>
+  <ol class="steps"><li>افتح «التوريد».</li>
+<li>اختار «عميل تجربة — محمد».</li>
+<li>اكتب 450 واختار «الدرج (كاش)».</li>
+<li>احفظ وافتح كشف حسابه.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">رصيد العميل</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">4,200 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">كشف الحساب</td><td class="exp">فاتورة 850 وتوريد 450 — الرصيد 0</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s10">
+  <div class="sch">
+    <span class="num">10</span>
+    <h3>تحويل داخلي</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">التحويل بين الطرق بيمشي الرصيد من طريقة لطريقة، وإجمالي الخزنة ما بيتغيّرش.</p>
+  <ol class="steps"><li>افتح «الخزنة» ← «تحويل داخلي».</li>
+<li>من «الدرج (كاش)» إلى «فيزا / ماستر» مبلغ 500.</li>
+<li>احفظ واكتب «الأرصدة بالطريقة».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الدرج</td><td class="exp">3,700 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">فيزا / ماستر</td><td class="exp">1,100 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">فودافون كاش</td><td class="exp">400 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي الخزنة</td><td class="exp">5,200 ج (زي قبل التحويل)</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s11">
+  <div class="sch">
+    <span class="num">11</span>
+    <h3>مصروف</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">المصروف بيقلل الدرج، ولو اتحسب مرتين الرصيد بيبان أقل من الحقيقة.</p>
+  <ol class="steps"><li>افتح «المصروفات».</li>
+<li>النوع «كهربا وماية»، المبلغ 200، «الفلوس خرجت من» الدرج.</li>
+<li>احفظ وافتح «الخزنة».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الدرج بعد المصروف</td><td class="exp">3,500 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">مصروف الشهر</td><td class="exp">200 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي الخزنة</td><td class="exp">5,000 ج</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s12">
+  <div class="sch">
+    <span class="num">12</span>
+    <h3>جرد وتسوية مخزن</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">الجرد الغلط بيخلي البيع يقول «الكمية أكبر من المتاح» أو يبيع بضاعة مش موجودة.</p>
+  <ol class="steps"><li>افتح «المخزن» ← «سيراميك أرضيات» ← «استلام / تسوية كمية».</li>
+<li>اكتب الكمية الفعلية 30 م².</li>
+<li>اختار السبب «كسر» واكتب ملاحظة «تجربة».</li>
+<li>احفظ، وافتح «المخزن» وبعدها «السجل».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الفرق</td><td class="exp">−3 م² (من 33 لـ30)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المتاح بعد الجرد</td><td class="exp">30 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">3,500 ج (ما اتغيّرش)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">السجل</td><td class="exp">حركة جرد بسبب «كسر»</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s13">
+  <div class="sch">
+    <span class="num">13</span>
+    <h3>عرض سعر وتحويله لفاتورة</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">العرض المعلّق ممنوع يلمس المخزون أو حساب العميل لحد ما يتحوّل.</p>
+  <ol class="steps"><li>«المبيعات» ← ضيف «سيراميك أرضيات» 5 م² بسعر 150.</li>
+<li>دوس «حفظ كعرض سعر معلق» وحدد الصلاحية 7 أيام.</li>
+<li>افتح «عروض أسعار معلقة» واتأكد إن المخزون والخزنة ما اتغيّرش.</li>
+<li>دوس «تحويل لفاتورة بيع» واختار الدفع نقدي.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">قيمة العرض</td><td class="exp">750 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المخزون قبل التحويل</td><td class="exp">30 م² (ما اتغيّرش)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المخزون بعد التحويل</td><td class="exp">25 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج</td><td class="exp">4,250 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي المبيعات</td><td class="exp">6,500 ج</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc" id="s14">
+  <div class="sch">
+    <span class="num">14</span>
+    <h3>طباعة PDF</h3>
+  </div>
+  <div class="tags"><span class="tag note">ملاحظة</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">الشكل ملاحظة، لكن أي رقم مختلف على الورق بلوكر.</p>
+  <ol class="steps"><li>افتح فاتورة السيناريو 1 ← «طباعة».</li>
+<li>احفظ PDF أو ابعته واتساب لنفسك.</li>
+<li>اتأكد إن الإجمالي والبنود والأسعار على الورق زي الشاشة.</li>
+<li>اتأكد إن اسم المعرض وموبايله والتذييل ظاهرين.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">إجمالي الفاتورة على الورق</td><td class="exp">3,700 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد البنود</td><td class="exp">3</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الأسعار</td><td class="exp">150 للمتر، 120 للمتر، 650 للقطعة</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  <p class="sn">⚠️ لو الرقم على الورق مختلف عن الشاشة، ده بلوكر — اكتبه. الشكل والخط والمسافات ملاحظة.</p>
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s15">
+  <div class="sch">
+    <span class="num">15</span>
+    <h3>نسخة احتياطية واستعادة</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">أحمد · موبايل المالك</span></div>
+  <p class="why">الاستعادة اللي بتنقص حاجة معناها إن الشغل كله ممكن يضيع في يوم.</p>
+  <ol class="steps"><li>«الإعدادات» ← «النسخة الاحتياطية» ← «اعمل نسخة احتياطية».</li>
+<li>احفظ الملف على الموبايل واكتب اسمه.</li>
+<li>سجّل الأرقام: الدرج 4,250، الأصناف 3، الفواتير 7.</li>
+<li>اعمل «استعادة من نسخة محفوظة» واختار نفس الملف.</li>
+<li>بعد الاستعادة افتح «الخزنة» و«المخزن» و«المبيعات».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الدرج بعد الاستعادة</td><td class="exp">4,250 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الأصناف</td><td class="exp">3</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الفواتير</td><td class="exp">7</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد العميل</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد المورد</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+
+  <h2>القسم 2 — سيناريوهات يختبرها الوكيل ويراجعها</h2>
+  <p class="sub" style="margin-top:-4px">7 سيناريوهات على الجهازين مع بعض. بتبدأ من رصيد نهاية القسم 1: الدرج 4,250 ج · فيزا 1,100 ج · فودافون 400 ج · إجمالي 5,750 ج.</p>
+  
+<article class="sc blocker-card" id="s16">
+  <div class="sch">
+    <span class="num">16</span>
+    <h3>مزامنة في الاتجاهين</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">لو اتجاه واحد بس شغال، كل جهاز بيبقى له حساب مختلف وده أخطر حاجة في التطبيق.</p>
+  <ol class="steps"><li>اتأكد إن الجهازين على نفس المعرض والنت شغال، وافتح التطبيق على الاتنين.</li>
+<li>على موبايل المالك: بيع 1 م² «سيراميك حائط» نقدي 120.</li>
+<li>على موبايل البائع: بيع 2 م² «سيراميك أرضيات» نقدي 300.</li>
+<li>استنى 30 ثانية وافتح «المبيعات» على الجهازين.</li>
+<li>افتح «الخزنة» على الجهازين واكتب الدرج.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">عدد الفواتير بعد الحالتين</td><td class="exp">9</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الدرج على الجهازين</td><td class="exp">4,670 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك حائط</td><td class="exp">24 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك أرضيات</td><td class="exp">23 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي المبيعات</td><td class="exp">6,920 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">كل فاتورة</td><td class="exp">ظاهرة مرة واحدة على كل جهاز</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s17">
+  <div class="sch">
+    <span class="num">17</span>
+    <h3>أوفلاين: الجهازين بدون نت</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">الشغل بدون نت هو الحالة الطبيعية في المعرض، والفقد هنا أسوأ من أي عيب شكل.</p>
+  <ol class="steps"><li>اقفل النت على الجهازين (طيران) واتأكد إن شريط المزامنة بيقول «مستني نت».</li>
+<li>على موبايل المالك: بيع 2 م² «سيراميك أرضيات» نقدي 300.</li>
+<li>على موبايل البائع: بيع 1 قطعة «خلاط حمام» نقدي 650.</li>
+<li>رجّع النت على الجهازين واستنى لحد ما الشريط يقول «متزامن».</li>
+<li>افتح «المبيعات» على الجهازين وعدّ الفواتير.</li>
+<li>افتح «الخزنة» و«المخزن» على الجهازين.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الدرج على الجهازين</td><td class="exp">5,620 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الفواتير</td><td class="exp">11</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">سيراميك أرضيات</td><td class="exp">21 م²</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">خلاط حمام كروم</td><td class="exp">6 قطع</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">إجمالي المبيعات</td><td class="exp">7,870 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">التكرار</td><td class="exp">مفيش فاتورة متكررة ولا فاتورة ناقصة</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s18">
+  <div class="sch">
+    <span class="num">18</span>
+    <h3>سحب متزامن من نفس الدرج</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">جهازين بيصرفوا من نفس الدرج في نفس الثانية — لازم واحد بس يعدي.</p>
+  <ol class="steps"><li>اتأكد إن الدرج 5,620 على الجهازين.</li>
+<li>على موبايل المالك: «الخزنة» ← سحب 800، وكمّل لحد شاشة التأكيد.</li>
+<li>على موبايل البائع: «الخزنة» ← سحب 800، وكمّل لنفس الشاشة.</li>
+<li>دوس تأكيد على الاتنين في نفس اللحظة.</li>
+<li>افتح «الخزنة» و«حركات الخزنة» على الجهازين.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الدرج النهائي</td><td class="exp">4,820 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">العملية التانية</td><td class="exp">اترفضت أو اتسجلت زيادة على المتاح</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الحركات</td><td class="exp">الاتنين ظاهرين في حركات الخزنة</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الرصيد</td><td class="exp">نفس الرقم على الجهازين ومفيش رصيد سالب</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s19">
+  <div class="sch">
+    <span class="num">19</span>
+    <h3>صلاحيات البائع</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">لو البائع شاف أسعار الشراء، التطبيق مش آمن للتجارة أصلًا.</p>
+  <ol class="steps"><li>على موبايل البائع: افتح «الأصناف» وشوف الأصناف.</li>
+<li>دوس كارت «المشتريات».</li>
+<li>افتح «المبيعات» وحاول تفتح فاتورة شراء.</li>
+<li>افتح فاتورة بيع وحاول تعدّل نوعها أو تشوف سعر الشراء.</li>
+<li>جرّب تسجّل مصروف، وجرّب تسحب من الخزنة.</li>
+<li>جرّب «التوريد» 50 ج على عميل.</li>
+<li>على موبايل المالك: افتح نفس الشاشات.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">أسعار الشراء على موبايل البائع</td><td class="exp">0 (مش ظاهرة في أي شاشة)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">«المشتريات»</td><td class="exp">رسالة ممنوعة</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الفواتير اللي بيشوفها البائع</td><td class="exp">9 (بيع ومرتجع بيع بس)</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الفواتير عند المالك</td><td class="exp">11</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المصروف والسحب</td><td class="exp">مرفوضين برسالة صلاحية</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">التوريد</td><td class="exp">عدّى</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">المالك</td><td class="exp">بيفتح كل حاجة</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s20">
+  <div class="sch">
+    <span class="num">20</span>
+    <h3>فواتير شراء قديمة على جهاز البائع</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">نسخة قديمة على جهاز البائع معناها أسعار الشراء لسه موجودة على جهازه.</p>
+  <ol class="steps"><li>على موبايل البائع: افتح «المبيعات» واكتب عدد الفواتير.</li>
+<li>ثبّت نسخة 6.20 على موبايل البائع.</li>
+<li>افتح التطبيق واستنى المزامنة تخلص.</li>
+<li>افتح «المبيعات» تاني وعدّ الفواتير.</li>
+<li>دوّر في «المخزن» و«الأصناف» على أي سعر شراء ظاهر.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">عدد الفواتير على جهاز البائع</td><td class="exp">9</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">فواتير شراء ظاهرة على جهازه</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">أسعار شراء ظاهرة</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc blocker-card" id="s21">
+  <div class="sch">
+    <span class="num">21</span>
+    <h3>استعادة المعرض بعد إعادة التثبيت</h3>
+  </div>
+  <div class="tags"><span class="tag blocker">بلوكر</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">لو الاستعادة ناقصة، أي جهاز جديد أو مسح للتطبيق معناه شغل ضايع.</p>
+  <ol class="steps"><li>على موبايل المالك: سجّل الدرج 4,820 والأصناف 3 والفواتير 11.</li>
+<li>امسح التطبيق وثبّته من جديد (أو جرّب على جهاز تالت).</li>
+<li>افتح التطبيق ← «استعادة معرض موجود» بالحساب.</li>
+<li>استنى لحد ما المزامنة تخلص، وافتح «الخزنة» و«المخزن» و«المبيعات» و«الفريق».</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">الدرج</td><td class="exp">4,820 ج</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الأصناف</td><td class="exp">3</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">عدد الفواتير</td><td class="exp">11</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد العميل</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رصيد المورد</td><td class="exp">0</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">كود المعرض</td><td class="exp">نفس الكود القديم</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">الفريق</td><td class="exp">رجعت أسماء وأدوار وصلاحيات</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+<article class="sc" id="s22">
+  <div class="sch">
+    <span class="num">22</span>
+    <h3>سرعة المزامنة والرسائل</h3>
+  </div>
+  <div class="tags"><span class="tag note">ملاحظة</span><span class="tag who">الوكيل · الجهازين</span></div>
+  <p class="why">دي ملاحظة، مش بلوكر — إلا لو ظهر رفض من السيرفر أو فاتورة ما وصلتش خالص.</p>
+  <ol class="steps"><li>سجّل بيع صغير على موبايل المالك وعدّ الثواني لحد ما يظهر على البائع.</li>
+<li>اقفل النت وافتح التطبيق من الأول — لازم يفتح عادي.</li>
+<li>ارجع النت — شريط المزامنة يرجع «متزامن» لوحده.</li>
+<li>لو ظهر رفض من السيرفر، اكتب نص الرسالة زي ما هي.</li></ol>
+  <div class="tw">
+  <table class="cmp">
+    <thead><tr><th>البند</th><th>المتوقع (على الورق)</th><th>على التطبيق</th><th>الفرق</th></tr></thead>
+    <tbody><tr><td class="lb">وقت ظهور الفاتورة على الجهاز التاني</td><td class="exp">أقل من 10 ثواني</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">التطبيق من غير نت</td><td class="exp">بيفتح عادي</td><td class="blank"></td><td class="blank"></td></tr>
+<tr><td class="lb">رفض من السيرفر</td><td class="exp">مفيش</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  </div>
+  <p class="sn">⚠️ لو ظهر رفض من السيرفر أو الفاتورة ما وصلتش خالص، حوّلها لبلوكر واكتب نص الرسالة.</p>
+  <p class="res">النتيجة: <span class="bx"></span> تمام &nbsp; <span class="bx"></span> فيه مشكلة — الوصف: <span class="fill"></span></p>
+</article>
+
+  <h2>جدول الأرصدة المتوقعة بعد كل سيناريو</h2>
+  <div class="card">
+    <p style="font-size:14.5px;color:var(--ink-soft);margin-bottom:10px">ده المرجع السريع. أي رقم في التطبيق مختلف عن السطر بتاعه = بلوكر.</p>
+    <div class="tw">
+    <table>
+      <thead><tr><th>#</th><th>الدرج</th><th>فيزا</th><th>فودافون</th><th>الخزنة</th><th>أرضيات</th><th>حائط</th><th>خلاط</th><th>العميل</th><th>المورد</th><th>المبيعات</th><th>الربح</th></tr></thead>
+      <tbody><tr><td>1</td><td>5,700 ج</td><td>0 ج</td><td>0 ج</td><td>5,700 ج</td><td>28</td><td>15</td><td>8</td><td>0 ج</td><td>0 ج</td><td>3,700 ج</td><td>1,300 ج</td></tr>
+<tr><td>2</td><td>6,100 ج</td><td>0 ج</td><td>0 ج</td><td>6,100 ج</td><td>25</td><td>15</td><td>7</td><td>600 ج</td><td>0 ج</td><td>4,700 ج</td><td>1,600 ج</td></tr>
+<tr><td>3</td><td>6,100 ج</td><td>0 ج</td><td>0 ج</td><td>6,100 ج</td><td>26</td><td>15</td><td>7</td><td>450 ج</td><td>0 ج</td><td>4,550 ج</td><td>1,550 ج</td></tr>
+<tr><td>4</td><td>6,600 ج</td><td>600 ج</td><td>400 ج</td><td>7,600 ج</td><td>16</td><td>15</td><td>7</td><td>450 ج</td><td>0 ج</td><td>6,050 ج</td><td>2,050 ج</td></tr>
+<tr><td>5</td><td>6,300 ج</td><td>600 ج</td><td>400 ج</td><td>7,300 ج</td><td>18</td><td>15</td><td>7</td><td>450 ج</td><td>0 ج</td><td>5,750 ج</td><td>1,950 ج</td></tr>
+<tr><td>6</td><td>4,550 ج</td><td>600 ج</td><td>400 ج</td><td>5,550 ج</td><td>38</td><td>25</td><td>7</td><td>450 ج</td><td>1,300 ج</td><td>5,750 ج</td><td>1,950 ج</td></tr>
+<tr><td>7</td><td>4,550 ج</td><td>600 ج</td><td>400 ج</td><td>5,550 ج</td><td>33</td><td>25</td><td>7</td><td>450 ج</td><td>800 ج</td><td>5,750 ج</td><td>1,950 ج</td></tr>
+<tr><td>8</td><td>3,750 ج</td><td>600 ج</td><td>400 ج</td><td>4,750 ج</td><td>33</td><td>25</td><td>7</td><td>450 ج</td><td>0 ج</td><td>5,750 ج</td><td>1,950 ج</td></tr>
+<tr><td>9</td><td>4,200 ج</td><td>600 ج</td><td>400 ج</td><td>5,200 ج</td><td>33</td><td>25</td><td>7</td><td>0 ج</td><td>0 ج</td><td>5,750 ج</td><td>1,950 ج</td></tr>
+<tr><td>10</td><td>3,700 ج</td><td>1,100 ج</td><td>400 ج</td><td>5,200 ج</td><td>33</td><td>25</td><td>7</td><td>0 ج</td><td>0 ج</td><td>5,750 ج</td><td>1,950 ج</td></tr>
+<tr><td>11</td><td>3,500 ج</td><td>1,100 ج</td><td>400 ج</td><td>5,000 ج</td><td>33</td><td>25</td><td>7</td><td>0 ج</td><td>0 ج</td><td>5,750 ج</td><td>1,950 ج</td></tr>
+<tr><td>12</td><td>3,500 ج</td><td>1,100 ج</td><td>400 ج</td><td>5,000 ج</td><td>30</td><td>25</td><td>7</td><td>0 ج</td><td>0 ج</td><td>5,750 ج</td><td>1,950 ج</td></tr>
+<tr><td>13</td><td>4,250 ج</td><td>1,100 ج</td><td>400 ج</td><td>5,750 ج</td><td>25</td><td>25</td><td>7</td><td>0 ج</td><td>0 ج</td><td>6,500 ج</td><td>2,200 ج</td></tr>
+<tr><td>14</td><td>4,250 ج</td><td>1,100 ج</td><td>400 ج</td><td>5,750 ج</td><td>25</td><td>25</td><td>7</td><td>0 ج</td><td>0 ج</td><td>6,500 ج</td><td>2,200 ج</td></tr>
+<tr><td>15</td><td>4,250 ج</td><td>1,100 ج</td><td>400 ج</td><td>5,750 ج</td><td>25</td><td>25</td><td>7</td><td>0 ج</td><td>0 ج</td><td>6,500 ج</td><td>2,200 ج</td></tr>
+<tr><td>16</td><td>4,670 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,170 ج</td><td>23</td><td>24</td><td>7</td><td>0 ج</td><td>0 ج</td><td>6,920 ج</td><td>2,320 ج</td></tr>
+<tr><td>17</td><td>5,620 ج</td><td>1,100 ج</td><td>400 ج</td><td>7,120 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr>
+<tr><td>18</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr>
+<tr><td>19</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr>
+<tr><td>20</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr>
+<tr><td>21</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr>
+<tr><td>22</td><td>4,820 ج</td><td>1,100 ج</td><td>400 ج</td><td>6,320 ج</td><td>21</td><td>24</td><td>6</td><td>0 ج</td><td>0 ج</td><td>7,870 ج</td><td>2,670 ج</td></tr></tbody>
+    </table>
+    </div>
+    <p style="font-size:14px;color:var(--ink-soft);margin-top:10px">المخزون بالمتر (أرضيات وحائط) وبالقطعة (خلاط). «الخزنة» = الدرج + فيزا + فودافون.</p>
+  </div>
+
+  <h2>بلوكر ولا ملاحظة</h2>
+  <div class="card" style="border-right:6px solid var(--red)">
+    <h2 style="color:var(--red)">بلوكر — يوقف البيع</h2>
+    <ul>
+      <li>أي رقم غلط في الفلوس: إجمالي فاتورة، خصم، ربح، خزنة، رصيد عميل، رصيد مورد.</li>
+      <li>أي رصيد مخزن غلط بعد بيع أو مرتجع أو شراء أو جرد.</li>
+      <li>فاتورة ضاعت أو اتكررت في المزامنة، أو جهاز مش شايف شغل التاني.</li>
+      <li>رصيد خزنة بالسالب، أو سحب عدّى أكتر من المتاح.</li>
+      <li>سعر شراء أو فاتورة شراء ظاهرة على حساب بائع.</li>
+      <li>الاستعادة رجّعت ناقص، أو النسخة الاحتياطية ناقصة.</li>
+      <li>رقم على الفاتورة المطبوعة مختلف عن الشاشة.</li>
+    </ul>
+  </div>
+  <div class="card" style="border-right:6px solid var(--amber)">
+    <h2 style="color:var(--amber)">ملاحظة — تتسجل ومش بتوقف</h2>
+    <ul>
+      <li>شكل الفاتورة المطبوعة، الخط، المسافات، ترتيب العناصر.</li>
+      <li>سرعة ظهور الفاتورة على الجهاز التاني (طالما بتظهر).</li>
+      <li>نص الرسائل وصياغتها، والألوان، وأسماء الأزرار.</li>
+      <li>أي حاجة شكلها مش حلو بس أرقامها صح.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>إزاي تبعت النتيجة</h2>
+    <ul>
+      <li>رقم السيناريو + الرقم اللي ظهر + الرقم المتوقع + الفرق.</li>
+      <li>صورة شاشة لو المشكلة في الشكل أو في رسالة.</li>
+      <li>اسم الموبايل (مالك / بائع) والوقت.</li>
+      <li>لو بلوكر، قول «بلوكر» في أول السطر عشان ياخد الأولوية.</li>
+    </ul>
+  </div>
+
+  <p class="foot">
+    <a href="/code/qarmida/">ملفات المشروع (نسخة 6.20)</a> ·
+    <a href="/code/qarmida/requests/">طلبات أحمد على قرميدة</a> ·
+    <a href="/qarmida/privacy/">سياسة الخصوصية</a>
+  </p>
+</div>
+</body>
+</html>
