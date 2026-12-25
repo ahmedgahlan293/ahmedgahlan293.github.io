@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٢١</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٢٢</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,6 +166,7 @@
 .dlcard .archline a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .badge.v620{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 .badge.v621{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
+.badge.v622{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/cloud/cloud_restore_screen.dart</span>
-      <div class="meta"><span class="badge v612">متغير في ٦٫١٢</span><span class="lines">٢٣٠ سطر · ٩ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٢٣٠ سطر · ٩ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c195">انسخ الكود</button>
   </div>
@@ -260,7 +261,6 @@ import &#x27;../../core/widgets/app_snack.dart&#x27;;
 import &#x27;../../core/widgets/screen_header.dart&#x27;;
 import &#x27;../../core/widgets/section_card.dart&#x27;;
 import &#x27;../../state/app_state.dart&#x27;;
-import &#x27;../../sync/sync_bootstrap.dart&#x27;;
 
 /// استعادة معرض موجود على السيرفر على جهاز جديد أو بعد إعادة تثبيت.
 ///
@@ -377,8 +377,9 @@ class _CloudRestoreScreenState extends State&lt;CloudRestoreScreen&gt; {
     // لو السيرفر مفيهوش كود، الدالة نفسها بتتخطى (ما بنسجلش كود مؤقت).
     await state.ensureShowroomCode();
     // الجلسة بتتظبط على الربط الجديد (فريق + كود + مزامنة) من غير إعادة تشغيل.
+    // onCloudLinked بتوصّل المزامنة بنفسها — نداء تاني كان بيعمل محرّكين
+    // وسماع مكرر على نفس المجموعات.
     await state.onCloudLinked();
-    await SyncBootstrap.attach(state, showroom.id);
     if (!mounted) return;
     setState(() =&gt; _busy = false);
     final int count = snapshot.value!.total;
@@ -3077,7 +3078,7 @@ class CashGuard {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/cloud/member_service.dart</span>
-      <div class="meta"><span class="badge v615">متغير في ٦٫١٥</span><span class="lines">٨٢٤ سطر · ٢٩ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٨٢٩ سطر · ٢٩ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c211">انسخ الكود</button>
   </div>
@@ -3268,20 +3269,28 @@ class FirestoreMemberGateway implements MemberGateway {
       final Map&lt;String, dynamic&gt;? data = doc.data();
       final String showroomId = data?[&#x27;showroomId&#x27;] as String? ?? &#x27;&#x27;;
       if (showroomId.isEmpty) return const CloudResult&lt;CloudShowroom?&gt;.ok(null);
-      // الكود الحقيقي هو اللي على مستند المعرض. الفهرس ممكن يبقى قديم
-      // (جهاز عمل كود من نفسه وسجّله)، فبنقارن وما بنقبلش غير المطابق.
-      final DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; room =
-          await _db.collection(&#x27;showrooms&#x27;).doc(showroomId).get();
-      final Map&lt;String, dynamic&gt;? head = room.data();
-      final String canonical = (head?[&#x27;code&#x27;] as String? ?? &#x27;&#x27;).trim().toUpperCase();
+      // اسم المعرض ومعرّفه من فهرس الأكواد، وهو المستند الوحيد اللي أي
+      // مستخدم مسجّل دخول بيقدر يقراه. مستند المعرض نفسه محجوب عن اللي مش
+      // عضو (وده الصح)، فبنقراه **على أفضل تقدير**: لو مسموح بناخد منه
+      // الاسم والتليفون وصاحب المعرض والكود الحقيقي، ولو مرفوض (موظف جديد
+      // لسه مش عضو) بنكمل ببيانات الفهرس — من غير ما الدخول يتوقف.
+      Map&lt;String, dynamic&gt; head = &lt;String, dynamic&gt;{};
+      try {
+        final DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; room =
+            await _db.collection(&#x27;showrooms&#x27;).doc(showroomId).get();
+        head = room.data() ?? &lt;String, dynamic&gt;{};
+      } on FirebaseException catch (error) {
+        if (error.code != &#x27;permission-denied&#x27;) rethrow;
+      }
+      final String canonical = (head[&#x27;code&#x27;] as String? ?? &#x27;&#x27;).trim().toUpperCase();
       if (canonical.isNotEmpty &amp;&amp; canonical != code.trim().toUpperCase()) {
         return const CloudResult&lt;CloudShowroom?&gt;.ok(null);
       }
       return CloudResult&lt;CloudShowroom?&gt;.ok(CloudShowroom(
         id: showroomId,
-        name: (head?[&#x27;name&#x27;] as String? ?? data?[&#x27;name&#x27;] as String? ?? &#x27;&#x27;),
-        phone: (head?[&#x27;phone&#x27;] as String? ?? data?[&#x27;phone&#x27;] as String? ?? &#x27;&#x27;),
-        ownerUid: head?[&#x27;ownerUid&#x27;] as String? ?? &#x27;&#x27;,
+        name: (head[&#x27;name&#x27;] as String? ?? data?[&#x27;name&#x27;] as String? ?? &#x27;&#x27;),
+        phone: (head[&#x27;phone&#x27;] as String? ?? data?[&#x27;phone&#x27;] as String? ?? &#x27;&#x27;),
+        ownerUid: head[&#x27;ownerUid&#x27;] as String? ?? &#x27;&#x27;,
       ));
     } on FirebaseException catch (error) {
       if (error.code == &#x27;permission-denied&#x27;) {
@@ -3902,9 +3911,6 @@ class MemberService {
   Future&lt;CloudResult&lt;List&lt;Member&gt;&gt;&gt; team(String showroomId) =&gt;
       members.listMembers(showroomId);
 
-  /// سماع حي لمستند العضو.
-  Stream&lt;Member?&gt; watch({required String showroomId, required String email}) =&gt;
-      members.watchMember(showroomId: showroomId, email: email);
 }
 </code></pre></details>
 </div>
@@ -5937,7 +5943,7 @@ enum MoneyApplyResult {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">test/rules/firestore.rules.test.mjs</span>
-      <div class="meta"><span class="badge v620">متغير في ٦٫١٩</span><span class="lines">٤٦٤ سطر · ٢٩ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٥٤٩ سطر · ٣٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c221">انسخ الكود</button>
   </div>
@@ -6400,6 +6406,91 @@ async function main() {
     await req(&#x27;GET&#x27;, `${DOCS}/${S}/invoices`, { tok: TOK.owner }));
   await expectDeny(&#x27;stock worker still cannot read invoices&#x27;,
     await getDoc(`${S}/invoices/inv-sale`, TOK.stock));
+
+  // ── ١٧) الموافقة: العضو المعلّق ما يقراش ولا يكتب، والموافَق شغال ──
+  // العضو اللي لسه بانتظار الموافقة (انضم بكود المعرض).
+  await seed(`${S}/members/pending@qarmida.test`, {
+    email: &#x27;pending@qarmida.test&#x27;, name: &#x27;معلّق&#x27;, role: &#x27;salesperson&#x27;, uid: &#x27;uid-pending&#x27;,
+    active: true, approval: &#x27;pending&#x27;, permissions: permsOf(&#x27;sales&#x27;),
+  });
+  // عضو موافَق عليه صريح.
+  await seed(`${S}/members/approved@qarmida.test`, {
+    email: &#x27;approved@qarmida.test&#x27;, name: &#x27;موافَق&#x27;, role: &#x27;salesperson&#x27;, uid: &#x27;uid-approved&#x27;,
+    active: true, approval: &#x27;approved&#x27;, permissions: permsOf(&#x27;sales&#x27;),
+  });
+  // عضو اتوقف.
+  await seed(`${S}/members/stopped@qarmida.test`, {
+    email: &#x27;stopped@qarmida.test&#x27;, name: &#x27;موقوف&#x27;, role: &#x27;salesperson&#x27;, uid: &#x27;uid-stopped&#x27;,
+    active: false, approval: &#x27;approved&#x27;, permissions: permsOf(&#x27;sales&#x27;),
+  });
+  const pendingTok = token(&#x27;uid-pending&#x27;, &#x27;pending@qarmida.test&#x27;);
+  const approvedTok = token(&#x27;uid-approved&#x27;, &#x27;approved@qarmida.test&#x27;);
+  const stoppedTok = token(&#x27;uid-stopped&#x27;, &#x27;stopped@qarmida.test&#x27;);
+
+  await expectDeny(&#x27;pending member cannot read invoices&#x27;,
+    await getDoc(`${S}/invoices/inv-sale`, pendingTok));
+  await expectDeny(&#x27;pending member cannot list items&#x27;,
+    await req(&#x27;GET&#x27;, `${DOCS}/${S}/items`, { tok: pendingTok }));
+  await expectDeny(&#x27;pending member cannot read the showroom doc&#x27;,
+    await getDoc(`${S}`, pendingTok));
+  await expectDeny(&#x27;pending member cannot create a sale invoice&#x27;,
+    await commit([upd(`${S}/invoices/inv-pending-sale`, { type: &#x27;sale&#x27;, net: 1000, serial: 90 })], pendingTok));
+  await expectDeny(&#x27;pending member cannot write activity&#x27;,
+    await commit([upd(`${S}/activity/pending-act`, { text: &#x27;سطر&#x27;, at: &#x27;2026-12-25T10:00:00.000Z&#x27; })], pendingTok));
+  await expectAllow(&#x27;pending member still reads his own member doc&#x27;,
+    await getDoc(`${S}/members/pending@qarmida.test`, pendingTok));
+
+  await expectAllow(&#x27;approved member reads invoices&#x27;,
+    await getDoc(`${S}/invoices/inv-sale`, approvedTok));
+  await expectAllow(&#x27;approved member creates a sale invoice&#x27;,
+    await commit([upd(`${S}/invoices/inv-approved-sale`, { type: &#x27;sale&#x27;, net: 2000, serial: 91 })], approvedTok));
+
+  await expectDeny(&#x27;stopped member cannot read invoices&#x27;,
+    await getDoc(`${S}/invoices/inv-sale`, stoppedTok));
+
+  // المالك: مالوش مستند عضو أصلاً — لازم يفضل شغال بالكامل.
+  await expectAllow(&#x27;owner reads invoices without a member doc&#x27;,
+    await getDoc(`${S}/invoices/inv-sale`, TOK.owner));
+  await expectAllow(&#x27;owner creates a sale invoice&#x27;,
+    await commit([upd(`${S}/invoices/inv-owner-sale`, { type: &#x27;sale&#x27;, net: 3000, serial: 92 })], TOK.owner));
+  await expectAllow(&#x27;owner reads reports data (cash entries)&#x27;,
+    await req(&#x27;GET&#x27;, `${DOCS}/${S}/cash`, { tok: TOK.owner }));
+  await expectAllow(&#x27;owner writes an activity line&#x27;,
+    await commit([upd(`${S}/activity/owner-act`, { text: &#x27;سطر المالك&#x27;, at: &#x27;2026-12-25T10:00:00.000Z&#x27; })], TOK.owner));
+
+  // المحاسب (موافَق ضمنيًا: مستنده من غير حقل approval) لازم يفضل شغال.
+  await expectAllow(&#x27;accountant without approval field still reads invoices&#x27;,
+    await getDoc(`${S}/invoices/inv-sale`, TOK.accountant));
+
+  // ── ١٨) العضو ما يقدرش يوافق على نفسه، ولسه يقدر يربط uid أول مرة ──
+  await expectDeny(&#x27;pending member cannot approve himself&#x27;,
+    await commit([upd(`${S}/members/pending@qarmida.test`, {
+      email: &#x27;pending@qarmida.test&#x27;, name: &#x27;معلّق&#x27;, role: &#x27;salesperson&#x27;,
+      uid: &#x27;uid-pending&#x27;, active: true, approval: &#x27;approved&#x27;,
+      permissions: permsOf(&#x27;sales&#x27;),
+    }, null, [&#x27;approval&#x27;])], pendingTok));
+  await expectAllow(&#x27;owner can approve the pending member&#x27;,
+    await commit([upd(`${S}/members/pending@qarmida.test`, {
+      email: &#x27;pending@qarmida.test&#x27;, name: &#x27;معلّق&#x27;, role: &#x27;salesperson&#x27;,
+      uid: &#x27;uid-pending&#x27;, active: true, approval: &#x27;approved&#x27;,
+      permissions: permsOf(&#x27;sales&#x27;),
+    }, null, [&#x27;approval&#x27;])], TOK.owner));
+  await expectAllow(&#x27;approved member now reads invoices&#x27;,
+    await getDoc(`${S}/invoices/inv-sale`, pendingTok));
+
+  // عضو قديم من غير حقل approval: لسه يقدر يربط uid أول مرة.
+  await seed(`${S}/members/legacy@qarmida.test`, {
+    email: &#x27;legacy@qarmida.test&#x27;, name: &#x27;قديم&#x27;, role: &#x27;salesperson&#x27;,
+    uid: &#x27;&#x27;, active: true, permissions: permsOf(&#x27;sales&#x27;),
+  });
+  const legacyTok = token(&#x27;uid-legacy&#x27;, &#x27;legacy@qarmida.test&#x27;);
+  await expectAllow(&#x27;legacy member without approval claims his uid&#x27;,
+    await commit([upd(`${S}/members/legacy@qarmida.test`, {
+      email: &#x27;legacy@qarmida.test&#x27;, name: &#x27;قديم&#x27;, role: &#x27;salesperson&#x27;,
+      uid: &#x27;uid-legacy&#x27;, active: true, permissions: permsOf(&#x27;sales&#x27;),
+    }, null, [&#x27;uid&#x27;])], legacyTok));
+  await expectAllow(&#x27;legacy member reads after claiming&#x27;,
+    await getDoc(`${S}/invoices/inv-sale`, legacyTok));
 
   console.log(`\n${pass}/${pass + fail} حالة عدّت`);
   if (fail) { console.log(&#x27;فشل:&#x27;); for (const f of failures) console.log(&#x27; - &#x27; + f); }
@@ -9287,34 +9378,655 @@ void main() {
 }
 </code></pre></details>
 </div>
+<h2 class="sec">جديد في ٦٫٢٢ <small>(٣ ملف)</small></h2>
+<div class="file" id="f236">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">docs/RELEASE-v6.22.md</span>
+      <div class="meta"><span class="badge v622">جديد</span><span class="lines">١١١ سطر · ٩ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c236">انسخ الكود</button>
+  </div>
+  <p class="fdesc">ملف الإصدار: الإصلاحات الخمسة، إصلاحات المراجعة التانية، اللي طلع مش مشكلة، خطوات التشغيل، ونتائج الاختبارات.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c236"># قرميدة v6.22 — إصلاحات المراجعة الخارجية + قفل ثغرة الموافقة
+
+**التاريخ:** ٢٥ ديسمبر ٢٠٢٦
+**الحالة:** نسخة للتجربة. **قواعد Firebase اتغيّرت مرة واحدة بس** (قفل ثغرة
+الموافقة) واتنشرت بعد اختبار المحاكي، والباقي زي ما هو.
+
+## اللي اتعمل
+
+### ١) فاتورة الشراء: المصاريف الإضافية بقت بتتحفظ
+- `Invoice.fromJson` كان بيقرا الفاتورة من غير `extraCosts` و`extrasMethod`،
+  فأي فاتورة شراء فيها مصاريف نقل/تحميل كانت بترجع من النسخة الاحتياطية
+  والمزامنة **بإجمالي أقل** من الحقيقي.
+- دلوقتي بيقراها (وبيرجع لقايمة فاضية ودفع كاش لو الملف قديم ومفيهوش المفتاح).
+
+### ٢) حركات الخزنة الجاية من السيرفر
+- `CashEntry.fromJson` في `lib/models/party.dart` كان بيقرا `amount` و
+  `withdrawal`، والسيرفر بيبعت مستندات `MoneyMovement` بمفاتيح `amountPias`
+  و`transferOut`. يعني كل حركة خزنة نازلة من السيرفر كانت بترجع **بصفر**،
+  والتحويل كان بيتقري سحب.
+- دلوقتي بيقبل الشكلين: `amountPias ?? amount`، و`transferOut`/`transfer`
+  بيفضلوا «تحويل»، و`accountName` بيرجع لـ`by` لو النص مش موجود.
+
+### ٣) مفاتيح التخزين المحلي
+- `scopedKeys` كان فيه أسماء مش موجودة في المستودعات (`payments`،
+  `openingCash`، `activity`) بدل الأسماء الحقيقية (`partyPayments`،
+  `cashOpeningPias-&lt;method&gt;`، `activityLog`). يعني الدفعات والسجل وأرصدة
+  الافتتاح **ما كانوش بيتقسموا باسم المعرض** — بيانات معرضين على نفس الجهاز
+  كانت بتختلط.
+- اتصلّح: الأسماء الحقيقية، وأرصدة الافتتاح بتتعامل كمفاتيح معرض (بالسابقة
+  `cashOpeningPias-`)، وترحيل للمفاتيح القديمة اللي اتكتبت بالغلط
+  (`payments@shop-…` → `partyPayments@shop-…`، `activity@…` → `activityLog@…`).
+- وكمان الاستعادة والتبنّي والمسح بقوا بيحرّكوا الأرصدة الافتتاحية مع
+  المعرض. قبل كده الاستعادة كانت بتحط الرصيد الافتتاحي بمفتاح من غير اسم
+  المعرض، فالخزنة كانت تفتح **أقل من الحقيقة** (اختبار العيّنة: ٥٠٠ جنيه
+  بدل ٢٥٠٠).
+
+### ٤) دخول الموظف بكود المعرض
+- `showroomByCode` كان بيقرا مستند `showrooms/{id}` — والقواعد بترفض القراءة
+  دي لأي حد مش عضو، فالموظف الجديد كان بيوقف عند الكود.
+- دلوقتي القراءة دي «أحسن محاولة»: لو اترفضت، بيرجع لبيانات فهرس
+  `showroomCodes` (الاسم والموبايل وصاحب المعرض). **مفيش تغيير قواعد** في
+  الجزء ده.
+
+### ٥) ثغرة الموافقة (قواعد Firebase — اتنشرت)
+- `isMember()` كان بيتأكد إن العضو `active` بس، ومش بيتأكد من `approval`،
+  فعضو لسه مستني موافقة صاحب المعرض كان يقدر يكتب.
+- اتضاف شرط `approval == &#x27;approved&#x27;` في `isMember()`، وشرط إن العضو ما يقدرش
+  يغيّر `approval` بنفسه في فرع التعديل الذاتي.
+- المحاكي: ١٠١ من ١٠١ (قبل التغيير ٨٦ من ٩٦). الهاش المنشور:
+  `d7a249907fb387385f124b0d95f39046c852169b0236e770325d12e0b7c7cda9`.
+- **أثر على النسخ القديمة:** موبايل عليه نسخة أقدم من ٦.٢٠ ولسه بيبعت
+  فواتير بيع، لازم يتحدّث — النسخة القديمة مش بتكتب `approval` فالقواعد
+  بترفض الكتابة.
+
+### ٦) مراجعة تانية للأربع نقط اللي فاضلة
+- **تسجيل الخروج مكانش بيقفل جلسة فايربيس:** الحساب كان يفضل داخل على
+  الجهاز بعد الخروج. دلوقتي بيتقفل (`signOutSession`)، وربط المعرض بيفضل
+  مكانه عشان المزامنة ترجع أول ما يدخل تاني — من غير ربط جديد. وكمان فريق
+  المعرض اللي في الذاكرة بيتفضّى.
+- **تعديل حساب عضو كان بيعتمده:** `_pushMember` كان بيبعت العضو من غير
+  `approval`، والافتراضي `approved` — يعني صاحب المعرض يعدّل دور عضو لسه
+  مستني موافقته فيبقى معتمد من غير ما يقصد. دلوقتي الموافقة بتفضل زي ما هي.
+- **المزامنة كانت بتتوصّل مرتين:** في الاستعادة وفي كل فتح للتطبيق كان
+  بيتعمل محرّكين مزامنة وسماع مكرر على نفس المجموعات. اتشال النداء الزيادة
+  (onSessionReady هي اللي بتوصّل).
+- **دالة `watch` الزايدة** في `MemberService` اتشالت (مكانش فيه حاجة
+  بتناديها).
+
+### ٧) حاجات من التقرير مش مشاكل (اتأكدت من الكود)
+- **أول ربط للمعرض بينزل الفلوس:** `linkCreatedShowroom` بيرفع `parties` و
+  `payments` و`expenses` مع الأصناف والفواتير — الكلام ده كان غلط في التقرير.
+- **العمليات المرفوضة من السيرفر مش بتضيع في السكوت:** بتتشال من الطابور
+  وبتظهر في شريط أحمر على الرئيسية بعددها وسببها وزر «جرّب تاني»، والمطابقة
+  عند التشغيل بترفع المحلي الأحدث تاني لما الصلاحية ترجع.
+
+## خطوات التشغيل
+1. فك الزيب وافتح المشروع في Flutter.
+2. `flutter pub get`
+3. `flutter run` على موبايل أندرويد.
+4. أهم حاجة تتجرب: فاتورة شراء فيها مصاريف إضافية، ثم نسخة احتياطية
+   واستعادة (الإجمالي لازم يفضل زي ما هو)، وحركة خزنة جاية من جهاز تاني،
+   وتسجيل خروج ودخول (المزامنة ترجع لوحدها).
+
+## كارت الأخطاء (نص جاهز للصفحة)
+&gt; لو حصل خطأ: اكتب إيه اللي كنت بتعمله، وصورة للشاشة، وابعتهم. في النسخة دي
+&gt; بالتحديد جرّب: فاتورة شراء بمصاريف نقل، نسخة احتياطية وبعدها استعادة،
+&gt; خزنة فيها رصيد افتتاحي، وتسجيل خروج ودخول تاني.
+
+## الطلب على صفحة الطلبات (نص جاهز)
+&gt; **v6.22 — إصلاحات المراجعة:** المصاريف الإضافية في فاتورة الشراء بقت
+&gt; بتتحفظ وتترجع صح، وحركات الخزنة الجاية من السيرفر بقت بترجع بمبلغها،
+&gt; وبيانات كل معرض بقت معزولة فعلًا على الجهاز (دفعات وسجل وأرصدة افتتاح)،
+&gt; ودخول الموظف بكود المعرض بقى شغال. وقفل ثغرة الموافقة في قواعد Firebase
+&gt; (العضو لسه مستني موافقة ما يقدرش يكتب).
+
+## اللي اتختبر
+- `flutter analyze`: نظيف.
+- اختبارات الوحدة (بدون صور الشاشات): ٤٢٩ اختبار، ٤٢٥ ناجح، ٤ فشل قديم
+  متكرر من ٦.١٩ (auto_backup_rules، invoice_footer، measurement،
+  purchase_extras).
+- اختبارات جديدة:
+  - `test/cloud_sync_fixes_test.dart` (٨): المصاريف الإضافية ذهاب وعودة،
+    الشكل القديم من غير المفتاح، `MoneyMovement` (تحويل/إيداع/سحب)، الشكل
+    المحلي القديم، عزل الدفعات والسجل وأرصدة الافتتاح بين معرضين، ترحيل
+    المفاتيح القديمة، والرصيد الافتتاحي بعد الاستعادة.
+  - `test/cloud_lifecycle_fixes_test.dart` (٣): الخروج بيقفل الجلسة السحابية
+    وبيسيب الربط، تعديل عضو مستني الموافقة ما بيعتمدوش، والعضو المعتمد بيفضل
+    معتمد.
+- صور الشاشات: `subscription_golden_test` ٤/٤، و`screens_golden_test` ٤١
+  ناجح و١٧ فرق بيكسل قديم (نفس الـ١٧ اللي في ٦.٢٠ و٦.٢١).
+- قواعد Firebase: المحاكي ١٠١/١٠١ على القواعد المنشورة.
+</code></pre></details>
+</div>
+<div class="file" id="f237">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/cloud_lifecycle_fixes_test.dart</span>
+      <div class="meta"><span class="badge v622">جديد</span><span class="lines">٢٧١ سطر · ٨ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c237">انسخ الكود</button>
+  </div>
+  <p class="fdesc">٣ حالات: الخروج بيقفل الجلسة وبيسيب الربط، تعديل عضو مستني الموافقة ما بيعتمدوش، والعضو المعتمد بيفضل معتمد.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c237">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/cloud/cloud_models.dart&#x27;;
+import &#x27;package:qarmida/cloud/cloud_service.dart&#x27;;
+import &#x27;package:qarmida/cloud/member_service.dart&#x27;;
+import &#x27;package:qarmida/models/account.dart&#x27;;
+import &#x27;package:qarmida/models/invite.dart&#x27;;
+import &#x27;package:qarmida/models/member.dart&#x27;;
+import &#x27;package:qarmida/models/permission.dart&#x27;;
+import &#x27;package:qarmida/models/role.dart&#x27;;
+import &#x27;package:qarmida/state/app_state.dart&#x27;;
+
+import &#x27;fake_repos.dart&#x27;;
+
+/// إصلاحات ٦.٢٢ (الجزء التاني): الخروج لازم يقفل الجلسة السحابية، وتعديل
+/// حساب عضو مش موافقة عليه، والمزامنة بتتوصّل مرة واحدة بس.
+
+class _Cloud implements CloudGateway {
+  int signOuts = 0;
+  CloudUser? _user;
+  String? linkedShowroomId;
+
+  @override
+  CloudUser? get currentUser =&gt; _user;
+
+  @override
+  Future&lt;CloudResult&lt;CloudUser&gt;&gt; signIn(String email, String password) async {
+    _user = CloudUser(uid: &#x27;uid-owner&#x27;, email: email);
+    return CloudResult&lt;CloudUser&gt;.ok(_user!);
+  }
+
+  @override
+  Future&lt;CloudResult&lt;CloudUser&gt;&gt; signUp(String email, String password) async {
+    _user = CloudUser(uid: &#x27;uid-owner&#x27;, email: email);
+    return CloudResult&lt;CloudUser&gt;.ok(_user!);
+  }
+
+  @override
+  Future&lt;void&gt; signOut() async {
+    signOuts += 1;
+    _user = null;
+  }
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; deleteAccount() async {
+    _user = null;
+    return const CloudResult&lt;void&gt;.ok(null);
+  }
+
+  @override
+  Future&lt;CloudResult&lt;int&gt;&gt; pushShowroom({
+    required String showroomId,
+    required String ownerUid,
+    required String name,
+    required String phone,
+    required List&lt;Map&lt;String, dynamic&gt;&gt; items,
+    String code = &#x27;&#x27;,
+    String tagline = &#x27;&#x27;,
+    String specialty = &#x27;&#x27;,
+  }) async {
+    linkedShowroomId = showroomId;
+    return CloudResult&lt;int&gt;.ok(items.length);
+  }
+
+  @override
+  Future&lt;CloudResult&lt;int&gt;&gt; readItemCount(String showroomId) async =&gt;
+      const CloudResult&lt;int&gt;.ok(0);
+
+  @override
+  Future&lt;CloudResult&lt;int&gt;&gt; wipeShowroom(String showroomId) async =&gt;
+      const CloudResult&lt;int&gt;.ok(0);
+
+  @override
+  Future&lt;CloudResult&lt;int&gt;&gt; deleteShowroom(String showroomId) async =&gt;
+      const CloudResult&lt;int&gt;.ok(0);
+}
+
+class _Members implements MemberGateway {
+  final Map&lt;String, Member&gt; saved = &lt;String, Member&gt;{};
+  List&lt;Member&gt; team = &lt;Member&gt;[];
+
+  @override
+  Future&lt;CloudResult&lt;CloudShowroom?&gt;&gt; showroomByCode(String code) async =&gt;
+      const CloudResult&lt;CloudShowroom?&gt;.ok(null);
+
+  @override
+  Future&lt;CloudResult&lt;Member?&gt;&gt; fetchMember({
+    required String showroomId,
+    required String email,
+  }) async =&gt;
+      CloudResult&lt;Member?&gt;.ok(saved[email]);
+
+  @override
+  Future&lt;CloudResult&lt;List&lt;Member&gt;&gt;&gt; listMembers(String showroomId) async =&gt;
+      CloudResult&lt;List&lt;Member&gt;&gt;.ok(team);
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveMember({
+    required String showroomId,
+    required Member member,
+    bool createOnly = false,
+  }) async {
+    saved[member.email] = member;
+    team = &lt;Member&gt;[
+      for (final Member row in team)
+        if (row.email != member.email) row,
+      member,
+    ];
+    return const CloudResult&lt;void&gt;.ok(null);
+  }
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; deleteMember({
+    required String showroomId,
+    required String email,
+  }) async {
+    saved.remove(email);
+    team = &lt;Member&gt;[
+      for (final Member row in team)
+        if (row.email != email) row,
+    ];
+    return const CloudResult&lt;void&gt;.ok(null);
+  }
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; claimMember({
+    required String showroomId,
+    required String email,
+    required String uid,
+  }) async =&gt;
+      const CloudResult&lt;void&gt;.ok(null);
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; registerShowroomCode({
+    required String showroomId,
+    required String code,
+    required String name,
+  }) async =&gt;
+      const CloudResult&lt;void&gt;.ok(null);
+
+  @override
+  Stream&lt;Member?&gt; watchMember({
+    required String showroomId,
+    required String email,
+  }) =&gt;
+      const Stream&lt;Member?&gt;.empty();
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveShowroomCode({
+    required String showroomId,
+    required String code,
+  }) async =&gt;
+      const CloudResult&lt;void&gt;.ok(null);
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; saveInvite({
+    required String showroomId,
+    required MemberInvite invite,
+  }) async =&gt;
+      const CloudResult&lt;void&gt;.ok(null);
+
+  @override
+  Future&lt;CloudResult&lt;MemberInvite?&gt;&gt; fetchInvite({
+    required String showroomId,
+    required String token,
+  }) async =&gt;
+      const CloudResult&lt;MemberInvite?&gt;.ok(null);
+
+  @override
+  Future&lt;CloudResult&lt;void&gt;&gt; markInviteUsed({
+    required String showroomId,
+    required String token,
+    required String usedBy,
+  }) async =&gt;
+      const CloudResult&lt;void&gt;.ok(null);
+}
+
+Future&lt;AppState&gt; _linked({_Cloud? cloud, _Members? members}) async {
+  final AppState state = buildState(FakeStore());
+  await state.bootstrap();
+  state.memberService = MemberService(
+    cloud: CloudService.test(cloud ?? _Cloud()),
+    members: members ?? _Members(),
+  );
+  await state.createShowroom(
+    showroomName: &#x27;معرض النور&#x27;,
+    ownerName: &#x27;أحمد&#x27;,
+    phone: &#x27;01012345678&#x27;,
+    password: &#x27;123456&#x27;,
+  );
+  await state.linkCreatedShowroom(email: &#x27;ahmed@gmail.com&#x27;, password: &#x27;123456&#x27;);
+  return state;
+}
+
+void main() {
+  test(&#x27;تسجيل الخروج بيقفل الجلسة السحابية وبيسيب ربط المعرض&#x27;, () async {
+    final _Cloud cloud = _Cloud();
+    final AppState state = await _linked(cloud: cloud);
+
+    expect(cloud.currentUser, isNotNull);
+    final String? showroomId = state.memberService!.cloud.link?.showroomId;
+    expect(showroomId, state.showroom!.id);
+
+    await state.logout();
+
+    // الجلسة اتقفلت فعلًا: مفيش مستخدم سحابي فاضل على الجهاز.
+    expect(cloud.signOuts, 1);
+    expect(cloud.currentUser, isNull);
+    expect(state.isLoggedIn, isFalse);
+    // الربط فضل — المزامنة ترجع أول ما يدخل تاني من غير ربط جديد.
+    expect(state.memberService!.cloud.link?.showroomId, showroomId);
+  });
+
+  test(&#x27;تعديل دور عضو لسه مستني الموافقة ما بيعتمدوش&#x27;, () async {
+    final _Members members = _Members();
+    final AppState state = await _linked(members: members);
+
+    expect(
+      await state.addAccount(
+        name: &#x27;سيد&#x27;,
+        phone: &#x27;01098765432&#x27;,
+        role: Role.salesperson,
+        permissions: Role.salesperson.defaultPermissions,
+        loginEmail: &#x27;said@gmail.com&#x27;,
+      ),
+      isNull,
+    );
+    final Account account = state.accounts
+        .firstWhere((Account row) =&gt; row.cloudEmail == &#x27;said@gmail.com&#x27;);
+    expect(account.isCloudMember, isTrue);
+
+    // صاحب المعرض شاف الطلب لسه مستني الموافقة على السيرفر.
+    members.team = &lt;Member&gt;[
+      members.saved[&#x27;said@gmail.com&#x27;]!.copyWith(approval: &#x27;pending&#x27;),
+    ];
+    await state.loadTeam();
+    expect(state.memberOf(account)?.isPending, isTrue);
+
+    // وبعدها يعدّل دوره أو صلاحياته من قايمة الفريق.
+    await state.updateAccount(account.copyWith(role: Role.accountant));
+
+    expect(members.saved[&#x27;said@gmail.com&#x27;]!.role, Role.accountant);
+    expect(
+      members.saved[&#x27;said@gmail.com&#x27;]!.approval,
+      &#x27;pending&#x27;,
+      reason: &#x27;تعديل الدور مش موافقة على العضو&#x27;,
+    );
+  });
+
+  test(&#x27;العضو المعتمد بيفضل معتمد لما صاحب المعرض يعدّل صلاحياته&#x27;, () async {
+    final _Members members = _Members();
+    final AppState state = await _linked(members: members);
+    await state.addAccount(
+      name: &#x27;سيد&#x27;,
+      phone: &#x27;01098765432&#x27;,
+      role: Role.salesperson,
+      permissions: Role.salesperson.defaultPermissions,
+      loginEmail: &#x27;said@gmail.com&#x27;,
+    );
+    final Account account = state.accounts
+        .firstWhere((Account row) =&gt; row.cloudEmail == &#x27;said@gmail.com&#x27;);
+    expect(members.saved[&#x27;said@gmail.com&#x27;]!.approval, &#x27;approved&#x27;);
+
+    await state.updateAccount(account.copyWith(
+      permissions: &lt;Permission&gt;{Permission.sellCreate, Permission.stockView},
+    ));
+
+    expect(members.saved[&#x27;said@gmail.com&#x27;]!.permissions,
+        &lt;Permission&gt;{Permission.sellCreate, Permission.stockView});
+    expect(members.saved[&#x27;said@gmail.com&#x27;]!.approval, &#x27;approved&#x27;);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f238">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/cloud_sync_fixes_test.dart</span>
+      <div class="meta"><span class="badge v622">جديد</span><span class="lines">٢٠٥ سطر · ٨ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c238">انسخ الكود</button>
+  </div>
+  <p class="fdesc">٨ حالات: المصاريف الإضافية ذهاب وعودة، الشكل القديم، حركات الخزنة (تحويل/إيداع/سحب)، عزل الدفعات والسجل والأرصدة بين معرضين، الترحيل، والرصيد الافتتاحي بعد الاستعادة.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c238">import &#x27;dart:convert&#x27;;
+import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/core/money.dart&#x27;;
+import &#x27;package:qarmida/data/local/local_database.dart&#x27;;
+import &#x27;package:qarmida/models/invoice.dart&#x27;;
+import &#x27;package:qarmida/models/item.dart&#x27;;
+import &#x27;package:qarmida/models/party.dart&#x27;;
+import &#x27;package:qarmida/models/payment_method.dart&#x27;;
+
+/// إصلاحات ٦.٢٢: المصاريف الإضافية، حركات الخزنة الجاية من السيرفر،
+/// وعزل مفاتيح التخزين المحلي بين معرضين.
+Invoice _purchase({List&lt;ExtraCost&gt; extras = const &lt;ExtraCost&gt;[]}) =&gt; Invoice(
+      id: &#x27;inv-1&#x27;,
+      serial: 7,
+      createdAt: DateTime(2026, 12, 20),
+      cashierId: &#x27;acc-1&#x27;,
+      cashierName: &#x27;أحمد&#x27;,
+      type: InvoiceType.purchase,
+      lines: &lt;InvoiceLine&gt;[
+        InvoiceLine.fromItem(
+          Item(
+            id: &#x27;it-1&#x27;,
+            name: &#x27;بورسلين&#x27;,
+            code: &#x27;A1&#x27;,
+            category: &#x27;أرضيات&#x27;,
+            kind: ItemKind.piece,
+            pricePerUnit: Money.egp(100),
+            lowStockThreshold: Qty.from(1),
+            stock: Qty.from(10),
+            createdAt: DateTime(2026, 12, 1),
+            updatedAt: DateTime(2026, 12, 1),
+          ),
+          quantity: Qty.from(2),
+          unitPrice: Money.egp(50),
+        ),
+      ],
+      discount: Money.zero,
+      extraCosts: extras,
+      extrasMethod: PayMethod.bankTransfer,
+    );
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group(&#x27;فاتورة الشراء والمصاريف الإضافية&#x27;, () {
+    test(&#x27;المصاريف وطريقة دفعها بيفضلوا بعد التحويل لـJSON ورجوع&#x27;, () {
+      final Invoice original = _purchase(extras: &lt;ExtraCost&gt;[
+        const ExtraCost(title: &#x27;نقل&#x27;, amount: Money(15000)),
+        const ExtraCost(title: &#x27;تحميل&#x27;, amount: Money(5000)),
+      ]);
+
+      final Map&lt;String, dynamic&gt; json =
+          jsonDecode(jsonEncode(original.toJson())) as Map&lt;String, dynamic&gt;;
+      final Invoice back = Invoice.fromJson(json);
+
+      expect(back.extraCosts.length, 2);
+      expect(back.extraCosts.first.title, &#x27;نقل&#x27;);
+      expect(back.extraCosts.first.amount, const Money(15000));
+      expect(back.extrasMethod, PayMethod.bankTransfer);
+      expect(back.extras, const Money(20000));
+      // الإجمالي للشراء = البضاعة + المصاريف.
+      expect(back.net, original.net);
+      expect(back.net, const Money(30000));
+    });
+
+    test(&#x27;فاتورة من غير مصاريف بترجع بقايمة فاضية (مش خطأ)&#x27;, () {
+      final Map&lt;String, dynamic&gt; json =
+          jsonDecode(jsonEncode(_purchase().toJson())) as Map&lt;String, dynamic&gt;;
+      // ملف قديم مش فيه المفتاح خالص.
+      json.remove(&#x27;extrasMethod&#x27;);
+      final Invoice back = Invoice.fromJson(json);
+      expect(back.extraCosts, isEmpty);
+      expect(back.extrasMethod, PayMethod.cash);
+      expect(back.extras, Money.zero);
+    });
+  });
+
+  group(&#x27;حركة الخزنة الجاية من السيرفر&#x27;, () {
+    test(&#x27;مستند MoneyMovement: المبلغ من amountPias والتحويل بيفضل تحويل&#x27;, () {
+      final CashEntry transfer = CashEntry.fromJson(&lt;String, dynamic&gt;{
+        &#x27;id&#x27;: &#x27;cash-1&#x27;,
+        &#x27;kind&#x27;: &#x27;transferOut&#x27;,
+        &#x27;method&#x27;: &#x27;cash&#x27;,
+        &#x27;toMethod&#x27;: &#x27;bankTransfer&#x27;,
+        &#x27;amountPias&#x27;: 5000,
+        &#x27;at&#x27;: &#x27;2026-12-20T10:00:00.000Z&#x27;,
+        &#x27;note&#x27;: &#x27;تحويل&#x27;,
+        &#x27;by&#x27;: &#x27;uid-1&#x27;,
+      });
+      expect(transfer.kind, CashEntryKind.transfer);
+      expect(transfer.amount, const Money(5000));
+      expect(transfer.method, PayMethod.cash);
+      expect(transfer.toMethod, PayMethod.bankTransfer);
+      expect(transfer.accountName, &#x27;uid-1&#x27;);
+    });
+
+    test(&#x27;مستند MoneyMovement: الإيداع والسحب&#x27;, () {
+      final CashEntry deposit = CashEntry.fromJson(&lt;String, dynamic&gt;{
+        &#x27;id&#x27;: &#x27;cash-2&#x27;,
+        &#x27;kind&#x27;: &#x27;deposit&#x27;,
+        &#x27;method&#x27;: &#x27;cash&#x27;,
+        &#x27;amountPias&#x27;: 12500,
+        &#x27;at&#x27;: &#x27;2026-12-20T10:00:00.000Z&#x27;,
+      });
+      expect(deposit.kind, CashEntryKind.deposit);
+      expect(deposit.amount, const Money(12500));
+
+      final CashEntry withdrawal = CashEntry.fromJson(&lt;String, dynamic&gt;{
+        &#x27;id&#x27;: &#x27;cash-3&#x27;,
+        &#x27;kind&#x27;: &#x27;withdrawal&#x27;,
+        &#x27;method&#x27;: &#x27;bankTransfer&#x27;,
+        &#x27;amountPias&#x27;: 300,
+        &#x27;at&#x27;: &#x27;2026-12-20T10:00:00.000Z&#x27;,
+      });
+      expect(withdrawal.kind, CashEntryKind.withdrawal);
+      expect(withdrawal.amount, const Money(300));
+    });
+
+    test(&#x27;الشكل المحلي القديم (amount) لسه بيتقرا&#x27;, () {
+      final CashEntry local = CashEntry.fromJson(&lt;String, dynamic&gt;{
+        &#x27;id&#x27;: &#x27;cash-4&#x27;,
+        &#x27;kind&#x27;: &#x27;withdrawal&#x27;,
+        &#x27;amount&#x27;: 700,
+        &#x27;method&#x27;: &#x27;cash&#x27;,
+        &#x27;at&#x27;: &#x27;2026-12-20T10:00:00.000Z&#x27;,
+      });
+      expect(local.kind, CashEntryKind.withdrawal);
+      expect(local.amount, const Money(700));
+    });
+  });
+
+  group(&#x27;عزل مفاتيح التخزين المحلي&#x27;, () {
+    late Directory temp;
+    late LocalDatabase db;
+
+    setUp(() async {
+      temp = await Directory.systemTemp.createTemp(&#x27;qarmida_scope&#x27;);
+      db = await LocalDatabase.forFile(File(&#x27;${temp.path}/data.json&#x27;));
+    });
+
+    tearDown(() async {
+      if (await temp.exists()) await temp.delete(recursive: true);
+    });
+
+    test(&#x27;الدفعات والسجل وأرصدة الافتتاح مش بتتسرب بين معرضين&#x27;, () async {
+      await db.useScope(&#x27;shop-a&#x27;);
+      await db.writeList(&#x27;partyPayments&#x27;, &lt;Map&lt;String, dynamic&gt;&gt;[
+        &lt;String, dynamic&gt;{&#x27;id&#x27;: &#x27;p1&#x27;, &#x27;partyId&#x27;: &#x27;c1&#x27;, &#x27;amountPias&#x27;: 1000},
+      ]);
+      await db.writeList(&#x27;activityLog&#x27;, &lt;Map&lt;String, dynamic&gt;&gt;[
+        &lt;String, dynamic&gt;{&#x27;id&#x27;: &#x27;a1&#x27;, &#x27;title&#x27;: &#x27;بيعة&#x27;},
+      ]);
+      await db.writeInt(&#x27;cashOpeningPias-cash&#x27;, 5000);
+
+      await db.useScope(&#x27;shop-b&#x27;);
+      expect(db.readList(&#x27;partyPayments&#x27;), isEmpty);
+      expect(db.readList(&#x27;activityLog&#x27;), isEmpty);
+      expect(db.readInt(&#x27;cashOpeningPias-cash&#x27;), 0);
+
+      // معرض ب بيكتب حاجته لوحده.
+      await db.writeList(&#x27;partyPayments&#x27;, &lt;Map&lt;String, dynamic&gt;&gt;[
+        &lt;String, dynamic&gt;{&#x27;id&#x27;: &#x27;p2&#x27;, &#x27;partyId&#x27;: &#x27;c2&#x27;, &#x27;amountPias&#x27;: 2000},
+      ]);
+
+      // الرجوع لمعرض أ بيلاقي بياناته زي ما هي.
+      await db.useScope(&#x27;shop-a&#x27;);
+      expect(db.readList(&#x27;partyPayments&#x27;).single[&#x27;id&#x27;], &#x27;p1&#x27;);
+      expect(db.readList(&#x27;activityLog&#x27;).single[&#x27;id&#x27;], &#x27;a1&#x27;);
+      expect(db.readInt(&#x27;cashOpeningPias-cash&#x27;), 5000);
+    });
+
+    test(&#x27;الاستعادة بتحط الأرصدة الافتتاحية باسم معرض الملف&#x27;, () async {
+      final String sample =
+          await rootBundle.loadString(&#x27;assets/samples/sample_backup.json&#x27;);
+      await db.restoreJson(sample);
+
+      // الرصيد الافتتاحي جوه العيّنة ٢٠٠٠ جنيه — لازم يظهر بعد الاستعادة.
+      expect(db.readInt(&#x27;cashOpeningPias-cash&#x27;), 200000);
+
+      // ومعرض تاني على نفس الملف مش بيشوفه.
+      await db.useScope(&#x27;shop-other&#x27;);
+      expect(db.readInt(&#x27;cashOpeningPias-cash&#x27;), 0);
+    });
+
+    test(&#x27;مفاتيح اتقسمت بالغلط زمان بترجع لمفتاحها الصح&#x27;, () async {
+      // الشكل القديم: البيانات اتكتبت باسم مش اسم المستودع.
+      await db.writeList(&#x27;payments@shop-old&#x27;, &lt;Map&lt;String, dynamic&gt;&gt;[
+        &lt;String, dynamic&gt;{&#x27;id&#x27;: &#x27;old-p&#x27;, &#x27;partyId&#x27;: &#x27;c9&#x27;, &#x27;amountPias&#x27;: 900},
+      ]);
+      await db.writeList(&#x27;activity@shop-old&#x27;, &lt;Map&lt;String, dynamic&gt;&gt;[
+        &lt;String, dynamic&gt;{&#x27;id&#x27;: &#x27;old-a&#x27;, &#x27;title&#x27;: &#x27;قديم&#x27;},
+      ]);
+
+      await db.useScope(&#x27;shop-old&#x27;);
+
+      expect(db.readList(&#x27;partyPayments&#x27;).single[&#x27;id&#x27;], &#x27;old-p&#x27;);
+      expect(db.readList(&#x27;activityLog&#x27;).single[&#x27;id&#x27;], &#x27;old-a&#x27;);
+      // والمفتاح القديم اتشال.
+      expect(db.readList(&#x27;payments@shop-old&#x27;), isEmpty);
+    });
+  });
+}
+</code></pre></details>
+</div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/qarmida-v6.21.zip" download="qarmida-v6.21.zip">حمّل المشروع كامل (qarmida-v6.21.zip)</a>
-  <p class="dlnote" style="margin:6px 0 0"><span class="badge v621">جديد</span></p>
-  <a class="bigdl2" href="assets/qarmida-changed-2026-12-25-v6-21.zip" download="qarmida-changed-2026-12-25-v6-21.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-25-v6-21.zip)</a>
-  <p class="dlnote" style="margin:6px 0 0"><span class="badge v621">جديد</span> ٢١ ملف · md5: d942642076b0714bbeaeeca89f10f73f</p>
-  <p role="note" style="max-width:640px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#FFF8E7;border:2px solid #FFC24D;color:#4A2E00;font-size:15.5px;font-weight:800;line-height:1.8;text-align:center">نسخة ٦٫٢١ للتجربة. الدفع لسه مش مربوط بـ Google Play (زر «اشترك» بيفتح رسالة). القفل بعد التجربة شغال جوه التطبيق بس، وقواعد السيرفر لسه على القديمة ومش هتتغيّر غير بموافقة أحمد.</p>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٥ ديسمبر ٢٠٢٦ · ٥:٤١ م — نسخة ٦٫٢١</p>
-  <p class="dlnote">المشروع كامل: ٣٨٠ ملف في الـzip (15331475 بايت) · 14٫62 ميجا — منهم ٢٣٣ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
-  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٢١:</b></p>
+  <a class="bigdl" href="assets/qarmida-v6.22.zip" download="qarmida-v6.22.zip">حمّل المشروع كامل (qarmida-v6.22.zip)</a>
+  <p class="dlnote" style="margin:6px 0 0"><span class="badge v622">جديد</span></p>
+  <a class="bigdl2" href="assets/qarmida-changed-2026-12-25-v6-22.zip" download="qarmida-changed-2026-12-25-v6-22.zip">زرار الملفات المتغيّرة (qarmida-changed-2026-12-25-v6-22.zip)</a>
+  <p class="dlnote" style="margin:6px 0 0"><span class="badge v622">جديد</span> ١٤ ملف · md5: 2f64716e68f906dd5e71f41efed3eff1</p>
+  <p role="note" style="max-width:640px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#FFF8E7;border:2px solid #FFC24D;color:#4A2E00;font-size:15.5px;font-weight:800;line-height:1.8;text-align:center">نسخة ٦٫٢٢ للتجربة. قواعد السيرفر الجديدة منشورة ومختبرة (قفل الموافقة، تثبيت نوع الفاتورة، ومنع العضو من الموافقة على نفسه). اللي لسه: الدفع مش مربوط بـ Google Play (زر «اشترك» بيفتح رسالة)، ومفيش تشغيل على موبايل حقيقي.</p>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢٥ ديسمبر ٢٠٢٦ · ٦:٤٦ م — نسخة ٦٫٢٢</p>
+  <p class="dlnote">المشروع كامل: ٣٨٣ ملف في الـzip (15342874 بايت) · 14٫63 ميجا — منهم ٢٣٦ ملف كود معروض فوق. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٢٢:</b></p>
   <ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">تجربة مجانية ٣٠ يوم، وبعدها الكتابة بتتقفل — العرض والبحث والتقارير والطباعة والنسخ الاحتياطي والاستعادة شغالين زي ما هم</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">شاشة اشتراك جديدة بالشكل اللي وافقت عليه: كارت الحالة وشريط التقدم، الباقات الخمسة بأسعارها، وعلامة «الأوفر» على باقة السنة</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">تنبيه على الرئيسية في آخر ٥ أيام من التجربة، وشيت في آخر ٣ أيام مرة واحدة في اليوم</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">زر «اشترك» بيفتح رسالة «الدفع هيتفتح قريب» — الدفع لسه مش مربوط بـ Google Play</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">قواعد السيرفر زي ٦٫٢٠ بالحرف: مفيش تغيير ومفيش نشر</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">مصاريف فاتورة الشراء (النولون والتحميل) بقت بتتحفظ وترجع صح بعد المزامنة والاستعادة — كانت بتضيع والإجمالي يرجع أقل</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">حركات الخزنة الجاية من السيرفر بقت توصل بمبلغها — كانت بتوصل بصفر والتحويل بيتقري سحب</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">بيانات كل معرض بقت معزولة فعلًا على نفس الجهاز: الدفعات والسجل والأرصدة الافتتاحية</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">دخول الموظف بكود المعرض بقى شغال، وتسجيل الخروج بقى بيقفل الجلسة السحابية ويرجع المزامنة لوحده</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">قفل ثغرة الموافقة: العضو اللي لسه مستني موافقة صاحب المعرض ما يقدرش يكتب — والقواعد المنشورة اتاختبرت ١٠١/١٠١</li>
   </ul>
-  <div style="margin:14px 0 0"><img src="assets/qarmida-subscription-trial.png" alt="شاشة دخول الموظف لما الجهاز عليه معرض تاني" style="max-width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.35)"><div class="dlnote" style="font-size:12px;margin-top:6px">شاشة الاشتراك في التجربة: الحالة وعدد الأيام الباقية، الباقات الخمسة بأسعارها، وعلامة «الأوفر» على باقة السنة.</div></div>
+  <div style="margin:14px 0 0"><img src="assets/qarmida-subscription-trial.png" alt="شاشة دخول الموظف لما الجهاز عليه معرض تاني" style="max-width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.35)"><div class="dlnote" style="font-size:12px;margin-top:6px">شاشة الاشتراك في التجربة (زي ٦٫٢١): الحالة وعدد الأيام الباقية، والباقات الخمسة بأسعارها.</div></div>
   <p class="dlnote" style="margin-top:14px"><b>خطوات التشغيل:</b></p>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">فك الضغط: unzip qarmida-v6.21.zip && cd qarmida</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">فك الضغط: unzip qarmida-v6.22.zip && cd qarmida</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">نزّل الاعتماديات: flutter pub get</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">شغّل على موبايل موصول: flutter run</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">بناء نسخة للتوزيع: flutter build apk --release (الناتج في build/app/outputs/flutter-apk/app-release.apk)</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">شاشة الاشتراك من: الإعدادات > الاشتراك <span class="badge v621">جديد</span></li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">أهم حاجة تتجرب: فاتورة شراء بمصاريف إضافية ثم نسخة احتياطية واستعادة (الإجمالي يفضل زي ما هو)، وحركة خزنة جاية من جهاز تاني، وتسجيل خروج ودخول <span class="badge v622">جديد</span></li>
   </ol>
   <p class="dlnote" style="margin-top:8px"><a href="assets/qarmida-sample-backup.zip" download="qarmida-sample-backup.zip">ملف نسخة تجريبية للتجربة</a> — نفس العيّنة اللي زرار «جرّب ببيانات تجريبية» بيستخدمها.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 05eb0ee3fda663a85a83b62ec801e8fc<br>sha256: <span style="word-break:break-all">e9d6aeabf1e84f7f131ef8a66a1083e6baba4f8b0d065662ab2eeaf4fe47b3d6</span></p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6.20.zip">v6.20</a> · <a href="assets/qarmida-v6-0.zip">v6.0</a> · <a href="assets/qarmida-fix-v5-12.zip">v5.12</a> · <a href="assets/qarmida-fix-v5-11.zip">v5.11</a> · <a href="assets/qarmida-fix-v5-10.zip">v5.10</a> · <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 32a2159e3735025bf222d196671b8045<br>sha256: <span style="word-break:break-all">146b30d3f72b057f8b2bc94e213db2012e63ad20314bf109180c90f9d131c162</span></p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6.21.zip">v6.21</a> · <a href="assets/qarmida-v6.20.zip">v6.20</a> · <a href="assets/qarmida-v6-0.zip">v6.0</a> · <a href="assets/qarmida-fix-v5-12.zip">v5.12</a> · <a href="assets/qarmida-fix-v5-11.zip">v5.11</a> · <a href="assets/qarmida-fix-v5-10.zip">v5.10</a> · <a href="assets/qarmida-fix-v5-9.zip">v5.9</a> · <a href="assets/qarmida-fix-v5-6.zip">v5.6</a> · <a href="assets/qarmida-full-2026-12-22-v3.zip">v3.1</a> · <a href="assets/qarmida-full-2026-12-22-v2.zip">v2</a> · <a href="assets/qarmida-full-2026-12-22.zip">v1</a>.</p>
 </div>
 <!-- test-steps:start -->
 <div class="card" id="test-steps" style="border:1px solid #9FD6A8;background:#F3FCF8">
@@ -9322,6 +10034,7 @@ void main() {
   <p style="margin:0 0 12px"><a href="test/" style="display:inline-block;background:#0B7A5C;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:12px">قائمة الاختبار الكاملة — 23 سيناريو بأرقام متوقعة ←</a></p>
   
   <p style="margin:0 0 12px;font-size:13.5px;color:#3F5B57">قبل ما تبدأ: الموبايلين على نفس نسخة v6-2، الاتنين داخلين على نفس المعرض، والنت شغال، وفيه صنف واحد على الأقل.</p>
+  <p style="margin:0 0 12px;font-size:13.5px;font-weight:800;color:#7A4B00;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:8px 10px">مهم قبل ما تبدأ: أي موبايل بائع لسه على ٦٫١٩ أو أقدم لازم يتحدّث لـ٦٫٢٢ الأول — قواعد السيرفر الجديدة بترفض الكتابة من النسخ القديمة.</p>
   <h3 style="font-size:14.5px;margin:16px 0 6px;color:#0B3B36">١) المزامنة بين جهازين (٥ دقايق)</h3>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:0">
     <li style="margin:0 0 6px;font-size:13.5px;color:#22403C;line-height:1.7">موبايل أ: الأصناف → ضيف صنف «تجربة» سعر ١٠٠.</li>
@@ -9373,15 +10086,17 @@ void main() {
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">«الكود انتهى» / «الكود ده اتستخدم قبل كده»</b> — دي كود الدعوة (QR): صاحب المعرض يعمل كود جديد من شاشة الفريق.</li>
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">«فاتورة شراء اختفت من على الجهاز»</b> — ده مقصود: الحساب ده مش من صلاحياته يشوف فواتير الشراء. لو محتاجها، كلّم صاحب المعرض.</li>
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">«التجربة خلصت» والشيت بيظهر قبل الحفظ</b> — ده مقصود: الكتابة بتتقفل بعد التجربة. العرض والتقارير والطباعة والنسخ الاحتياطي شغالين، وزر «اشترك دلوقتي» بيفتح شاشة الاشتراك.</li>
+    <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">فاتورة شراء بإجمالي أقل بعد الاستعادة أو المزامنة</b> — اتصلحت في ٦٫٢٢ — جرّب فاتورة شراء بمصاريف نقل، وبعدها نسخة احتياطية واستعادة: الإجمالي لازم يفضل زي ما هو.</li>
     <li style="margin:0 0 8px;font-size:14px;color:#F2FBF8;line-height:1.8"><b style="color:#0B3B36">رفض من السيرفر في المزامنة</b> — الرسالة بتبيّن السبب ومعاها زرار «حاول تاني» — ولو اتكررت قولّي بالسبب اللي ظاهر.</li>
   </ul>
-  <p style="margin:14px 0 0;font-size:12.5px;color:#7A4B00;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:8px 10px">أي مشكلة تانية: صورة شاشة، واسم الموبايل، والوقت.</p>
+  <p style="margin:14px 0 0;font-size:12.5px;color:#7A4B00;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:8px 10px">في النسخة دي بالتحديد جرّب: فاتورة شراء بمصاريف نقل، نسخة احتياطية وبعدها استعادة، خزنة فيها رصيد افتتاحي، وتسجيل خروج ودخول تاني.</p>
+  <p style="margin:10px 0 0;font-size:12.5px;color:#7A4B00;background:#FFF6E5;border:1px solid #F0D9A8;border-radius:10px;padding:8px 10px">أي مشكلة تانية: صورة شاشة، واسم الموبايل، والوقت.</p>
 </div>
 <!-- errors-card:end -->
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
 <ul class="newlist">
-<li>إجمالي <b>٢٣٣</b> ملف على الصفحة: <b>١٦</b> ملفات اتعدّلوا في تحديث ٦٫٢١ (<code style="direction:ltr;display:inline-block">lib/core/theme/app_colors.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/accounting/cash_box_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/expenses/expenses_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/home/home_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/home/home_shell.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/items/add_item_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/purchases/purchase_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/sales/invoice_edit_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/sales/invoice_preview_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/sales/new_sale_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/subscription/subscription_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/team/add_account_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/models/subscription.dart</code>، <code style="direction:ltr;display:inline-block">lib/services/subscription_service.dart</code>، <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code>، <code style="direction:ltr;display:inline-block">test/subscription_test.dart</code>)، و<b>٤</b> ملف جديد اتضاف (<code style="direction:ltr;display:inline-block">docs/RELEASE-v6.21.md</code>، <code style="direction:ltr;display:inline-block">lib/features/subscription/subscription_lock.dart</code>، <code style="direction:ltr;display:inline-block">test/subscription_golden_test.dart</code>، <code style="direction:ltr;display:inline-block">test/subscription_lock_test.dart</code>)، ومفيش ملفات اتشالت في النسخة دي.</li>
+<li>إجمالي <b>٢٣٦</b> ملف على الصفحة: <b>١٠</b> ملفات اتعدّلوا في تحديث ٦٫٢٢ (<code style="direction:ltr;display:inline-block">firestore.rules</code>، <code style="direction:ltr;display:inline-block">lib/cloud/cloud_service.dart</code>، <code style="direction:ltr;display:inline-block">lib/cloud/member_service.dart</code>، <code style="direction:ltr;display:inline-block">lib/data/local/local_database.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/cloud/cloud_restore_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/main.dart</code>، <code style="direction:ltr;display:inline-block">lib/models/invoice.dart</code>، <code style="direction:ltr;display:inline-block">lib/models/party.dart</code>، <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code>، <code style="direction:ltr;display:inline-block">test/rules/firestore.rules.test.mjs</code>)، و<b>٣</b> ملف جديد اتضاف (<code style="direction:ltr;display:inline-block">docs/RELEASE-v6.22.md</code>، <code style="direction:ltr;display:inline-block">test/cloud_lifecycle_fixes_test.dart</code>، <code style="direction:ltr;display:inline-block">test/cloud_sync_fixes_test.dart</code>)، ومفيش ملفات اتشالت في النسخة دي.</li>
 <li>صفحة الخصوصية: <a href="/qarmida/privacy/">/qarmida/privacy/</a> — ونص السياسة كامل فيها بالعربي والإنجليزي.</li>
 <li>الحزمة فيها ملفات الاختبارات (test/) وصور الشاشات المرجعية (test/goldens/*.png — ٦٨ صورة، مش معروضة ككروت لأنها صور مش كود).</li>
 <li>وملفات تانية جوه الحزمة مش معروضة كروت لأنها مش كود: <code style="direction:ltr;display:inline-block">assets/samples/sample_invoice.pdf</code><br><code style="direction:ltr;display:inline-block">test/fonts/MaterialIcons-Regular.otf</code> · <code style="direction:ltr;display:inline-block">pubspec.lock</code> · <code style="direction:ltr;display:inline-block">android/app/build.gradle.kts</code> · <code style="direction:ltr;display:inline-block">android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java</code>. وفي ٦٫٣ اتشال كمان <code style="direction:ltr;display:inline-block">test/goldens/28-invoice-scan.png</code>.</li>
@@ -9522,7 +10237,7 @@ void main() {
 <li><span class="n">١٣٢</span><a href="#f132"><span class="ip">assets/samples/sample_backup.json</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٣٣</span><a href="#f133"><span class="ip">lib/core/widgets/showroom_logo_button.dart</span></a></li>
 <li><span class="n">١٣٤</span><a href="#f134"><span class="ip">lib/models/payment_method.dart</span></a></li>
-<li><span class="n">١٣٥</span><a href="#f135"><span class="ip">lib/models/party.dart</span></a></li>
+<li><span class="n">١٣٥</span><a href="#f135"><span class="ip">lib/models/party.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٣٦</span><a href="#f136"><span class="ip">lib/models/ledger.dart</span></a></li>
 <li><span class="n">١٣٧</span><a href="#f137"><span class="ip">lib/data/repositories/accounting_repository.dart</span></a></li>
 <li><span class="n">١٣٨</span><a href="#f138"><span class="ip">lib/features/accounting/payment_split_sheet.dart</span></a> <span class="tag rep">معدّل</span></li>
@@ -9554,7 +10269,7 @@ void main() {
 <li><span class="n">١٦٤</span><a href="#f164"><span class="ip">test/screens_golden_test.dart</span></a> <span class="tag rep">معدّل</span></li>
 <li><span class="n">١٦٥</span><a href="#f165"><span class="ip">test/barcode_golden_test.dart</span></a></li>
 <li><span class="n">١٦٦</span><a href="#f166"><span class="ip">test/qr_golden_test.dart</span></a></li>
-<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٥</span><a href="#f205"><span class="ip">lib/cloud/firebase_ready.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٦</span><a href="#f206"><span class="ip">test/firebase_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٧</span><a href="#f207"><span class="ip">docs/phase2-permissions.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٨</span><a href="#f208"><span class="ip">lib/models/access_policy.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠٩</span><a href="#f209"><span class="ip">lib/models/member.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٠</span><a href="#f210"><span class="ip">lib/models/cash_guard.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١١</span><a href="#f211"><span class="ip">lib/cloud/member_service.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٢</span><a href="#f212"><span class="ip">lib/core/utils/phone.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٣</span><a href="#f213"><span class="ip">lib/features/auth/employee_login_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٤</span><a href="#f214"><span class="ip">test/access_policy_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٥</span><a href="#f215"><span class="ip">test/member_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٦</span><a href="#f216"><span class="ip">test/member_service_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٧</span><a href="#f217"><span class="ip">test/cash_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٨</span><a href="#f218"><span class="ip">test/signup_link_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٩</span><a href="#f219"><span class="ip">docs/phase2-money-sync.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٠</span><a href="#f220"><span class="ip">lib/sync/money_ledger.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢١</span><a href="#f221"><span class="ip">test/rules/firestore.rules.test.mjs</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٢</span><a href="#f222"><span class="ip">test/money_sync_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٣</span><a href="#f223"><span class="ip">android/app/proguard-rules.pro</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٤</span><a href="#f224"><span class="ip">lib/features/auth/scan_join_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٥</span><a href="#f225"><span class="ip">lib/features/team/invite_qr_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٦</span><a href="#f226"><span class="ip">lib/models/invite.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٧</span><a href="#f227"><span class="ip">test/cloud_restore_newest_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٨</span><a href="#f228"><span class="ip">lib/core/widgets/existing_showroom_notice.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٩</span><a href="#f229"><span class="ip">docs/RELEASE-v6.19.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٠</span><a href="#f230"><span class="ip">docs/RELEASE-v6.20.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣١</span><a href="#f231"><span class="ip">test/invoice_purchase_access_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٢</span><a href="#f232"><span class="ip">docs/RELEASE-v6.21.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٣</span><a href="#f233"><span class="ip">lib/features/subscription/subscription_lock.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٤</span><a href="#f234"><span class="ip">test/subscription_golden_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٥</span><a href="#f235"><span class="ip">test/subscription_lock_test.dart</span></a> <span class="tag new">جديد</span></li></ol></div>
+<li><span class="n">١٦٧</span><a href="#f167"><span class="ip">lib/core/utils/invoice_parse.dart</span></a></li><li><span class="n">١٦٨</span><a href="#f168"><span class="ip">lib/core/utils/return_units.dart</span></a></li><li><span class="n">١٦٩</span><a href="#f169"><span class="ip">lib/core/utils/voice_line.dart</span></a></li><li><span class="n">١٧٠</span><a href="#f170"><span class="ip">lib/core/widgets/catalog_pick_sheet.dart</span></a></li><li><span class="n">١٧١</span><a href="#f171"><span class="ip">lib/features/items/spoken_item_sheet.dart</span></a></li><li><span class="n">١٧٢</span><a href="#f172"><span class="ip">lib/features/purchases/invoice_review_screen.dart</span></a></li><li><span class="n">١٧٤</span><a href="#f174"><span class="ip">test/back_edits_test.dart</span></a></li><li><span class="n">١٧٥</span><a href="#f175"><span class="ip">test/back_exit_test.dart</span></a></li><li><span class="n">١٧٦</span><a href="#f176"><span class="ip">test/bulk_price_statement_test.dart</span></a></li><li><span class="n">١٧٧</span><a href="#f177"><span class="ip">test/due_test.dart</span></a></li><li><span class="n">١٧٨</span><a href="#f178"><span class="ip">test/home_icons_test.dart</span></a></li><li><span class="n">١٧٩</span><a href="#f179"><span class="ip">test/invoice_edit_test.dart</span></a></li><li><span class="n">١٨٠</span><a href="#f180"><span class="ip">test/invoice_footer_test.dart</span></a></li><li><span class="n">١٨١</span><a href="#f181"><span class="ip">test/invoice_parse_test.dart</span></a></li><li><span class="n">١٨٢</span><a href="#f182"><span class="ip">test/party_auto_test.dart</span></a></li><li><span class="n">١٨٣</span><a href="#f183"><span class="ip">test/purchase_extras_test.dart</span></a></li><li><span class="n">١٨٤</span><a href="#f184"><span class="ip">test/purchase_totals_test.dart</span></a></li><li><span class="n">١٨٥</span><a href="#f185"><span class="ip">test/quote_test.dart</span></a></li><li><span class="n">١٨٦</span><a href="#f186"><span class="ip">test/return_search_test.dart</span></a></li><li><span class="n">١٨٧</span><a href="#f187"><span class="ip">test/return_units_test.dart</span></a></li><li><span class="n">١٨٨</span><a href="#f188"><span class="ip">test/sale_guard_test.dart</span></a></li><li><span class="n">١٨٩</span><a href="#f189"><span class="ip">test/saved_showroom_test.dart</span></a></li><li><span class="n">١٩٠</span><a href="#f190"><span class="ip">test/settings_save_test.dart</span></a></li><li><span class="n">١٩١</span><a href="#f191"><span class="ip">test/spoken_item_sheet_test.dart</span></a></li><li><span class="n">١٩٢</span><a href="#f192"><span class="ip">test/voice_line_test.dart</span></a></li><li><span class="n">١٩٤</span><a href="#f194"><span class="ip">android/app/src/main/AndroidManifest.xml</span></a></li><li><span class="n">١٩٥</span><a href="#f195"><span class="ip">lib/features/cloud/cloud_restore_screen.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٦</span><a href="#f196"><span class="ip">lib/sync/local_sync_queue_store.dart</span></a></li><li><span class="n">١٩٧</span><a href="#f197"><span class="ip">lib/sync/sync_bootstrap.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">١٩٨</span><a href="#f198"><span class="ip">test/atomic_save_test.dart</span></a></li><li><span class="n">١٩٩</span><a href="#f199"><span class="ip">test/auto_backup_rules_test.dart</span></a></li><li><span class="n">٢٠٠</span><a href="#f200"><span class="ip">test/sync_queue_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠١</span><a href="#f201"><span class="ip">test/home_order_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٢</span><a href="#f202"><span class="ip">test/scope_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٣</span><a href="#f203"><span class="ip">test/expense_form_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٤</span><a href="#f204"><span class="ip">test/payment_sheet_simple_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٥</span><a href="#f205"><span class="ip">lib/cloud/firebase_ready.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٦</span><a href="#f206"><span class="ip">test/firebase_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٧</span><a href="#f207"><span class="ip">docs/phase2-permissions.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٠٨</span><a href="#f208"><span class="ip">lib/models/access_policy.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٠٩</span><a href="#f209"><span class="ip">lib/models/member.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٠</span><a href="#f210"><span class="ip">lib/models/cash_guard.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١١</span><a href="#f211"><span class="ip">lib/cloud/member_service.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٢</span><a href="#f212"><span class="ip">lib/core/utils/phone.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٣</span><a href="#f213"><span class="ip">lib/features/auth/employee_login_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٤</span><a href="#f214"><span class="ip">test/access_policy_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٥</span><a href="#f215"><span class="ip">test/member_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٦</span><a href="#f216"><span class="ip">test/member_service_test.dart</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٧</span><a href="#f217"><span class="ip">test/cash_guard_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢١٨</span><a href="#f218"><span class="ip">test/signup_link_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢١٩</span><a href="#f219"><span class="ip">docs/phase2-money-sync.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٠</span><a href="#f220"><span class="ip">lib/sync/money_ledger.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢١</span><a href="#f221"><span class="ip">test/rules/firestore.rules.test.mjs</span></a> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٢</span><a href="#f222"><span class="ip">test/money_sync_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٣</span><a href="#f223"><span class="ip">android/app/proguard-rules.pro</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٤</span><a href="#f224"><span class="ip">lib/features/auth/scan_join_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٥</span><a href="#f225"><span class="ip">lib/features/team/invite_qr_screen.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٦</span><a href="#f226"><span class="ip">lib/models/invite.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٧</span><a href="#f227"><span class="ip">test/cloud_restore_newest_test.dart</span></a> <span class="tag new">جديد</span> <span class="tag rep">معدّل</span> <span class="tag rep">معدّل</span></li><li><span class="n">٢٢٨</span><a href="#f228"><span class="ip">lib/core/widgets/existing_showroom_notice.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٢٩</span><a href="#f229"><span class="ip">docs/RELEASE-v6.19.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٠</span><a href="#f230"><span class="ip">docs/RELEASE-v6.20.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣١</span><a href="#f231"><span class="ip">test/invoice_purchase_access_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٢</span><a href="#f232"><span class="ip">docs/RELEASE-v6.21.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٣</span><a href="#f233"><span class="ip">lib/features/subscription/subscription_lock.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٤</span><a href="#f234"><span class="ip">test/subscription_golden_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٥</span><a href="#f235"><span class="ip">test/subscription_lock_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٦</span><a href="#f236"><span class="ip">docs/RELEASE-v6.22.md</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٧</span><a href="#f237"><span class="ip">test/cloud_lifecycle_fixes_test.dart</span></a> <span class="tag new">جديد</span></li><li><span class="n">٢٣٨</span><a href="#f238"><span class="ip">test/cloud_sync_fixes_test.dart</span></a> <span class="tag new">جديد</span></li></ol></div>
 <div class="card note"><b>الجديد في النسخة دي:</b>
 <ul class="newlist">
 <li><b>الكتالوج جوه التطبيق:</b> ١١٨ صنف سيراميك وأدوات صحية جاهزين جوه التطبيق — أرضيات وحوائط وبورسلين وأدوات صحية وخلاطات — بسعر الشراء وسعر البيع، وبيشتغل أوفلاين من أول تشغيل.</li>
@@ -9820,7 +10535,7 @@ flutter:
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/main.dart</span>
-      <div class="meta"><span class="badge v619">متغير في ٦٫١٩</span><span class="lines">١٦٧ سطر · ٧ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">١٦١ سطر · ٧ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c2">انسخ الكود</button>
   </div>
@@ -9920,14 +10635,8 @@ Future&lt;void&gt; main() async {
         unawaited(state.refreshMembership());
       }
     };
-    final ShowroomLink? link = cloudLink;
-    if (link != null &amp;&amp; service.configured) {
-      syncAttached = await SyncBootstrap.attach(
-        state,
-        link.showroomId,
-        policy: state.access,
-      );
-    }
+    // التوصيل بيحصل من onSessionReady بس — نداء تاني هنا كان بيعمل محرّكين
+    // مزامنة وسماع مكرر على نفس المجموعات في كل فتح للتطبيق.
     if (state.isLoggedIn) {
       await state.onSessionReady!.call();
       // نفس التأكيد في الفتح العادي (المالك بس).
@@ -11921,7 +12630,7 @@ class Item {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/models/invoice.dart</span>
-      <div class="meta"><span class="badge v620">متغير في ٦٫١٩</span><span class="lines">٤٤٤ سطر · ١٦ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٤٥٢ سطر · ١٧ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c18">انسخ الكود</button>
   </div>
@@ -12363,6 +13072,14 @@ class Invoice {
         sourceInvoiceId: json[&#x27;sourceInvoiceId&#x27;] as String? ?? &#x27;&#x27;,
         returnReason: json[&#x27;returnReason&#x27;] as String? ?? &#x27;&#x27;,
         dueDate: DateTime.tryParse(json[&#x27;dueDate&#x27;] as String? ?? &#x27;&#x27;),
+        // المصاريف الإضافية: كانت بتتكتب في toJson وبتتقرا ناقصة، فأي
+        // فاتورة شراء بمصاريف كانت تفقدها في المزامنة والاستعادة والتخزين.
+        extraCosts: (json[&#x27;extraCosts&#x27;] as List&lt;Object?&gt;? ?? const &lt;Object?&gt;[])
+            .whereType&lt;Map&lt;Object?, Object?&gt;&gt;()
+            .map((Map&lt;Object?, Object?&gt; extra) =&gt;
+                ExtraCost.fromJson(Map&lt;String, dynamic&gt;.from(extra)))
+            .toList(),
+        extrasMethod: PayMethod.fromName(json[&#x27;extrasMethod&#x27;] as String?),
         lines: (json[&#x27;lines&#x27;] as List&lt;Object?&gt;? ?? const &lt;Object?&gt;[])
             .whereType&lt;Map&lt;Object?, Object?&gt;&gt;()
             .map((Map&lt;Object?, Object?&gt; line) =&gt;
@@ -12794,7 +13511,7 @@ class Showroom {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/data/local/local_database.dart</span>
-      <div class="meta"><span class="badge v616">متغير في ٦٫١٦</span><span class="lines">٤٥٩ سطر · ٢٠ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٥١٥ سطر · ٢٢ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c23">انسخ الكود</button>
   </div>
@@ -12889,28 +13606,52 @@ class LocalDatabase {
 
   /// المفاتيح اللي بتتقسم على المعارض (بيانات الشغل). المعرض نفسه والحسابات
   /// والإعدادات بتفضل مشتركة على الجهاز.
+  /// مفاتيح بيانات الشغل — بتاخد اسم المعرض في مفتاحها عشان معرضين على نفس
+  /// الجهاز ما يتسربوش لبعض.
+  ///
+  /// **الأسماء هنا لازم تطابق اللي المستودعات بتكتبه بالحرف**: الدفعات
+  /// `partyPayments`، السجل `activityLog`، والكتالوج `catalogSeedVersion` و
+  /// `catalogRemovedSeeds`. وأرصدة الافتتاح مفتاحها مركّب
+  /// (`cashOpeningPias-&lt;method&gt;`) فبتتقري من [_isScoped].
   static const List&lt;String&gt; scopedKeys = &lt;String&gt;[
     &#x27;items&#x27;,
     &#x27;invoices&#x27;,
     &#x27;catalog&#x27;,
+    &#x27;catalogSeedVersion&#x27;,
+    &#x27;catalogRemovedSeeds&#x27;,
     &#x27;parties&#x27;,
-    &#x27;payments&#x27;,
+    &#x27;partyPayments&#x27;,
     &#x27;cashEntries&#x27;,
     &#x27;expenses&#x27;,
-    &#x27;activity&#x27;,
+    &#x27;activityLog&#x27;,
     &#x27;quotes&#x27;,
     &#x27;stockMoves&#x27;,
     &#x27;nextInvoiceSerial&#x27;,
     &#x27;nextPurchaseSerial&#x27;,
-    &#x27;openingCash&#x27;,
     &#x27;syncQueue&#x27;,
   ];
+
+  /// مفاتيح قديمة اتقسمت بالغلط تحت اسم مش اسم المستودع، والترحيل بيصلّحها.
+  static const Map&lt;String, String&gt; legacyScopedKeys = &lt;String, String&gt;{
+    &#x27;payments&#x27;: &#x27;partyPayments&#x27;,
+    &#x27;activity&#x27;: &#x27;activityLog&#x27;,
+  };
+
+  static const String _openingPrefix = &#x27;cashOpeningPias-&#x27;;
+
+  /// مفاتيح بيانات المعرض اللي لسه من غير اسم معرض (مش `key@shop-…`).
+  Iterable&lt;String&gt; get _plainScopedKeys =&gt;
+      _data.keys.where((String key) =&gt; !key.contains(&#x27;@&#x27;) &amp;&amp; _isScoped(key));
+
+  /// هل المفتاح ده من بيانات المعرض (يعني بيتقسم)؟
+  static bool _isScoped(String key) =&gt;
+      scopedKeys.contains(key) || key.startsWith(_openingPrefix);
 
   /// بيانات الشغل بس هي اللي بتاخد اسم المعرض في مفتاحها. المعرض والحسابات
   /// والإعدادات بتفضل بمفتاحها الأصلي عشان تتقرأ صح في أول التشغيل
   /// (قبل ما نعرف المعرض بتاع مين).
   String _key(String key) =&gt;
-      _scope.isEmpty || !scopedKeys.contains(key) ? key : &#x27;$key@$_scope&#x27;;
+      _scope.isEmpty || !_isScoped(key) ? key : &#x27;$key@$_scope&#x27;;
 
   /// بتحدد بيانات أنهي معرض. أول مرة: البيانات القديمة (اللي قبل التقسيم)
   /// بتتنقل لمعرضها الحالي عشان ما تضيعش، وبعدها كل معرض بيشوف حاجته بس.
@@ -12923,7 +13664,8 @@ class LocalDatabase {
     final List&lt;String&gt; sharedKeys = &lt;String&gt;[
       for (final String key in _data.keys.toList())
         if (key.contains(&#x27;@&#x27;) &amp;&amp;
-            !scopedKeys.contains(key.substring(0, key.indexOf(&#x27;@&#x27;))))
+            !_isScoped(key.substring(0, key.indexOf(&#x27;@&#x27;))) &amp;&amp;
+            !legacyScopedKeys.containsKey(key.substring(0, key.indexOf(&#x27;@&#x27;))))
           key,
     ];
     for (final String key in sharedKeys) {
@@ -12934,8 +13676,8 @@ class LocalDatabase {
     }
     final String migratedKey = &#x27;scopeMigrated@$showroomId&#x27;;
     if (_data[migratedKey] != true) {
-      for (final String key in scopedKeys) {
-        if (_data.containsKey(key) &amp;&amp; !_data.containsKey(&#x27;$key@$showroomId&#x27;)) {
+      for (final String key in _plainScopedKeys.toList()) {
+        if (!_data.containsKey(&#x27;$key@$showroomId&#x27;)) {
           _data[&#x27;$key@$showroomId&#x27;] = _data[key];
           _data.remove(key);
           changed = true;
@@ -12943,6 +13685,22 @@ class LocalDatabase {
       }
       _data[migratedKey] = true;
       changed = true;
+    }
+    // ترحيل المفاتيح اللي كانت بتتقسم بالغلط: بيانات معرض اتكتبت باسم مش
+    // اسم المستودع (`payments@shop-1`) بترجع لمفتاحها الصح
+    // (`partyPayments@shop-1`) عشان ما تفضلش مخبّية.
+    for (final MapEntry&lt;String, String&gt; pair in legacyScopedKeys.entries) {
+      for (final String key in _data.keys.toList()) {
+        if (!key.startsWith(&#x27;${pair.key}@&#x27;)) continue;
+        final String scope = key.substring(pair.key.length + 1);
+        if (scope != _scope) continue;
+        final String target = &#x27;${pair.value}@$scope&#x27;;
+        final Object? value = _data.remove(key);
+        if (value != null &amp;&amp; !_data.containsKey(target)) {
+          _data[target] = value;
+          changed = true;
+        }
+      }
     }
     if (changed) await _flush();
   }
@@ -12985,7 +13743,13 @@ class LocalDatabase {
   Future&lt;void&gt; _migrateScope(String to) async {
     if (_scope.isEmpty || to.isEmpty || _scope == to) return;
     bool changed = false;
-    for (final String key in scopedKeys) {
+    final Set&lt;String&gt; bases = &lt;String&gt;{
+      ...scopedKeys,
+      for (final String key in _data.keys)
+        if (key.startsWith(_openingPrefix) &amp;&amp; key.contains(&#x27;@&#x27;))
+          key.substring(0, key.indexOf(&#x27;@&#x27;)),
+    };
+    for (final String key in bases) {
       final Object? value = _data.remove(&#x27;$key@$_scope&#x27;);
       if (value == null) continue;
       _data[&#x27;$key@$to&#x27;] = value;
@@ -13008,7 +13772,7 @@ class LocalDatabase {
       final int at = key.indexOf(&#x27;@&#x27;);
       if (at &gt; 0 &amp;&amp;
           key.substring(at + 1) == showroomId &amp;&amp;
-          scopedKeys.contains(key.substring(0, at))) {
+          _isScoped(key.substring(0, at))) {
         _data.remove(key);
         changed = true;
       }
@@ -13127,7 +13891,7 @@ class LocalDatabase {
     final int at = key.indexOf(&#x27;@&#x27;);
     if (at &lt;= 0) return null;
     final String base = key.substring(0, at);
-    return scopedKeys.contains(base) ? base : null;
+    return _isScoped(base) ? base : null;
   }
 
   /// شكل النسخة العادي (مفاتيح نضيفة) من ملف بيانات مفاتيحه باسم المعرض —
@@ -13153,6 +13917,15 @@ class LocalDatabase {
       view[key] = scoped is List
           ? scoped
           : (plain is List ? plain : &lt;dynamic&gt;[]);
+    }
+    // الأرصدة الافتتاحية مش قوايم، وبتتخزن بمفتاح `cashOpeningPias-&lt;method&gt;`
+    // — بتتنقل للشكل النضيف زي أي بيانات معرض.
+    for (final String key in raw.keys.toList()) {
+      if (!key.startsWith(_openingPrefix)) continue;
+      final int at = key.indexOf(&#x27;@&#x27;);
+      final String base = at &gt; 0 ? key.substring(0, at) : key;
+      if (at &gt; 0 &amp;&amp; key.substring(at + 1) != viewScope) continue;
+      view[base] = raw[key] as Object;
     }
     return view;
   }
@@ -13242,7 +14015,7 @@ class LocalDatabase {
     // النسخة جاية بمفاتيح من غير اسم معرض — بنكتبها باسم معرض الملف نفسه
     // عشان تظهر على طول بعد الاستعادة (بدل ما تقعد مخفية في مفتاح تاني).
     if (targetScope.isNotEmpty) {
-      for (final String key in scopedKeys) {
+      for (final String key in _plainScopedKeys.toList()) {
         final Object? value = _data.remove(key);
         if (value != null) _data[&#x27;$key@$targetScope&#x27;] = value;
       }
@@ -13890,7 +14663,7 @@ class LocalOnlyCloudSync implements CloudSync {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/state/app_state.dart</span>
-      <div class="meta"><span class="badge v621">متغير في ٦٫١٩</span><span class="lines">٣٥٧٨ سطر · ١٤٢ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٣٥٩٢ سطر · ١٤٣ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c33">انسخ الكود</button>
   </div>
@@ -14553,6 +15326,18 @@ class AppState extends ChangeNotifier {
     _current = null;
     await sessionRepository.save(null);
     attachSync(null);
+    // الجلسة السحابية بتتقفل كمان: من غير كده فايربيس يفضل داخل باسم اللي
+    // خرج، وأي طلب سحابي بعده (أو جهاز بيتبدّل بين موظفين) بيطلع باسمه.
+    // الربط نفسه بيفضل مكانه — المزامنة ترجع أول ما يدخل تاني.
+    try {
+      await memberService?.cloud.signOutSession();
+    } catch (_) {
+      // السحابة مش متاحة — الخروج المحلي حصل خلاص.
+    }
+    // فريق المعرض اللي في الذاكرة بيتفضّى: مش بيانات معرض، ومش لازم تفضل
+    // معروضة لحساب تاني داخل على نفس الجهاز.
+    _team = &lt;Member&gt;[];
+    _teamLoaded = false;
     notifyListeners();
   }
 
@@ -16190,6 +16975,8 @@ class AppState extends ChangeNotifier {
       loginKind: base.loginKind,
       issue: base.issue,
       createdAt: base.createdAt,
+      // الموافقة بتفضل زي ما هي: تعديل دور أو صلاحية مش موافقة على العضو.
+      approval: base.approval,
     );
     final CloudResult&lt;void&gt; saved =
         await service.save(showroomId: service.showroomId, member: next);
@@ -36462,7 +37249,7 @@ class FirebaseOptionsHolder {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/cloud/cloud_service.dart</span>
-      <div class="meta"><span class="badge v616">متغير في ٦٫١٦</span><span class="lines">٧٣٠ سطر · ٢٩ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٧٤٤ سطر · ٣٠ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c106">انسخ الكود</button>
   </div>
@@ -37066,9 +37853,23 @@ class CloudService {
   }
 
   Future&lt;void&gt; signOut() async {
-    await gateway.signOut();
-    _user = null;
+    await signOutSession();
     _link = null;
+    await _save();
+  }
+
+  /// خروج من الجلسة السحابية بس، من غير ما نفكّ ربط المعرض بحسابه.
+  ///
+  /// بيتنادى وقت «تسجيل الخروج» في التطبيق: الجلسة لازم تتقفل (مش نسيب
+  /// فايربيس داخل باسم حد خرج)، لكن الربط يفضل مكانه عشان المزامنة ترجع
+  /// أول ما صاحب المعرض يدخل تاني — من غير ربط جديد.
+  Future&lt;void&gt; signOutSession() async {
+    try {
+      await gateway.signOut();
+    } catch (_) {
+      // السحابة مش متاحة — الجلسة المحلية بتتقفل على أي حال.
+    }
+    _user = null;
     await _save();
   }
 
@@ -37949,7 +38750,7 @@ class _CloudAccountScreenState extends State&lt;CloudAccountScreen&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">firestore.rules</span>
-      <div class="meta"><span class="badge v620">متغير في ٦٫١٩</span><span class="lines">٥١٨ سطر · ٢٦ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٥٢٩ سطر · ٢٧ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c109">انسخ الكود</button>
   </div>
@@ -38010,11 +38811,18 @@ service cloud.firestore {
       return signedIn() &amp;&amp; get(showroomPath(showroomId)).data.ownerUid == request.auth.uid;
     }
 
-    // عضو نشط = مستنده موجود وحالته نشطة.
+    // عضو نشط **وموافَق عليه** = مستنده موجود، حالته نشطة، وموافقته متمّمة.
+    //
+    // العضو اللي لسه «بانتظار موافقة» (انضم بكود المعرض) ما يقراش ولا يكتب
+    // أي حاجة لحد ما صاحب المعرض يوافق من شاشة الفريق. ومستندات قديمة من غير
+    // حقل approval بتتعامل كموافَق عليها، عشان معارض اتعملت قبل الحقل ده ما
+    // تتقفلش على فريقها. صاحب المعرض مالوش مستند عضو أصلاً وبيعدي من
+    // ownerOf في كل الصلاحيات.
     function isMember(showroomId) {
       return hasEmail()
         &amp;&amp; exists(memberPath(showroomId, myEmail()))
-        &amp;&amp; get(memberPath(showroomId, myEmail())).data.active == true;
+        &amp;&amp; get(memberPath(showroomId, myEmail())).data.active == true
+        &amp;&amp; get(memberPath(showroomId, myEmail())).data.get(&#x27;approval&#x27;, &#x27;approved&#x27;) == &#x27;approved&#x27;;
     }
 
     // الصلاحيات: الخريطة اللي في مستند الموظف هي المصدر الوحيد. كل صلاحية
@@ -38267,7 +39075,11 @@ service cloud.firestore {
               &amp;&amp; request.resource.data.email == resource.data.email
               &amp;&amp; request.resource.data.role == resource.data.role
               &amp;&amp; request.resource.data.permissions == resource.data.permissions
-              &amp;&amp; request.resource.data.active == resource.data.active);
+              &amp;&amp; request.resource.data.active == resource.data.active
+              // الموافقة بتتغيّر من صاحب المعرض بس: العضو المعلّق ما يقدرش
+              // يكتب approval = &#x27;approved&#x27; لنفسه من الـSDK. الحقل الغايب
+              // بيتقارن غايب بغايب (مستندات قديمة من غير approval).
+              &amp;&amp; request.resource.data.get(&#x27;approval&#x27;, &#x27;&#x27;) == resource.data.get(&#x27;approval&#x27;, &#x27;&#x27;));
 
         allow delete: if ownerOf(showroomId);
       }
@@ -48051,7 +48863,7 @@ Money totalOfParts(List&lt;PaymentPart&gt; parts) {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/models/party.dart</span>
-      <div class="meta"><span class="lines">٢٢٣ سطر · ٧ ك.ب</span></div>
+      <div class="meta"><span class="badge v622">متغير في ٦٫١٩</span><span class="lines">٢٣٥ سطر · ٧ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c135">انسخ الكود</button>
   </div>
@@ -48266,18 +49078,30 @@ class CashEntry {
         &#x27;accountName&#x27;: accountName,
       };
 
-  factory CashEntry.fromJson(Map&lt;String, dynamic&gt; json) =&gt; CashEntry(
-        id: json[&#x27;id&#x27;] as String? ?? &#x27;&#x27;,
-        kind: json[&#x27;kind&#x27;] == &#x27;withdrawal&#x27; ? CashEntryKind.withdrawal : CashEntryKind.deposit,
-        amount: Money.fromJson(json[&#x27;amount&#x27;]),
-        method: PayMethod.fromName(json[&#x27;method&#x27;] as String?),
-        toMethod: json[&#x27;toMethod&#x27;] == null
-            ? null
-            : PayMethod.fromName(json[&#x27;toMethod&#x27;] as String?),
-        at: DateTime.tryParse(json[&#x27;at&#x27;] as String? ?? &#x27;&#x27;) ?? DateTime.now(),
-        note: json[&#x27;note&#x27;] as String? ?? &#x27;&#x27;,
-        accountName: json[&#x27;accountName&#x27;] as String? ?? &#x27;&#x27;,
-      );
+  /// بتقرا الشكلين: مستند الخزنة المحلي (`kind` + `amount`) ومستند الحركة
+  /// على السيرفر (`kind` + `amountPias`، والتحويل اسمه `transferOut`).
+  /// من غير كده حركة واردة من جهاز تاني كانت بتوصل بمبلغ صفر، والتحويل
+  /// كان بيتحوّل لإيداع صفر.
+  factory CashEntry.fromJson(Map&lt;String, dynamic&gt; json) {
+    final String kind = json[&#x27;kind&#x27;] as String? ?? &#x27;&#x27;;
+    final Object? amount = json[&#x27;amountPias&#x27;] ?? json[&#x27;amount&#x27;];
+    return CashEntry(
+      id: json[&#x27;id&#x27;] as String? ?? &#x27;&#x27;,
+      kind: kind == &#x27;withdrawal&#x27;
+          ? CashEntryKind.withdrawal
+          : (kind == &#x27;transferOut&#x27; || kind == &#x27;transfer&#x27;
+              ? CashEntryKind.transfer
+              : CashEntryKind.deposit),
+      amount: Money.fromJson(amount),
+      method: PayMethod.fromName(json[&#x27;method&#x27;] as String?),
+      toMethod: json[&#x27;toMethod&#x27;] == null
+          ? null
+          : PayMethod.fromName(json[&#x27;toMethod&#x27;] as String?),
+      at: DateTime.tryParse(json[&#x27;at&#x27;] as String? ?? &#x27;&#x27;) ?? DateTime.now(),
+      note: json[&#x27;note&#x27;] as String? ?? &#x27;&#x27;,
+      accountName: json[&#x27;accountName&#x27;] as String? ?? json[&#x27;by&#x27;] as String? ?? &#x27;&#x27;,
+    );
+  }
 }
 </code></pre></details>
 </div><div class="file" id="f136">
