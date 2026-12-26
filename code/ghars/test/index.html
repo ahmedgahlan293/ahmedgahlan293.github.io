@@ -48,15 +48,15 @@ ul.plain code{display:inline;direction:ltr}
 <p class="sub">اختبارات المشروع — كل ملف بمساره وزر نسخ.</p>
 <p style="margin:0 0 14px"><a class="back" href="../">→ صفحة غرس</a></p>
 <div class="card dlcard">
-  <a class="bigdl" href="../assets/ghars-v18.2.zip" download="ghars-v18.2.zip">حمّل المشروع كامل (ghars-v18.2.zip)</a>
-  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ١:٠٦ ص — نسخة ١٨٫٢</p>
+  <a class="bigdl" href="../assets/ghars-v18.3.zip" download="ghars-v18.3.zip">حمّل المشروع كامل (ghars-v18.3.zip)</a>
+  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ١:٣٧ ص — نسخة ١٨٫٣</p>
   <p class="dlnote">١٨ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
 </div>
 <h2 class="sec">ملفات الاختبارات (test) (١٨ ملف)</h2>
 <div class="file" id="f1">
   <div class="fhead">
     <div><span class="path">test/quran_audio_test.dart</span>
-      <div class="lines">٩٥ سطر · ٤ ك.ب</div>
+      <div class="lines">١٧٥ سطر · ٧ ك.ب</div>
     </div>
     <button class="copy" data-copy="c1">انسخ الكود</button>
   </div>
@@ -64,6 +64,7 @@ ul.plain code{display:inline;direction:ltr}
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/quran_audio_service.dart&#x27;;
 import &#x27;package:ghars/screens/settings_screen.dart&#x27;;
+import &#x27;package:ghars/widgets/quran_player_bar.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
 
@@ -147,11 +148,90 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(&#x27;التلاوات المنزّلة&#x27;), findsOneWidget);
     for (final QuranReciter reciter in quranReciters) {
-      expect(find.text(reciter.name), findsOneWidget, reason: reciter.key);
+      // الاسم بيظهر في القائمة وفي اختيار القارئ، فمش أقل من واحد.
+      expect(find.text(reciter.name), findsWidgets, reason: reciter.key);
     }
     // مفيش تلاوات متنزّلة في الاختبار: كل الأسطر «لا شيء» ومفيش زرار حذف شغّال.
     expect(find.text(&#x27;لا شيء&#x27;), findsNWidgets(quranReciters.length));
-    expect(find.textContaining(&#x27;القارئ المختار&#x27;), findsOneWidget);
+    expect(find.textContaining(&#x27;المصحف كامل ≈&#x27;), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test(&#x27;أحجام المصاحف التقريبية موجودة لكل قارئ&#x27;, () {
+    for (final QuranReciter reciter in quranReciters) {
+      final int? megabytes = approximateMushafMegabytes[reciter.key];
+      expect(megabytes, isNotNull, reason: reciter.key);
+      expect(megabytes! &gt; 800, isTrue, reason: reciter.key);
+    }
+    expect(quranSurahCount, 114);
+  });
+
+  test(&#x27;ساعة المشغّل بتتعرض بالدقيقة والثانية&#x27;, () {
+    expect(playbackClock(Duration.zero), &#x27;0:00&#x27;);
+    expect(playbackClock(const Duration(seconds: 7)), &#x27;0:07&#x27;);
+    expect(playbackClock(const Duration(minutes: 3, seconds: 5)), &#x27;3:05&#x27;);
+    expect(playbackClock(const Duration(hours: 1, minutes: 2)), &#x27;62:00&#x27;);
+  });
+
+  test(&#x27;مكان الوقوف بيتحفظ ويرجع لكل قارئ وسورة لوحده&#x27;, () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues(&lt;String, Object&gt;{});
+    final QuranReciter sudais = quranReciterByKey(&#x27;sudais&#x27;);
+    expect(await QuranAudioService.readPosition(sudais, 2), isNull);
+    await QuranAudioService.savePosition(
+      sudais,
+      2,
+      const Duration(seconds: 75),
+    );
+    expect(
+      await QuranAudioService.readPosition(sudais, 2),
+      const Duration(seconds: 75),
+    );
+    expect(await QuranAudioService.readPosition(sudais, 3), isNull);
+    expect(
+      await QuranAudioService.readPosition(quranReciterByKey(&#x27;ajmi&#x27;), 2),
+      isNull,
+    );
+    await QuranAudioService.clearPosition(sudais, 2);
+    expect(await QuranAudioService.readPosition(sudais, 2), isNull);
+  });
+
+  testWidgets(&#x27;الإعدادات فيها اختيار القارئ وزرار تنزيل المصحف كامل&#x27;, (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(&lt;String, Object&gt;{});
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel(&#x27;ghars/adhan&#x27;),
+      (MethodCall call) async =&gt; call.method == &#x27;hasCustomAudio&#x27; ? false : null,
+    );
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: SettingsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text(&#x27;نزّل القرآن كله&#x27;),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey(&#x27;quran-reciter-select&#x27;)), findsOneWidget);
+    expect(find.text(&#x27;نزّل القرآن كله&#x27;), findsOneWidget);
+    expect(find.byKey(const ValueKey(&#x27;quran-delete-selected&#x27;)), findsOneWidget);
+    for (final QuranReciter reciter in quranReciters) {
+      expect(
+        find.byKey(ValueKey(&#x27;quran-download-${reciter.key}&#x27;)),
+        findsOneWidget,
+        reason: reciter.key,
+      );
+    }
     expect(tester.takeException(), isNull);
   });
 }

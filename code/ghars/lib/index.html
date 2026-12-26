@@ -48,11 +48,11 @@ ul.plain code{display:inline;direction:ltr}
 <p class="sub">كل ملفات Dart بتاعة المشروع — كل ملف بمساره وزر نسخ.</p>
 <p style="margin:0 0 14px"><a class="back" href="../">→ صفحة غرس</a></p>
 <div class="card dlcard">
-  <a class="bigdl" href="../assets/ghars-v18.2.zip" download="ghars-v18.2.zip">حمّل المشروع كامل (ghars-v18.2.zip)</a>
-  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ١:٠٦ ص — نسخة ١٨٫٢</p>
-  <p class="dlnote">٣٩ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
+  <a class="bigdl" href="../assets/ghars-v18.3.zip" download="ghars-v18.3.zip">حمّل المشروع كامل (ghars-v18.3.zip)</a>
+  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ١:٣٧ ص — نسخة ١٨٫٣</p>
+  <p class="dlnote">٤١ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
 </div>
-<h2 class="sec">ملفات كود التطبيق (lib) (٣٩ ملف)</h2>
+<h2 class="sec">ملفات كود التطبيق (lib) (٤١ ملف)</h2>
 <div class="file" id="f1">
   <div class="fhead">
     <div><span class="path">lib/widgets/home_navigation.dart</span>
@@ -247,12 +247,127 @@ class _NavButton extends StatelessWidget {
 </div>
 <div class="file" id="f3">
   <div class="fhead">
-    <div><span class="path">lib/widgets/ghars_header.dart</span>
-      <div class="lines">٦٩ سطر · ٢ ك.ب</div>
+    <div><span class="path">lib/widgets/quran_player_bar.dart</span>
+      <div class="lines">١٠٦ سطر · ٤ ك.ب</div>
     </div>
     <button class="copy" data-copy="c3">انسخ الكود</button>
   </div>
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3">import &#x27;package:material_ui/material_ui.dart&#x27;;
+
+import &#x27;../quran_playback.dart&#x27;;
+
+/// ساعة بصيغة د:ثث (٣:٠٧).
+String playbackClock(Duration value) {
+  final int total = value.inSeconds;
+  final int minutes = total ~/ 60;
+  final int seconds = total % 60;
+  return &#x27;$minutes:${seconds.toString().padLeft(2, &#x27;0&#x27;)}&#x27;;
+}
+
+/// شريط تشغيل التلاوة: تقديم وتأخير (±١٥ ثانية)، ووقف وكمّل من نفس المكان.
+class QuranPlayerBar extends StatelessWidget {
+  const QuranPlayerBar({
+    super.key,
+    required this.playback,
+    this.ink,
+    this.accent,
+  });
+
+  final QuranPlayback playback;
+  final Color? ink;
+  final Color? accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color color = ink ?? Theme.of(context).colorScheme.onSurface;
+    final Color tint = accent ?? Theme.of(context).colorScheme.primary;
+    return AnimatedBuilder(
+      animation: playback,
+      builder: (BuildContext context, Widget? _) {
+        final double max = playback.duration.inMilliseconds.toDouble();
+        final double raw = playback.position.inMilliseconds.toDouble();
+        final double value = max &gt; 0 ? raw.clamp(0, max).toDouble() : 0;
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: &lt;Widget&gt;[
+            SliderTheme(
+              data: SliderTheme.of(context).copyWith(
+                trackHeight: 3,
+                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+              ),
+              child: Slider(
+                key: const ValueKey(&#x27;quran-player-slider&#x27;),
+                value: value,
+                max: max &gt; 0 ? max : 1,
+                activeColor: tint,
+                inactiveColor: color.withValues(alpha: 0.22),
+                onChanged: max &gt; 0
+                    ? (double v) =&gt;
+                          playback.seekTo(Duration(milliseconds: v.round()))
+                    : null,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Row(
+                children: &lt;Widget&gt;[
+                  Text(
+                    playbackClock(playback.position),
+                    style: TextStyle(fontSize: 12, color: color),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    key: const ValueKey(&#x27;quran-player-back15&#x27;),
+                    tooltip: &#x27;تأخير ١٥ ثانية&#x27;,
+                    onPressed: playback.prepared
+                        ? () =&gt; playback.seekRelative(-15)
+                        : null,
+                    icon: Icon(Icons.fast_rewind_rounded, color: color),
+                  ),
+                  IconButton(
+                    key: const ValueKey(&#x27;quran-player-toggle&#x27;),
+                    tooltip: playback.playing ? &#x27;إيقاف مؤقت&#x27; : &#x27;كمّل&#x27;,
+                    onPressed: playback.prepared ? playback.toggle : null,
+                    iconSize: 34,
+                    icon: Icon(
+                      playback.playing
+                          ? Icons.pause_circle_filled_rounded
+                          : Icons.play_circle_fill_rounded,
+                      color: tint,
+                    ),
+                  ),
+                  IconButton(
+                    key: const ValueKey(&#x27;quran-player-forward15&#x27;),
+                    tooltip: &#x27;تقديم ١٥ ثانية&#x27;,
+                    onPressed: playback.prepared
+                        ? () =&gt; playback.seekRelative(15)
+                        : null,
+                    icon: Icon(Icons.fast_forward_rounded, color: color),
+                  ),
+                  const Spacer(),
+                  Text(
+                    playbackClock(playback.duration),
+                    style: TextStyle(fontSize: 12, color: color),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f4">
+  <div class="fhead">
+    <div><span class="path">lib/widgets/ghars_header.dart</span>
+      <div class="lines">٦٩ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c4">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">import &#x27;package:material_ui/material_ui.dart&#x27;;
 
 class GharsHeader extends StatelessWidget {
   const GharsHeader({super.key, required this.onSettingsTap});
@@ -323,14 +438,14 @@ class GharsHeader extends StatelessWidget {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f4">
+<div class="file" id="f5">
   <div class="fhead">
     <div><span class="path">lib/widgets/quran_download_dialog.dart</span>
-      <div class="lines">١٦٧ سطر · ٥ ك.ب</div>
+      <div class="lines">٣٠٠ سطر · ٩ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c4">انسخ الكود</button>
+    <button class="copy" data-copy="c5">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">import &#x27;dart:io&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">import &#x27;dart:io&#x27;;
 
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:quran/quran.dart&#x27; as quran;
@@ -497,16 +612,149 @@ class _QuranDownloadDialogState extends State&lt;QuranDownloadDialog&gt; {
     );
   }
 }
+
+/// حوار تنزيل المصحف كامل للقارئ: بيقول الحجم التقريبي قبل التنزيل،
+/// وبيوري التقدم سورة ورا سورة، وبيسمح بالإيقاف في أي وقت.
+/// بيرجع true لو المصحف كله بقى على الجهاز.
+class QuranBulkDownloadDialog extends StatefulWidget {
+  const QuranBulkDownloadDialog({
+    super.key,
+    required this.reciter,
+    this.alreadyDownloaded = 0,
+  });
+
+  final QuranReciter reciter;
+  final int alreadyDownloaded;
+
+  @override
+  State&lt;QuranBulkDownloadDialog&gt; createState() =&gt;
+      _QuranBulkDownloadDialogState();
+}
+
+class _QuranBulkDownloadDialogState extends State&lt;QuranBulkDownloadDialog&gt; {
+  bool _started = false;
+  bool _cancelled = false;
+  bool _done = false;
+  bool _failed = false;
+  int _completed = 0;
+  int _currentSurah = 1;
+  double _currentProgress = 0;
+
+  int get _approximateMb =&gt;
+      approximateMushafMegabytes[widget.reciter.key] ?? 1500;
+
+  double get _overall =&gt;
+      ((_completed + _currentProgress) / quranSurahCount).clamp(0.0, 1.0);
+
+  Future&lt;void&gt; _start() async {
+    setState(() {
+      _started = true;
+      _failed = false;
+      _completed = widget.alreadyDownloaded;
+      _currentSurah = 1;
+      _currentProgress = 0;
+    });
+    final bool ok = await QuranAudioService.downloadAll(
+      widget.reciter,
+      onSurahProgress: (int surah, int received, int total) {
+        if (!mounted) return;
+        setState(() {
+          _currentSurah = surah;
+          _currentProgress = total &gt; 0
+              ? (received / total).clamp(0.0, 1.0).toDouble()
+              : 0;
+        });
+      },
+      onSurahDone: (int completed, int total) {
+        if (!mounted) return;
+        setState(() {
+          _completed = completed;
+          _currentProgress = 0;
+        });
+      },
+      isCancelled: () =&gt; _cancelled,
+    );
+    if (!mounted) return;
+    setState(() {
+      _done = ok;
+      _failed = !ok &amp;&amp; !_cancelled;
+    });
+    if (ok) {
+      Navigator.of(context).pop(true);
+    }
+  }
+
+  void _cancel() {
+    if (_started &amp;&amp; !_done &amp;&amp; !_failed) {
+      setState(() =&gt; _cancelled = true);
+      Navigator.of(context).pop(false);
+      return;
+    }
+    Navigator.of(context).pop(false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final int percent = (_overall * 100).round();
+    return AlertDialog(
+      title: const Text(&#x27;تنزيل المصحف كامل&#x27;),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: &lt;Widget&gt;[
+          if (!_started)
+            Text(
+              &#x27;هتنزّل ١١٤ سورة بصوت ${widget.reciter.name} — &#x27;
+              &#x27;الحجم التقريبي $_approximateMb ميجا.&#x27;
+              &#x27;${widget.alreadyDownloaded &gt; 0 ? &#x27; فيه ${widget.alreadyDownloaded} سورة متنزّلة هتتخطى.&#x27; : &#x27;&#x27;}&#x27;,
+              style: theme.textTheme.bodyMedium,
+            )
+          else ...&lt;Widget&gt;[
+            LinearProgressIndicator(value: _overall),
+            const SizedBox(height: 8),
+            Text(
+              _done
+                  ? &#x27;المصحف كامل بقى على الجهاز ✅&#x27;
+                  : &#x27;سورة $_currentSurah — $_completed من ١١٤ ($percent٪)&#x27;,
+              style: theme.textTheme.bodySmall,
+            ),
+            if (_failed) ...&lt;Widget&gt;[
+              const SizedBox(height: 10),
+              Text(
+                &#x27;التنزيل وقف. اللي اتنزّل محفوظ، وتقدر تكمّل من هنا تاني.&#x27;,
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ],
+        ],
+      ),
+      actions: !_started
+          ? &lt;Widget&gt;[
+              TextButton(onPressed: _cancel, child: const Text(&#x27;إلغاء&#x27;)),
+              FilledButton(onPressed: _start, child: const Text(&#x27;تنزيل&#x27;)),
+            ]
+          : &lt;Widget&gt;[
+              TextButton(
+                onPressed: _cancel,
+                child: Text(_done ? &#x27;تمام&#x27; : (_failed ? &#x27;إغلاق&#x27; : &#x27;إيقاف&#x27;)),
+              ),
+              if (_failed)
+                FilledButton(onPressed: _start, child: const Text(&#x27;كمّل&#x27;)),
+            ],
+    );
+  }
+}
 </code></pre></details>
 </div>
-<div class="file" id="f5">
+<div class="file" id="f6">
   <div class="fhead">
     <div><span class="path">lib/data/app_update.dart</span>
       <div class="lines">٤١ سطر · ١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c5">انسخ الكود</button>
+    <button class="copy" data-copy="c6">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">import &#x27;package:flutter/services.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6">import &#x27;package:flutter/services.dart&#x27;;
 
 /// معلومات النسخة من أندرويد نفسه.
 abstract final class AppInfo {
@@ -549,14 +797,14 @@ abstract final class AppUpdate {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f6">
+<div class="file" id="f7">
   <div class="fhead">
     <div><span class="path">lib/data/adhkar_data.dart</span>
       <div class="lines">١٦٤ سطر · ٣٨ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c6">انسخ الكود</button>
+    <button class="copy" data-copy="c7">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6">
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">
 /// محتوى شاشة الأذكار.
 ///
 /// كل نص هنا منقول حرفياً من كتاب «حصن المسلم من أذكار الكتاب والسنة»
@@ -722,14 +970,14 @@ const List&lt;AdhkarCategory&gt; adhkarCategories = &lt;AdhkarCategory&gt;[
 ];
 </code></pre></details>
 </div>
-<div class="file" id="f7">
+<div class="file" id="f8">
   <div class="fhead">
     <div><span class="path">lib/data/quran_reading_data.dart</span>
       <div class="lines">١٣٦ سطر · ٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c7">انسخ الكود</button>
+    <button class="copy" data-copy="c8">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">import &#x27;package:flutter/services.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:quran/quran.dart&#x27; as quran;
 
 import &#x27;quran_reading_metadata.dart&#x27;;
@@ -867,14 +1115,14 @@ String normalizeQuranSearch(String value) =&gt; value
     .trim();
 </code></pre></details>
 </div>
-<div class="file" id="f8">
+<div class="file" id="f9">
   <div class="fhead">
     <div><span class="path">lib/data/hadith_bukhari_expansion.dart</span>
       <div class="lines">٢٨٨٦ سطر · ٣١٦ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c8">انسخ الكود</button>
+    <button class="copy" data-copy="c9">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">part of &#x27;hadith_data.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">part of &#x27;hadith_data.dart&#x27;;
 
 // Arabic source text, matched by collection number with a second transcription.
 // Source and extraction details: docs/redesign/STAGE-2A-HADITH.md.
@@ -3762,14 +4010,14 @@ const List&lt;Hadith&gt; _bukhariExpansion = &lt;Hadith&gt;[
 ];
 </code></pre></details>
 </div>
-<div class="file" id="f9">
+<div class="file" id="f10">
   <div class="fhead">
     <div><span class="path">lib/data/daily_ayahs.dart</span>
       <div class="lines">٦١ سطر · ٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c9">انسخ الكود</button>
+    <button class="copy" data-copy="c10">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">// lib/data/daily_ayahs.dart
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">// lib/data/daily_ayahs.dart
 // آيات اليوم: قائمة آيات مختارة بتدور باليوم في كارت الرئيسية.
 //
 // الاختيار من الآيات القصيرة اللي بتعرض في سطرين في الكارت من غير قطع،
@@ -3832,14 +4080,14 @@ QuranRef ayahOfTheDay(DateTime day) {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f10">
+<div class="file" id="f11">
   <div class="fhead">
     <div><span class="path">lib/data/quran_reading_metadata.dart</span>
       <div class="lines">٦٣ سطر · ٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c10">انسخ الكود</button>
+    <button class="copy" data-copy="c11">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">// Numeric page and juz boundaries from Tanzil Quran Metadata (CC BY).
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11">// Numeric page and juz boundaries from Tanzil Quran Metadata (CC BY).
 // Copyright (C) 2008-2009 Tanzil.info.
 // Source: https://tanzil.net/res/text/metadata/quran-data.xml
 
@@ -3904,14 +4152,14 @@ const mushafJuzOffsets = &lt;int&gt;[
 ];
 </code></pre></details>
 </div>
-<div class="file" id="f11">
+<div class="file" id="f12">
   <div class="fhead">
     <div><span class="path">lib/data/tafsir_store.dart</span>
       <div class="lines">٦٨ سطر · ٣ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c11">انسخ الكود</button>
+    <button class="copy" data-copy="c12">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11">// lib/data/tafsir_store.dart
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c12">// lib/data/tafsir_store.dart
 // التفسير أوفلاين: بيقرا من ملفات التفسير المحفوظة على الجهاز، ومن أصول
 // التطبيق لو التفسير مضمن في نسخة لاحقة. مفيش أي اتصال بالإنترنت.
 
@@ -3981,14 +4229,14 @@ Future&lt;String&gt; tafsirForVerse(int surah, int ayah) async {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f12">
+<div class="file" id="f13">
   <div class="fhead">
     <div><span class="path">lib/data/ruqyah_data.dart</span>
       <div class="lines">٢٨٩ سطر · ٩ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c12">انسخ الكود</button>
+    <button class="copy" data-copy="c13">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c12">import &#x27;dart:convert&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13">import &#x27;dart:convert&#x27;;
 
 import &#x27;package:flutter/services.dart&#x27;;
 
@@ -4279,14 +4527,14 @@ class RuqyahData {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f13">
+<div class="file" id="f14">
   <div class="fhead">
     <div><span class="path">lib/data/wird_progress.dart</span>
       <div class="lines">٣١ سطر · ١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c13">انسخ الكود</button>
+    <button class="copy" data-copy="c14">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13">import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c14">import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
 
 /// Daily reading target and the pages already opened today.
 abstract final class WirdProgress {
@@ -4319,14 +4567,14 @@ abstract final class WirdProgress {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f14">
+<div class="file" id="f15">
   <div class="fhead">
     <div><span class="path">lib/data/prayer_location.dart</span>
       <div class="lines">١٧٦ سطر · ٦ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c14">انسخ الكود</button>
+    <button class="copy" data-copy="c15">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c14">import &#x27;dart:math&#x27; as math;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c15">import &#x27;dart:math&#x27; as math;
 
 import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:geolocator/geolocator.dart&#x27;;
@@ -4504,14 +4752,14 @@ class PrayerLocation {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f15">
+<div class="file" id="f16">
   <div class="fhead">
     <div><span class="path">lib/data/prayer_country.dart</span>
       <div class="lines">١٢٦٧ سطر · ١٤٨ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c15">انسخ الكود</button>
+    <button class="copy" data-copy="c16">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c15">import &#x27;dart:math&#x27; as math;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c16">import &#x27;dart:math&#x27; as math;
 
 /// حدود الدول مبسّطة (Natural Earth 1:110m) عشان نعرف البلد من الإحداثيات
 /// من غير نت ولا خدمة خارجية. كل حلقة قائمة مسطحة: خط الطول ثم خط العرض.
@@ -5780,14 +6028,14 @@ const List&lt;CountryShape&gt; countryShapes = &lt;CountryShape&gt;[
 ];
 </code></pre></details>
 </div>
-<div class="file" id="f16">
+<div class="file" id="f17">
   <div class="fhead">
     <div><span class="path">lib/data/hadith_data.dart</span>
       <div class="lines">٤٨٨ سطر · ٢٥ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c16">انسخ الكود</button>
+    <button class="copy" data-copy="c17">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c16">// lib/data/hadith_data.dart
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c17">// lib/data/hadith_data.dart
 // بيانات شاشة الأحاديث في تطبيق غرس.
 //
 // كل حديث في هذا الملف مأخوذ من sunnah.com: المتن مقتطع حرفيًا من نص
@@ -6277,14 +6525,14 @@ Hadith hadithOfTheDay(DateTime day) {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f17">
+<div class="file" id="f18">
   <div class="fhead">
     <div><span class="path">lib/main.dart</span>
       <div class="lines">١٣٦ سطر · ٦ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c17">انسخ الكود</button>
+    <button class="copy" data-copy="c18">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c17">import &#x27;package:material_ui/material_ui.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c18">import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
 
@@ -6422,14 +6670,14 @@ class GharsApp extends StatelessWidget {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f18">
+<div class="file" id="f19">
   <div class="fhead">
     <div><span class="path">lib/quran_audio_service.dart</span>
-      <div class="lines">٢٨٨ سطر · ١٠ ك.ب</div>
+      <div class="lines">٤١١ سطر · ١٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c18">انسخ الكود</button>
+    <button class="copy" data-copy="c19">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c18">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c19">import &#x27;dart:async&#x27;;
 import &#x27;dart:io&#x27;;
 
 import &#x27;package:audioplayers/audioplayers.dart&#x27;;
@@ -6477,6 +6725,19 @@ const List&lt;QuranReciter&gt; quranReciters = &lt;QuranReciter&gt;[
 ];
 
 const String defaultQuranReciterKey = &#x27;ajmi&#x27;;
+
+/// عدد سور القرآن.
+const int quranSurahCount = 114;
+
+/// حجم المصحف الكامل لكل قارئ بالميجا — قياس فعلي لكل ١١٤ سورة من السيرفر،
+/// بيتعرض قبل تنزيل المصحف كله.
+const Map&lt;String, int&gt; approximateMushafMegabytes = &lt;String, int&gt;{
+  &#x27;ajmi&#x27;: 1761,
+  &#x27;alafasy&#x27;: 1638,
+  &#x27;sudais&#x27;: 1166,
+  &#x27;ghamdi&#x27;: 1022,
+  &#x27;teacher&#x27;: 2861,
+};
 
 /// مفتاح غير معروف بيرجع للقارئ الافتراضي بدل ما التطبيق يقع.
 QuranReciter quranReciterByKey(String? key) {
@@ -6716,17 +6977,300 @@ class QuranAudioService {
       // المشغّل ممكن يكون خلص خلاص.
     }
   }
+
+  static Stream&lt;Duration&gt; get positionStream =&gt; player.onPositionChanged;
+  static Stream&lt;Duration&gt; get durationStream =&gt; player.onDurationChanged;
+  static Stream&lt;void&gt; get completeStream =&gt; player.onPlayerComplete;
+
+  static Future&lt;void&gt; pause() async {
+    try {
+      await player.pause();
+    } catch (_) {
+      // مفيش صوت شغال.
+    }
+  }
+
+  static Future&lt;void&gt; resume() async {
+    try {
+      await player.resume();
+    } catch (_) {
+      // الملف اتقفل أو خلص.
+    }
+  }
+
+  static Future&lt;void&gt; seek(Duration target) async {
+    try {
+      await player.seek(target);
+    } catch (_) {
+      // المشغّل مش جاهز للتنقل.
+    }
+  }
+
+  static String _positionKey(QuranReciter reciter, int surah) =&gt;
+      &#x27;ghars_quran_pos_${reciter.key}_$surah&#x27;;
+
+  /// مكان الوقوف المحفوظ للسورة عند القارئ ده (لو موجود).
+  static Future&lt;Duration?&gt; readPosition(
+    QuranReciter reciter,
+    int surah,
+  ) async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final int? ms = prefs.getInt(_positionKey(reciter, surah));
+      if (ms == null || ms &lt;= 0) return null;
+      return Duration(milliseconds: ms);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future&lt;void&gt; savePosition(
+    QuranReciter reciter,
+    int surah,
+    Duration position,
+  ) async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(_positionKey(reciter, surah), position.inMilliseconds);
+    } catch (_) {
+      // مفيش تخزين — المكان مش هيتحفظ.
+    }
+  }
+
+  static Future&lt;void&gt; clearPosition(QuranReciter reciter, int surah) async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_positionKey(reciter, surah));
+    } catch (_) {
+      // مفيش تخزين.
+    }
+  }
+
+  /// السور المتنزّلة عند القارئ.
+  static Future&lt;List&lt;int&gt;&gt; downloadedSurahs(QuranReciter reciter) async {
+    final List&lt;int&gt; surahs = &lt;int&gt;[];
+    for (int surah = 1; surah &lt;= quranSurahCount; surah++) {
+      if (await localFile(reciter, surah) != null) surahs.add(surah);
+    }
+    return surahs;
+  }
+
+  static Future&lt;int&gt; downloadedSurahCount(QuranReciter reciter) async =&gt;
+      (await downloadedSurahs(reciter)).length;
+
+  /// تنزيل المصحف كله سورة ورا سورة، مع تخطّي اللي متنزّل، وإمكانية الإيقاف.
+  /// بيرجع true لو كل السور بقت على الجهاز.
+  static Future&lt;bool&gt; downloadAll(
+    QuranReciter reciter, {
+    void Function(int surah, int received, int total)? onSurahProgress,
+    void Function(int completed, int total)? onSurahDone,
+    bool Function()? isCancelled,
+  }) async {
+    int completed = 0;
+    for (int surah = 1; surah &lt;= quranSurahCount; surah++) {
+      if (isCancelled?.call() ?? false) return false;
+      if (await localFile(reciter, surah) != null) {
+        completed++;
+        onSurahDone?.call(completed, quranSurahCount);
+        continue;
+      }
+      final File? file = await download(
+        reciter,
+        surah,
+        onProgress: (int received, int total) =&gt;
+            onSurahProgress?.call(surah, received, total),
+        isCancelled: isCancelled,
+      );
+      if (file == null) return false;
+      completed++;
+      onSurahDone?.call(completed, quranSurahCount);
+    }
+    return true;
+  }
 }
 </code></pre></details>
 </div>
-<div class="file" id="f19">
+<div class="file" id="f20">
+  <div class="fhead">
+    <div><span class="path">lib/quran_playback.dart</span>
+      <div class="lines">١٦٤ سطر · ٤ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c20">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c20">import &#x27;dart:async&#x27;;
+import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter/foundation.dart&#x27;;
+
+import &#x27;quran_audio_service.dart&#x27;;
+
+/// مشغّل تلاوة سورة واحدة: بيفتح الملف، بيحفظ مكانه، ويرجّع له تاني
+/// لو المستخدم قفل الشاشة أو وقف وكمّل.
+class QuranPlayback extends ChangeNotifier {
+  QuranPlayback({
+    required this.reciter,
+    required this.surah,
+    this.rememberPosition = true,
+  });
+
+  final QuranReciter reciter;
+  final int surah;
+
+  /// في الحفظ/الترديد بنشغّل السورة من أولها كل مرة، فمش بنحفظ مكان.
+  final bool rememberPosition;
+
+  Duration _position = Duration.zero;
+  Duration _duration = Duration.zero;
+  bool _playing = false;
+  bool _prepared = false;
+  File? _file;
+  StreamSubscription&lt;Duration&gt;? _positionSub;
+  StreamSubscription&lt;Duration&gt;? _durationSub;
+  StreamSubscription&lt;void&gt;? _completeSub;
+  Timer? _saveTimer;
+
+  Duration get position =&gt; _position;
+  Duration get duration =&gt; _duration;
+  bool get playing =&gt; _playing;
+  bool get prepared =&gt; _prepared;
+  File? get file =&gt; _file;
+
+  /// بيفتح السورة ويبدأ من المكان المحفوظ (أو من الأول لو مفيش).
+  Future&lt;void&gt; open(
+    File file, {
+    bool autoplay = true,
+    bool resumeFromSaved = true,
+  }) async {
+    _file = file;
+    _prepared = true;
+    final Duration? saved = resumeFromSaved &amp;&amp; rememberPosition
+        ? await QuranAudioService.readPosition(reciter, surah)
+        : null;
+    final Duration start = saved ?? Duration.zero;
+    _position = start;
+    notifyListeners();
+    await QuranAudioService.play(file);
+    _attachStreams();
+    if (start &gt; Duration.zero) {
+      await QuranAudioService.seek(start);
+    }
+    if (!autoplay) await QuranAudioService.pause();
+    _playing = autoplay;
+    _startSaving();
+    notifyListeners();
+  }
+
+  void _attachStreams() {
+    _positionSub ??= QuranAudioService.positionStream.listen((
+      Duration value,
+    ) {
+      _position = value;
+      notifyListeners();
+    });
+    _durationSub ??= QuranAudioService.durationStream.listen((
+      Duration value,
+    ) {
+      if (value &gt; Duration.zero) {
+        _duration = value;
+        notifyListeners();
+      }
+    });
+    _completeSub ??= QuranAudioService.completeStream.listen((_) {
+      _playing = false;
+      _position = _duration;
+      unawaited(_savePosition());
+      notifyListeners();
+    });
+  }
+
+  void _startSaving() {
+    _saveTimer?.cancel();
+    _saveTimer = Timer.periodic(const Duration(seconds: 5), (_) {
+      if (_playing) unawaited(_savePosition());
+    });
+  }
+
+  Future&lt;void&gt; _savePosition() async {
+    if (!_prepared || !rememberPosition) return;
+    await QuranAudioService.savePosition(reciter, surah, _position);
+  }
+
+  Future&lt;void&gt; toggle() async {
+    if (_playing) {
+      await pause();
+    } else {
+      await resume();
+    }
+  }
+
+  Future&lt;void&gt; pause() async {
+    if (!_prepared) return;
+    await QuranAudioService.pause();
+    _playing = false;
+    await _savePosition();
+    notifyListeners();
+  }
+
+  Future&lt;void&gt; resume() async {
+    if (!_prepared) return;
+    await QuranAudioService.resume();
+    _playing = true;
+    _startSaving();
+    notifyListeners();
+  }
+
+  Future&lt;void&gt; seekTo(Duration target) async {
+    if (!_prepared) return;
+    Duration value = target;
+    if (value &lt; Duration.zero) value = Duration.zero;
+    if (_duration &gt; Duration.zero &amp;&amp; value &gt; _duration) value = _duration;
+    await QuranAudioService.seek(value);
+    _position = value;
+    await _savePosition();
+    notifyListeners();
+  }
+
+  /// ±١٥ ثانية.
+  Future&lt;void&gt; seekRelative(int seconds) =&gt;
+      seekTo(_position + Duration(seconds: seconds));
+
+  Future&lt;void&gt; close() async {
+    _saveTimer?.cancel();
+    _saveTimer = null;
+    await _savePosition();
+    await _positionSub?.cancel();
+    await _durationSub?.cancel();
+    await _completeSub?.cancel();
+    _positionSub = null;
+    _durationSub = null;
+    _completeSub = null;
+    await QuranAudioService.stop();
+    _playing = false;
+    _prepared = false;
+    _file = null;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _saveTimer?.cancel();
+    unawaited(_savePosition());
+    unawaited(_positionSub?.cancel() ?? Future&lt;void&gt;.value());
+    unawaited(_durationSub?.cancel() ?? Future&lt;void&gt;.value());
+    unawaited(_completeSub?.cancel() ?? Future&lt;void&gt;.value());
+    super.dispose();
+  }
+}
+</code></pre></details>
+</div>
+<div class="file" id="f21">
   <div class="fhead">
     <div><span class="path">lib/screens/progress_screen.dart</span>
       <div class="lines">٢٩٣ سطر · ١٢ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c19">انسخ الكود</button>
+    <button class="copy" data-copy="c21">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c19">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c21">import &#x27;../widgets/home_navigation.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:quran/quran.dart&#x27; as quran;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
@@ -7021,14 +7565,14 @@ class _ProgressScreenState extends State&lt;ProgressScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f20">
+<div class="file" id="f22">
   <div class="fhead">
     <div><span class="path">lib/screens/session_setup_screen.dart</span>
       <div class="lines">٣٩٥ سطر · ١٧ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c20">انسخ الكود</button>
+    <button class="copy" data-copy="c22">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c20">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c22">import &#x27;dart:async&#x27;;
 
 import &#x27;../widgets/home_navigation.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -7425,14 +7969,14 @@ class _SessionSetupScreenState extends State&lt;SessionSetupScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f21">
+<div class="file" id="f23">
   <div class="fhead">
     <div><span class="path">lib/screens/quran_reading_screen.dart</span>
-      <div class="lines">٦٩١ سطر · ٢٤ ك.ب</div>
+      <div class="lines">٧١٢ سطر · ٢٥ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c21">انسخ الكود</button>
+    <button class="copy" data-copy="c23">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c21">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c23">import &#x27;dart:async&#x27;;
 import &#x27;dart:io&#x27;;
 
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -7443,11 +7987,13 @@ import &#x27;../data/quran_reading_data.dart&#x27;;
 import &#x27;../data/tafsir_store.dart&#x27;;
 import &#x27;../data/wird_progress.dart&#x27;;
 import &#x27;../quran_audio_service.dart&#x27;;
+import &#x27;../quran_playback.dart&#x27;;
 import &#x27;../theme/light_palette.dart&#x27;;
 import &#x27;../theme/numerals.dart&#x27;
     show formatNumber, numeralsNotifier, NumeralStyle;
 import &#x27;../widgets/home_navigation.dart&#x27;;
 import &#x27;../widgets/quran_download_dialog.dart&#x27;;
+import &#x27;../widgets/quran_player_bar.dart&#x27;;
 
 class QuranReadingScreen extends StatefulWidget {
   const QuranReadingScreen({super.key, this.data, this.initialRef});
@@ -7472,7 +8018,7 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
   SharedPreferences? _prefs;
   String? _pendingPosition;
   bool _savingPosition = false;
-  bool _audioPlaying = false;
+  QuranPlayback? _playback;
 
   @override
   void initState() {
@@ -7554,12 +8100,17 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
   void _step(int delta) =&gt;
       _goTo(quranReadingPages[_page - 1 + delta].first, highlight: false);
 
+  void _refreshPlayback() {
+    if (mounted) setState(() {});
+  }
+
   /// تلاوة السورة اللي هو واقف عليها بنفس مشغّل شاشة الحفظ ونفس القارئ المختار.
+  /// زرار التشغيل بيوقف ويكمّل من نفس المكان، والمكان محفوظ لكل سورة وقارئ.
   Future&lt;void&gt; _playSurahAudio() async {
     final int surah = _position.surah;
-    if (_audioPlaying) {
-      await QuranAudioService.stop();
-      if (mounted) setState(() =&gt; _audioPlaying = false);
+    final QuranPlayback? current = _playback;
+    if (current != null &amp;&amp; current.surah == surah &amp;&amp; current.prepared) {
+      await current.toggle();
       return;
     }
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
@@ -7571,7 +8122,16 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
       reciterKey: reciterKey,
     );
     if (file == null || !mounted) return;
-    setState(() =&gt; _audioPlaying = true);
+    final QuranPlayback? previous = _playback;
+    previous?.removeListener(_refreshPlayback);
+    await previous?.close();
+    final QuranPlayback playback = QuranPlayback(
+      reciter: quranReciterByKey(reciterKey),
+      surah: surah,
+    )..addListener(_refreshPlayback);
+    setState(() =&gt; _playback = playback);
+    await playback.open(file);
+    if (!mounted) return;
     messenger.showSnackBar(
       SnackBar(
         content: Text(
@@ -7581,18 +8141,12 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
         duration: const Duration(seconds: 3),
       ),
     );
-    try {
-      await QuranAudioService.play(file);
-      await QuranAudioService.player.onPlayerComplete.first;
-    } catch (_) {
-      // لو التشغيل فشل على جهاز، القراءة تفضل شغالة عادي.
-    }
-    if (mounted) setState(() =&gt; _audioPlaying = false);
   }
 
   @override
   void dispose() {
-    unawaited(QuranAudioService.stop());
+    _playback?.removeListener(_refreshPlayback);
+    unawaited(_playback?.close() ?? Future&lt;void&gt;.value());
     super.dispose();
   }
 
@@ -7657,11 +8211,13 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
           actions: [
             IconButton(
               key: const ValueKey(&#x27;quran-play-surah&#x27;),
-              tooltip: _audioPlaying ? &#x27;إيقاف التلاوة&#x27; : &#x27;تشغيل تلاوة السورة&#x27;,
+              tooltip: (_playback?.playing ?? false)
+                  ? &#x27;إيقاف التلاوة مؤقتاً&#x27;
+                  : &#x27;تشغيل تلاوة السورة&#x27;,
               onPressed: data == null ? null : _playSurahAudio,
               icon: Icon(
-                _audioPlaying
-                    ? Icons.stop_circle_outlined
+                (_playback?.playing ?? false)
+                    ? Icons.pause_circle_outline_rounded
                     : Icons.play_circle_outline_rounded,
               ),
             ),
@@ -7740,6 +8296,15 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
                         ),
                       ),
                     ),
+                    if (_playback case final playback?)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: QuranPlayerBar(
+                          playback: playback,
+                          ink: ink,
+                          accent: ink,
+                        ),
+                      ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
@@ -8125,14 +8690,14 @@ class _QuranIndexState extends State&lt;_QuranIndex&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f22">
+<div class="file" id="f24">
   <div class="fhead">
     <div><span class="path">lib/screens/qibla_screen.dart</span>
       <div class="lines">٩٧٧ سطر · ٣٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c22">انسخ الكود</button>
+    <button class="copy" data-copy="c24">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c22">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c24">import &#x27;dart:async&#x27;;
 import &#x27;dart:math&#x27; as math;
 
 import &#x27;package:flutter/services.dart&#x27;;
@@ -9111,14 +9676,14 @@ class _NeedlePainter extends CustomPainter {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f23">
+<div class="file" id="f25">
   <div class="fhead">
     <div><span class="path">lib/screens/hadith_screen.dart</span>
       <div class="lines">٤٦٨ سطر · ١٦ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c23">انسخ الكود</button>
+    <button class="copy" data-copy="c25">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c23">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c25">import &#x27;../widgets/home_navigation.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
@@ -9588,14 +10153,14 @@ Future&lt;Hadith&gt; dailyHadithToday() async {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f24">
+<div class="file" id="f26">
   <div class="fhead">
     <div><span class="path">lib/screens/adhkar_screen.dart</span>
       <div class="lines">٥١٩ سطر · ١٩ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c24">انسخ الكود</button>
+    <button class="copy" data-copy="c26">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c24">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c26">import &#x27;../widgets/home_navigation.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
 import &#x27;../data/adhkar_data.dart&#x27;;
@@ -10116,14 +10681,14 @@ class _AdhkarCategoryScreenState extends State&lt;AdhkarCategoryScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f25">
+<div class="file" id="f27">
   <div class="fhead">
     <div><span class="path">lib/screens/recitation_screen.dart</span>
       <div class="lines">٤٤٠ سطر · ١٩ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c25">انسخ الكود</button>
+    <button class="copy" data-copy="c27">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c25">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c27">import &#x27;../widgets/home_navigation.dart&#x27;;
 import &#x27;dart:async&#x27;;
 import &#x27;package:camera/camera.dart&#x27;;
 import &#x27;package:flutter/foundation.dart&#x27;;
@@ -10565,14 +11130,14 @@ class _RecitationScreenState extends State&lt;RecitationScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f26">
+<div class="file" id="f28">
   <div class="fhead">
     <div><span class="path">lib/screens/ruqyah_screen.dart</span>
       <div class="lines">٦١٧ سطر · ٢١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c26">انسخ الكود</button>
+    <button class="copy" data-copy="c28">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c26">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c28">import &#x27;dart:async&#x27;;
 
 import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -11191,14 +11756,14 @@ class _RuqyahScreenState extends State&lt;RuqyahScreen&gt;
 }
 </code></pre></details>
 </div>
-<div class="file" id="f27">
+<div class="file" id="f29">
   <div class="fhead">
     <div><span class="path">lib/screens/home_screen.dart</span>
       <div class="lines">١٤٦٦ سطر · ٤٥ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c27">انسخ الكود</button>
+    <button class="copy" data-copy="c29">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c27">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c29">import &#x27;dart:async&#x27;;
 import &#x27;dart:math&#x27; as math;
 import &#x27;dart:ui&#x27; show ImageFilter;
 
@@ -12666,14 +13231,14 @@ class _UpdatePill extends StatelessWidget {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f28">
+<div class="file" id="f30">
   <div class="fhead">
     <div><span class="path">lib/screens/about_screen.dart</span>
       <div class="lines">٢٩٤ سطر · ١٠ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c28">انسخ الكود</button>
+    <button class="copy" data-copy="c30">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c28">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c30">import &#x27;../widgets/home_navigation.dart&#x27;;
 
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:flutter/services.dart&#x27;;
@@ -12969,14 +13534,14 @@ class _AboutTile extends StatelessWidget {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f29">
+<div class="file" id="f31">
   <div class="fhead">
     <div><span class="path">lib/screens/misbaha_screen.dart</span>
       <div class="lines">٦٣١ سطر · ٢٣ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c29">انسخ الكود</button>
+    <button class="copy" data-copy="c31">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c29">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c31">import &#x27;dart:async&#x27;;
 import &#x27;dart:math&#x27; as math;
 
 import &#x27;../widgets/home_navigation.dart&#x27;;
@@ -13609,14 +14174,14 @@ class _BeadPainter extends CustomPainter {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f30">
+<div class="file" id="f32">
   <div class="fhead">
     <div><span class="path">lib/screens/settings_screen.dart</span>
-      <div class="lines">١٢٣٠ سطر · ٤٩ ك.ب</div>
+      <div class="lines">١٣٨٢ سطر · ٥٧ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c30">انسخ الكود</button>
+    <button class="copy" data-copy="c32">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c30">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c32">import &#x27;dart:async&#x27;;
 
 import &#x27;../widgets/home_navigation.dart&#x27;;
 
@@ -13632,6 +14197,7 @@ import &#x27;package:timezone/timezone.dart&#x27; as tz;
 
 import &#x27;../adhan_scheduler.dart&#x27;;
 import &#x27;../quran_audio_service.dart&#x27;;
+import &#x27;../widgets/quran_download_dialog.dart&#x27;;
 import &#x27;../main.dart&#x27; show notificationsPlugin, themeNotifier;
 import &#x27;../theme/app_colors.dart&#x27;;
 import &#x27;../theme/glass.dart&#x27;;
@@ -13675,6 +14241,7 @@ class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
       };
   Timer? _offsetTimer;
   Map&lt;String, int&gt; _quranDownloadSizes = &lt;String, int&gt;{};
+  Map&lt;String, int&gt; _quranDownloadCounts = &lt;String, int&gt;{};
   String _quranReciterKey = defaultQuranReciterKey;
 
   @override
@@ -13690,15 +14257,39 @@ class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
     try {
       final Map&lt;String, int&gt; sizes = await QuranAudioService
           .allDownloadedBytes();
+      final Map&lt;String, int&gt; counts = &lt;String, int&gt;{};
+      for (final QuranReciter reciter in quranReciters) {
+        counts[reciter.key] = await QuranAudioService.downloadedSurahCount(
+          reciter,
+        );
+      }
       final String reciterKey = await QuranAudioService.readReciterKey();
       if (!mounted) return;
       setState(() {
         _quranDownloadSizes = sizes;
+        _quranDownloadCounts = counts;
         _quranReciterKey = reciterKey;
       });
     } catch (_) {
       // التخزين مش متاح — القائمة تفضل زي ما هي.
     }
+  }
+
+  Future&lt;void&gt; _setQuranReciter(String key) async {
+    setState(() =&gt; _quranReciterKey = quranReciterByKey(key).key);
+    await QuranAudioService.saveReciterKey(key);
+  }
+
+  /// تنزيل المصحف كامل للقارئ (أو اللي ناقص منه) بعد ما المستخدم يشوف الحجم.
+  Future&lt;void&gt; _downloadMushaf(QuranReciter reciter) async {
+    final int already = _quranDownloadCounts[reciter.key] ?? 0;
+    await showDialog&lt;bool&gt;(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext dialogContext) =&gt;
+          QuranBulkDownloadDialog(reciter: reciter, alreadyDownloaded: already),
+    );
+    await _loadQuranDownloads();
   }
 
   @override
@@ -14218,8 +14809,20 @@ class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
             ),
           ),
           Text(
-            hasAudio ? formatAudioSize(bytes) : &#x27;لا شيء&#x27;,
-            style: TextStyle(color: ink.withValues(alpha: 0.7), fontSize: 12),
+            hasAudio
+                ? &#x27;${formatAudioSize(bytes)} • ${_quranDownloadCounts[reciter.key] ?? 0}/١١٤&#x27;
+                : &#x27;لا شيء&#x27;,
+            style: TextStyle(color: ink.withValues(alpha: 0.7), fontSize: 11),
+          ),
+          IconButton(
+            key: ValueKey(&#x27;quran-download-${reciter.key}&#x27;),
+            tooltip: &#x27;نزّل المصحف بصوت ${reciter.name}&#x27;,
+            onPressed: () =&gt; _downloadMushaf(reciter),
+            icon: Icon(
+              Icons.download_rounded,
+              size: 20,
+              color: accent,
+            ),
           ),
           IconButton(
             key: ValueKey(&#x27;quran-delete-${reciter.key}&#x27;),
@@ -14724,18 +15327,132 @@ class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
                               Padding(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 4,
-                                  vertical: 2,
                                 ),
-                                child: Text(
-                                  &#x27;القارئ المختار: ${quranReciterByKey(_quranReciterKey).name}&#x27;,
-                                  style: TextStyle(
-                                    color: ink,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
+                                child: Row(
+                                  children: &lt;Widget&gt;[
+                                    Text(
+                                      &#x27;القارئ&#x27;,
+                                      style: TextStyle(
+                                        color: ink,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: DropdownButtonHideUnderline(
+                                        child: DropdownButton&lt;String&gt;(
+                                          key: const ValueKey(
+                                            &#x27;quran-reciter-select&#x27;,
+                                          ),
+                                          value: _quranReciterKey,
+                                          isExpanded: true,
+                                          dropdownColor: darkMode
+                                              ? const Color(0xFF1B3027)
+                                              : const Color(0xFFFFFCF2),
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          icon: Icon(
+                                            Icons.expand_more_rounded,
+                                            color: ink.withValues(alpha: 0.7),
+                                          ),
+                                          style: TextStyle(
+                                            color: ink,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                          items: &lt;DropdownMenuItem&lt;String&gt;&gt;[
+                                            for (final QuranReciter reciter
+                                                in quranReciters)
+                                              DropdownMenuItem&lt;String&gt;(
+                                                value: reciter.key,
+                                                child: Text(
+                                                  reciter.name,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                          ],
+                                          onChanged: (String? value) {
+                                            if (value != null) {
+                                              _setQuranReciter(value);
+                                            }
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(4, 2, 4, 0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: &lt;Widget&gt;[
+                                    Text(
+                                      &#x27;المصحف كامل ≈ ${approximateMushafMegabytes[quranReciterByKey(_quranReciterKey).key] ?? 0} ميجا&#x27;,
+                                      style: TextStyle(
+                                        color: ink.withValues(alpha: 0.75),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    Text(
+                                      &#x27;متنزّل ${formatAudioSize(_quranDownloadSizes[_quranReciterKey] ?? 0)} &#x27;
+                                      &#x27;(${_quranDownloadCounts[_quranReciterKey] ?? 0} من ١١٤ سورة)&#x27;,
+                                      style: TextStyle(
+                                        color: ink.withValues(alpha: 0.75),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              SizedBox(
+                                width: double.infinity,
+                                child: FilledButton.icon(
+                                  key: const ValueKey(&#x27;quran-download-all&#x27;),
+                                  onPressed: () =&gt; _downloadMushaf(
+                                    quranReciterByKey(_quranReciterKey),
+                                  ),
+                                  icon: const Icon(
+                                    Icons.download_rounded,
+                                    size: 18,
+                                  ),
+                                  label: const Text(
+                                    &#x27;نزّل القرآن كله&#x27;,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton.icon(
+                                  key: const ValueKey(&#x27;quran-delete-selected&#x27;),
+                                  onPressed:
+                                      (_quranDownloadSizes[_quranReciterKey] ??
+                                          0) &gt;
+                                      0
+                                  ? () =&gt; _deleteReciterAudio(
+                                      quranReciterByKey(_quranReciterKey),
+                                    )
+                                  : null,
+                                  icon: const Icon(
+                                    Icons.delete_outline_rounded,
+                                    size: 18,
+                                  ),
+                                  label: const Text(
+                                    &#x27;امسح تلاوات القارئ&#x27;,
+                                    style: TextStyle(fontSize: 13),
+                                  ),
+                                ),
+                              ),
+                              const Divider(height: 10),
                               for (final QuranReciter reciter in quranReciters)
                                 _quranDownloadRow(reciter, ink, accent),
                             ],
@@ -14848,14 +15565,14 @@ class _SettingsScreenState extends State&lt;SettingsScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f31">
+<div class="file" id="f33">
   <div class="fhead">
     <div><span class="path">lib/screens/prayer_times_screen.dart</span>
       <div class="lines">١٣٨٨ سطر · ٤٧ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c31">انسخ الكود</button>
+    <button class="copy" data-copy="c33">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c31">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c33">import &#x27;../widgets/home_navigation.dart&#x27;;
 
 import &#x27;dart:async&#x27;;
 import &#x27;dart:math&#x27; as math;
@@ -16245,14 +16962,14 @@ class _RingPainter extends CustomPainter {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f32">
+<div class="file" id="f34">
   <div class="fhead">
     <div><span class="path">lib/screens/memorization_screen.dart</span>
-      <div class="lines">٥٤٩ سطر · ١٩ ك.ب</div>
+      <div class="lines">٥٨٨ سطر · ٢١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c32">انسخ الكود</button>
+    <button class="copy" data-copy="c34">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c32">import &#x27;../widgets/home_navigation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c34">import &#x27;../widgets/home_navigation.dart&#x27;;
 
 import &#x27;dart:async&#x27;;
 import &#x27;dart:io&#x27;;
@@ -16263,7 +16980,9 @@ import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
 
 import &#x27;../data/tafsir_store.dart&#x27;;
 import &#x27;../quran_audio_service.dart&#x27;;
+import &#x27;../quran_playback.dart&#x27;;
 import &#x27;../widgets/quran_download_dialog.dart&#x27;;
+import &#x27;../widgets/quran_player_bar.dart&#x27;;
 import &#x27;../theme/app_colors.dart&#x27;;
 import &#x27;../theme/glass.dart&#x27;;
 import &#x27;recitation_screen.dart&#x27;;
@@ -16293,6 +17012,7 @@ class MemorizationScreen extends StatefulWidget {
 
 class _MemorizationScreenState extends State&lt;MemorizationScreen&gt; {
   bool _missingAudio = false;
+  QuranPlayback? _playback;
   List&lt;int&gt; _verses = List.of({1});
 
   bool _playing = false, _userTurn = false, _continuous = false;
@@ -16392,6 +17112,26 @@ class _MemorizationScreenState extends State&lt;MemorizationScreen&gt; {
     return downloaded;
   }
 
+  void _refreshPlayback() {
+    if (mounted) setState(() {});
+  }
+
+  /// مشغّل جديد للسورة، بعد ما نقفل اللي قبله.
+  Future&lt;QuranPlayback&gt; _startPlayback() async {
+    final QuranPlayback? previous = _playback;
+    if (previous != null) {
+      previous.removeListener(_refreshPlayback);
+      await previous.close();
+    }
+    final QuranPlayback playback = QuranPlayback(
+      reciter: quranReciterByKey(widget.reciter),
+      surah: widget.surahNumber,
+      rememberPosition: false,
+    )..addListener(_refreshPlayback);
+    if (mounted) setState(() =&gt; _playback = playback);
+    return playback;
+  }
+
   void _markMissing() {
     if (!mounted) return;
     setState(() {
@@ -16455,8 +17195,9 @@ class _MemorizationScreenState extends State&lt;MemorizationScreen&gt; {
           &#x27;استماع متصل - سورة ${quran.getSurahNameArabic(widget.surahNumber)} 📖&#x27;;
     });
     try {
-      await QuranAudioService.play(file);
-      await QuranAudioService.player.onPlayerComplete.first;
+      final QuranPlayback playback = await _startPlayback();
+      await playback.open(file, resumeFromSaved: false);
+      await QuranAudioService.completeStream.first;
       if (_playing &amp;&amp; mounted) {
         setState(() {
           _playing = false;
@@ -16496,9 +17237,10 @@ class _MemorizationScreenState extends State&lt;MemorizationScreen&gt; {
           _userTurn = false;
           _status = &#x27;استمع للقارئ ($r/${widget.repeatCount}) 🎧&#x27;;
         });
-        await QuranAudioService.play(file);
+        final QuranPlayback playback = await _startPlayback();
+        await playback.open(file, resumeFromSaved: false);
         final Duration? length = await QuranAudioService.player.getDuration();
-        await QuranAudioService.player.onPlayerComplete.first;
+        await QuranAudioService.completeStream.first;
         if (!_playing) break;
         setState(() {
           _userTurn = true;
@@ -16524,12 +17266,20 @@ class _MemorizationScreenState extends State&lt;MemorizationScreen&gt; {
       _continuous = false;
       _status = &#x27;تم الإيقاف&#x27;;
     });
-    QuranAudioService.stop();
+    final QuranPlayback? playback = _playback;
+    _playback = null;
+    if (playback != null) {
+      playback.removeListener(_refreshPlayback);
+      unawaited(playback.close());
+    } else {
+      unawaited(QuranAudioService.stop());
+    }
   }
 
   @override
   void dispose() {
-    QuranAudioService.stop();
+    _playback?.removeListener(_refreshPlayback);
+    unawaited(_playback?.close() ?? QuranAudioService.stop());
     super.dispose();
   }
 
@@ -16681,6 +17431,12 @@ class _MemorizationScreenState extends State&lt;MemorizationScreen&gt; {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (_playback case final playback?)
+                      QuranPlayerBar(
+                        playback: playback,
+                        ink: ink,
+                        accent: accent,
+                      ),
                     SizedBox(
                       height: 50,
                       child: ElevatedButton.icon(
@@ -16803,14 +17559,14 @@ class _MemorizationScreenState extends State&lt;MemorizationScreen&gt; {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f33">
+<div class="file" id="f35">
   <div class="fhead">
     <div><span class="path">lib/adhan_scheduler.dart</span>
       <div class="lines">٤٨٦ سطر · ١٨ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c33">انسخ الكود</button>
+    <button class="copy" data-copy="c35">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c33">import &#x27;package:flutter/foundation.dart&#x27; show ValueNotifier;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c35">import &#x27;package:flutter/foundation.dart&#x27; show ValueNotifier;
 import &#x27;package:flutter/services.dart&#x27;
     show MethodChannel, MissingPluginException, PlatformException;
 import &#x27;package:flutter_local_notifications/flutter_local_notifications.dart&#x27;;
@@ -17298,28 +18054,28 @@ Future&lt;String?&gt; testAdhanSound(AdhanSound sound) async {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f34">
+<div class="file" id="f36">
   <div class="fhead">
     <div><span class="path">lib/theme/home_emerald.dart</span>
       <div class="lines">٥ سطر · ١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c34">انسخ الكود</button>
+    <button class="copy" data-copy="c36">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c34">import &#x27;package:material_ui/material_ui.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c36">import &#x27;package:material_ui/material_ui.dart&#x27;;
 
 /// Home accents based on the Android launcher background (#195C56).
 const homeEmerald = Color(0xFF195C56);
 const homeEmeraldLight = Color(0xFF91DBC9);
 </code></pre></details>
 </div>
-<div class="file" id="f35">
+<div class="file" id="f37">
   <div class="fhead">
     <div><span class="path">lib/theme/app_theme.dart</span>
       <div class="lines">١٦٥ سطر · ٦ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c35">انسخ الكود</button>
+    <button class="copy" data-copy="c37">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c35">import &#x27;package:material_ui/material_ui.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c37">import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;app_colors.dart&#x27;;
 
 /// Builds the full Material [ThemeData] definitions for Ghars using Cairo font,
@@ -17486,14 +18242,14 @@ abstract final class GharsTheme {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f36">
+<div class="file" id="f38">
   <div class="fhead">
     <div><span class="path">lib/theme/glass.dart</span>
       <div class="lines">١٥٥ سطر · ٥ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c36">انسخ الكود</button>
+    <button class="copy" data-copy="c38">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c36">import &#x27;dart:ui&#x27; as ui;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c38">import &#x27;dart:ui&#x27; as ui;
 
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;app_colors.dart&#x27;;
@@ -17650,14 +18406,14 @@ class GlassCard extends StatelessWidget {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f37">
+<div class="file" id="f39">
   <div class="fhead">
     <div><span class="path">lib/theme/light_palette.dart</span>
       <div class="lines">٨ سطر · ١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c37">انسخ الكود</button>
+    <button class="copy" data-copy="c39">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c37">import &#x27;package:material_ui/material_ui.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c39">import &#x27;package:material_ui/material_ui.dart&#x27;;
 
 const Color gharsLightBackground = Color(0xFFF7F5ED);
 const Color gharsDarkBackground = Color(0xFF101E19);
@@ -17667,14 +18423,14 @@ Color gharsScreenBackground(Brightness brightness) =&gt;
     brightness == Brightness.dark ? gharsDarkBackground : gharsLightBackground;
 </code></pre></details>
 </div>
-<div class="file" id="f38">
+<div class="file" id="f40">
   <div class="fhead">
     <div><span class="path">lib/theme/app_colors.dart</span>
       <div class="lines">١٥٢ سطر · ٥ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c38">انسخ الكود</button>
+    <button class="copy" data-copy="c40">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c38">import &#x27;package:material_ui/material_ui.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c40">import &#x27;package:material_ui/material_ui.dart&#x27;;
 
 import &#x27;home_emerald.dart&#x27;;
 
@@ -17828,14 +18584,14 @@ abstract final class GharsColors {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f39">
+<div class="file" id="f41">
   <div class="fhead">
     <div><span class="path">lib/theme/numerals.dart</span>
       <div class="lines">١١٢ سطر · ٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c39">انسخ الكود</button>
+    <button class="copy" data-copy="c41">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c39">import &#x27;package:flutter/foundation.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c41">import &#x27;package:flutter/foundation.dart&#x27;;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
 
 /// Display style for digits across the app.
