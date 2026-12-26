@@ -45,14 +45,32 @@ ul.plain code{display:inline;direction:ltr}
 <h1>حوار — كود المشروع كامل</h1>
 <p class="sub">كل ملفات مشروع حوار الحالية بمسارها وزر نسخ، وزيب المشروع كامل جاهز للتحميل.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/">→ كل التطبيقات</a></p>
+<div class="card dlcard" style="border:2px solid #0FA97F">
+  <h2 style="font-size:20px;margin:0 0 10px;color:#0B3B36">نسخة إصلاح شاشة الفتح والسرعة — ٢٦ ديسمبر ٢٠٢٦</h2>
+  <a class="bigdl" href="assets/hiwar-splash-startup-2026-12-26.zip" download="hiwar-splash-startup-2026-12-26.zip">حمّل نسخة الإصلاح (hiwar-splash-startup-2026-12-26.zip)</a>
+  <p class="dlnote">إصلاح شاشة الإقلاع (لون هوية حوار + اللوجو في النص) وتأخير تهيئة الإعلانات لبعد أول فريم — ده اللي كان بيخلي الفتح ياخد ١٢ ثانية.</p>
+  <p class="dlnote">المشروع كامل: ٨٣ ملف في الـzip (1٫99 ميجا) · الجذر <code>hiwar-splash-startup/</code> · مفيش <code>key.properties</code> جوه.</p>
+  <p class="dlnote" style="margin-top:12px"><b>خطوات التركيب:</b></p>
+  <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
+    <li style="margin:0 0 6px;font-size:14px;line-height:1.9">خد نسخة احتياطية من المشروع</li>
+    <li style="margin:0 0 6px;font-size:14px;line-height:1.9">فك الزيب فوق مجلد المشروع <code>D:\FlutterProjects\hiwar</code></li>
+    <li style="margin:0 0 6px;font-size:14px;line-height:1.9"><code>flutter clean</code></li>
+    <li style="margin:0 0 6px;font-size:14px;line-height:1.9"><code>flutter pub get</code></li>
+    <li style="margin:0 0 6px;font-size:14px;line-height:1.9"><code>flutter run --profile</code></li>
+  </ol>
+  <p class="dlnote" style="margin-top:10px">الملفات اللي اتغيرت والجديدة كلها متوصوفة في <code>SPLASH-STARTUP.md</code> جوه الزيب، وفيه كمان طريقة قياس زمن أول فريم بـ<code>flutter run --profile --trace-startup</code>.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: fcad69f774fefdd936404c006ab46ad0<br>sha256: <span style="word-break:break-all">ed75fdd83697b455f8ab85290f37845a0c21f974978cc8dc3f31c19040f9b36c</span></p>
+</div>
 
 <div class="card dlcard">
   <a class="bigdl" href="assets/hiwar-v2-2026-12-20.zip" download="hiwar-v2-2026-12-20.zip">حمّل المشروع كامل (hiwar-v2-2026-12-20.zip)</a>
   <p class="dlver">آخر تحديث: ٢٠ ديسمبر ٢٠٢٦ · ١١:٤٧ م — نسخة v2</p>
-  <p class="dlnote">المشروع كامل: ٨٦ ملف في الـzip (3٫97 ميجا) — منهم ٥٤ ملف كود معروض تحت.</p>
+  <p class="dlnote">المشروع كامل: ٨٥ ملف في الـzip (3٫97 ميجا) — منهم ٥٣ ملف كود معروض تحت.</p>
+  <p class="dlnote" style="background:#FFF8E7;border:1px solid #FFC24D;border-radius:12px;padding:10px 12px;color:#4A2E00">اتنزع من الزيب ملف <code>android/key.properties</code> يوم ٢٦ ديسمبر ٢٠٢٦ لأنه كان فيه باسورد الـkeystore. المحتوى الباقي كله زي ما هو بالحرف — الهاش اتغير بسبب ده بس.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 9e895dcc6136d1b40b69515bde22b1d9<br>sha256: <span style="word-break:break-all">d0bde6d3925a1474203bea405f3f479788cc2bc99c714d40980c429fc8ff7b18</span></p>
   
 </div>
-<h2 class="sec">ملفات المشروع (٥٤ ملف)</h2>
+<h2 class="sec">ملفات المشروع (٥٣ ملف)</h2>
 <div class="file" id="f1">
   <div class="fhead">
     <div><span class="path">README.md</span>
@@ -1363,19 +1381,6 @@ exit /b 1
 if &quot;%OS%&quot;==&quot;Windows_NT&quot; endlocal
 
 :omega
-</code></pre></details>
-</div>
-<div class="file" id="f27">
-  <div class="fhead">
-    <div><span class="path">android/key.properties</span>
-      <div class="meta"><span class="lines">٤ سطر · ١ ك.ب</span></div>
-    </div>
-    <button class="copy" data-copy="c27">انسخ الكود</button>
-  </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c27">storePassword=100883
-keyPassword=100883
-keyAlias=upload
-storeFile=d:/keys/hiwar-upload.jks
 </code></pre></details>
 </div>
 <div class="file" id="f28">
