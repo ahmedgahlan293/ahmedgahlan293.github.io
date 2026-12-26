@@ -55,10 +55,10 @@ ul.plain code{display:inline;direction:ltr}
     <li style="margin:0 0 6px">التطبيق مبقاش يقفل لوحده بعد ما الجلسة تخلص.</li>
     <li style="margin:0 0 6px">التفصيل: منبه الإشعار كان بيتضرب في نفس لحظة نهاية الجلسة والكود اللي بيستقبله كان بيوقع، فالتطبيق كان بيقفل قبل ما شاشة النتيجة تظهر — اتظبط.</li>
   </ul>
-<p class="dlnote" style="background:#FFF8E7;border:1px solid #FFC24D;border-radius:12px;padding:10px 12px;color:#4A2E00;font-size:13px">لو ظهر خطأ إن Gradle أقدم من المطلوب، نزّل الزيب ده — ملفات البناء فيه متحدّثة (Gradle 9.5.0 · AGP 9.3.1 · Kotlin 2.4.20 · desugar_jdk_libs 2.1.5).</p>
+<p class="dlnote" style="background:#FFF8E7;border:1px solid #FFC24D;border-radius:12px;padding:10px 12px;color:#4A2E00;font-size:13px">لو ظهر خطأ إن Gradle أقدم من المطلوب أو إن الـdaemon وقع، نزّل الزيب ده — ملفات البناء فيه متحدّثة (Gradle 9.5.0 · AGP 9.3.1 · Kotlin 2.4.20 · ذاكرة ٤ جيجا).</p>
   <p class="dlnote" style="margin-top:8px;font-size:12.5px">الملفات اللي اتغيرت في النسخة دي: <code style="display:inline;direction:ltr">PROJECT.md</code>، <code style="display:inline;direction:ltr">android/app/build.gradle.kts</code>، <code style="display:inline;direction:ltr">android/app/proguard-rules.pro</code>، <code style="display:inline;direction:ltr">android/gradle.properties</code>، <code style="display:inline;direction:ltr">lib/services/journey_controller.dart</code>، <code style="display:inline;direction:ltr">lib/services/session_notifier.dart</code>، <code style="display:inline;direction:ltr">pubspec.yaml</code>، و١ ملف جديد (<code style="display:inline;direction:ltr">docs/RELEASE-v1.0.3.md</code>).</p>
   <p class="dlnote" style="margin-top:8px;font-size:12.5px;color:var(--ink-soft)">الأرشيف: <a href="assets/rehlet-namla-full-1.0.2-5.zip">1.0.2+5</a> · <a href="assets/namla-update-1.0.2.zip">namla-update-1.0.2.zip</a></p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: aad572fe61ed6c20ebef056fd4dd0fe5<br>sha256: <span style="word-break:break-all">19602e7f580068d6710dce2bc48c7960c3a07ce09707e581473744cf29dead66</span></p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 7ae972a9bf33b1380d9967688b769fb7<br>sha256: <span style="word-break:break-all">8c731cbb38de4312d6675a1ac6e0bd93c69838d47d57abc48193d15767ad6886</span></p>
 </div>
 <h2 class="sec">ملفات المشروع (٥٧ ملف)</h2>
 <div class="file" id="f1">
@@ -1237,11 +1237,13 @@ tasks.register&lt;Delete&gt;(&quot;clean&quot;) {
 <div class="file" id="f28">
   <div class="fhead">
     <div><span class="path">android/gradle.properties</span>
-      <div class="meta"><span style="display:inline-block;background:#2E7A6A;color:#fff;border-radius:99px;padding:1px 8px;font-size:10.5px;font-weight:800">متغير في ١٫٠٫٣</span> <span class="lines">١١ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span style="display:inline-block;background:#2E7A6A;color:#fff;border-radius:99px;padding:1px 8px;font-size:10.5px;font-weight:800">متغير في ١٫٠٫٣</span> <span class="lines">١٣ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c28">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c28">org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=4G -XX:ReservedCodeCacheSize=512m -XX:+HeapDumpOnOutOfMemoryError
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c28">org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError
+org.gradle.parallel=false
+kotlin.daemon.jvmargs=-Xmx2G
 android.useAndroidX=true
 # R8 full mode بيشيل الـgeneric signatures اللي Gson محتاجها. من غير السطر ده،
 # ريسيفر الإشعارات المجدولة بيرمي &quot;Missing type parameter&quot; وقت ما المنبه يضرب،
