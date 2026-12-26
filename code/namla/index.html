@@ -55,9 +55,10 @@ ul.plain code{display:inline;direction:ltr}
     <li style="margin:0 0 6px">التطبيق مبقاش يقفل لوحده بعد ما الجلسة تخلص.</li>
     <li style="margin:0 0 6px">التفصيل: منبه الإشعار كان بيتضرب في نفس لحظة نهاية الجلسة والكود اللي بيستقبله كان بيوقع، فالتطبيق كان بيقفل قبل ما شاشة النتيجة تظهر — اتظبط.</li>
   </ul>
+<p class="dlnote" style="background:#FFF8E7;border:1px solid #FFC24D;border-radius:12px;padding:10px 12px;color:#4A2E00;font-size:13px">لو ظهر خطأ إن Gradle أقدم من المطلوب، نزّل الزيب ده — ملفات البناء فيه متحدّثة (Gradle 9.5.0 · AGP 9.3.1 · Kotlin 2.4.20 · desugar_jdk_libs 2.1.5).</p>
   <p class="dlnote" style="margin-top:8px;font-size:12.5px">الملفات اللي اتغيرت في النسخة دي: <code style="display:inline;direction:ltr">PROJECT.md</code>، <code style="display:inline;direction:ltr">android/app/build.gradle.kts</code>، <code style="display:inline;direction:ltr">android/app/proguard-rules.pro</code>، <code style="display:inline;direction:ltr">android/gradle.properties</code>، <code style="display:inline;direction:ltr">lib/services/journey_controller.dart</code>، <code style="display:inline;direction:ltr">lib/services/session_notifier.dart</code>، <code style="display:inline;direction:ltr">pubspec.yaml</code>، و١ ملف جديد (<code style="display:inline;direction:ltr">docs/RELEASE-v1.0.3.md</code>).</p>
   <p class="dlnote" style="margin-top:8px;font-size:12.5px;color:var(--ink-soft)">الأرشيف: <a href="assets/rehlet-namla-full-1.0.2-5.zip">1.0.2+5</a> · <a href="assets/namla-update-1.0.2.zip">namla-update-1.0.2.zip</a></p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: bf90886095ddbba8a1333d5ec0c8001e<br>sha256: <span style="word-break:break-all">226d7e20e58c0b5beffa1e9582a55696d5bf44e5bfe1d1f6581bef39d20fe15d</span></p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: aad572fe61ed6c20ebef056fd4dd0fe5<br>sha256: <span style="word-break:break-all">19602e7f580068d6710dce2bc48c7960c3a07ce09707e581473744cf29dead66</span></p>
 </div>
 <h2 class="sec">ملفات المشروع (٥٧ ملف)</h2>
 <div class="file" id="f1">
@@ -235,7 +236,7 @@ flutter {
 }
 
 dependencies {
-    coreLibraryDesugaring(&quot;com.android.tools:desugar_jdk_libs:2.1.4&quot;)
+    coreLibraryDesugaring(&quot;com.android.tools:desugar_jdk_libs:2.1.5&quot;)
     // إعلانات Google (Next-Gen) بتجرّ معاها WorkManager قديم 2.7.0،
     // والنسخة دي مش متوافقة مع AGP 9 وبتحاول تبني WorkDatabase وقت الفتح فبتكرش.
     // الترقية دي بتخلي Gradle يختار النسخة الجديدة بدل القديمة.
@@ -1236,7 +1237,7 @@ tasks.register&lt;Delete&gt;(&quot;clean&quot;) {
 <div class="file" id="f28">
   <div class="fhead">
     <div><span class="path">android/gradle.properties</span>
-      <div class="meta"><span style="display:inline-block;background:#2E7A6A;color:#fff;border-radius:99px;padding:1px 8px;font-size:10.5px;font-weight:800">متغير في ١٫٠٫٣</span> <span class="lines">٧ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span style="display:inline-block;background:#2E7A6A;color:#fff;border-radius:99px;padding:1px 8px;font-size:10.5px;font-weight:800">متغير في ١٫٠٫٣</span> <span class="lines">١١ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c28">انسخ الكود</button>
   </div>
@@ -1247,12 +1248,16 @@ android.useAndroidX=true
 # والاستثناء ده FATAL على الخيط الرئيسي فبيقفل التطبيق. ده كان سبب القفل عند
 # نهاية الجلسة (المنبه مضبوط على وقت النهاية بالظبط).
 android.r8.strictFullModeForKeepRules=false
+# This newDsl flag was added by the Flutter template
+android.newDsl=false
+# This builtInKotlin flag was added by the Flutter template
+android.builtInKotlin=false
 </code></pre></details>
 </div>
 <div class="file" id="f29">
   <div class="fhead">
     <div><span class="path">android/gradle/wrapper/gradle-wrapper.properties</span>
-      <div class="meta"><span class="lines">٥ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span style="display:inline-block;background:#2E7A6A;color:#fff;border-radius:99px;padding:1px 8px;font-size:10.5px;font-weight:800">متغير في ١٫٠٫٣</span> <span class="lines">٥ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c29">انسخ الكود</button>
   </div>
@@ -1260,7 +1265,7 @@ android.r8.strictFullModeForKeepRules=false
 distributionPath=wrapper/dists
 zipStoreBase=GRADLE_USER_HOME
 zipStorePath=wrapper/dists
-distributionUrl=https\://services.gradle.org/distributions/gradle-8.14-all.zip
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-all.zip
 </code></pre></details>
 </div>
 <div class="file" id="f30">
@@ -1365,7 +1370,7 @@ if &quot;%OS%&quot;==&quot;Windows_NT&quot; endlocal
 <div class="file" id="f31">
   <div class="fhead">
     <div><span class="path">android/settings.gradle.kts</span>
-      <div class="meta"><span class="lines">٢٦ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span style="display:inline-block;background:#2E7A6A;color:#fff;border-radius:99px;padding:1px 8px;font-size:10.5px;font-weight:800">متغير في ١٫٠٫٣</span> <span class="lines">٢٦ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c31">انسخ الكود</button>
   </div>
@@ -1390,8 +1395,8 @@ if &quot;%OS%&quot;==&quot;Windows_NT&quot; endlocal
 
 plugins {
     id(&quot;dev.flutter.flutter-plugin-loader&quot;) version &quot;1.0.0&quot;
-    id(&quot;com.android.application&quot;) version &quot;8.11.1&quot; apply false
-    id(&quot;org.jetbrains.kotlin.android&quot;) version &quot;2.2.20&quot; apply false
+    id(&quot;com.android.application&quot;) version &quot;9.3.1&quot; apply false
+    id(&quot;org.jetbrains.kotlin.android&quot;) version &quot;2.4.20&quot; apply false
 }
 
 include(&quot;:app&quot;)
