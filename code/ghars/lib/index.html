@@ -49,7 +49,7 @@ ul.plain code{display:inline;direction:ltr}
 <p style="margin:0 0 14px"><a class="back" href="../">→ صفحة غرس</a></p>
 <div class="card dlcard">
   <a class="bigdl" href="../assets/ghars-v1.0.2.zip" download="ghars-v1.0.2.zip">حمّل المشروع كامل (ghars-v1.0.2.zip)</a>
-  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ١:٣٩ ص — نسخة 1.0.2+4</p>
+  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ٢:٣٧ ص — نسخة 1.0.2+5</p>
   <p class="dlnote">٤١ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
 </div>
 <h2 class="sec">ملفات كود التطبيق (lib) (٤١ ملف)</h2>
@@ -248,7 +248,7 @@ class _NavButton extends StatelessWidget {
 <div class="file" id="f3">
   <div class="fhead">
     <div><span class="path">lib/widgets/quran_player_bar.dart</span>
-      <div class="lines">١٠٦ سطر · ٤ ك.ب</div>
+      <div class="lines">١٥٧ سطر · ٦ ك.ب</div>
     </div>
     <button class="copy" data-copy="c3">انسخ الكود</button>
   </div>
@@ -264,36 +264,53 @@ String playbackClock(Duration value) {
   return &#x27;$minutes:${seconds.toString().padLeft(2, &#x27;0&#x27;)}&#x27;;
 }
 
-/// شريط تشغيل التلاوة: تقديم وتأخير (±١٥ ثانية)، ووقف وكمّل من نفس المكان.
-class QuranPlayerBar extends StatelessWidget {
+/// شريط تشغيل التلاوة: الشريط بيتحرك مع الوقت وبيتسحب للتقديم والتأخير،
+/// وفيه أزرار ±١٥ ثانية ووقف/كمّل من نفس المكان.
+class QuranPlayerBar extends StatefulWidget {
   const QuranPlayerBar({
     super.key,
     required this.playback,
     this.ink,
     this.accent,
+    this.autoContinue,
+    this.onToggleAutoContinue,
   });
 
   final QuranPlayback playback;
   final Color? ink;
   final Color? accent;
 
+  /// اختيار المستخدم: متابعة السورة اللي بعدها لوحدها ولا لأ.
+  final bool? autoContinue;
+  final VoidCallback? onToggleAutoContinue;
+
+  @override
+  State&lt;QuranPlayerBar&gt; createState() =&gt; _QuranPlayerBarState();
+}
+
+class _QuranPlayerBarState extends State&lt;QuranPlayerBar&gt; {
+  /// القيمة اللي المستخدم بيسحبها دلوقتي (قبل ما يسيب الشريط).
+  double? _dragValue;
+
   @override
   Widget build(BuildContext context) {
-    final Color color = ink ?? Theme.of(context).colorScheme.onSurface;
-    final Color tint = accent ?? Theme.of(context).colorScheme.primary;
+    final Color color = widget.ink ?? Theme.of(context).colorScheme.onSurface;
+    final Color tint = widget.accent ?? Theme.of(context).colorScheme.primary;
     return AnimatedBuilder(
-      animation: playback,
+      animation: widget.playback,
       builder: (BuildContext context, Widget? _) {
-        final double max = playback.duration.inMilliseconds.toDouble();
-        final double raw = playback.position.inMilliseconds.toDouble();
-        final double value = max &gt; 0 ? raw.clamp(0, max).toDouble() : 0;
+        final double max = widget.playback.duration.inMilliseconds.toDouble();
+        final double raw = widget.playback.position.inMilliseconds.toDouble();
+        final double current = max &gt; 0 ? raw.clamp(0, max).toDouble() : 0;
+        final double value = (_dragValue ?? current).clamp(0, max &gt; 0 ? max : 1);
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: &lt;Widget&gt;[
             SliderTheme(
               data: SliderTheme.of(context).copyWith(
-                trackHeight: 3,
-                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+                trackHeight: 4,
+                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
+                overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
               ),
               child: Slider(
                 key: const ValueKey(&#x27;quran-player-slider&#x27;),
@@ -301,9 +318,19 @@ class QuranPlayerBar extends StatelessWidget {
                 max: max &gt; 0 ? max : 1,
                 activeColor: tint,
                 inactiveColor: color.withValues(alpha: 0.22),
+                onChangeStart: max &gt; 0
+                    ? (double v) =&gt; setState(() =&gt; _dragValue = v)
+                    : null,
                 onChanged: max &gt; 0
-                    ? (double v) =&gt;
-                          playback.seekTo(Duration(milliseconds: v.round()))
+                    ? (double v) =&gt; setState(() =&gt; _dragValue = v)
+                    : null,
+                onChangeEnd: max &gt; 0
+                    ? (double v) {
+                        setState(() =&gt; _dragValue = null);
+                        widget.playback.seekTo(
+                          Duration(milliseconds: v.round()),
+                        );
+                      }
                     : null,
               ),
             ),
@@ -312,25 +339,31 @@ class QuranPlayerBar extends StatelessWidget {
               child: Row(
                 children: &lt;Widget&gt;[
                   Text(
-                    playbackClock(playback.position),
+                    playbackClock(
+                      _dragValue == null
+                          ? widget.playback.position
+                          : Duration(milliseconds: _dragValue!.round()),
+                    ),
                     style: TextStyle(fontSize: 12, color: color),
                   ),
                   const Spacer(),
                   IconButton(
                     key: const ValueKey(&#x27;quran-player-back15&#x27;),
                     tooltip: &#x27;تأخير ١٥ ثانية&#x27;,
-                    onPressed: playback.prepared
-                        ? () =&gt; playback.seekRelative(-15)
+                    onPressed: widget.playback.prepared
+                        ? () =&gt; widget.playback.seekRelative(-15)
                         : null,
                     icon: Icon(Icons.fast_rewind_rounded, color: color),
                   ),
                   IconButton(
                     key: const ValueKey(&#x27;quran-player-toggle&#x27;),
-                    tooltip: playback.playing ? &#x27;إيقاف مؤقت&#x27; : &#x27;كمّل&#x27;,
-                    onPressed: playback.prepared ? playback.toggle : null,
+                    tooltip: widget.playback.playing ? &#x27;إيقاف مؤقت&#x27; : &#x27;كمّل&#x27;,
+                    onPressed: widget.playback.prepared
+                        ? widget.playback.toggle
+                        : null,
                     iconSize: 34,
                     icon: Icon(
-                      playback.playing
+                      widget.playback.playing
                           ? Icons.pause_circle_filled_rounded
                           : Icons.play_circle_fill_rounded,
                       color: tint,
@@ -339,14 +372,32 @@ class QuranPlayerBar extends StatelessWidget {
                   IconButton(
                     key: const ValueKey(&#x27;quran-player-forward15&#x27;),
                     tooltip: &#x27;تقديم ١٥ ثانية&#x27;,
-                    onPressed: playback.prepared
-                        ? () =&gt; playback.seekRelative(15)
+                    onPressed: widget.playback.prepared
+                        ? () =&gt; widget.playback.seekRelative(15)
                         : null,
                     icon: Icon(Icons.fast_forward_rounded, color: color),
                   ),
+                  if (widget.autoContinue != null)
+                    IconButton(
+                      key: const ValueKey(&#x27;quran-player-auto-continue&#x27;),
+                      tooltip: widget.autoContinue!
+                          ? &#x27;متابعة تلقائية: شغالة&#x27;
+                          : &#x27;متابعة تلقائية: مقفولة&#x27;,
+                      onPressed: widget.onToggleAutoContinue,
+                      icon: Icon(
+                        widget.autoContinue!
+                            ? Icons.skip_next_rounded
+                            : Icons.skip_next_outlined,
+                        color: widget.autoContinue!
+                            ? tint
+                            : color.withValues(alpha: 0.5),
+                      ),
+                    ),
                   const Spacer(),
                   Text(
-                    playbackClock(playback.duration),
+                    widget.playback.duration &gt; Duration.zero
+                        ? &#x27;من ${playbackClock(widget.playback.duration)}&#x27;
+                        : &#x27;من —&#x27;,
                     style: TextStyle(fontSize: 12, color: color),
                   ),
                 ],
@@ -441,7 +492,7 @@ class GharsHeader extends StatelessWidget {
 <div class="file" id="f5">
   <div class="fhead">
     <div><span class="path">lib/widgets/quran_download_dialog.dart</span>
-      <div class="lines">٣٠٠ سطر · ٩ ك.ب</div>
+      <div class="lines">٣٠٧ سطر · ٩ ك.ب</div>
     </div>
     <button class="copy" data-copy="c5">انسخ الكود</button>
   </div>
@@ -463,7 +514,14 @@ Future&lt;File?&gt; ensureQuranSurah(
   final String key = reciterKey ?? await QuranAudioService.readReciterKey();
   final QuranReciter reciter = quranReciterByKey(key);
   final File? existing = await QuranAudioService.localFile(reciter, surah);
-  if (existing != null) return existing;
+  if (existing != null) {
+    // لو الملف قديم ناقص، بنكمّل التنزيل الأول بدل ما نشغّل ملف مقطوع.
+    final File? complete = await QuranAudioService.ensureComplete(
+      reciter,
+      surah,
+    );
+    if (complete != null) return complete;
+  }
   if (!context.mounted) return null;
   return showDialog&lt;File?&gt;(
     context: context,
@@ -594,7 +652,7 @@ class _QuranDownloadDialogState extends State&lt;QuranDownloadDialog&gt; {
           if (_failed) ...&lt;Widget&gt;[
             const SizedBox(height: 12),
             Text(
-              &#x27;التنزيل ما كملش. اتأكد من الإنترنت وجرّب تاني.&#x27;,
+              &#x27;التنزيل مكتملش — جرّب تاني.&#x27;,
               style: theme.textTheme.bodySmall,
             ),
           ],
@@ -6673,7 +6731,7 @@ class GharsApp extends StatelessWidget {
 <div class="file" id="f19">
   <div class="fhead">
     <div><span class="path">lib/quran_audio_service.dart</span>
-      <div class="lines">٤١١ سطر · ١٤ ك.ب</div>
+      <div class="lines">٥٣٥ سطر · ١٩ ك.ب</div>
     </div>
     <button class="copy" data-copy="c19">انسخ الكود</button>
   </div>
@@ -6681,6 +6739,7 @@ class GharsApp extends StatelessWidget {
 import &#x27;dart:io&#x27;;
 
 import &#x27;package:audioplayers/audioplayers.dart&#x27;;
+import &#x27;package:flutter/foundation.dart&#x27; show visibleForTesting;
 import &#x27;package:http/http.dart&#x27; as http;
 import &#x27;package:path_provider/path_provider.dart&#x27;;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
@@ -6770,16 +6829,46 @@ class QuranAudioService {
   QuranAudioService._();
 
   static const String reciterPrefKey = &#x27;ghars_quran_reciter&#x27;;
+  static const String autoContinuePrefKey = &#x27;ghars_quran_auto_continue&#x27;;
   static const String _folder = &#x27;quran&#x27;;
 
   /// أقل حجم مقبول لملف سورة (أي حاجة أصغر تبقى تنزيل فاشل أو صفحة خطأ).
   static const int minimumAudioBytes = 50000;
 
+  /// للاختبارات: سيرفر محلي بدل mp3quran، ومجلد بدل مستندات التطبيق.
+  @visibleForTesting
+  static String? testServerBase;
+
+  @visibleForTesting
+  static Directory? testBaseDirectory;
+
+  static String _urlFor(QuranReciter reciter, int surah) {
+    final String? base = testServerBase;
+    if (base != null) {
+      return &#x27;$base${quranSurahFileName(surah)}&#x27;;
+    }
+    return quranSurahUrl(reciter, surah);
+  }
+
+  static Future&lt;Directory&gt; _baseDir() async =&gt;
+      testBaseDirectory ?? await getApplicationDocumentsDirectory();
+
   /// مشغّل واحد مشترك بين شاشة الحفظ/الترديد وشاشة القرآن.
   /// بيتعمل عند أول تشغيل فعلي، عشان الشاشات اللي مابتشغّلش صوت متلمسوش.
   static AudioPlayer? _player;
 
-  static AudioPlayer get player =&gt; _player ??= AudioPlayer();
+  static AudioPlayer get player =&gt; _player ??= _createPlayer();
+
+  /// المشغّل الافتراضي بيحدّث الموضع مع كل فريم؛ لو الشاشة ساكنة مفيش فريمات
+  /// فبيوقف عند ٠:٠٠. مؤقّت كل نصف ثانية بيضمن إن الموضع بيتحدّث والشريط بيمشي.
+  static AudioPlayer _createPlayer() {
+    final AudioPlayer created = AudioPlayer();
+    created.positionUpdater = TimerPositionUpdater(
+      getPosition: created.getCurrentPosition,
+      interval: const Duration(milliseconds: 500),
+    );
+    return created;
+  }
 
   static Future&lt;String&gt; readReciterKey() async {
     try {
@@ -6787,6 +6876,25 @@ class QuranAudioService {
       return quranReciterByKey(prefs.getString(reciterPrefKey)).key;
     } catch (_) {
       return defaultQuranReciterKey;
+    }
+  }
+
+  /// هل المستخدم اختار «متابعة» قبل كده؟ لو آه بنكمّل السورة اللي بعدها لوحده.
+  static Future&lt;bool&gt; readAutoContinue() async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      return prefs.getBool(autoContinuePrefKey) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future&lt;void&gt; saveAutoContinue(bool value) async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(autoContinuePrefKey, value);
+    } catch (_) {
+      // مفيش تخزين — الاختيار يفضل للجلسة الحالية.
     }
   }
 
@@ -6801,7 +6909,7 @@ class QuranAudioService {
 
   static Future&lt;Directory?&gt; _reciterDir(QuranReciter reciter) async {
     try {
-      final Directory base = await getApplicationDocumentsDirectory();
+      final Directory base = await _baseDir();
       final Directory dir = Directory(&#x27;${base.path}/$_folder/${reciter.key}&#x27;);
       if (!await dir.exists()) await dir.create(recursive: true);
       return dir;
@@ -6813,7 +6921,7 @@ class QuranAudioService {
   /// مسار الملف لو السورة متنزّلة وكاملة، وإلا null.
   static Future&lt;File?&gt; localFile(QuranReciter reciter, int surah) async {
     try {
-      final Directory base = await getApplicationDocumentsDirectory();
+      final Directory base = await _baseDir();
       final File file = File(
         &#x27;${base.path}/$_folder/${reciter.key}/${quranSurahFileName(surah)}&#x27;,
       );
@@ -6828,12 +6936,42 @@ class QuranAudioService {
   static Future&lt;bool&gt; isDownloaded(QuranReciter reciter, int surah) async =&gt;
       await localFile(reciter, surah) != null;
 
+  /// لو الملف موجود بس أصغر من اللي على السيرفر (تنزيل اتقطع قبل كده)،
+  /// بيكمّل التنزيل لنفس الحجم. ده استكمال لتنزيل المستخدم وافق عليه،
+  /// مش تنزيل جديد، وبيرجع الملف السليم أو null لو مفيش ملف أصلاً.
+  static Future&lt;File?&gt; ensureComplete(
+    QuranReciter reciter,
+    int surah, {
+    void Function(int received, int total)? onProgress,
+  }) async {
+    final File? existing = await localFile(reciter, surah);
+    if (existing == null) return null;
+    final int localBytes = await existing.length();
+    final int? remoteBytes = await remoteSize(reciter, surah);
+    if (remoteBytes != null &amp;&amp; localBytes &gt;= remoteBytes) return existing;
+    final File? repaired = await download(
+      reciter,
+      surah,
+      onProgress: onProgress,
+    );
+    if (repaired != null) return repaired;
+    return await localFile(reciter, surah);
+  }
+
   /// حجم السورة على السيرفر قبل التنزيل (من غير ما ننزّل حاجة).
   static Future&lt;int?&gt; remoteSize(QuranReciter reciter, int surah) async {
+    final int? head = await _headSize(reciter, surah);
+    if (head != null) return head;
+    // بعض السيرفرات مبتديش Content-Length في HEAD، فبنسأل ببايت واحد
+    // ونقرا الحجم الكامل من Content-Range.
+    return _rangeProbeSize(reciter, surah);
+  }
+
+  static Future&lt;int?&gt; _headSize(QuranReciter reciter, int surah) async {
     final http.Client client = http.Client();
     try {
       final http.Response response = await client
-          .head(Uri.parse(quranSurahUrl(reciter, surah)))
+          .head(Uri.parse(_urlFor(reciter, surah)))
           .timeout(const Duration(seconds: 20));
       if (response.statusCode != 200) return null;
       final int? length = response.contentLength;
@@ -6846,10 +6984,36 @@ class QuranAudioService {
     }
   }
 
+  static Future&lt;int?&gt; _rangeProbeSize(QuranReciter reciter, int surah) async {
+    final http.Client client = http.Client();
+    try {
+      final http.Request request = http.Request(
+        &#x27;GET&#x27;,
+        Uri.parse(_urlFor(reciter, surah)),
+      );
+      request.headers[&#x27;Range&#x27;] = &#x27;bytes=0-0&#x27;;
+      final http.StreamedResponse response = await client
+          .send(request)
+          .timeout(const Duration(seconds: 20));
+      final String? contentRange = response.headers[&#x27;content-range&#x27;];
+      await response.stream.drain&lt;void&gt;();
+      if (response.statusCode != 206 || contentRange == null) return null;
+      final int slash = contentRange.lastIndexOf(&#x27;/&#x27;);
+      if (slash &lt; 0) return null;
+      final int? total = int.tryParse(contentRange.substring(slash + 1));
+      if (total == null || total &lt;= 0) return null;
+      return total;
+    } catch (_) {
+      return null;
+    } finally {
+      client.close();
+    }
+  }
+
   /// مجموع اللي متنزّل للقارئ ده على الجهاز.
   static Future&lt;int&gt; downloadedBytes(QuranReciter reciter) async {
     try {
-      final Directory base = await getApplicationDocumentsDirectory();
+      final Directory base = await _baseDir();
       final Directory dir = Directory(&#x27;${base.path}/$_folder/${reciter.key}&#x27;);
       if (!await dir.exists()) return 0;
       int total = 0;
@@ -6879,7 +7043,7 @@ class QuranAudioService {
 
   static Future&lt;void&gt; deleteReciter(QuranReciter reciter) async {
     try {
-      final Directory base = await getApplicationDocumentsDirectory();
+      final Directory base = await _baseDir();
       final Directory dir = Directory(&#x27;${base.path}/$_folder/${reciter.key}&#x27;);
       if (await dir.exists()) await dir.delete(recursive: true);
     } catch (_) {
@@ -6904,11 +7068,15 @@ class QuranAudioService {
     final http.Client client = http.Client();
     IOSink? openSink;
     try {
+      // ملف قديم ناقص: بنحوّله لـ.part عشان الاستكمال يكمّل منه بدل ما يبدأ من الأول.
+      if (!await part.exists() &amp;&amp; await target.exists()) {
+        await target.rename(part.path);
+      }
       int start = 0;
       if (await part.exists()) start = await part.length();
       final http.Request request = http.Request(
         &#x27;GET&#x27;,
-        Uri.parse(quranSurahUrl(reciter, surah)),
+        Uri.parse(_urlFor(reciter, surah)),
       );
       if (start &gt; 0) request.headers[&#x27;Range&#x27;] = &#x27;bytes=$start-&#x27;;
       final http.StreamedResponse response = await client
@@ -6945,8 +7113,16 @@ class QuranAudioService {
         if (await part.exists()) await part.delete();
         return null;
       }
-      if (await part.length() &lt; minimumAudioBytes) {
+      final int written = await part.length();
+      if (written &lt; minimumAudioBytes) {
         await part.delete();
+        return null;
+      }
+      // أهم شرط: الملف لازم يكون بنفس الحجم اللي السيرفر قاله،
+      // وإلا يبقى تنزيل اتقطع ومنسجّلش كأنه كامل.
+      int? expected = total &gt; 0 ? total : null;
+      expected ??= await remoteSize(reciter, surah);
+      if (expected != null &amp;&amp; written != expected) {
         return null;
       }
       if (await target.exists()) await target.delete();
@@ -6983,24 +7159,30 @@ class QuranAudioService {
   static Stream&lt;void&gt; get completeStream =&gt; player.onPlayerComplete;
 
   static Future&lt;void&gt; pause() async {
+    final AudioPlayer? current = _player;
+    if (current == null) return;
     try {
-      await player.pause();
+      await current.pause();
     } catch (_) {
       // مفيش صوت شغال.
     }
   }
 
   static Future&lt;void&gt; resume() async {
+    final AudioPlayer? current = _player;
+    if (current == null) return;
     try {
-      await player.resume();
+      await current.resume();
     } catch (_) {
       // الملف اتقفل أو خلص.
     }
   }
 
   static Future&lt;void&gt; seek(Duration target) async {
+    final AudioPlayer? current = _player;
+    if (current == null) return;
     try {
-      await player.seek(target);
+      await current.seek(target);
     } catch (_) {
       // المشغّل مش جاهز للتنقل.
     }
@@ -7093,7 +7275,7 @@ class QuranAudioService {
 <div class="file" id="f20">
   <div class="fhead">
     <div><span class="path">lib/quran_playback.dart</span>
-      <div class="lines">١٦٤ سطر · ٤ ك.ب</div>
+      <div class="lines">١٩٨ سطر · ٦ ك.ب</div>
     </div>
     <button class="copy" data-copy="c20">انسخ الكود</button>
   </div>
@@ -7119,6 +7301,9 @@ class QuranPlayback extends ChangeNotifier {
   /// في الحفظ/الترديد بنشغّل السورة من أولها كل مرة، فمش بنحفظ مكان.
   final bool rememberPosition;
 
+  /// بيتنادى لما السورة تخلص (عشان نكمّل اللي بعدها).
+  VoidCallback? onCompleted;
+
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
   bool _playing = false;
@@ -7128,6 +7313,15 @@ class QuranPlayback extends ChangeNotifier {
   StreamSubscription&lt;Duration&gt;? _durationSub;
   StreamSubscription&lt;void&gt;? _completeSub;
   Timer? _saveTimer;
+
+  /// للاختبارات: بنحط موضع ومدة من غير تشغيل صوت حقيقي.
+  @visibleForTesting
+  void debugSetProgress({Duration? position, Duration? duration}) {
+    if (position != null) _position = position;
+    if (duration != null) _duration = duration;
+    _prepared = true;
+    notifyListeners();
+  }
 
   Duration get position =&gt; _position;
   Duration get duration =&gt; _duration;
@@ -7140,10 +7334,11 @@ class QuranPlayback extends ChangeNotifier {
     File file, {
     bool autoplay = true,
     bool resumeFromSaved = true,
+    bool restartFromStart = false,
   }) async {
     _file = file;
     _prepared = true;
-    final Duration? saved = resumeFromSaved &amp;&amp; rememberPosition
+    final Duration? saved = !restartFromStart &amp;&amp; resumeFromSaved &amp;&amp; rememberPosition
         ? await QuranAudioService.readPosition(reciter, surah)
         : null;
     final Duration start = saved ?? Duration.zero;
@@ -7158,6 +7353,23 @@ class QuranPlayback extends ChangeNotifier {
     _playing = autoplay;
     _startSaving();
     notifyListeners();
+    unawaited(_probeDuration());
+  }
+
+  /// بعض الأجهزة بتتأخر في إرسال المدة، ولو المدة صفر الشريط بيقفل.
+  /// بنسأل المشغّل بنفسنا لحد ما تيجي.
+  Future&lt;void&gt; _probeDuration() async {
+    for (int i = 0; i &lt; 25; i++) {
+      if (_duration &gt; Duration.zero || !_prepared) return;
+      await Future&lt;void&gt;.delayed(const Duration(milliseconds: 200));
+      if (!_prepared) return;
+      final Duration? value = await QuranAudioService.player.getDuration();
+      if (value != null &amp;&amp; value &gt; Duration.zero) {
+        _duration = value;
+        notifyListeners();
+        return;
+      }
+    }
   }
 
   void _attachStreams() {
@@ -7177,9 +7389,13 @@ class QuranPlayback extends ChangeNotifier {
     });
     _completeSub ??= QuranAudioService.completeStream.listen((_) {
       _playing = false;
-      _position = _duration;
-      unawaited(_savePosition());
+      if (_duration &gt; Duration.zero) _position = _duration;
+      // خلصت: نمسح المكان المحفوظ عشان التشغيل الجاي يبدأ من الأول.
+      if (rememberPosition) {
+        unawaited(QuranAudioService.clearPosition(reciter, surah));
+      }
       notifyListeners();
+      onCompleted?.call();
     });
   }
 
@@ -7972,7 +8188,7 @@ class _SessionSetupScreenState extends State&lt;SessionSetupScreen&gt; {
 <div class="file" id="f23">
   <div class="fhead">
     <div><span class="path">lib/screens/quran_reading_screen.dart</span>
-      <div class="lines">٧١٢ سطر · ٢٥ ك.ب</div>
+      <div class="lines">٨٠٠ سطر · ٢٩ ك.ب</div>
     </div>
     <button class="copy" data-copy="c23">انسخ الكود</button>
   </div>
@@ -8019,6 +8235,7 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
   String? _pendingPosition;
   bool _savingPosition = false;
   QuranPlayback? _playback;
+  bool _autoContinue = false;
 
   @override
   void initState() {
@@ -8056,6 +8273,8 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
       });
       _scrollToJump();
       unawaited(WirdProgress.markPage(_page));
+      final bool autoContinue = await QuranAudioService.readAutoContinue();
+      if (mounted) setState(() =&gt; _autoContinue = autoContinue);
     } catch (_) {
       if (mounted) setState(() =&gt; _failed = true);
     }
@@ -8129,6 +8348,7 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
       reciter: quranReciterByKey(reciterKey),
       surah: surah,
     )..addListener(_refreshPlayback);
+    playback.onCompleted = _handleSurahCompleted;
     setState(() =&gt; _playback = playback);
     await playback.open(file);
     if (!mounted) return;
@@ -8141,6 +8361,70 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
         duration: const Duration(seconds: 3),
       ),
     );
+  }
+
+  /// لما السورة تخلص: المستخدم بيختار — يكمّل للي بعدها ولا يكرر نفسها.
+  Future&lt;void&gt; _handleSurahCompleted() async {
+    if (!mounted) return;
+    final int finished = _playback?.surah ?? _position.surah;
+    final bool hasNext = finished &lt; quranSurahCount;
+    final String name = quran.getSurahNameArabic(finished);
+    if (_autoContinue) {
+      if (hasNext) await _goToSurah(finished + 1);
+      return;
+    }
+    final String? choice = await showDialog&lt;String&gt;(
+      context: context,
+      builder: (BuildContext dialogContext) =&gt; AlertDialog(
+        title: Text(&#x27;خلصت سورة $name&#x27;),
+        content: Text(
+          hasNext
+              ? &#x27;تكمّل لسورة ${quran.getSurahNameArabic(finished + 1)} ولا تكرر سورة $name؟&#x27;
+              : &#x27;دي آخر سورة في المصحف. تكررها؟&#x27;,
+        ),
+        actions: &lt;Widget&gt;[
+          TextButton(
+            onPressed: () =&gt; Navigator.of(dialogContext).pop(&#x27;close&#x27;),
+            child: const Text(&#x27;إغلاق&#x27;),
+          ),
+          TextButton(
+            key: const ValueKey(&#x27;surah-end-repeat&#x27;),
+            onPressed: () =&gt; Navigator.of(dialogContext).pop(&#x27;repeat&#x27;),
+            child: const Text(&#x27;تكرار&#x27;),
+          ),
+          if (hasNext)
+            FilledButton(
+              key: const ValueKey(&#x27;surah-end-next&#x27;),
+              onPressed: () =&gt; Navigator.of(dialogContext).pop(&#x27;next&#x27;),
+              child: const Text(&#x27;متابعة&#x27;),
+            ),
+        ],
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice == &#x27;next&#x27; &amp;&amp; hasNext) {
+      // اختيار «متابعة» بيتحفظ، فبعد كده بيكمّل لوحده سورة ورا سورة.
+      _autoContinue = true;
+      await QuranAudioService.saveAutoContinue(true);
+      await _goToSurah(finished + 1);
+    } else if (choice == &#x27;repeat&#x27;) {
+      await _goToSurah(finished, restart: true);
+    }
+  }
+
+  /// الانتقال لسورة تانية وتشغيلها من غير خروج ودخول.
+  Future&lt;void&gt; _goToSurah(int surah, {bool restart = false}) async {
+    if (surah &lt; 1 || surah &gt; quranSurahCount) return;
+    if (restart) {
+      final QuranPlayback? current = _playback;
+      current?.removeListener(_refreshPlayback);
+      await current?.close();
+      if (mounted) setState(() =&gt; _playback = null);
+    } else if (_position.surah != surah || _position.ayah != 1) {
+      _goTo((surah: surah, ayah: 1), highlight: false);
+    }
+    if (!mounted) return;
+    await _playSurahAudio();
   }
 
   @override
@@ -8303,6 +8587,12 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
                           playback: playback,
                           ink: ink,
                           accent: ink,
+                          autoContinue: _autoContinue,
+                          onToggleAutoContinue: () async {
+                            final bool next = !_autoContinue;
+                            setState(() =&gt; _autoContinue = next);
+                            await QuranAudioService.saveAutoContinue(next);
+                          },
                         ),
                       ),
                     Padding(
@@ -8314,17 +8604,31 @@ class _QuranReadingScreenState extends State&lt;QuranReadingScreen&gt; {
                         children: [
                           Expanded(
                             child: OutlinedButton(
-                              onPressed: _page == 1 ? null : () =&gt; _step(-1),
-                              child: const Text(&#x27;السابقة&#x27;),
+                              key: const ValueKey(&#x27;reading-previous&#x27;),
+                              onPressed: _playback != null
+                                  ? (_position.surah &lt;= 1
+                                        ? null
+                                        : () =&gt; _goToSurah(_position.surah - 1))
+                                  : (_page == 1 ? null : () =&gt; _step(-1)),
+                              child: Text(
+                                _playback != null ? &#x27;السورة السابقة&#x27; : &#x27;السابقة&#x27;,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: FilledButton(
-                              onPressed: _page == quran.totalPagesCount
-                                  ? null
-                                  : () =&gt; _step(1),
-                              child: const Text(&#x27;التالية&#x27;),
+                              key: const ValueKey(&#x27;reading-next&#x27;),
+                              onPressed: _playback != null
+                                  ? (_position.surah &gt;= quranSurahCount
+                                        ? null
+                                        : () =&gt; _goToSurah(_position.surah + 1))
+                                  : (_page == quran.totalPagesCount
+                                        ? null
+                                        : () =&gt; _step(1)),
+                              child: Text(
+                                _playback != null ? &#x27;السورة التالية&#x27; : &#x27;التالية&#x27;,
+                              ),
                             ),
                           ),
                         ],

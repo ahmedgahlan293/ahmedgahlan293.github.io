@@ -49,20 +49,141 @@ ul.plain code{display:inline;direction:ltr}
 <p style="margin:0 0 14px"><a class="back" href="../">→ صفحة غرس</a></p>
 <div class="card dlcard">
   <a class="bigdl" href="../assets/ghars-v1.0.2.zip" download="ghars-v1.0.2.zip">حمّل المشروع كامل (ghars-v1.0.2.zip)</a>
-  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ١:٣٩ ص — نسخة 1.0.2+4</p>
-  <p class="dlnote">١٨ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
+  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ٢:٣٧ ص — نسخة 1.0.2+5</p>
+  <p class="dlnote">١٩ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
 </div>
-<h2 class="sec">ملفات الاختبارات (test) (١٨ ملف)</h2>
+<h2 class="sec">ملفات الاختبارات (test) (١٩ ملف)</h2>
 <div class="file" id="f1">
   <div class="fhead">
-    <div><span class="path">test/quran_audio_test.dart</span>
-      <div class="lines">١٧٥ سطر · ٧ ك.ب</div>
+    <div><span class="path">test/quran_download_resume_test.dart</span>
+      <div class="lines">١١١ سطر · ٤ ك.ب</div>
     </div>
     <button class="copy" data-copy="c1">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1">import &#x27;package:flutter/services.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1">import &#x27;dart:io&#x27;;
+
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/quran_audio_service.dart&#x27;;
+
+/// بيحاكي تنزيل بيتقطع في النص: السيرفر بيعلن حجم كامل وبيبعت جزء بس.
+/// المطلوب إن الملف مايتحفظش كأنه كامل، والاستكمال يكمّله بنفس الحجم.
+void main() {
+  late HttpServer server;
+  late Directory temp;
+  final List&lt;int&gt; payload = List&lt;int&gt;.generate(300000, (int i) =&gt; i % 251);
+  int truncationsLeft = 1;
+
+  setUp(() async {
+    truncationsLeft = 1;
+    temp = await Directory.systemTemp.createTemp(&#x27;ghars_quran_test&#x27;);
+    server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((HttpRequest request) async {
+      final int total = payload.length;
+      if (request.method == &#x27;HEAD&#x27;) {
+        request.response.headers.contentLength = total;
+        await request.response.close();
+        return;
+      }
+      final String? range = request.headers.value(HttpHeaders.rangeHeader);
+      int start = 0;
+      int end = total - 1;
+      if (range != null) {
+        final List&lt;String&gt; bounds = range.split(&#x27;=&#x27;).last.split(&#x27;-&#x27;);
+        start = int.parse(bounds.first);
+        if (bounds.length &gt; 1 &amp;&amp; bounds[1].isNotEmpty) {
+          end = int.parse(bounds[1]);
+        }
+        if (end &gt;= total) end = total - 1;
+        request.response.headers.set(&#x27;content-range&#x27;, &#x27;bytes $start-$end/$total&#x27;);
+      }
+      final int remaining = end - start + 1;
+      request.response.statusCode = range == null
+          ? HttpStatus.ok
+          : HttpStatus.partialContent;
+      request.response.headers.contentLength = remaining;
+      final bool truncate = truncationsLeft &gt; 0;
+      if (truncate) truncationsLeft--;
+      final int stop = truncate ? start + (remaining ~/ 3) : end + 1;
+      request.response.add(payload.sublist(start, stop));
+      try {
+        await request.response.close();
+      } catch (_) {
+        // العميل قفل الاتصال — ده هو السيناريو المطلوب.
+      }
+    });
+    QuranAudioService.testServerBase = &#x27;http://127.0.0.1:${server.port}/&#x27;;
+    QuranAudioService.testBaseDirectory = temp;
+  });
+
+  tearDown(() async {
+    QuranAudioService.testServerBase = null;
+    QuranAudioService.testBaseDirectory = null;
+    await server.close(force: true);
+    if (await temp.exists()) await temp.delete(recursive: true);
+  });
+
+  test(&#x27;التنزيل المقطوع مبيتحفظش كملف كامل، والاستكمال بيكمّله&#x27;, () async {
+    final QuranReciter reciter = quranReciterByKey(&#x27;ajmi&#x27;);
+    final File? first = await QuranAudioService.download(reciter, 1);
+    expect(first, isNull, reason: &#x27;تنزيل ناقص مايتحفظش كملف&#x27;);
+    expect(
+      await QuranAudioService.localFile(reciter, 1),
+      isNull,
+      reason: &#x27;مفيش ملف يتشغّل قبل ما يكتمل&#x27;,
+    );
+    final File part = File(&#x27;${temp.path}/quran/ajmi/001.mp3.part&#x27;);
+    expect(await part.exists(), isTrue);
+    final int partialSize = await part.length();
+    expect(partialSize, lessThan(payload.length));
+    expect(partialSize, greaterThan(0));
+
+    final File? second = await QuranAudioService.download(reciter, 1);
+    expect(second, isNotNull);
+    expect(await second!.length(), payload.length);
+    expect(await QuranAudioService.localFile(reciter, 1), isNotNull);
+    expect(await part.exists(), isFalse);
+  });
+
+  test(&#x27;ملف قديم ناقص بيتصلح قبل التشغيل&#x27;, () async {
+    truncationsLeft = 0;
+    final QuranReciter reciter = quranReciterByKey(&#x27;sudais&#x27;);
+    final Directory dir = Directory(&#x27;${temp.path}/quran/sudais&#x27;)
+      ..createSync(recursive: true);
+    File(
+      &#x27;${dir.path}/002.mp3&#x27;,
+    ).writeAsBytesSync(payload.sublist(0, payload.length ~/ 4));
+
+    final File? fixed = await QuranAudioService.ensureComplete(reciter, 2);
+    expect(fixed, isNotNull);
+    expect(await fixed!.length(), payload.length);
+    expect(await QuranAudioService.localFile(reciter, 2), isNotNull);
+  });
+
+  test(&#x27;ملف كامل مبيتنزّلش تاني&#x27;, () async {
+    truncationsLeft = 0;
+    final QuranReciter reciter = quranReciterByKey(&#x27;ghamdi&#x27;);
+    final File? first = await QuranAudioService.download(reciter, 3);
+    expect(first, isNotNull);
+    final int before = truncationsLeft;
+    final File? again = await QuranAudioService.ensureComplete(reciter, 3);
+    expect(again, isNotNull);
+    expect(truncationsLeft, before, reason: &#x27;مفيش طلب تنزيل جديد&#x27;);
+    expect(await again!.length(), payload.length);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f2">
+  <div class="fhead">
+    <div><span class="path">test/quran_audio_test.dart</span>
+      <div class="lines">٢٥٢ سطر · ١٠ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c2">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2">import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/quran_audio_service.dart&#x27;;
+import &#x27;package:ghars/quran_playback.dart&#x27;;
 import &#x27;package:ghars/screens/settings_screen.dart&#x27;;
 import &#x27;package:ghars/widgets/quran_player_bar.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -234,17 +355,93 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(&#x27;شريط التقدم بيعرض الوقت وبيتسحب&#x27;, (tester) async {
+    final QuranPlayback playback = QuranPlayback(
+      reciter: quranReciterByKey(&#x27;ajmi&#x27;),
+      surah: 36,
+      rememberPosition: false,
+    );
+    addTearDown(playback.dispose);
+    playback.debugSetProgress(
+      position: const Duration(minutes: 1),
+      duration: const Duration(minutes: 10),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(body: QuranPlayerBar(playback: playback)),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text(&#x27;1:00&#x27;), findsOneWidget);
+    expect(find.text(&#x27;من 10:00&#x27;), findsOneWidget);
+    final Finder slider = find.byKey(const ValueKey(&#x27;quran-player-slider&#x27;));
+    expect(tester.widget&lt;Slider&gt;(slider).max, 600000);
+    expect(tester.widget&lt;Slider&gt;(slider).value, 60000);
+    expect(tester.widget&lt;Slider&gt;(slider).onChanged, isNotNull);
+    await tester.drag(slider, const Offset(90, 0));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+  });
+
+  test(&#x27;اختيار «متابعة» بيتحفظ ويرجع&#x27;, () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues(&lt;String, Object&gt;{});
+    expect(await QuranAudioService.readAutoContinue(), isFalse);
+    await QuranAudioService.saveAutoContinue(true);
+    expect(await QuranAudioService.readAutoContinue(), isTrue);
+    await QuranAudioService.saveAutoContinue(false);
+    expect(await QuranAudioService.readAutoContinue(), isFalse);
+  });
+
+  testWidgets(&#x27;زرار المتابعة التلقائية في الشريط بيشتغل&#x27;, (tester) async {
+    final QuranPlayback playback = QuranPlayback(
+      reciter: quranReciterByKey(&#x27;ajmi&#x27;),
+      surah: 36,
+      rememberPosition: false,
+    );
+    addTearDown(playback.dispose);
+    playback.debugSetProgress(
+      position: Duration.zero,
+      duration: const Duration(minutes: 10),
+    );
+    var toggled = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: QuranPlayerBar(
+              playback: playback,
+              autoContinue: false,
+              onToggleAutoContinue: () =&gt; toggled++,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final Finder button = find.byKey(
+      const ValueKey(&#x27;quran-player-auto-continue&#x27;),
+    );
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    expect(toggled, 1);
+  });
 }
 </code></pre></details>
 </div>
-<div class="file" id="f2">
+<div class="file" id="f3">
   <div class="fhead">
     <div><span class="path">test/ruqyah_reference_test.dart</span>
       <div class="lines">٤٢ سطر · ٢ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c2">انسخ الكود</button>
+    <button class="copy" data-copy="c3">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c2">import &#x27;dart:convert&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3">import &#x27;dart:convert&#x27;;
 import &#x27;dart:io&#x27;;
 
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
@@ -288,14 +485,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f3">
+<div class="file" id="f4">
   <div class="fhead">
     <div><span class="path">test/prayer_range_test.dart</span>
       <div class="lines">٥٢ سطر · ٢ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c3">انسخ الكود</button>
+    <button class="copy" data-copy="c4">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c3">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/screens/prayer_times_screen.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
@@ -349,14 +546,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f4">
+<div class="file" id="f5">
   <div class="fhead">
     <div><span class="path">test/prayer_country_test.dart</span>
       <div class="lines">٩٠ سطر · ٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c4">انسخ الكود</button>
+    <button class="copy" data-copy="c5">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c4">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/data/prayer_country.dart&#x27;;
 import &#x27;package:ghars/screens/prayer_times_screen.dart&#x27;;
 import &#x27;package:ghars/theme/numerals.dart&#x27;;
@@ -448,14 +645,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f5">
+<div class="file" id="f6">
   <div class="fhead">
     <div><span class="path">test/widget_test.dart</span>
       <div class="lines">١٢٦ سطر · ٥ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c5">انسخ الكود</button>
+    <button class="copy" data-copy="c6">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c5">import &#x27;package:flutter/services.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6">import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/data/hadith_data.dart&#x27;;
 import &#x27;package:ghars/main.dart&#x27;;
@@ -583,14 +780,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f6">
+<div class="file" id="f7">
   <div class="fhead">
     <div><span class="path">test/daily_cards_test.dart</span>
       <div class="lines">٣٥ سطر · ١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c6">انسخ الكود</button>
+    <button class="copy" data-copy="c7">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c6">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/data/hadith_data.dart&#x27;;
 
 void main() {
@@ -627,14 +824,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f7">
+<div class="file" id="f8">
   <div class="fhead">
     <div><span class="path">test/app_update_test.dart</span>
       <div class="lines">٨٤ سطر · ٣ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c7">انسخ الكود</button>
+    <button class="copy" data-copy="c8">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c7">import &#x27;package:flutter/services.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/screens/about_screen.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -720,14 +917,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f8">
+<div class="file" id="f9">
   <div class="fhead">
     <div><span class="path">test/home_cards_test.dart</span>
       <div class="lines">٦٤ سطر · ٣ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c8">انسخ الكود</button>
+    <button class="copy" data-copy="c9">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c8">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/data/daily_ayahs.dart&#x27;;
 import &#x27;package:ghars/data/hadith_data.dart&#x27;;
 import &#x27;package:ghars/screens/hadith_screen.dart&#x27;;
@@ -793,14 +990,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f9">
+<div class="file" id="f10">
   <div class="fhead">
     <div><span class="path">test/hadith_expansion_test.dart</span>
       <div class="lines">٥٠ سطر · ٢ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c9">انسخ الكود</button>
+    <button class="copy" data-copy="c10">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/data/hadith_data.dart&#x27;;
 import &#x27;package:ghars/screens/hadith_screen.dart&#x27;;
 import &#x27;package:material_ui/material_ui.dart&#x27;;
@@ -852,14 +1049,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f10">
+<div class="file" id="f11">
   <div class="fhead">
     <div><span class="path">test/prayer_location_test.dart</span>
       <div class="lines">٣٥ سطر · ١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c10">انسخ الكود</button>
+    <button class="copy" data-copy="c11">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/data/prayer_location.dart&#x27;;
 import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
 
@@ -896,14 +1093,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f11">
+<div class="file" id="f12">
   <div class="fhead">
     <div><span class="path">test/adhan_preferences_test.dart</span>
       <div class="lines">٢٢٤ سطر · ٨ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c11">انسخ الكود</button>
+    <button class="copy" data-copy="c12">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c11">import &#x27;dart:io&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c12">import &#x27;dart:io&#x27;;
 
 import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
@@ -1129,14 +1326,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f12">
+<div class="file" id="f13">
   <div class="fhead">
     <div><span class="path">test/tafsir_test.dart</span>
       <div class="lines">٤٤ سطر · ١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c12">انسخ الكود</button>
+    <button class="copy" data-copy="c13">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c12">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/data/tafsir_store.dart&#x27;;
 import &#x27;package:quran/quran.dart&#x27; as quran;
 
@@ -1182,14 +1379,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f13">
+<div class="file" id="f14">
   <div class="fhead">
     <div><span class="path">test/quran_reading_test.dart</span>
       <div class="lines">١٠٤ سطر · ٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c13">انسخ الكود</button>
+    <button class="copy" data-copy="c14">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c13">import &#x27;dart:io&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c14">import &#x27;dart:io&#x27;;
 
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/data/quran_reading_data.dart&#x27;;
@@ -1295,14 +1492,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f14">
+<div class="file" id="f15">
   <div class="fhead">
     <div><span class="path">test/stage2_final_test.dart</span>
       <div class="lines">٥٢٨ سطر · ١٩ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c14">انسخ الكود</button>
+    <button class="copy" data-copy="c15">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c14">import &#x27;dart:async&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c15">import &#x27;dart:async&#x27;;
 import &#x27;dart:io&#x27;;
 import &#x27;dart:math&#x27; as math;
 
@@ -1832,14 +2029,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f15">
+<div class="file" id="f16">
   <div class="fhead">
     <div><span class="path">test/audio_paths_test.dart</span>
       <div class="lines">٨٠ سطر · ٤ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c15">انسخ الكود</button>
+    <button class="copy" data-copy="c16">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c15">import &#x27;dart:convert&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c16">import &#x27;dart:convert&#x27;;
 import &#x27;dart:io&#x27;;
 
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
@@ -1921,14 +2118,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f16">
+<div class="file" id="f17">
   <div class="fhead">
     <div><span class="path">test/ruqyah_test.dart</span>
       <div class="lines">٣٧٣ سطر · ١٣ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c16">انسخ الكود</button>
+    <button class="copy" data-copy="c17">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c16">import &#x27;dart:convert&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c17">import &#x27;dart:convert&#x27;;
 import &#x27;dart:io&#x27;;
 
 import &#x27;package:flutter/services.dart&#x27;;
@@ -2303,14 +2500,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f17">
+<div class="file" id="f18">
   <div class="fhead">
     <div><span class="path">test/no_registration_test.dart</span>
       <div class="lines">٣٢ سطر · ١ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c17">انسخ الكود</button>
+    <button class="copy" data-copy="c18">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c17">import &#x27;dart:io&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c18">import &#x27;dart:io&#x27;;
 
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 
@@ -2344,14 +2541,14 @@ void main() {
 }
 </code></pre></details>
 </div>
-<div class="file" id="f18">
+<div class="file" id="f19">
   <div class="fhead">
     <div><span class="path">test/support/home_harness.dart</span>
       <div class="lines">٤٧ سطر · ٢ ك.ب</div>
     </div>
-    <button class="copy" data-copy="c18">انسخ الكود</button>
+    <button class="copy" data-copy="c19">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c18">import &#x27;package:flutter/services.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c19">import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/main.dart&#x27;;
 import &#x27;package:ghars/theme/numerals.dart&#x27;;
