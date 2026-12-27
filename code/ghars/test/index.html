@@ -49,10 +49,10 @@ ul.plain code{display:inline;direction:ltr}
 <p style="margin:0 0 14px"><a class="back" href="../">→ صفحة غرس</a></p>
 <div class="card dlcard">
   <a class="bigdl" href="../assets/ghars-v1.0.2.zip" download="ghars-v1.0.2.zip">حمّل المشروع كامل (ghars-v1.0.2.zip)</a>
-  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ٢:٣٧ ص — نسخة 1.0.2+5</p>
-  <p class="dlnote">١٩ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
+  <p class="dlver">آخر تحديث: ٢٧ ديسمبر ٢٠٢٦ · ١١:٤٩ ص — نسخة 1.0.2+6</p>
+  <p class="dlnote">٢٠ ملف في القسم ده — كل ملف بمساره الكامل وزر نسخ.</p>
 </div>
-<h2 class="sec">ملفات الاختبارات (test) (١٩ ملف)</h2>
+<h2 class="sec">ملفات الاختبارات (test) (٢٠ ملف)</h2>
 <div class="file" id="f1">
   <div class="fhead">
     <div><span class="path">test/quran_download_resume_test.dart</span>
@@ -2543,12 +2543,186 @@ void main() {
 </div>
 <div class="file" id="f19">
   <div class="fhead">
-    <div><span class="path">test/support/home_harness.dart</span>
-      <div class="lines">٤٧ سطر · ٢ ك.ب</div>
+    <div><span class="path">test/quran_playback_test.dart</span>
+      <div class="lines">١٦٥ سطر · ٦ ك.ب</div>
     </div>
     <button class="copy" data-copy="c19">انسخ الكود</button>
   </div>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c19">import &#x27;package:flutter/services.dart&#x27;;
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c19">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:ghars/quran_audio_service.dart&#x27;;
+import &#x27;package:ghars/quran_playback.dart&#x27;;
+import &#x27;package:ghars/widgets/quran_player_bar.dart&#x27;;
+import &#x27;package:ghars/widgets/surah_end_dialog.dart&#x27;;
+import &#x27;package:material_ui/material_ui.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+/// إثبات إن الشريط بيتحرك مع الموضع، وإن نهاية السورة بتطلّع اختيار
+/// «متابعة»/«تكرار» — من غير أي مشغّل صوت حقيقي.
+void main() {
+  Duration fakePosition = Duration.zero;
+  Duration fakeDuration = const Duration(minutes: 10);
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues(&lt;String, Object&gt;{});
+    fakePosition = Duration.zero;
+    fakeDuration = const Duration(minutes: 10);
+    QuranAudioService.testPositionGetter = () async =&gt; fakePosition;
+    QuranAudioService.testDurationGetter = () async =&gt; fakeDuration;
+  });
+
+  tearDown(() {
+    QuranAudioService.testPositionGetter = null;
+    QuranAudioService.testDurationGetter = null;
+  });
+
+  testWidgets(&#x27;الدايرة والوقت بيتحركوا مع الموضع&#x27;, (tester) async {
+    final QuranPlayback playback = QuranPlayback(
+      reciter: quranReciterByKey(&#x27;ajmi&#x27;),
+      surah: 36,
+      rememberPosition: false,
+    );
+    addTearDown(playback.dispose);
+    playback.debugStartTicker();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(body: QuranPlayerBar(playback: playback)),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    expect(find.text(&#x27;0:00&#x27;), findsOneWidget);
+    expect(find.text(&#x27;من 10:00&#x27;), findsOneWidget);
+    expect(
+      tester
+          .widget&lt;Slider&gt;(find.byKey(const ValueKey(&#x27;quran-player-slider&#x27;)))
+          .value,
+      0,
+    );
+
+    fakePosition = const Duration(minutes: 2, seconds: 30);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    expect(find.text(&#x27;2:30&#x27;), findsOneWidget);
+    expect(
+      tester
+          .widget&lt;Slider&gt;(find.byKey(const ValueKey(&#x27;quran-player-slider&#x27;)))
+          .value,
+      150000,
+    );
+
+    fakePosition = const Duration(minutes: 7);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    expect(find.text(&#x27;7:00&#x27;), findsOneWidget);
+    expect(
+      tester
+          .widget&lt;Slider&gt;(find.byKey(const ValueKey(&#x27;quran-player-slider&#x27;)))
+          .value,
+      420000,
+    );
+  });
+
+  testWidgets(&#x27;نهاية السورة بتنادي الاختيار مرة واحدة&#x27;, (tester) async {
+    final QuranPlayback playback = QuranPlayback(
+      reciter: quranReciterByKey(&#x27;ajmi&#x27;),
+      surah: 36,
+      rememberPosition: false,
+    );
+    addTearDown(playback.dispose);
+    var completed = 0;
+    playback.onCompleted = () =&gt; completed++;
+    playback.debugStartTicker();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(body: QuranPlayerBar(playback: playback)),
+        ),
+      ),
+    );
+    await tester.pump();
+    fakePosition = const Duration(minutes: 10);
+    for (var i = 0; i &lt; 4; i++) {
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump();
+    }
+    expect(completed, 1, reason: &#x27;النهاية تتنادى مرة واحدة&#x27;);
+  });
+
+  testWidgets(&#x27;مربع حوار نهاية السورة فيه متابعة وتكرار&#x27;, (tester) async {
+    String? result;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Builder(
+            builder: (BuildContext context) =&gt; Scaffold(
+              body: Center(
+                child: ElevatedButton(
+                  onPressed: () async {
+                    result = await showSurahEndDialog(
+                      context,
+                      finishedSurah: 36,
+                    );
+                  },
+                  child: const Text(&#x27;افتح&#x27;),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text(&#x27;افتح&#x27;));
+    await tester.pumpAndSettle();
+    expect(find.text(&#x27;خلصت سورة يس&#x27;), findsOneWidget);
+    expect(find.byKey(const ValueKey(&#x27;surah-end-next&#x27;)), findsOneWidget);
+    expect(find.byKey(const ValueKey(&#x27;surah-end-repeat&#x27;)), findsOneWidget);
+    expect(find.text(&#x27;متابعة&#x27;), findsOneWidget);
+    expect(find.text(&#x27;تكرار&#x27;), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey(&#x27;surah-end-next&#x27;)));
+    await tester.pumpAndSettle();
+    expect(result, &#x27;next&#x27;);
+  });
+
+  testWidgets(&#x27;آخر سورة في المصحف مفيهاش زرار متابعة&#x27;, (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Builder(
+            builder: (BuildContext context) =&gt; Scaffold(
+              body: Center(
+                child: ElevatedButton(
+                  onPressed: () =&gt;
+                      showSurahEndDialog(context, finishedSurah: 114),
+                  child: const Text(&#x27;افتح&#x27;),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text(&#x27;افتح&#x27;));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey(&#x27;surah-end-next&#x27;)), findsNothing);
+    expect(find.byKey(const ValueKey(&#x27;surah-end-repeat&#x27;)), findsOneWidget);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f20">
+  <div class="fhead">
+    <div><span class="path">test/support/home_harness.dart</span>
+      <div class="lines">٤٧ سطر · ٢ ك.ب</div>
+    </div>
+    <button class="copy" data-copy="c20">انسخ الكود</button>
+  </div>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c20">import &#x27;package:flutter/services.dart&#x27;;
 import &#x27;package:flutter_test/flutter_test.dart&#x27;;
 import &#x27;package:ghars/main.dart&#x27;;
 import &#x27;package:ghars/theme/numerals.dart&#x27;;
