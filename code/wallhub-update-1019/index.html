@@ -1,0 +1,1722 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحديث خلفياتي 1.0.19 — ٢٨ ديسمبر ٢٠٢٦ | تطبيقاتي</title>
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16233d}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;font-size:19px}.brand b{color:#22d3ee}
+.nav a{margin-inline-start:14px;font-size:14px;color:#9fb2d0}.nav a:hover{color:#22d3ee}
+.crumbs{font-size:13px;color:#7b8dab;padding:14px 0 0}.crumbs a:hover{color:#22d3ee}
+.hero{padding:10px 0 6px}
+h1{font-size:clamp(20px,3.4vw,28px);margin:6px 0 8px;line-height:1.35}
+h1 code{font-size:.85em}
+h2{font-size:clamp(17px,2.6vw,21px);margin:30px 0 6px;line-height:1.4}
+.place{color:#c8d6ef;background:#101a2e;border:1px solid #1d2c4a;border-radius:12px;padding:11px 14px;font-size:14.5px;margin:0 0 14px}
+.place span[dir]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#22d3ee;direction:ltr;unicode-bidi:isolate}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.copy{flex:1 1 240px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5);cursor:pointer;padding:14px 20px}
+.copy:active{transform:scale(.99)}
+.copy.done{background:#12b981;color:#04140d}
+.copy.small{min-height:48px;font-size:15px;flex:0 1 240px}
+.hint{font-size:13px;color:#7b8dab;margin:0}
+.codebox{direction:ltr;border:1px solid #16233d;border-radius:14px;background:#070d19;overflow:auto;max-height:70vh;-webkit-overflow-scrolling:touch;margin:0 0 12px}
+.codeinner{display:flex;min-width:max-content;direction:ltr}
+.gutter,.code{margin:0;padding:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;white-space:pre;tab-size:2}
+.gutter{position:sticky;left:0;background:#070d19;border-inline-end:1px solid #16233d;color:#4b5f80;text-align:right;padding-inline:12px;user-select:none;-webkit-user-select:none}
+.code{padding-inline:14px 20px;color:#d7e3f7;direction:ltr;unicode-bidi:isolate}
+.t-kw{color:#22d3ee}.t-str{color:#a7f3d0}.t-com{color:#64748b;font-style:italic}.t-num{color:#f0abfc}.t-typ{color:#93c5fd}
+footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:520px){.nav{display:none}.gutter,.code{font-size:11.5px}.copy{font-size:16px}}
+background:#0b3b4a;border:1px solid #22d3ee;color:#67e8f9;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:800;vertical-align:middle}
+.meta{color:#7b8dab;font-size:14px;font-weight:400}
+.box{background:#0f1a30;border:1px solid #1d2c4a;border-radius:16px;padding:18px 20px;margin:18px 0}
+.box h2{margin:0 0 10px;font-size:19px}
+.box ol,.box ul{margin:0;padding-inline-start:20px}
+.box li{margin:6px 0}
+.dl{display:inline-block;background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;margin:6px 0}
+code.inl{background:#101d33;border:1px solid #1d2c4a;border-radius:6px;padding:1px 6px;font-size:14px}
+</style></head><body>
+<header class="top"><div class="wrap bar"><a class="brand" href="/">تطبيق<b>اتي</b></a>
+<nav class="nav"><a href="/">الرئيسية</a><a href="/#apps">تطبيقاتنا</a></nav></div></header>
+<main class="wrap">
+<p class="crumbs"><a href="/">الرئيسية</a> ← تحديث خلفياتي 1.0.19</p>
+<h1>تحديث خلفياتي 1.0.19</h1>
+<p class="lead">الاثنين ٢٨ ديسمبر ٢٠٢٦ — ١٠:٣٠ صباحًا (توقيت القاهرة). تحديث واحد فيه الإصلاحين: ترتيب الخلفيات بالتاريخ، وزرار «عرض كل الخلفيات» للمشترك المميز.</p>
+
+<div class="box">
+<h2>نزّل النسخة الكاملة</h2>
+<p>الملف فيه كل ملفات المشروع اللي بنعدّلها + مجلد <code class="inl">android/</code> كامل.</p>
+<p><a class="dl" href="assets/wallhub-1.0.19-2026-12-28.zip">تحميل wallhub-1.0.19-2026-12-28.zip</a></p>
+<p style="font-size:14px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="assets/wallhub-latest.zip" style="direction:ltr;display:inline-block">assets/wallhub-latest.zip</a> — دلوقتي فيه نسخة 1.0.19 بالظبط، ونفس الملف بيتحدّث مع كل نسخة جديدة.</p>
+<p style="color:#9fb2d0;font-size:14px">بعد التحميل، في PowerShell:</p>
+<pre class="code" dir="ltr">Expand-Archive "$env:USERPROFILE\Downloads\wallhub-1.0.19-2026-12-28.zip" -DestinationPath "D:\FlutterProjects" -Force</pre>
+</div>
+
+<div class="box">
+<h2>خطوات التشغيل</h2>
+<ol>
+<li>فك الضغط بالأمر اللي فوق (بيستبدل الملفات في مشروعك).</li>
+<li>في <code class="inl">pubspec.yaml</code> خلّي <code class="inl">version: 1.0.19+19</code>.</li>
+<li><code class="inl">flutter clean</code> ثم <code class="inl">flutter pub get</code> ثم <code class="inl">flutter build appbundle --release</code>.</li>
+<li>ارفع الـ AAB على Play Console، وتأكد إن تاريخ الملف جديد وامسح أي AAB قديم.</li>
+</ol>
+</div>
+
+<div class="box">
+<h2>اللي اتغيّر</h2>
+<ul>
+<li><b>الرئيسية:</b> بترتّب الخلفيات بالتاريخ نازل، فآخر الدفعات تظهر الأول بدل أول ٦٠ بالترتيب القديم.</li>
+<li><b>زرار «عرض كل الخلفيات»:</b> بقى باين للمشترك المميز. السبب إن المساحة اللي تحت آخر القايمة كانت جوه بلوك الإعلان، والمشترك المميز مابيشوفش إعلان، فالزرار كان بيتغطّى بشريط التنقل. المساحة بقت برّه الإعلان.</li>
+<li><b>شاشة كل الخلفيات:</b> ترتيب بالتاريخ نازل، فتاب «الأحدث» بقى صح.</li>
+<li><b>شاشة القسم:</b> التابات بترتّب فعلًا (الأحدث / الأكثر تحميلًا / الأعلى تقييمًا).</li>
+<li><b>أمان:</b> لو فهرس فايربيز المركّب لسه مش جاهز، الكود بيرجع للاستعلام القديم بدل ما الشاشة تفضل فاضية.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>اختبر قبل الرفع</h2>
+<ul>
+<li>الرئيسية: أول خلفية من آخر دفعة، مش من أول دفعة.</li>
+<li>«عرض كل الخلفيات» ← «الأحدث»: أول صف من آخر الدفعات.</li>
+<li>بحساب مشترك مميز: الزرار باين في آخر الرئيسية ومش متغطّي.</li>
+<li>بحساب عادي: الإعلان لسه آخر حاجة تحت الزرار زي ما هو.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>ملاحظة فايربيز</h2>
+<p>الاستعلام الجديد (<code class="inl">where isPremium</code> + <code class="inl">orderBy createdAt</code>) محتاج فهرس مركّب في Firestore لكل مجموعة: <code class="inl">wallpapers</code> و <code class="inl">ai_wallpapers</code> — الحقل <code class="inl">isPremium</code> تصاعدي + <code class="inl">createdAt</code> تنازلي. لو مش موجود، التطبيق بيشتغل عادي بس بدون ترتيب.</p>
+</div>
+
+<h2 style="margin-top:34px">الملفات كاملة</h2>
+<p class="lead">انسخ كل ملف لوحده وحطه مكانه، أو نزّل الزيب فوق مرة واحدة.</p>
+<h3 id="f1"><span dir="ltr">home_screen.dart</span> <span class="badge">جديد</span> <span class="meta">— 944 سطر</span></h3>
+<p class="place"><span dir="ltr">lib/presentation/screens/home_screen.dart</span> — الشاشة الرئيسية: ترتيب بالتاريخ + زرار «عرض كل الخلفيات» باين للمشترك المميز</p>
+<div class="copybar"><button class="copy" data-target="c1" type="button">نسخ الملف كامل</button></div>
+<pre class="code" id="c1">import &#x27;dart:convert&#x27;;
+import &#x27;dart:ui&#x27;;
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:cached_network_image/cached_network_image.dart&#x27;;
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:cloud_firestore/cloud_firestore.dart&#x27;;
+import &#x27;package:provider/provider.dart&#x27;;
+import &#x27;package:shimmer/shimmer.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+import &#x27;package:google_mobile_ads/google_mobile_ads.dart&#x27;;
+import &#x27;../../core/localization/app_localizations.dart&#x27;;
+import &#x27;../../data/models/models.dart&#x27;;
+import &#x27;../../services/subscription_service.dart&#x27;;
+import &#x27;../../services/wallpaper_scheduler.dart&#x27;;
+import &#x27;../../services/ad_service.dart&#x27;;
+import &#x27;../../presentation/providers/app_providers.dart&#x27; as app;
+import &#x27;../../presentation/widgets/daily_wallpapers_slider.dart&#x27;;
+import &#x27;wallpapers_list_screen.dart&#x27;;
+import &#x27;search_screen.dart&#x27;;
+import &#x27;favorites_screen.dart&#x27;;
+import &#x27;ai_generator_screen.dart&#x27;;
+import &#x27;settings_screen.dart&#x27;;
+import &#x27;scheduler_screen.dart&#x27;;
+import &#x27;preview_screen.dart&#x27;;
+import &#x27;image_editor_screen.dart&#x27;;
+import &#x27;video_wallpapers_screen.dart&#x27;;
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State&lt;HomeScreen&gt; createState() =&gt; _HomeScreenState();
+}
+
+class _HomeScreenState extends State&lt;HomeScreen&gt; {
+  int _topNavIndex = 0;
+  bool _schedulerEnabled = false;
+  DateTime? _lastBackPressed;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkSchedulerStatus();
+  }
+
+  Future&lt;void&gt; _checkSchedulerStatus() async {
+    final isScheduled = await WallpaperScheduler.isScheduled();
+    if (!mounted) return;
+    setState(() =&gt; _schedulerEnabled = isScheduled);
+  }
+  Future&lt;bool&gt; _onWillPop() async {
+    final navProvider = context.read&lt;app.NavigationProvider&gt;();
+    if (navProvider.currentIndex != 0) {
+      navProvider.setIndex(0);
+      return false;
+    }
+
+    final now = DateTime.now();
+    if (_lastBackPressed == null ||
+        now.difference(_lastBackPressed!) &gt; const Duration(seconds: 2)) {
+      _lastBackPressed = now;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.t(context, &#x27;back_to_exit&#x27;)),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return false;
+    }
+    return true;
+  }
+
+  String _getGreetingMessage() {
+    final hour = DateTime.now().hour;
+    final auth = context.read&lt;app.AuthProvider&gt;();
+    String name = auth.currentUser?.displayName ??
+                  AppLocalizations.t(context, &#x27;guest_name&#x27;);
+
+    if (hour &gt;= 0 &amp;&amp; hour &lt;= 11) {
+      return &#x27;${AppLocalizations.t(context, &#x27;greeting_morning&#x27;)} $name&#x27;;
+    } else if (hour &gt;= 12 &amp;&amp; hour &lt;= 16) {
+      return &#x27;${AppLocalizations.t(context, &#x27;greeting_afternoon&#x27;)} $name&#x27;;
+    } else {
+      return &#x27;${AppLocalizations.t(context, &#x27;greeting_evening&#x27;)} $name&#x27;;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final navProvider = context.watch&lt;app.NavigationProvider&gt;();
+    final List&lt;Widget&gt; bottomScreens = &lt;Widget&gt;[
+      const _HomeContent(),
+      const SearchScreen(),
+      const FavoritesScreen(),
+    ];
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldPop = await _onWillPop();
+        if (shouldPop) {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: &lt;Color&gt;[Color(0xFF1A1A2E), Color(0xFF0F0F1E)],
+            ),
+          ),
+          child: SafeArea(
+            child: Column(
+              children: &lt;Widget&gt;[
+                // ===== المحتوى: شريط التنقل عايم فوق المحتوى عشان الخلفيات تعدي من تحته =====
+                Expanded(
+                  child: Stack(
+                    children: &lt;Widget&gt;[
+                      Positioned.fill(
+                        child: Stack(
+                          children: &lt;Widget&gt;[
+                            IndexedStack(
+                              index: navProvider.currentIndex,
+                              children: bottomScreens,
+                            ),
+                            Positioned(
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              child: _buildHeader(),
+                            ),
+                            Positioned(
+                              top: 80,
+                              left: 0,
+                              right: 0,
+                              child: _buildTopNav(),
+                            ),
+                          ],
+                        ),
+                      ),
+                      // ===== شريط التنقل =====
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: _buildBottomNav(),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+  Widget _buildHeader() {
+    return Container(
+      margin: const EdgeInsets.all(8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.25),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+            ),
+            child: Row(
+              children: &lt;Widget&gt;[
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: &lt;BoxShadow&gt;[
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.3),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Image.asset(
+                      &#x27;assets/logo.png&#x27;,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) =&gt;
+                          const Icon(Icons.wallpaper, color: Colors.white, size: 20),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: &lt;Widget&gt;[
+                      Text(
+                        AppLocalizations.t(context, &#x27;app_name&#x27;),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        _getGreetingMessage(),
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.7),
+                          fontSize: 11,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                _buildSchedulerButton(),
+                const SizedBox(width: 6),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () async {
+                    HapticFeedback.selectionClick();
+                    await Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) =&gt; const SettingsScreen()),
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.settings, color: Colors.white, size: 18),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSchedulerButton() {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () async {
+        HapticFeedback.selectionClick();
+        await Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) =&gt; const SchedulerScreen()),
+        );
+        _checkSchedulerStatus();
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: _schedulerEnabled
+              ? const Color(0xFF10B981).withValues(alpha: 0.2)
+              : Colors.white.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: _schedulerEnabled
+                ? const Color(0xFF10B981).withValues(alpha: 0.6)
+                : Colors.white.withValues(alpha: 0.2),
+            width: 1.5,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: &lt;Widget&gt;[
+            Icon(
+              _schedulerEnabled ? Icons.alarm_on : Icons.schedule,
+              color: _schedulerEnabled
+                  ? const Color(0xFF10B981)
+                  : Colors.white,
+              size: 16,
+            ),
+            const SizedBox(width: 4),
+            Text(
+              AppLocalizations.t(context, &#x27;wallpaper_scheduler&#x27;),
+              style: TextStyle(
+                color: _schedulerEnabled
+                    ? const Color(0xFF10B981)
+                    : Colors.white,
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+  Widget _buildTopNav() {
+    final items = &lt;Map&lt;String, Object&gt;&gt;[
+      {&#x27;icon&#x27;: Icons.image, &#x27;label&#x27;: AppLocalizations.t(context, &#x27;wallpapers_tab&#x27;), &#x27;color&#x27;: const Color(0xFF8B5CF6)},
+      {&#x27;icon&#x27;: Icons.edit, &#x27;label&#x27;: AppLocalizations.t(context, &#x27;editor_tab&#x27;), &#x27;color&#x27;: const Color(0xFFEC4899)},
+      {&#x27;icon&#x27;: Icons.auto_awesome, &#x27;label&#x27;: AppLocalizations.t(context, &#x27;ai_tab&#x27;), &#x27;color&#x27;: const Color(0xFF10B981)},
+      {&#x27;icon&#x27;: Icons.videocam, &#x27;label&#x27;: AppLocalizations.t(context, &#x27;video_tab&#x27;), &#x27;color&#x27;: const Color(0xFFFBBF24)},
+    ];
+
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+          child: Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.25),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+            ),
+            child: Row(
+              children: items.asMap().entries.map((entry) {
+                final i = entry.key;
+                final item = entry.value;
+                final isSelected = _topNavIndex == i;
+                return Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      if (i == 0) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; const WallpapersListScreen()));
+                      } else if (i == 1) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; const ImageEditorScreen()));
+                      } else if (i == 2) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; const AIGeneratorScreen()));
+                      } else if (i == 3) {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; const VideoWallpapersScreen()));
+                      }
+                      setState(() =&gt; _topNavIndex = i);
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+                      child: Column(
+                        children: &lt;Widget&gt;[
+                          Icon(item[&#x27;icon&#x27;] as IconData, color: item[&#x27;color&#x27;] as Color, size: 20),
+                          const SizedBox(height: 3),
+                          Text(
+                            item[&#x27;label&#x27;] as String,
+                            style: TextStyle(
+                              color: item[&#x27;color&#x27;] as Color,
+                              fontSize: 10,
+                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBottomNav() {
+    final navProvider = context.watch&lt;app.NavigationProvider&gt;();
+    final items = &lt;Map&lt;String, Object&gt;&gt;[
+      {&#x27;icon&#x27;: Icons.home, &#x27;label&#x27;: AppLocalizations.t(context, &#x27;home_tab&#x27;), &#x27;color&#x27;: const Color(0xFF3B82F6)},
+      {&#x27;icon&#x27;: Icons.search, &#x27;label&#x27;: AppLocalizations.t(context, &#x27;search_tab&#x27;), &#x27;color&#x27;: const Color(0xFF10B981)},
+      {&#x27;icon&#x27;: Icons.favorite, &#x27;label&#x27;: AppLocalizations.t(context, &#x27;favorites_tab&#x27;), &#x27;color&#x27;: const Color(0xFFEF4444)},
+    ];
+
+    return Container(
+      margin: const EdgeInsets.all(16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.25),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+            ),
+            child: Row(
+              children: items.asMap().entries.map((entry) {
+                final i = entry.key;
+                final item = entry.value;
+                final isSelected = navProvider.currentIndex == i;
+                return Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      navProvider.setIndex(i);
+                    },
+                    child: Column(
+                      children: &lt;Widget&gt;[
+                        Icon(item[&#x27;icon&#x27;] as IconData, color: isSelected ? item[&#x27;color&#x27;] as Color : Colors.white38, size: 26),
+                        const SizedBox(height: 4),
+                        Text(item[&#x27;label&#x27;] as String, style: TextStyle(color: isSelected ? item[&#x27;color&#x27;] as Color : Colors.white38, fontSize: 11, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+class _HomeContent extends StatefulWidget {
+  const _HomeContent();
+  @override
+  State&lt;_HomeContent&gt; createState() =&gt; _HomeContentState();
+}
+
+class _HomeContentState extends State&lt;_HomeContent&gt; {
+  bool _isUserPremium = false;
+  bool _isLoading = true;
+  List&lt;Wallpaper&gt; _wallpapers = List&lt;Wallpaper&gt;.empty(growable: true);
+  List&lt;Wallpaper&gt; _trendingWallpapers = List&lt;Wallpaper&gt;.empty(growable: true);
+  // ✅ خريطة id → مكانه في الليستة (بتتحسب مرة واحدة بدل indexOf في كل عنصر)
+  Map&lt;String, int&gt; _indexById = &lt;String, int&gt;{};
+
+  final ScrollController _scrollController = ScrollController();
+  bool _showScrollToTopButton = false;
+
+  BannerAd? _bannerAd;
+  bool _isBannerLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPremiumStatus();
+    // ✅ أول حاجة: اعرض الكاش المحلي فورًا (لو موجود) وبعدها حدّث من النت
+    _loadCache();
+    _loadWallpapers();
+    _loadBannerAd();
+
+    _scrollController.addListener(() {
+      final ScrollPosition pos = _scrollController.position;
+      final bool nearBottom = pos.pixels &gt;= pos.maxScrollExtent - 260;
+      final bool shouldShow = pos.pixels &gt;= 400 &amp;&amp; !nearBottom;
+      if (shouldShow != _showScrollToTopButton) {
+        setState(() =&gt; _showScrollToTopButton = shouldShow);
+      }
+    });
+  }
+
+  Future&lt;void&gt; _loadBannerAd() async {
+    if (await SubscriptionService.isPremium()) {
+      if (mounted &amp;&amp; (_isBannerLoaded || _bannerAd != null)) {
+        _bannerAd?.dispose();
+        setState(() {
+          _bannerAd = null;
+          _isBannerLoaded = false;
+        });
+      }
+      return;
+    }
+
+    await AdService.initialize();
+    if (!mounted) return;
+    if (await SubscriptionService.isPremium()) return;
+
+    _bannerAd = AdService.createBannerAd(
+      onLoaded: () {
+        if (mounted) {
+          setState(() {
+            _isBannerLoaded = true;
+          });
+        }
+      },
+      onError: (error) {
+        if (mounted) {
+          setState(() {
+            _isBannerLoaded = false;
+            _bannerAd = null;
+          });
+          Future.delayed(const Duration(seconds: 15), () {
+            if (mounted) _loadBannerAd();
+          });
+        }
+      },
+    );
+    _bannerAd!.load();
+  }
+
+  @override
+  void dispose() {
+    _bannerAd?.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  Future&lt;void&gt; _loadPremiumStatus() async {
+    final isPremium = await SubscriptionService.isPremium();
+    if (!mounted) return;
+    setState(() =&gt; _isUserPremium = isPremium);
+  }
+
+  Future&lt;void&gt; _loadWallpapers() async {
+    if (mounted) setState(() =&gt; _isLoading = _wallpapers.isEmpty);
+    try {
+      // ✅ الخلفيات بس هي اللي بتوقف الشاشة — فحص البريميوم بيشتغل لوحده
+      final List&lt;dynamic&gt; results = await Future.wait(&lt;Future&lt;dynamic&gt;&gt;[
+        _fetchFreeWallpapers(&#x27;wallpapers&#x27;, 60),
+        _fetchFreeWallpapers(&#x27;ai_wallpapers&#x27;, 24),
+      ]);
+
+      final List&lt;Wallpaper&gt; all = &lt;Wallpaper&gt;[
+        ...results[0] as List&lt;Wallpaper&gt;,
+        ...results[1] as List&lt;Wallpaper&gt;,
+      ];
+
+      if (!mounted) return;
+      setState(() {
+        _wallpapers = all;
+        _indexById = &lt;String, int&gt;{
+          for (int i = 0; i &lt; all.length; i++) all[i].id: i,
+        };
+        _trendingWallpapers = _getTrending();
+        _isLoading = false;
+      });
+      _saveCache(all);
+    } catch (e) {
+      debugPrint(&#x27;خطأ تحميل الخلفيات: $e&#x27;);
+      if (!mounted) return;
+      setState(() =&gt; _isLoading = false);
+    }
+
+    // ✅ البريميوم في الخلفية — مش بيأخّر ظهور المحتوى
+    _loadPremiumStatus();
+  }
+
+  // ============================================================
+  // ✅ كاش محلي: الفتحة التانية بتبقى من غير أي انتظار
+  // ============================================================
+  static const String _cacheKey = &#x27;home_wallpapers_cache_v1&#x27;;
+
+  Future&lt;void&gt; _saveCache(List&lt;Wallpaper&gt; list) async {
+    if (list.isEmpty) return;
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final List&lt;Map&lt;String, dynamic&gt;&gt; data = list.map((Wallpaper w) {
+        final Map&lt;String, dynamic&gt; m = w.toMap();
+        m[&#x27;id&#x27;] = w.id;
+        // ✅ التاريخ كنص عشان jsonEncode (Timestamp مش بيتحوّل لـJSON)
+        m[&#x27;createdAt&#x27;] = w.createdAt.toIso8601String();
+        return m;
+      }).toList();
+      await prefs.setString(_cacheKey, jsonEncode(data));
+    } catch (e) {
+      debugPrint(&#x27;خطأ حفظ الكاش: $e&#x27;);
+    }
+  }
+
+  Future&lt;void&gt; _loadCache() async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final String? raw = prefs.getString(_cacheKey);
+      if (raw == null || raw.isEmpty) return;
+
+      final List&lt;dynamic&gt; data = jsonDecode(raw) as List&lt;dynamic&gt;;
+      final List&lt;Wallpaper&gt; cached = &lt;Wallpaper&gt;[];
+      for (final dynamic item in data) {
+        try {
+          final Map&lt;String, dynamic&gt; m =
+              Map&lt;String, dynamic&gt;.from(item as Map&lt;dynamic, dynamic&gt;);
+          final String id = (m[&#x27;id&#x27;] ?? &#x27;&#x27;) as String;
+          final Object? created = m[&#x27;createdAt&#x27;];
+          m[&#x27;createdAt&#x27;] = Timestamp.fromDate(
+            created is String ? DateTime.parse(created) : DateTime.now(),
+          );
+          cached.add(Wallpaper.fromMap(m, id));
+        } catch (_) {}
+      }
+
+      // لو النت رجّع قبل الكاش، منكتبش فوقه
+      if (!mounted || cached.isEmpty || _wallpapers.isNotEmpty) return;
+
+      setState(() {
+        _wallpapers = cached;
+        _indexById = &lt;String, int&gt;{
+          for (int i = 0; i &lt; cached.length; i++) cached[i].id: i,
+        };
+        _trendingWallpapers = _getTrending();
+        _isLoading = false;
+      });
+    } catch (e) {
+      debugPrint(&#x27;خطأ قراءة الكاش: $e&#x27;);
+    }
+  }
+
+  // ✅ المجانية بس، والأحدث الأول (orderBy بالتاريخ نازل)
+  // لو الفهرس المركّب لسه مش جاهز في فايربيز، بنرجع للتحميل من غير ترتيب
+  // بدل ما الشاشة تفضل فاضية.
+  Future&lt;List&lt;Wallpaper&gt;&gt; _fetchFreeWallpapers(String collection, int maxDocs) async {
+    final List&lt;Wallpaper&gt; list = &lt;Wallpaper&gt;[];
+    QuerySnapshot&lt;Map&lt;String, dynamic&gt;&gt;? snap;
+    try {
+      snap = await FirebaseFirestore.instance
+          .collection(collection)
+          .where(&#x27;isPremium&#x27;, isEqualTo: false)
+          .orderBy(&#x27;createdAt&#x27;, descending: true)
+          .limit(maxDocs)
+          .get();
+    } catch (e) {
+      debugPrint(&#x27;ترتيب $collection فشل: $e — تحميل بدون ترتيب&#x27;);
+      try {
+        snap = await FirebaseFirestore.instance
+            .collection(collection)
+            .where(&#x27;isPremium&#x27;, isEqualTo: false)
+            .limit(maxDocs)
+            .get();
+      } catch (e2) {
+        debugPrint(&#x27;خطأ في $collection: $e2&#x27;);
+        return list;
+      }
+    }
+    if (snap == null) return list;
+    for (final doc in snap.docs) {
+      try { list.add(Wallpaper.fromFirestore(doc)); } catch (_) {}
+    }
+    return list;
+  }
+
+  Future&lt;void&gt; _refreshWallpapers() async {
+    await _loadWallpapers();
+    await _loadPremiumStatus();
+  }
+
+  List&lt;Wallpaper&gt; _getTrending() {
+    final scored = List&lt;Wallpaper&gt;.from(_wallpapers)
+      ..sort((a, b) {
+        final scoreA = a.downloads + (a.rating * 10).toInt();
+        final scoreB = b.downloads + (b.rating * 10).toInt();
+        return scoreB.compareTo(scoreA);
+      });
+
+    final topPicks = scored.take(150).toList()..shuffle();
+    return topPicks.take(50).toList();
+  }
+
+  void _openWallpaper(BuildContext context, List&lt;Wallpaper&gt; all, int index) async {
+    HapticFeedback.selectionClick();
+    await Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; PreviewScreen(wallpapers: all, initialIndex: index)));
+    if (!mounted) return;
+    _loadPremiumStatus();
+  }
+
+  void _scrollToTop() {
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  Widget _buildPremiumBadge({bool isLarge = false}) {
+    return Positioned(
+      top: isLarge ? 12 : 8,
+      right: isLarge ? 12 : 8,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: isLarge ? 10 : 6, vertical: isLarge ? 6 : 4),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: &lt;Color&gt;[Color(0xFF8B5CF6), Color(0xFFEC4899)]),
+          borderRadius: BorderRadius.circular(isLarge ? 20 : 12),
+          boxShadow: &lt;BoxShadow&gt;[BoxShadow(color: Colors.black.withValues(alpha: 0.4), blurRadius: 6, offset: const Offset(0, 2))],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: &lt;Widget&gt;[
+            Icon(Icons.lock, color: Colors.white, size: isLarge ? 14 : 10),
+            SizedBox(width: isLarge ? 4 : 2),
+            Text(AppLocalizations.t(context, &#x27;premium_badge&#x27;), style: TextStyle(color: Colors.white, fontSize: isLarge ? 11 : 9, fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+    );
+  }
+  @override
+  Widget build(BuildContext context) {
+    return RefreshIndicator(
+      color: const Color(0xFF8B5CF6),
+      backgroundColor: const Color(0xFF1A1A2E),
+      edgeOffset: 130,
+      onRefresh: _refreshWallpapers,
+      child: Stack(
+        children: &lt;Widget&gt;[
+          _isLoading
+              ? _buildShimmerLoading()
+              : _wallpapers.isEmpty ? _buildEmptyState() : _buildContent(),
+          if (_showScrollToTopButton)
+            Positioned(
+              // فوق شريط التنقل — وبيختفي عند آخر القايمة عشان ما يغطيش الإعلان
+              bottom: 110,
+              right: 16,
+              child: FloatingActionButton(
+                mini: true,
+                onPressed: _scrollToTop,
+                backgroundColor: const Color(0xFF8B5CF6),
+                child: const Icon(Icons.arrow_upward, color: Colors.white),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildShimmerLoading() {
+    return Shimmer.fromColors(
+      baseColor: Colors.white.withValues(alpha: 0.05),
+      highlightColor: Colors.white.withValues(alpha: 0.15),
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(16, 150, 16, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: &lt;Widget&gt;[
+            Container(
+              width: 150,
+              height: 18,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              height: 240,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Container(
+              width: 100,
+              height: 18,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+            const SizedBox(height: 12),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.7,
+              ),
+              itemCount: 6,
+              itemBuilder: (context, index) =&gt; Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyState() {
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(16, 150, 16, 24),
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height * 0.5,
+        child: const Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: &lt;Widget&gt;[
+              Icon(Icons.image_not_supported, color: Colors.white30, size: 64),
+              SizedBox(height: 16),
+              Text(&#x27;لا توجد خلفيات بعد&#x27;, style: TextStyle(color: Colors.white54, fontSize: 16)),
+              SizedBox(height: 8),
+              Text(&#x27;اسحب للأسفل للتحديث&#x27;, style: TextStyle(color: Colors.white24, fontSize: 12)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent() {
+    final trending = _trendingWallpapers;
+    if (_wallpapers.isEmpty) return _buildEmptyState();
+
+    return CustomScrollView(
+      controller: _scrollController,
+      physics: const AlwaysScrollableScrollPhysics(),
+      slivers: &lt;Widget&gt;[
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 150, 16, 0),
+          sliver: SliverList(
+            delegate: SliverChildListDelegate(&lt;Widget&gt;[
+              DailyWallpapersSlider(
+                allWallpapers: _wallpapers,
+                isUserPremium: _isUserPremium,
+              ),
+              const SizedBox(height: 4),
+              Text(AppLocalizations.t(context, &#x27;trending&#x27;),
+                style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+            ]),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          sliver: SliverGrid(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 0.7,
+            ),
+            delegate: SliverChildBuilderDelegate(
+              (context, index) {
+                final wallpaper = trending[index];
+                final originalIndex = _indexById[wallpaper.id] ?? 0;
+                return GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () =&gt; _openWallpaper(context, _wallpapers, originalIndex),
+                  child: Hero(
+                    tag: &#x27;wallpaper_${wallpaper.id}&#x27;,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        color: Colors.white.withValues(alpha: 0.05),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: &lt;Widget&gt;[
+                            CachedNetworkImage(
+                              imageUrl: wallpaper.imageUrl.replaceFirst(&#x27;/upload/&#x27;, &#x27;/upload/w_400,q_auto,f_auto/&#x27;),
+                              fit: BoxFit.cover,
+                              memCacheWidth: 400,
+                              fadeInDuration: Duration.zero,
+                              errorWidget: (_, __, ___) =&gt; Container(color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
+                                child: const Icon(Icons.image, color: Colors.white54))),
+                            if (wallpaper.isPremium &amp;&amp; !_isUserPremium) _buildPremiumBadge(isLarge: false),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+              childCount: trending.length,
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+          sliver: SliverToBoxAdapter(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; const WallpapersListScreen()));
+              },
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(colors: &lt;Color&gt;[Color(0xFF8B5CF6), Color(0xFFEC4899)], begin: Alignment.centerLeft, end: Alignment.centerRight),
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: &lt;BoxShadow&gt;[BoxShadow(color: const Color(0xFF8B5CF6).withValues(alpha: 0.4), blurRadius: 12, offset: const Offset(0, 4))],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: &lt;Widget&gt;[
+                    const Icon(Icons.grid_view, color: Colors.white, size: 18),
+                    const SizedBox(width: 8),
+                    Text(AppLocalizations.t(context, &#x27;view_all_wallpapers&#x27;),
+                      style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold)),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 12),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        // ===== الإعلان: آخر حاجة في القايمة، تحت زرار «عرض كل الخلفيات» =====
+        if (_isBannerLoaded &amp;&amp; _bannerAd != null)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: &lt;Widget&gt;[
+                  Container(
+                    height: 1,
+                    color: Colors.white.withValues(alpha: 0.06),
+                  ),
+                  const SizedBox(height: 16),
+                  Center(
+                    child: SizedBox(
+                      width: _bannerAd!.size.width.toDouble(),
+                      height: _bannerAd!.size.height.toDouble(),
+                      child: AdWidget(ad: _bannerAd!),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+        // ✅ مساحة تحت دايماً — مش جوه الإعلان — عشان شريط التنقل ما يغطّيش
+        // زرار «عرض كل الخلفيات» عند المشترك المميز (اللي مابيشوفش إعلان)
+        const SliverToBoxAdapter(
+          child: SizedBox(height: 104),
+        ),
+      ],
+    );
+  }
+}
+</pre><h3 id="f2"><span dir="ltr">wallpapers_list_screen.dart</span> <span class="badge">جديد</span> <span class="meta">— 504 سطر</span></h3>
+<p class="place"><span dir="ltr">lib/presentation/screens/wallpapers_list_screen.dart</span> — شاشة كل الخلفيات: ترتيب بالتاريخ نازل</p>
+<div class="copybar"><button class="copy" data-target="c2" type="button">نسخ الملف كامل</button></div>
+<pre class="code" id="c2">import &#x27;dart:convert&#x27;;
+import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:cached_network_image/cached_network_image.dart&#x27;;
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:cloud_firestore/cloud_firestore.dart&#x27;;
+import &#x27;package:shared_preferences/shared_preferences.dart&#x27;;
+
+import &#x27;../../core/localization/app_localizations.dart&#x27;;
+import &#x27;../../data/models/models.dart&#x27;;
+import &#x27;../../services/subscription_service.dart&#x27;;
+import &#x27;preview_screen.dart&#x27;;
+
+class WallpapersListScreen extends StatefulWidget {
+  const WallpapersListScreen({super.key});
+
+  @override
+  State&lt;WallpapersListScreen&gt; createState() =&gt; _WallpapersListScreenState();
+}
+
+class _WallpapersListScreenState extends State&lt;WallpapersListScreen&gt;
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+  List&lt;Wallpaper&gt; _allWallpapers = [];
+  List&lt;Wallpaper&gt; _premiumWallpapers = [];
+  bool _isLoading = true;
+  bool _isUserPremium = false;
+
+  // ✅ متغيرات التحكم بالتمرير وإظهار الزر
+  final ScrollController _scrollController = ScrollController();
+  bool _showScrollToTopButton = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 4, vsync: this);
+    _loadAllWallpapers();
+    
+    // ✅ مراقبة حركة التمرير لإظهار/إخفاء الزر
+    _scrollController.addListener(() {
+      if (_scrollController.offset &gt;= 400) {
+        if (!_showScrollToTopButton) {
+          setState(() =&gt; _showScrollToTopButton = true);
+        }
+      } else {
+        if (_showScrollToTopButton) {
+          setState(() =&gt; _showScrollToTopButton = false);
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  static const String _cacheKey = &#x27;list_wallpapers_cache_v1&#x27;;
+
+  Future&lt;void&gt; _loadAllWallpapers() async {
+    // 1) الكاش المحلي فورًا لو موجود
+    await _loadCache();
+    if (mounted &amp;&amp; _allWallpapers.isNotEmpty) {
+      setState(() =&gt; _isLoading = false);
+    }
+
+    // 2) أول دفعة من النت (المجانية بس) عشان الشبكة تظهر على طول
+    final List&lt;Wallpaper&gt; first =
+        await _fetchWallpapers(&#x27;wallpapers&#x27;, false, 60);
+    if (!mounted) return;
+    if (first.isNotEmpty) {
+      setState(() {
+        _allWallpapers = first;
+        _isLoading = false;
+      });
+    } else if (_allWallpapers.isEmpty) {
+      setState(() =&gt; _isLoading = false);
+    }
+
+    // 3) الباقي في الخلفية: ai + البريميوم + حالة الاشتراك
+    try {
+      final List&lt;dynamic&gt; results = await Future.wait(&lt;Future&lt;dynamic&gt;&gt;[
+        SubscriptionService.isPremium().catchError((_) =&gt; false),
+        _fetchWallpapers(&#x27;wallpapers&#x27;, false, 700),
+        _fetchWallpapers(&#x27;ai_wallpapers&#x27;, false, 100),
+        _fetchWallpapers(&#x27;wallpapers&#x27;, true, 60),
+        _fetchWallpapers(&#x27;ai_wallpapers&#x27;, true, 30),
+      ]);
+      if (!mounted) return;
+      final List&lt;Wallpaper&gt; allFree = results[1] as List&lt;Wallpaper&gt;;
+      final List&lt;Wallpaper&gt; merged = &lt;Wallpaper&gt;[
+        ...(allFree.isNotEmpty ? allFree : first),
+        ...results[2] as List&lt;Wallpaper&gt;,
+      ];
+      setState(() {
+        _isUserPremium = results[0] as bool;
+        _allWallpapers = merged;
+        _premiumWallpapers = &lt;Wallpaper&gt;[
+          ...results[3] as List&lt;Wallpaper&gt;,
+          ...results[4] as List&lt;Wallpaper&gt;,
+        ];
+        _isLoading = false;
+      });
+      _saveCache(merged.take(200).toList());
+    } catch (e) {
+      debugPrint(&#x27;خطأ تحميل باقي الخلفيات: $e&#x27;);
+    }
+  }
+
+  Future&lt;void&gt; _saveCache(List&lt;Wallpaper&gt; list) async {
+    if (list.isEmpty) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final List&lt;Map&lt;String, dynamic&gt;&gt; data = list.map((Wallpaper w) {
+        final Map&lt;String, dynamic&gt; m = w.toMap();
+        m[&#x27;id&#x27;] = w.id;
+        m[&#x27;createdAt&#x27;] = w.createdAt.toIso8601String();
+        return m;
+      }).toList();
+      await prefs.setString(_cacheKey, jsonEncode(data));
+    } catch (e) {
+      debugPrint(&#x27;خطأ حفظ كاش القائمة: $e&#x27;);
+    }
+  }
+
+  Future&lt;void&gt; _loadCache() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final String? raw = prefs.getString(_cacheKey);
+      if (raw == null || raw.isEmpty) return;
+
+      final List&lt;dynamic&gt; data = jsonDecode(raw) as List&lt;dynamic&gt;;
+      final List&lt;Wallpaper&gt; cached = &lt;Wallpaper&gt;[];
+      for (final dynamic item in data) {
+        try {
+          final Map&lt;String, dynamic&gt; m =
+              Map&lt;String, dynamic&gt;.from(item as Map&lt;dynamic, dynamic&gt;);
+          final String id = (m[&#x27;id&#x27;] ?? &#x27;&#x27;) as String;
+          final Object? created = m[&#x27;createdAt&#x27;];
+          m[&#x27;createdAt&#x27;] = Timestamp.fromDate(
+            created is String ? DateTime.parse(created) : DateTime.now(),
+          );
+          cached.add(Wallpaper.fromMap(m, id));
+        } catch (_) {}
+      }
+
+      if (!mounted || cached.isEmpty || _allWallpapers.isNotEmpty) return;
+      setState(() {
+        _allWallpapers = cached;
+        _isLoading = false;
+      });
+    } catch (e) {
+      debugPrint(&#x27;خطأ قراءة كاش القائمة: $e&#x27;);
+    }
+  }
+
+  // ✅ الأحدث الأول (orderBy بالتاريخ نازل) — وللمميز كمان
+  // لو الفهرس المركّب لسه مش جاهز، بنرجع للتحميل من غير ترتيب.
+  Future&lt;List&lt;Wallpaper&gt;&gt; _fetchWallpapers(
+      String collection, bool premiumOnly, int maxDocs) async {
+    final List&lt;Wallpaper&gt; list = &lt;Wallpaper&gt;[];
+    QuerySnapshot&lt;Map&lt;String, dynamic&gt;&gt;? snap;
+    try {
+      snap = await FirebaseFirestore.instance
+          .collection(collection)
+          .where(&#x27;isPremium&#x27;, isEqualTo: premiumOnly)
+          .orderBy(&#x27;createdAt&#x27;, descending: true)
+          .limit(maxDocs)
+          .get();
+    } catch (e) {
+      debugPrint(&#x27;ترتيب $collection فشل: $e — تحميل بدون ترتيب&#x27;);
+      try {
+        snap = await FirebaseFirestore.instance
+            .collection(collection)
+            .where(&#x27;isPremium&#x27;, isEqualTo: premiumOnly)
+            .limit(maxDocs)
+            .get();
+      } catch (e2) {
+        debugPrint(&#x27;خطأ في $collection: $e2&#x27;);
+        return list;
+      }
+    }
+    if (snap == null) return list;
+    for (final doc in snap.docs) {
+      try { list.add(Wallpaper.fromFirestore(doc)); } catch (_) {}
+    }
+    return list;
+  }
+
+  Future&lt;void&gt; _refreshWallpapers() async {
+    await _loadAllWallpapers();
+  }
+
+  List&lt;Wallpaper&gt; get _latest =&gt;
+      List.from(_allWallpapers)..sort((a, b) =&gt; b.createdAt.compareTo(a.createdAt));
+
+  List&lt;Wallpaper&gt; get _topRated =&gt;
+      List.from(_allWallpapers)..sort((a, b) =&gt; b.rating.compareTo(a.rating));
+
+  List&lt;Wallpaper&gt; get _mostDownloaded =&gt;
+      List.from(_allWallpapers)..sort((a, b) =&gt; b.downloads.compareTo(a.downloads));
+
+  List&lt;Wallpaper&gt; get _premium =&gt; _premiumWallpapers;
+
+  // ✅ دالة الصعود للأعلى
+  void _scrollToTop() {
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnnotatedRegion&lt;SystemUiOverlayStyle&gt;(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
+        extendBodyBehindAppBar: true,
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFF1A1A2E), Color(0xFF0F0F1E)],
+            ),
+          ),
+          child: SafeArea(
+            child: Column(
+              children: [
+                _buildHeader(),
+                _buildTabBar(),
+                Expanded(
+                  child: _isLoading
+                      ? const Center(child: CircularProgressIndicator(color: Color(0xFF8B5CF6)))
+                      : TabBarView(
+                          controller: _tabController,
+                          children: [
+                            _buildGrid(_latest),
+                            _buildGrid(_topRated),
+                            _buildGrid(_mostDownloaded),
+                            _buildGrid(_premium),
+                          ],
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        // ✅ زر الصعود للأعلى
+        floatingActionButton: _showScrollToTopButton
+            ? FloatingActionButton(
+                mini: true,
+                onPressed: _scrollToTop,
+                backgroundColor: const Color(0xFF8B5CF6),
+                child: const Icon(Icons.arrow_upward, color: Colors.white),
+              )
+            : null,
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          IconButton(
+            onPressed: () =&gt; Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back, color: Colors.white),
+          ),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
+              ),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.image, color: Colors.white, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              AppLocalizations.t(context, &#x27;all_wallpapers&#x27;),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTabBar() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: TabBar(
+        controller: _tabController,
+        indicator: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
+          ),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        indicatorSize: TabBarIndicatorSize.tab,
+        dividerColor: Colors.transparent,
+        labelColor: Colors.white,
+        unselectedLabelColor: Colors.white54,
+        labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+        tabs: [
+          Tab(text: AppLocalizations.t(context, &#x27;latest_tab&#x27;)),
+          Tab(text: AppLocalizations.t(context, &#x27;top_rated_tab&#x27;)),
+          Tab(text: AppLocalizations.t(context, &#x27;most_downloaded_tab&#x27;)),
+          Tab(text: AppLocalizations.t(context, &#x27;premium_tab&#x27;)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGrid(List&lt;Wallpaper&gt; wallpapers) {
+    if (wallpapers.isEmpty) {
+      return RefreshIndicator(
+        color: const Color(0xFF8B5CF6),
+        backgroundColor: const Color(0xFF1A1A2E),
+        onRefresh: _refreshWallpapers,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          children: [
+            const SizedBox(height: 120),
+            Center(
+              child: Column(
+                children: [
+                  const Icon(Icons.image_not_supported_outlined,
+                      color: Colors.white30, size: 64),
+                  const SizedBox(height: 16),
+                  Text(
+                    AppLocalizations.t(context, &#x27;no_wallpapers_short&#x27;),
+                    style: const TextStyle(color: Colors.white54, fontSize: 16),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    AppLocalizations.t(context, &#x27;pull_to_refresh&#x27;),
+                    style: const TextStyle(color: Colors.white30, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return RefreshIndicator(
+      color: const Color(0xFF8B5CF6),
+      backgroundColor: const Color(0xFF1A1A2E),
+      onRefresh: _refreshWallpapers,
+      child: GridView.builder(
+        controller: _scrollController, // ✅ ربط المتحكم بالشبكة
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+          childAspectRatio: 0.65,
+        ),
+        itemCount: wallpapers.length,
+        itemBuilder: (context, index) {
+          final wallpaper = wallpapers[index];
+          return _buildWallpaperCard(wallpaper, index, wallpapers);
+        },
+      ),
+    );
+  }
+
+  Widget _buildWallpaperCard(Wallpaper wallpaper, int index, List&lt;Wallpaper&gt; all) {
+    return GestureDetector(
+      onTap: () async {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) =&gt; PreviewScreen(
+              wallpapers: all,
+              initialIndex: index,
+            ),
+          ),
+        );
+        if (!mounted) return;
+        try {
+          final premium = await SubscriptionService.isPremium();
+          if (mounted) setState(() =&gt; _isUserPremium = premium);
+        } catch (_) {}
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: Colors.white.withValues(alpha: 0.05),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              CachedNetworkImage(
+                imageUrl: wallpaper.imageUrl.replaceFirst(&#x27;/upload/&#x27;, &#x27;/upload/w_400,q_auto,f_auto/&#x27;),
+                fit: BoxFit.cover,
+                memCacheWidth: 400,
+                fadeInDuration: Duration.zero,
+                placeholder: (_, __) =&gt; Container(
+                  color: Colors.white.withValues(alpha: 0.05),
+                  child: const Center(
+                    child: CircularProgressIndicator(
+                      color: Color(0xFF8B5CF6),
+                      strokeWidth: 2,
+                    ),
+                  ),
+                ),
+                errorWidget: (_, __, ___) =&gt; Container(
+                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.3),
+                  child: const Icon(Icons.image, color: Colors.white54),
+                ),
+              ),
+              if (wallpaper.isPremium &amp;&amp; !_isUserPremium)
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.lock, color: Colors.white, size: 10),
+                        const SizedBox(width: 3),
+                        Text(
+                          AppLocalizations.t(context, &#x27;premium_badge&#x27;),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.transparent, Colors.black.withValues(alpha: 0.8)],
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.download, color: Colors.white54, size: 11),
+                      const SizedBox(width: 3),
+                      Text(
+                        wallpaper.downloadsFormatted,
+                        style: const TextStyle(color: Colors.white54, fontSize: 10),
+                      ),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.star, color: Colors.amber, size: 11),
+                      const SizedBox(width: 3),
+                      Text(
+                        wallpaper.rating.toStringAsFixed(1),
+                        style: const TextStyle(color: Colors.white54, fontSize: 10),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</pre><h3 id="f3"><span dir="ltr">category_screen.dart</span> <span class="badge">جديد</span> <span class="meta">— 155 سطر</span></h3>
+<p class="place"><span dir="ltr">lib/presentation/screens/category_screen.dart</span> — شاشة القسم: تابات بترتيب فعلي</p>
+<div class="copybar"><button class="copy" data-target="c3" type="button">نسخ الملف كامل</button></div>
+<pre class="code" id="c3">import &#x27;package:flutter/material.dart&#x27;;
+import &#x27;package:provider/provider.dart&#x27;;
+import &#x27;../../core/theme/app_colors.dart&#x27;;
+import &#x27;../../data/models/models.dart&#x27;;
+import &#x27;../providers/app_providers.dart&#x27;;
+import &#x27;../widgets/wallpaper_card.dart&#x27;;
+import &#x27;preview_screen.dart&#x27;;
+
+class CategoryScreen extends StatefulWidget {
+  final Category? category;
+
+  const CategoryScreen({super.key, this.category});
+
+  @override
+  State&lt;CategoryScreen&gt; createState() =&gt; _CategoryScreenState();
+}
+
+class _CategoryScreenState extends State&lt;CategoryScreen&gt;
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+    // ✅ إعادة الرسم لما التاب يتغيّر عشان الترتيب يتبدّل
+    _tabController.addListener(() {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        leading: widget.category != null
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back, color: Colors.white),
+                onPressed: () =&gt; Navigator.pop(context),
+              )
+            : null,
+        title: Text(
+          widget.category != null
+              ? &#x27;${widget.category!.emoji} ${widget.category!.name}&#x27;
+              : &#x27;كل التصنيفات&#x27;,
+        ),
+      ),
+      body: Column(
+        children: [
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: TabBar(
+              controller: _tabController,
+              indicator: BoxDecoration(
+                gradient: AppColors.primaryGradient,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              dividerColor: Colors.transparent,
+              labelColor: Colors.white,
+              unselectedLabelColor: AppColors.textHint,
+              labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+              unselectedLabelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+              tabs: const [
+                Tab(text: &#x27;الأحدث&#x27;),
+                Tab(text: &#x27;الأكثر تحميلاً&#x27;),
+                Tab(text: &#x27;الأعلى تقييماً&#x27;),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Consumer&lt;WallpaperProvider&gt;(
+              builder: (context, provider, _) {
+                List&lt;Wallpaper&gt; wallpapers = provider.wallpapers;
+
+                if (widget.category != null) {
+                  // ✅ بيطابق الـ id أو الاسم العربي
+                  // (بعض المستندات categoryId فاضي، فبنعتمد على الاسم)
+                  wallpapers = wallpapers
+                      .where((w) =&gt;
+                          (widget.category!.id.isNotEmpty &amp;&amp;
+                              w.categoryId == widget.category!.id) ||
+                          w.category == widget.category!.name)
+                      .toList();
+                }
+
+                // ✅ كل تاب بترتيبه: الأحدث بالتاريخ، الأكثر تحميلاً، الأعلى تقييماً
+                wallpapers = List&lt;Wallpaper&gt;.from(wallpapers);
+                if (_tabController.index == 0) {
+                  wallpapers.sort((a, b) =&gt; b.createdAt.compareTo(a.createdAt));
+                } else if (_tabController.index == 1) {
+                  wallpapers.sort((a, b) =&gt; b.downloads.compareTo(a.downloads));
+                } else {
+                  wallpapers.sort((a, b) =&gt; b.rating.compareTo(a.rating));
+                }
+
+                if (wallpapers.isEmpty) {
+                  return const Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.photo_library, color: AppColors.textHint, size: 60),
+                        SizedBox(height: 16),
+                        Text(&#x27;لا توجد خلفيات في هذا القسم بعد&#x27;, style: TextStyle(color: AppColors.textSecondary)),
+                      ],
+                    ),
+                  );
+                }
+
+                return GridView.builder(
+                  padding: const EdgeInsets.all(16),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: 0.7,
+                  ),
+                  itemCount: wallpapers.length,
+                  itemBuilder: (context, index) {
+                    final wallpaper = wallpapers[index];
+                    return Consumer&lt;FavoritesProvider&gt;(
+                      builder: (context, favProvider, _) {
+                        return WallpaperCard(
+                          wallpaper: wallpaper,
+                          isFavorite: favProvider.isFavorite(wallpaper.id),
+                          onTap: () =&gt; Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =&gt; PreviewScreen(wallpapers: wallpapers, initialIndex: index),
+                            ),
+                          ),
+                          onFavoriteTap: () =&gt; favProvider.toggleFavorite(wallpaper.id),
+                        );
+                      },
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</pre>
+</main>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.target);
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      var t=b.textContent; b.textContent='اتنسخ ✓'; setTimeout(function(){b.textContent=t;},1500);
+    });
+  });
+});
+</script>
+</body></html>
