@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعديلات صفحة المتجر — حالة ورسالة + قياس | تطبيقاتي</title>
+<meta name="description" content="كل نصوص تعديلات صفحة المتجر لتطبيقي حالة ورسالة وقياس جاهزة للنسخ، مع خطوات Play Console وصور قياس الثمانية للتنزيل.">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/store-update/">
+<meta property="og:title" content="تعديلات صفحة المتجر — حالة ورسالة + قياس"><meta property="og:type" content="website"><meta property="og:url" content="https://ahmedgahlan293.github.io/code/store-update/"><meta name="theme-color" content="#0a1020">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#0a1020;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;font-size:17px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid #16233d}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{font-weight:800;font-size:19px}.brand b{color:#22d3ee}
+.nav a{margin-inline-start:14px;font-size:14px;color:#9fb2d0}.nav a:hover{color:#22d3ee}
+.crumbs{font-size:14px;color:#7b8dab;padding:14px 0 0}.crumbs a:hover{color:#22d3ee}
+.hero{padding:8px 0 4px}
+h1{font-size:clamp(22px,5vw,32px);margin:8px 0 10px;line-height:1.35}
+.place{color:#c8d6ef;background:#101a2e;border:1px solid #1d2c4a;border-radius:14px;padding:14px 16px;font-size:16.5px;margin:0 0 16px}
+.hint{font-size:16px;line-height:1.95;margin:0 0 18px;padding:14px 16px;border:1px solid #1d2c4a;border-radius:14px;background:#0d1729;color:#c8d6ef}
+.hint b{color:#22d3ee}
+.idx{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.idx a{font-size:15px;font-weight:700;padding:10px 14px;border-radius:999px;background:#101a2e;border:1px solid #1d2c4a;color:#c8d6ef}
+.idx a:active{background:#16233d}
+.step{border-top:1px solid #16233d;padding:26px 0 4px;margin:0 0 6px}
+.sh{display:flex;align-items:center;gap:12px;font-size:clamp(20px,4.4vw,26px);margin:0 0 6px;line-height:1.35}
+.badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 8px;border-radius:14px;background:linear-gradient(135deg,#22d3ee,#4f46e5);color:#06101f;font-weight:900;font-size:19px}
+.slead{margin:0 0 14px;color:#9fb2d0;font-size:16px}
+.stlabel{margin:18px 0 8px;font-size:16px;font-weight:800;color:#22d3ee}
+.steps{margin:0 0 18px;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:12px 16px;padding-inline-start:48px;border:1px solid #1d2c4a;border-radius:12px;background:#0d1729;margin:0 0 10px;font-size:16.5px;line-height:1.9;word-break:break-word}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#1d2c4a;color:#22d3ee;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.steps code,.tbox code,.tbl code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;color:#7dd3fc;direction:ltr;unicode-bidi:isolate;word-break:break-all}
+.copybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.copy{flex:1 1 240px;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5);cursor:pointer;padding:14px 20px}
+.copy:active{transform:scale(.99)}
+.copy.done{background:#12b981;color:#04140d}
+.copy.mini{flex:0 0 auto;min-height:40px;font-size:14px;padding:8px 14px;border-radius:10px}
+.tblock{margin:0 0 24px;padding:16px 18px;border:1px solid #1d2c4a;border-radius:14px;background:#101a2e}
+.ttitle{margin:0 0 6px;font-size:19px;color:#22d3ee;line-height:1.5}
+.tmeta{margin:0 0 12px;font-size:14.5px;color:#9fb2d0}.tmeta b{color:#e8eefc}
+.tbox{background:#0a1020;border:1px solid #1d2c4a;border-radius:12px;padding:14px 16px;color:#dbe6f7;font-size:17px;line-height:2.1;white-space:pre-wrap;word-break:break-word}
+.warn{border:1px solid #f43f5e;background:#2a0b14;color:#fecdd3;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.95;margin:0 0 18px}
+.warn b{color:#fda4af}
+.note{border:1px solid #1d2c4a;background:#0d1729;color:#c8d6ef;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.95;margin:0 0 16px}
+.note b{color:#e8eefc}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.shot{margin:0;border:1px solid #1d2c4a;border-radius:14px;overflow:hidden;background:#0d1729;display:flex;flex-direction:column}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#070d19}
+.shot figcaption{padding:9px 10px;font-size:13.5px;color:#c8d6ef;line-height:1.5;flex:1}
+.shot .dl{display:block;text-align:center;padding:12px 8px;font-weight:800;font-size:15px;color:#06101f;background:linear-gradient(135deg,#22d3ee,#4f46e5)}
+.shot .dl:active{opacity:.85}
+.dlall{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:14px;font-size:17.5px;font-weight:900;color:#06101f;background:linear-gradient(135deg,#12b981,#22d3ee);margin:0 0 14px;padding:14px 20px;text-align:center}
+.tbl{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:16.5px}
+.tbl th,.tbl td{border:1px solid #1d2c4a;padding:12px 14px;text-align:right;vertical-align:top;line-height:1.9}
+.tbl thead th{background:#132140;color:#22d3ee;font-size:15.5px}
+.tbl td:first-child{width:45%;color:#c8d6ef;background:#0d1729;font-weight:700}
+.cellcopy{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ul.notes{margin:0 0 10px;padding-inline-start:22px}
+ul.notes li{margin:0 0 10px;font-size:16px;line-height:1.9;color:#c8d6ef}
+footer{border-top:1px solid #16233d;padding:22px 0;color:#7b8dab;font-size:13px;text-align:center;margin-top:34px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90vw;background:#12b981;color:#04140d;font-weight:800;padding:12px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.nav{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl thead{display:none}
+ .tbl tr{border:1px solid #1d2c4a;border-radius:12px;margin:0 0 10px;overflow:hidden;background:#0d1729}
+ .tbl td{border:0;border-top:1px solid #16233d;padding:11px 14px;font-size:16px}
+ .tbl tr td:first-child{border-top:0;width:auto;background:#132140;font-size:16px}
+}
+@media(max-width:420px){body{font-size:16.5px}.tbox{font-size:16px}.steps li{font-size:16px}}</style></head><body>
+<header class="top"><div class="wrap bar">
+  <div class="brand">ت<b>طبيقاتي</b></div>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <section class="hero">
+    <h1>تعديلات صفحة المتجر — حالة ورسالة + قياس</h1>
+    <p class="place">٢٩ ديسمبر ٢٠٢٦ · كل نص هنا جاهز للّصق في Play Console، وكل خطوة مكتوبة لوحدها بالترتيب.</p>
+    <div class="hint"><b>طريقة الاستخدام:</b> كل بلوك تحته زرار «نسخ النص» — بضغطة واحدة النص كله يتنسخ، تروح لـ Play Console وتلصقه في الخانة. صور قياس الثمانية في خطوة (ب): معاينة لكل صورة وتنزيل لكل واحدة، وزرار تنزيل الكل.</div>
+  </section>
+  <nav class="idx"><a href="#a">أ · اسم ووصف قياس</a><a href="#b">ب · صور قياس</a><a href="#c">ج · أمان البيانات</a><a href="#d">د · اسم ووصف حالة ورسالة</a><a href="#e">هـ · التصنيف</a><a href="#w">و · حذف البيانات</a><a href="#notes">ملاحظات</a></nav>
+
+<section class="step" id="a">
+  <h2 class="sh"><span class="badge">أ</span> اسم ووصف قياس</h2>
+  <p class="slead">الاسم الجديد بيبدأ بكلمة البحث «محول وحدات» بدل «قياس» اللي محدش بيدوّر بيها.</p>
+  <p class="stlabel">الخطوات</p>
+  <ol class="steps"><li>افتح Play Console واختَر تطبيق «قياس».</li><li>من القائمة اليسرى: زيادة عدد المستخدمين ← التوفّر في المتجر ← بطاقة بيانات المتجر الرئيسية.</li><li>في خانة «اسم التطبيق» الصق الاسم من البلوك اللي تحت.</li><li>في خانة «الوصف المختصر» الصق الوصف المختصر.</li><li>اضغط «حفظ».</li></ol>
+  <p class="stlabel">النصوص</p>
+  <section class="tblock"><h3 class="ttitle">اسم التطبيق — قياس</h3><p class="tmeta">حد أقصى ٣٠ حرف · <b>25</b> حرف</p><div class="copybar"><button class="copy" id="c1" data-label="نسخ النص" type="button">نسخ النص</button></div><div class="tbox" dir="rtl">محول وحدات وحاسبات - قياس</div></section>
+  <section class="tblock"><h3 class="ttitle">الوصف المختصر — قياس</h3><p class="tmeta">حد أقصى ٨٠ حرف · <b>76</b> حرف</p><div class="copybar"><button class="copy" id="c2" data-label="نسخ النص" type="button">نسخ النص</button></div><div class="tbox" dir="rtl">محول وحدات وحاسبات يومية: العمر، الخصم، كتلة الجسم، العملات، الذهب، بدون نت.</div></section>
+</section>
+
+<section class="step" id="b">
+  <h2 class="sh"><span class="badge">ب</span> صور قياس — ٨ صور ١٠٨٠×١٩٢٠</h2>
+  <p class="slead">نزّلهم وارفعهم بالترتيب من ٠١ لـ ٠٨ — Play بيعرضهم بترتيب الرفع، وأول ٤ هما اللي بيأهّلوا التطبيق للتنسيق الكبير في الصفحة الرئيسية.</p>
+  <p class="stlabel">الخطوات</p>
+  <ol class="steps"><li>من القائمة اليسرى: زيادة عدد المستخدمين ← التوفّر في المتجر ← بطاقة بيانات المتجر الرئيسية.</li><li>انزل لقسم «الرسومات».</li><li>في «لقطات الشاشة» اختَر «الهاتف».</li><li>ارفع الصور الثمانية بالترتيب من ٠١ لـ ٠٨.</li><li>اضغط «حفظ».</li></ol>
+  <p class="stlabel">الصور — معاينة وتنزيل</p>
+  <div class="grid"><figure class="shot"><img src="qiyas-shots/thumb-01-hero.jpg" alt="الرئيسية والعنوان الكبير" loading="lazy" width="360" height="640"><figcaption>١ · الرئيسية والعنوان الكبير</figcaption><a class="dl" href="qiyas-shots/01-hero.jpg" download="01-hero.jpg">تنزيل</a></figure><figure class="shot"><img src="qiyas-shots/thumb-02-age.jpg" alt="حاسبة العمر" loading="lazy" width="360" height="640"><figcaption>٢ · حاسبة العمر</figcaption><a class="dl" href="qiyas-shots/02-age.jpg" download="02-age.jpg">تنزيل</a></figure><figure class="shot"><img src="qiyas-shots/thumb-03-offline-dark.jpg" alt="الوضع الليلي و«بدون إنترنت»" loading="lazy" width="360" height="640"><figcaption>٣ · الوضع الليلي و«بدون إنترنت»</figcaption><a class="dl" href="qiyas-shots/03-offline-dark.jpg" download="03-offline-dark.jpg">تنزيل</a></figure><figure class="shot"><img src="qiyas-shots/thumb-04-gold.jpg" alt="حاسبة الذهب" loading="lazy" width="360" height="640"><figcaption>٤ · حاسبة الذهب</figcaption><a class="dl" href="qiyas-shots/04-gold.jpg" download="04-gold.jpg">تنزيل</a></figure><figure class="shot"><img src="qiyas-shots/thumb-05-bmi.jpg" alt="كتلة الجسم" loading="lazy" width="360" height="640"><figcaption>٥ · كتلة الجسم</figcaption><a class="dl" href="qiyas-shots/05-bmi.jpg" download="05-bmi.jpg">تنزيل</a></figure><figure class="shot"><img src="qiyas-shots/thumb-06-date-diff.jpg" alt="فرق التواريخ" loading="lazy" width="360" height="640"><figcaption>٦ · فرق التواريخ</figcaption><a class="dl" href="qiyas-shots/06-date-diff.jpg" download="06-date-diff.jpg">تنزيل</a></figure><figure class="shot"><img src="qiyas-shots/thumb-07-units.jpg" alt="الوحدات المصرية" loading="lazy" width="360" height="640"><figcaption>٧ · الوحدات المصرية</figcaption><a class="dl" href="qiyas-shots/07-units.jpg" download="07-units.jpg">تنزيل</a></figure><figure class="shot"><img src="qiyas-shots/thumb-08-currency.jpg" alt="تحويل العملات" loading="lazy" width="360" height="640"><figcaption>٨ · تحويل العملات</figcaption><a class="dl" href="qiyas-shots/08-currency.jpg" download="08-currency.jpg">تنزيل</a></figure></div>
+  <a class="dlall" href="qiyas-shots.zip" download="qiyas-shots.zip">تنزيل الكل — ٨ صور (zip · ١.١ ميجا)</a>
+  <div class="note">٣ صور سكرين شوت حقيقي من التطبيق (الرئيسية بالوضعين + حاسبة العمر)، و٥ كروت بتعرض أيقونة الحاسبة نفسها اللي جوّه التطبيق — مش رسم لواجهة مش موجودة. المقاس ١٠٨٠×١٩٢٠ (9:16) وJPEG بدون شفافية، جوّه حدود جوجل.</div>
+</section>
+
+<section class="step" id="c">
+  <h2 class="sh"><span class="badge">ج</span> «أمان البيانات» في قياس</h2>
+  <div class="warn"><b>أهم بند في القائمة:</b> الوضع الحالي على الصفحة «لم يتم تجميع أي بيانات» + «لا تتم مشاركة أي بيانات» — وده مش صح، لأن التطبيق بيعرض إعلانات AdMob اللي بتجمع معرّف الإعلانات وبيانات استخدام. جوجل بتعتبر الإقرار الغلط مخالفة.</div>
+  <p class="stlabel">الخطوات</p>
+  <ol class="steps"><li>من القائمة اليسرى: المراقبة والتحسين ← السياسات والبرامج ← محتوى التطبيق.</li><li>افتح «أمان البيانات».</li><li>اختَر «إدارة» وعدّل الإجابات زي الجدول اللي تحت بالظبط.</li><li>احفظ.</li></ol>
+  <p class="stlabel">الجدول — اختَر الإجابة دي بالظبط</p>
+  <table class="tbl"><thead><tr><th>السؤال في النموذج</th><th>الإجابة</th></tr></thead><tbody><tr><td>هل يجمع التطبيق بيانات مستخدمين أو يشاركها؟</td><td><b>نعم</b></td></tr><tr><td>نوع البيانات ١</td><td>«الجهاز أو أرقام التعريف الأخرى» — تُجمع ✓ · تُشارك ✓</td></tr><tr><td>نوع البيانات ٢</td><td>«النشاط على التطبيق» (تفاعلات التطبيق) — تُجمع ✓ · تُشارك ✓</td></tr><tr><td>نوع البيانات ٣</td><td>«معلومات التطبيق وأداؤه» (الأعطال والأداء) — تُجمع ✓ · تُشارك ✓</td></tr><tr><td>الغرض لكل نوع</td><td>الإعلانات أو التسويق</td></tr><tr><td>مطلوبة ولا اختيارية</td><td>مطلوبة</td></tr><tr><td>تشفير البيانات أثناء النقل</td><td><b>نعم</b></td></tr><tr><td>هل يوفّر التطبيق طريقة لطلب حذف البيانات؟</td><td><b>نعم</b> — والرابط:<div class="cellcopy"><code dir="ltr">https://ahmedgahlan293.github.io/privacy/qiyas.html#delete-data</code><button class="copy mini" id="c6b" data-label="نسخ الرابط" type="button">نسخ الرابط</button></div></td></tr><tr><td>سياسة الخصوصية</td><td>نفس رابط سياسة قياس الحالي</td></tr></tbody></table>
+</section>
+
+<section class="step" id="d">
+  <h2 class="sh"><span class="badge">د</span> اسم ووصف حالة ورسالة</h2>
+  <p class="slead">الاسم بيبدأ بـ«حالات واتساب» — العبارة اللي الناس بتكتبها في البحث فعلًا.</p>
+  <p class="stlabel">الخطوات</p>
+  <ol class="steps"><li>افتح Play Console واختَر تطبيق «حالة ورسالة».</li><li>من القائمة اليسرى: زيادة عدد المستخدمين ← التوفّر في المتجر ← بطاقة بيانات المتجر الرئيسية.</li><li>في خانة «اسم التطبيق» الصق الاسم من البلوك اللي تحت.</li><li>في خانة «الوصف المختصر» الصق الوصف المختصر.</li><li>اضغط «حفظ».</li></ol>
+  <p class="stlabel">النصوص</p>
+  <section class="tblock"><h3 class="ttitle">اسم التطبيق — حالة ورسالة</h3><p class="tmeta">حد أقصى ٣٠ حرف · <b>26</b> حرف</p><div class="copybar"><button class="copy" id="c3" data-label="نسخ النص" type="button">نسخ النص</button></div><div class="tbox" dir="rtl">حالة ورسالة - حالات واتساب</div></section>
+  <section class="tblock"><h3 class="ttitle">الوصف المختصر — حالة ورسالة</h3><p class="tmeta">حد أقصى ٨٠ حرف · <b>74</b> حرف</p><div class="copybar"><button class="copy" id="c4" data-label="نسخ النص" type="button">نسخ النص</button></div><div class="tbox" dir="rtl">حالات واتساب ورسائل جاهزة للنسخ والمشاركة، مع تصميم بطاقات وملصقات واتساب.</div></section>
+  <section class="tblock"><h3 class="ttitle">الاسم البديل — لو جوجل رفضت كلمة «واتساب»</h3><p class="tmeta">حد أقصى ٣٠ حرف · <b>28</b> حرف</p><div class="copybar"><button class="copy" id="c5" data-label="نسخ النص" type="button">نسخ النص</button></div><div class="tbox" dir="rtl">حالة ورسالة - حالات وستيكرات</div></section>
+  <div class="note"><b>تحذير:</b> كلمة «واتساب» علامة تجارية لـ Meta. الاستخدام الوصفي («حالات واتساب») شائع ومئات التطبيقات على Play مستخدماه، لكن ممنوع توحي إن التطبيق تابع لواتساب. لو جوجل رفضت الاسم أو وصلك تنبيه من Meta، استخدم الاسم البديل اللي فوق.</div>
+</section>
+
+<section class="step" id="e">
+  <h2 class="sh"><span class="badge">هـ</span> تصنيف حالة ورسالة</h2>
+  <p class="slead">التطبيقات اللي بتاخد كلمة «حالات» كلها في «الترفيه»، والتصنيف بيدخل في ترتيب البحث وفي قسم «تطبيقات مشابهة».</p>
+  <p class="stlabel">الخطوات</p>
+  <ol class="steps"><li>من القائمة اليسرى: زيادة عدد المستخدمين ← التوفّر في المتجر ← إعدادات المتجر.</li><li>في قسم «فئة التطبيق» اختَر «الترفيه».</li><li>اضغط «حفظ».</li></ol>
+</section>
+
+<section class="step" id="w">
+  <h2 class="sh"><span class="badge">و</span> حذف البيانات في حالة ورسالة</h2>
+  <p class="slead">جوجل بتطبع «يتعذّر حذف البيانات» على صفحة التطبيق لأن إجابة السؤال مسجّلة «لا» في النموذج.</p>
+  <p class="stlabel">الخطوات</p>
+  <ol class="steps"><li>من القائمة اليسرى: المراقبة والتحسين ← السياسات والبرامج ← محتوى التطبيق.</li><li>افتح «أمان البيانات».</li><li>سؤال «هل يتيح التطبيق إنشاء حساب؟» ← لا.</li><li>سؤال «هل يوفّر التطبيق طريقة لطلب حذف البيانات؟» ← نعم.</li><li>في خانة الرابط الصق رابط حذف البيانات من البلوك اللي تحت.</li><li>احفظ.</li></ol>
+  <p class="stlabel">النصوص</p>
+  <section class="tblock"><h3 class="ttitle">رابط حذف البيانات — حالة ورسالة</h3><p class="tmeta">الصقه في خانة الرابط في «أمان البيانات»</p><div class="copybar"><button class="copy" id="c7" data-label="نسخ النص" type="button">نسخ النص</button></div><div class="tbox" dir="rtl">https://ahmedgahlan293.github.io/privacy/halat-wa-risala.html#delete-data</div></section>
+  <section class="tblock"><h3 class="ttitle">نص قسم «حذف البيانات» — صفحة الخصوصية</h3><p class="tmeta">ده النص اللي اتضاف في صفحتي الخصوصية النهاردة (٢٩ ديسمبر)</p><div class="copybar"><button class="copy" id="c8" data-label="نسخ النص" type="button">نسخ النص</button></div><div class="tbox" dir="rtl">حذف البيانات
+
+تطبيق «حالة ورسالة» لا يطلب إنشاء حساب، ولا يخزّن أي بيانات شخصية على سيرفراتنا.
+
+- المفضلة وإعدادات المظهر محفوظة على جهازك فقط، وتُحذف عند مسح بيانات التطبيق من إعدادات أندرويد أو إلغاء تثبيته.
+- معرّف الإعلانات الذي تستخدمه Google AdMob يمكنك حذفه أو تصفيره من إعدادات جهازك: الإعدادات ← Google ← الإعلانات ← حذف معرّف الإعلانات.
+- لطلب حذف أي بيانات مرتبطة بك: أرسل بريدًا إلى phahmed842@gmail.com بموضوع «حذف بيانات — حالة ورسالة»، وسننفّذ الطلب ونرد عليك خلال 7 أيام.</div></section>
+  <div class="note">قسم «حذف البيانات» اتضاف فعليًا على صفحتي الخصوصية واشتغل: <a href="https://ahmedgahlan293.github.io/privacy/qiyas.html#delete-data" style="color:#22d3ee">قياس</a> و<a href="https://ahmedgahlan293.github.io/privacy/halat-wa-risala.html#delete-data" style="color:#22d3ee">حالة ورسالة</a> — الرابط بيفتح على القسم نفسه.</div>
+</section>
+
+<section class="step" id="notes">
+  <h2 class="sh"><span class="badge">★</span> ملاحظات</h2>
+  <ul class="notes">
+    <li>تغيير الاسم والوصف والتصنيف بيروحوا مراجعة جوجل، وعادة بياخدوا ساعات مش أيام.</li>
+    <li>تغيير الاسم مش بيغيّر اسم الحزمة، ولا بيأثر على التحديثات، ولا على اللي مطبّقين التطبيق.</li>
+    <li>تحسّن الظهور في البحث بعد الاسم الجديد مش فوري: بيتقاس على أيام لأسبوعين.</li>
+    <li>التقييمات لسه أهم من الاسم على المدى الطويل — صفر تقييم على التطبيقين دلوقتي.</li>
+    <li>عيبين في قياس محتاجين إصلاح في تحديث جاي: العملات غير المختارة بتظهر مستطيلات بيضا بنص أبيض مش مقروء، وسطر «التاريخ الهجري محسوب حسابيًا» في حاسبة العمر بيتداخل مع القيمة وآخر سطر في الكارت مقطوع.</li>
+  </ul>
+</section>
+</main>
+<div class="toast" id="toast">تم النسخ ✓</div>
+<footer><div class="wrap"><div class="soc" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><a href="https://www.youtube.com/@MinElSefrLelMatgar" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب" title="يوتيوب" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61553138987972" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.tiktok.com/@tatbiqati.app" target="_blank" rel="noopener noreferrer" aria-label="تيك توك" title="تيك توك" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://t.me/tatbiqati_app" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e8eefc;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></div>© تطبيقاتي</div></footer>
+<script data-goatcounter="https://tatbiqati.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+var DATA={"qname": "محول وحدات وحاسبات - قياس", "qshort": "محول وحدات وحاسبات يومية: العمر، الخصم، كتلة الجسم، العملات، الذهب، بدون نت.", "hname": "حالة ورسالة - حالات واتساب", "hshort": "حالات واتساب ورسائل جاهزة للنسخ والمشاركة، مع تصميم بطاقات وملصقات واتساب.", "halt": "حالة ورسالة - حالات وستيكرات", "qdel": "https://ahmedgahlan293.github.io/privacy/qiyas.html#delete-data", "hdel": "https://ahmedgahlan293.github.io/privacy/halat-wa-risala.html#delete-data", "privacy": "حذف البيانات\n\nتطبيق «حالة ورسالة» لا يطلب إنشاء حساب، ولا يخزّن أي بيانات شخصية على سيرفراتنا.\n\n- المفضلة وإعدادات المظهر محفوظة على جهازك فقط، وتُحذف عند مسح بيانات التطبيق من إعدادات أندرويد أو إلغاء تثبيته.\n- معرّف الإعلانات الذي تستخدمه Google AdMob يمكنك حذفه أو تصفيره من إعدادات جهازك: الإعدادات ← Google ← الإعلانات ← حذف معرّف الإعلانات.\n- لطلب حذف أي بيانات مرتبطة بك: أرسل بريدًا إلى phahmed842@gmail.com بموضوع «حذف بيانات — حالة ورسالة»، وسننفّذ الطلب ونرد عليك خلال 7 أيام."};
+function legacyCopy(text){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();if(ta.setSelectionRange){ta.setSelectionRange(0,text.length);}var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);return ok;}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200);}
+function wire(btnId,key){
+  var btn=document.getElementById(btnId); if(!btn) return;
+  var label=btn.getAttribute('data-label')||'نسخ النص';
+  var text=DATA[key];
+  function done(){btn.classList.add('done');btn.textContent='تم النسخ ✓';toast('تم النسخ ✓');setTimeout(function(){btn.classList.remove('done');btn.textContent=label;},2600);}
+  btn.addEventListener('click',function(){
+    var settled=false;
+    function ok(){if(settled)return;settled=true;done();}
+    function no(){if(settled)return;settled=true;if(legacyCopy(text)){done();}else{toast('لم يتم النسخ، اضغط مطوّل على النص وانسخه يدويًا');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(text).then(ok).catch(no);}catch(e){no();}
+      setTimeout(function(){if(!settled){no();}},1200);
+    } else { no(); }
+  });
+}
+wire("c6b","qdel");
+wire("c1","qname");
+wire("c2","qshort");
+wire("c3","hname");
+wire("c4","hshort");
+wire("c5","halt");
+wire("c6","qdel");
+wire("c7","hdel");
+wire("c8","privacy");
+
+</script>
+</body></html>
