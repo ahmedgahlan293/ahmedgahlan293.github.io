@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٢٩</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٣٠</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,6 +174,7 @@
 .badge.v627{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 .badge.v628{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 .badge.v629{background:#0B7A5C;color:#fff;border:1px solid #0B7A5C}
+.badge.v630{background:#0B7A5C;color:#fff;border:1px solid #0B7A5C}
 </style>
 </head>
 <body>
@@ -14950,48 +14951,35 @@ void main() {
 }
 </code></pre></details>
 </div>
-<h2 class="sec">جديد في ٦٫٢٩ <small>(ملف الإصدار)</small></h2>
+<h2 class="sec">جديد في ٦٫٣٠ <small>(ملف الإصدار)</small></h2>
 <div class="file" id="f276">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">docs/RELEASE-v6.29.md</span>
-      <div class="meta"><span class="badge v629">جديد</span><span class="lines">٤١ سطر · ٣ ك.ب</span></div>
+      <span class="path">docs/RELEASE-v6.30.md</span>
+      <div class="meta"><span class="badge v630">جديد</span><span class="lines">٢٤ سطر · ٢ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c276">انسخ الكود</button>
   </div>
-  <p class="fdesc">ملف الإصدار: الخمس ملاحظات اللي اتصلحوا في ٦٫٢٩ — صرف المورد من المصروف، زرار طريقة الدفع، تكرار الكتالوج، المرتجع بالمقبوض، وتزامن بيانات المعرض.</p>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c276"># نسخة ٦.٢٩
+  <p class="fdesc">ملف الإصدار: تلات إصلاحات ٦٫٣٠ — العميل النقدي المرقّم، زرار إضافة توريد، وصرف المورد في مكان واحد.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c276"># نسخة ٦.٣٠
 
-## ١) صرف للمورد بقى بيخصم من حسابه
-- مصروف نوعه «مورد» واسمه مطابق لمورد مسجل بيتسجل كمان دفعة للمورد:
-  المبلغ بيتخصم من رصيده في نفس اللحظة.
-- الخزنة بتتخصم **مرة واحدة** (المصروف هو اللي حرّك الفلوس، والدفعة ما بتسجلش
-  حركة تانية).
-- تعديل المصروف بيحدّث الدفعة، وحذفه بيرجّع رصيد المورد زي ما كان.
+## ١) العميل النقدي
+- أي فاتورة بيع بتتحفظ من غير اسم بتتسجل على سجل «عميل نقدي» مرقّم: الأولى
+  «عميل نقدي 1»، والتانية «عميل نقدي 2»، وهكذا — كل واحدة سجل مستقل.
+- الباقي على كل فاتورة بيتحسب على سجلها، وبيظهر في شاشة العملاء، وتقدر تسجّل
+  توريد على أي واحدة وتتابعها من كشف حسابها.
+- الفواتير القديمة اللي اتسجلت من غير اسم بتاخد سجلات مرقّمة زيها أول ما
+  التطبيق يفتح.
 
-## ٢) طريقة الدفع في الفاتورة
-- بدل أيقونة القلم جنب «مدفوع مقدم»، بقى فيه زرار مكتوب فيه اسم طريقة الدفع
-  (الدرج افتراضيًا) — والضغط عليه يفتح اختيار الطريقة.
+## ٢) شاشة التوريد
+- رجع فيها زرار «إضافة توريد» واضح فوق القايمة (وكمان زرار + في الهيدر):
+  تختار العميل من قايمة وبعدها تكتب المبلغ وطريقة القبض.
+- «آخر التوريدات» بقيت توريدات العملاء بس — صرف الموردين ما بيظهرش فيها.
 
-## ٣) كتالوج الأصناف
-- الأقسام بقت تظهر مرة واحدة، فالأصناف ما بتتكررش والقايمة بتقف عند آخر صنف
-  بدل ما ترجع تبدأ من الأول.
-
-## ٤) المرتجع بيرجّع المقبوض بالظبط
-- المرتجع الكامل بيرجّع اللي اتدفع فعلًا (فاتورة ٢٨٠٠٠٫٤٤ مقبوض ٢٨٠٠٠ →
-  المرتجع ٢٨٠٠٠)، والجزئي بيرجّع بنسبة الكمية من المقبوض.
-- المرتجع بياخد نصيبه من خصم الفاتورة الأصلية، فمبيعات اليوم والربح ما بيطلعوش
-  بالسالب قرش.
-
-## ٥) بيانات المعرض بتتزامن
-- اللوجو وأرقام التليفون والواتساب وتذييل الفاتورة والاسم والوصف: بتروح على
-  السحابة مع أي تعديل، وبتنزل على أي جهاز تاني للمعرض.
-- اللوجو بيطلع مصغّر (أقصى ضلع ٥١٢ بكسل) عشان يمشي مع البيانات.
-- الاستعادة على جهاز جديد بترجّع نفس الشكل (اللوجو والأرقام والتذييل).
-
-## ٦) باركود الصنف
-- خانة «باركود / QR» في كارت الصنف: تتكتب بالإيد أو تتقرأ من ملصق الصنف بزرار المسح.
-- المسح في فاتورة البيع بيلاقي الصنف بالباركود المسجّل على طول، قبل أي مطابقة بالاسم أو الكود.
+## ٣) صرف المورد مكانه واحد
+- المبلغ اللي بتصرفه لمورد من شاشة المصروفات بيظهر في المصروفات وفي حساب
+  المورد بس — مش في التوريد.
+- الخزنة بتتخصم مرة واحدة، ورصيد المورد بينقص في نفس اللحظة.
 </code></pre></details>
 </div>
 <div class="card cmd" id="one-command">
@@ -15000,30 +14988,27 @@ void main() {
   <p class="note" style="color:#BFE7D8;margin:10px 0 0;font-size:13px">بينزّل آخر نسخة ويفكّها فوق <b style="color:#fff">D:\FlutterProjects\qarmida</b> على طول — مفيش خطوة زيادة. بعد كده افتح المشروع في VS Code واعمل Run.</p>
 </div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/qarmida-v6.29.zip" download="qarmida-v6.29.zip">حمّل المشروع كامل (qarmida-v6.29.zip)</a>
-  <p class="dlnote" style="margin:6px 0 0"><span class="badge v629">جديد</span></p>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٣٠ ديسمبر ٢٠٢٦ · ٢:٠٦ ص — نسخة ٦٫٢٩</p>
-  <p class="dlnote">المشروع كامل: ٤٩٨ ملف في الـzip (16281484 بايت) · 15٫53 ميجا. فك الضغط وهتلاقي مجلد qarmida.</p>
-  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٢٩ (خمس ملاحظات منك):</b></p>
+  <a class="bigdl" href="assets/qarmida-v6.30.zip" download="qarmida-v6.30.zip">حمّل المشروع كامل (qarmida-v6.30.zip)</a>
+  <p class="dlnote" style="margin:6px 0 0"><span class="badge v630">جديد</span></p>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٣٠ ديسمبر ٢٠٢٦ · ٢:٣٥ ص — نسخة ٦٫٣٠</p>
+  <p class="dlnote">المشروع كامل: ٥٠٠ ملف في الـzip (16286193 بايت) · 15٫53 ميجا. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٣٠ (تلات ملاحظات منك):</b></p>
   <ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>صرف للمورد:</b> مصروف نوعه «مورد» بقى بيتخصم من حساب المورد كمان — الدرج مرة واحدة، وحساب المورد ينزل، وحذف المصروف بيرجّع الاتنين.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>فاتورة البيع:</b> بدل القلم جنب «مدفوع مقدم» بقى مكتوب اسم طريقة الدفع (الدرج) في زرار — تضغطه تفتح اختيار الطريقة.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>كتالوج الأصناف:</b> الأقسام بقت مرة واحدة، فالأصناف ما بتتكررش والقايمة بتقف عند آخر صنف.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>المرتجع:</b> الكامل بيرجّع المقبوض بالظبط (٢٨٠٠٠ مش ٢٨٠٠٠٫٤٤)، والجزئي بنسبة الكمية، ومبيعات اليوم ما بقتش بالسالب.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>بيانات المعرض:</b> اللوجو وأرقام التليفون والواتساب وتذييل الفاتورة بقت بتتحفظ على السحابة وبتنزل على أي جهاز تاني.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>باركود الصنف:</b> خانة «باركود / QR» في كارت الصنف (كتابة أو مسح من الملصق)، والمسح في فاتورة البيع بيلاقي الصنف بالباركود على طول.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>العميل النقدي:</b> أي فاتورة من غير اسم بقت بتتسجل على سجل «عميل نقدي» مرقّم (عميل نقدي 1، 2...) — باقيها بيظهر في شاشة العملاء وتقدر تحصّله، والفواتير القديمة بتاخد سجلات زيها.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>شاشة التوريد:</b> رجع فيها زرار «إضافة توريد» فوق القايمة (وزرار + في الهيدر): تختار العميل وتكتب المبلغ.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>صرف المورد مكانه واحد:</b> بيظهر في المصروفات وفي حساب المورد بس، مش في التوريد — والدرج بيتخصم مرة واحدة.</li>
   </ul>
   <p class="dlnote" style="margin-top:14px"><b>خطوات التشغيل:</b></p>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">التحديث بأمر واحد في PowerShell (فوق في أول الصفحة): بينزّل آخر نسخة ويفكّها فوق D:\FlutterProjects\qarmida.</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">نزّل الاعتماديات: flutter pub get</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">بناء APK للتجربة: flutter build apk --release (أو flutter run للتطوير)</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت النسخة على كل أجهزة المعرض — كل الأجهزة على ٦٫٢٩ قبل أي حاجة.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">قواعد Firestore زي ما هي: مفيش تغيير في القواعد في النسخة دي، فمش محتاج تنشر حاجة.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت النسخة على كل أجهزة المعرض — كل الأجهزة على ٦٫٣٠.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">مفيش تغيير في قواعد Firestore في النسخة دي.</li>
   </ol>
-  <p class="dlnote" style="margin:10px 0 0;font-size:12.5px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="assets/qarmida-latest.zip" style="direction:ltr;display:inline-block">assets/qarmida-latest.zip</a> — دلوقتي فيه نسخة 6.29 بالظبط، ونفس الملف بيتحدّث مع كل نسخة جديدة.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 6cd8b1e8907c2c2064fd16a816d2e360<br>sha256: <span style="word-break:break-all">92a1597961ee75dba919c6ecdb82d11afbc2e0b4734720acfb364fbef5709510</span></p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6.28.zip">v6.28</a> · <a href="assets/qarmida-v6.27.zip">v6.27</a> · <a href="assets/qarmida-v6.26.zip">v6.26</a> · <a href="assets/qarmida-v6.25.zip">v6.25</a> · <a href="assets/qarmida-v6.24.zip">v6.24</a> · <a href="assets/qarmida-v6.23.zip">v6.23</a> · <a href="assets/qarmida-v6.22.zip">v6.22</a></p>
+  <p class="dlnote" style="margin:10px 0 0;font-size:12.5px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="assets/qarmida-latest.zip" style="direction:ltr;display:inline-block">assets/qarmida-latest.zip</a> — دلوقتي فيه نسخة 6.30 بالظبط.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 8afc1d44add0d8b8c374930cff14a618<br>sha256: <span style="word-break:break-all">c117fb860deee31309aaeec2a17fbabaf3b6acf0eefbae0a92470039efd177fd</span></p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6.29.zip">v6.29</a> · <a href="assets/qarmida-v6.28.zip">v6.28</a> · <a href="assets/qarmida-v6.27.zip">v6.27</a> · <a href="assets/qarmida-v6.26.zip">v6.26</a> · <a href="assets/qarmida-v6.25.zip">v6.25</a> · <a href="assets/qarmida-v6.24.zip">v6.24</a></p>
 </div>
 <!-- test-steps:start -->
 <div class="card" id="test-steps" style="border:1px solid #9FD6A8;background:#F3FCF8">
@@ -15102,7 +15087,7 @@ void main() {
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
 <ul class="newlist">
-<li>إجمالي <b>٢٧٦</b> ملف على الصفحة: <b>١٧</b> ملف اتعدّلوا في تحديث ٦٫٢٩ (منهم <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code>، <code style="direction:ltr;display:inline-block">lib/sync/sync_engine.dart</code>، <code style="direction:ltr;display:inline-block">lib/cloud/cloud_service.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/sales/invoice_preview_screen.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/purchases/catalog_screen.dart</code>)، و<b>١</b> ملف جديد (<code style="direction:ltr;display:inline-block">docs/RELEASE-v6.29.md</code> + <code style="direction:ltr;display:inline-block">test/v629_fixes_test.dart</code> جوه الزيب)، ومفيش ملفات اتشالت.</li>
+<li>إجمالي <b>٢٧٦</b> ملف على الصفحة: <b>٧</b> ملف اتعدّلوا في تحديث ٦٫٣٠ (منهم <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code>، <code style="direction:ltr;display:inline-block">lib/models/ledger.dart</code>، <code style="direction:ltr;display:inline-block">lib/models/due.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/accounting/collections_screen.dart</code>)، و<b>١</b> ملف جديد (<code style="direction:ltr;display:inline-block">docs/RELEASE-v6.30.md</code> + <code style="direction:ltr;display:inline-block">test/v630_fixes_test.dart</code> جوه الزيب)، ومفيش ملفات اتشالت.</li>
 <li>صفحة الخصوصية: <a href="/qarmida/privacy/">/qarmida/privacy/</a> — ونص السياسة كامل فيها بالعربي والإنجليزي.</li>
 <li>الحزمة فيها ملفات الاختبارات (test/) وصور الشاشات المرجعية (test/goldens/*.png — ٦٨ صورة، مش معروضة ككروت لأنها صور مش كود).</li>
 <li>وملفات تانية جوه الحزمة مش معروضة كروت لأنها مش كود: <code style="direction:ltr;display:inline-block">assets/samples/sample_invoice.pdf</code><br><code style="direction:ltr;display:inline-block">test/fonts/MaterialIcons-Regular.otf</code> · <code style="direction:ltr;display:inline-block">pubspec.lock</code> · <code style="direction:ltr;display:inline-block">android/app/build.gradle.kts</code> · <code style="direction:ltr;display:inline-block">android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java</code>. وفي ٦٫٣ اتشال كمان <code style="direction:ltr;display:inline-block">test/goldens/28-invoice-scan.png</code>.</li>
@@ -15479,7 +15464,7 @@ void main() {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">pubspec.yaml</span>
-      <div class="meta"><span class="badge v629">متغير في ٦٫٢٩</span><span class="lines">٥٣ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span class="badge v630">متغير في ٦٫٣٠</span><span class="lines">٥٣ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c1">انسخ الكود</button>
   </div>
@@ -15487,7 +15472,7 @@ void main() {
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1">name: qarmida
 description: &quot;قرميدة — إدارة معرض سيراميك وأدوات صحية (المرحلة الأولى)&quot;
 publish_to: &#x27;none&#x27;
-version: 6.29.0+29
+version: 6.30.0+30
 
 environment:
   sdk: ^3.6.0
@@ -20187,7 +20172,7 @@ class LocalOnlyCloudSync implements CloudSync {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/state/app_state.dart</span>
-      <div class="meta"><span class="badge v629">متغير في ٦٫٢٩</span><span class="lines">٤٧٣٨ سطر · ١٩٥ ك.ب</span></div>
+      <div class="meta"><span class="badge v630">متغير في ٦٫٣٠</span><span class="lines">٤٧٩٨ سطر · ١٩٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c33">انسخ الكود</button>
   </div>
@@ -22442,12 +22427,15 @@ class AppState extends ChangeNotifier {
     requireWrite();
     final Account cashier = _current!;
     // عميل جديد من الفاتورة = سجل عميل تلقائي ومربوط بيها.
-    final Party? customer = await ensureParty(
+    Party? customer = await ensureParty(
       kind: PartyKind.customer,
       name: customerName,
       phone: customerPhone,
       existingId: customerId,
     );
+    // فاتورة من غير اسم = على «عميل نقدي»: باقيها يبقى على حد ويتحصّل منه
+    // ويظهر في شاشة العملاء، مش يفضل معلق من غير سجل.
+    customer ??= await newCashCustomer();
     final int serial = await invoiceRepository.nextSerial();
     final Invoice invoice = Invoice(
       id: Ids.next(&#x27;inv-&#x27;),
@@ -22455,12 +22443,11 @@ class AppState extends ChangeNotifier {
       createdAt: at ?? DateTime.now(),
       cashierId: cashier.id,
       cashierName: cashier.name,
-      customerName: customer?.name ??
-          ((customerName ?? &#x27;&#x27;).trim().isEmpty ? null : customerName!.trim()),
+      customerName: customer.name,
       customerPhone: (customerPhone ?? &#x27;&#x27;).trim().isEmpty
-          ? (customer?.phone.isEmpty ?? true ? null : customer!.phone)
+          ? (customer.phone.isEmpty ? null : customer.phone)
           : customerPhone!.trim(),
-      partyId: customer?.id ?? customerId,
+      partyId: customer.id,
       lines: stampCosts(lines),
       discount: discount,
       paid: paid,
@@ -24029,6 +24016,9 @@ class AppState extends ChangeNotifier {
       openings[method] = await accountingRepository.openingCash(method);
     }
     _openings = openings;
+    // بعد تحميل الفواتير والشركاء: كل فاتورة من غير اسم بتاخد سجل
+    // «عميل نقدي» مستقل.
+    await _migrateUnnamedInvoices();
   }
 
   List&lt;Party&gt; get parties =&gt; List&lt;Party&gt;.unmodifiable(_parties);
@@ -24052,6 +24042,61 @@ class AppState extends ChangeNotifier {
   /// المطابقة: نفس التليفون لو موجود، وإلا نفس الاسم بعد التنضيف (من غير حساسية
   /// لحالة الحروف). كده فاتورة باسم عميل مش مسجل بتعمل له سجل تلقائي، وفاتورة
   /// تانية بنفس الاسم بتربط على نفس السجل — مفيش تكرار.
+  /// سجل «عميل نقدي» جديد — كل فاتورة من غير اسم بتاخد سجلها المستقل
+  /// («عميل نقدي 1»، «عميل نقدي 2»...) عشان باقي كل واحدة يتحصّل لوحده.
+  ///
+  /// المعرّف مشتق من الرقم، فمفيش سجلين بنفس الاسم. الإنشاء محلي بس:
+  /// القواعد بتسمح بإنشاء الشركاء لصاحب التقارير، والبائع مش محتاج رسالة
+  /// رفض عشان سجل معروف شكله.
+  Future&lt;Party&gt; newCashCustomer() async {
+    int next = 0;
+    for (final Party party in _parties) {
+      if (party.kind != PartyKind.customer) continue;
+      final String name = party.name.trim();
+      if (!name.startsWith(kCashCustomerNamePrefix)) continue;
+      final int? number = int.tryParse(name.substring(kCashCustomerNamePrefix.length).trim());
+      if (number != null &amp;&amp; number &gt; next) next = number;
+    }
+    final int number = next + 1;
+    final Party created = Party(
+      id: &#x27;cus-cash-$number&#x27;,
+      kind: PartyKind.customer,
+      name: cashCustomerName(number),
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
+    await accountingRepository.upsertParty(created);
+    _parties = await accountingRepository.parties();
+    notifyListeners();
+    return created;
+  }
+
+  /// فواتير قديمة اتسجلت من غير اسم: كل واحدة بتاخد سجل «عميل نقدي» مستقل
+  /// وبترتبط بيه، فالباقي بتاعها يظهر في شاشة العملاء ويتحصّل منه.
+  Future&lt;void&gt; _migrateUnnamedInvoices() async {
+    final List&lt;Invoice&gt; unnamed = &lt;Invoice&gt;[
+      for (final Invoice invoice in _invoices)
+        if ((invoice.type == InvoiceType.sale ||
+                invoice.type == InvoiceType.salesReturn) &amp;&amp;
+            invoice.partyId.isEmpty &amp;&amp;
+            (invoice.customerName ?? &#x27;&#x27;).trim().isEmpty)
+          invoice,
+    ];
+    if (unnamed.isEmpty) return;
+    unnamed.sort((Invoice a, Invoice b) =&gt; a.createdAt.compareTo(b.createdAt));
+    for (final Invoice invoice in unnamed) {
+      final Party party = await newCashCustomer();
+      final Invoice updated = invoice.copyWith(
+        partyId: party.id,
+        customerName: party.name,
+      );
+      await invoiceRepository.upsert(updated);
+      await _pushSync(&#x27;invoices&#x27;, updated.id, updated.toJson());
+    }
+    _invoices = await invoiceRepository.all();
+    notifyListeners();
+  }
+
   Future&lt;Party?&gt; ensureParty({
     required PartyKind kind,
     String? name,
@@ -43657,13 +43702,14 @@ class _QuoteSheet extends StatelessWidget {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/models/due.dart</span>
-      <div class="meta"><span class="lines">١٥٥ سطر · ٥ ك.ب</span></div>
+      <div class="meta"><span class="lines">١٥٠ سطر · ٤ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c99">انسخ الكود</button>
   </div>
   <p class="fdesc">الفواتير الآجلة: حالة الاستحقاق، الترتيب، والملخص (العدد/الإجمالي/المتأخر)</p>
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c99">import &#x27;../core/money.dart&#x27;;
 import &#x27;invoice.dart&#x27;;
+import &#x27;ledger.dart&#x27;;
 import &#x27;party.dart&#x27;;
 
 /// حالة فاتورة آجلة بالنسبة لميعاد استحقاقها.
@@ -43791,10 +43837,7 @@ List&lt;DueInvoice&gt; dueInvoicesFor(
 ) {
   final List&lt;Invoice&gt; mine = &lt;Invoice&gt;[
     for (final Invoice invoice in invoices)
-      if (invoice.partyId == party.id ||
-          (invoice.partyId.isEmpty &amp;&amp;
-              (invoice.customerName ?? &#x27;&#x27;).trim() == party.name.trim()))
-        invoice,
+      if (invoiceBelongsTo(invoice, party)) invoice,
   ];
   return dueInvoicesOf(mine, now);
 }
@@ -43806,10 +43849,7 @@ Map&lt;String, DueSummary&gt; dueByParty(List&lt;Party&gt; parties, List&lt;Invo
     final DueSummary summary = dueSummaryOf(
       &lt;Invoice&gt;[
         for (final Invoice invoice in invoices)
-          if (invoice.partyId == party.id ||
-              (invoice.partyId.isEmpty &amp;&amp;
-                  (invoice.customerName ?? &#x27;&#x27;).trim() == party.name.trim()))
-            invoice,
+          if (invoiceBelongsTo(invoice, party)) invoice,
       ],
       now,
     );
@@ -53303,7 +53343,7 @@ class ReturnSearch {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/accounting/collections_screen.dart</span>
-      <div class="meta"><span class="badge v60">متغير في v6.0</span><span class="lines">٢٣٣ سطر · ٨ ك.ب</span></div>
+      <div class="meta"><span class="badge v60">متغير في v6.0</span><span class="lines">٣١٩ سطر · ١٢ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c128">انسخ الكود</button>
   </div>
@@ -53315,6 +53355,7 @@ import &#x27;../../core/format/date_fmt.dart&#x27;;
 import &#x27;../../core/format/num_fmt.dart&#x27;;
 import &#x27;../../core/money.dart&#x27;;
 import &#x27;../../core/theme/app_colors.dart&#x27;;
+import &#x27;../../core/widgets/app_button.dart&#x27;;
 import &#x27;../../core/widgets/app_snack.dart&#x27;;
 import &#x27;../../core/widgets/empty_state.dart&#x27;;
 import &#x27;../../core/widgets/screen_header.dart&#x27;;
@@ -53339,7 +53380,12 @@ class CollectionsScreen extends StatelessWidget {
     final bool canCollect = state.can(Permission.reportsView);
     final List&lt;PartyBalance&gt; customers = state.customerBalances;
     final Money totalOwed = state.receivablesFromParties;
-    final List&lt;PartyPayment&gt; payments = state.allPayments;
+    // «آخر التوريدات» = قبض من عملاء بس. صرف الموردين (والمصروفات المربوطة
+    // بمورد) مكانها المصروفات وحساب المورد — مش هنا، عشان ما تتكررش.
+    final List&lt;PartyPayment&gt; payments = state.allPayments
+        .where((PartyPayment payment) =&gt;
+            payment.kind == &#x27;customerPayment&#x27; &amp;&amp; !payment.fromExpense)
+        .toList();
 
     return Scaffold(
       backgroundColor: AppColors.bg,
@@ -53352,11 +53398,32 @@ class CollectionsScreen extends StatelessWidget {
               icon: Icons.arrow_forward_rounded,
               onTap: () =&gt; Navigator.of(context).maybePop(),
             ),
+            actions: &lt;Widget&gt;[
+              if (canCollect)
+                HeaderSquareButton(
+                  key: const Key(&#x27;collect-add&#x27;),
+                  icon: Icons.add_rounded,
+                  background: AppColors.turquoise,
+                  iconColor: AppColors.white,
+                  onTap: () =&gt; _pickAndCollect(context, state),
+                ),
+            ],
           ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 26),
               children: &lt;Widget&gt;[
+                if (canCollect) ...&lt;Widget&gt;[
+                  PrimaryButton(
+                    key: const Key(&#x27;collect-new&#x27;),
+                    label: &#x27;إضافة توريد&#x27;,
+                    icon: Icons.payments_outlined,
+                    onPressed: customers.isEmpty
+                        ? null
+                        : () =&gt; _pickAndCollect(context, state),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 if (customers.isEmpty)
                   const EmptyState(
                     title: &#x27;مفيش عملاء مسجلين&#x27;,
@@ -53512,6 +53579,65 @@ class CollectionsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// «إضافة توريد»: تختار العميل الأول، وبعدها شيت القبض.
+  Future&lt;void&gt; _pickAndCollect(BuildContext context, AppState state) async {
+    final List&lt;PartyBalance&gt; customers = state.customerBalances;
+    if (customers.isEmpty) {
+      showSnack(context, &#x27;مفيش عملاء مسجلين لسه.&#x27;, error: true);
+      return;
+    }
+    final PartyBalance? picked = await showModalBottomSheet&lt;PartyBalance&gt;(
+      context: context,
+      backgroundColor: AppColors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (BuildContext sheetContext) =&gt; SafeArea(
+        top: false,
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          children: &lt;Widget&gt;[
+            Text(
+              &#x27;توريد من مين؟&#x27;,
+              style: TextStyle(
+                fontFamily: &#x27;Almarai&#x27;,
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: AppColors.ink,
+              ),
+            ),
+            const SizedBox(height: 6),
+            for (final PartyBalance balance in customers)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  balance.party.name,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.ink,
+                  ),
+                ),
+                subtitle: Text(
+                  &#x27;عليه ${NumFmt.money(balance.balance.isPositive ? balance.balance : Money.zero)}&#x27;,
+                  style: TextStyle(
+                    fontFamily: &#x27;Almarai&#x27;,
+                    fontSize: 11,
+                    color: AppColors.inkSoft,
+                  ),
+                ),
+                onTap: () =&gt; Navigator.of(sheetContext).pop(balance),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !context.mounted) return;
+    await _collect(context, state, picked.party, picked);
   }
 
   Future&lt;void&gt; _collect(
@@ -56725,7 +56851,7 @@ Money totalOfParts(List&lt;PaymentPart&gt; parts) {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/models/party.dart</span>
-      <div class="meta"><span class="badge v629">متغير في ٦٫٢٩</span><span class="lines">٢٥٧ سطر · ٩ ك.ب</span></div>
+      <div class="meta"><span class="badge v630">متغير في ٦٫٣٠</span><span class="lines">٢٦٥ سطر · ٩ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c135">انسخ الكود</button>
   </div>
@@ -56733,6 +56859,14 @@ Money totalOfParts(List&lt;PaymentPart&gt; parts) {
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c135">import &#x27;../core/money.dart&#x27;;
 import &#x27;payment_method.dart&#x27;;
 import &#x27;price_kind.dart&#x27;;
+
+/// سجلات «عميل نقدي»: كل فاتورة من غير اسم بتتسجل على سجل مستقل
+/// («عميل نقدي 1»، «عميل نقدي 2»...) عشان باقي كل واحدة يظهر في شاشة
+/// العملاء ويتحصّل منه لوحده.
+const String kCashCustomerNamePrefix = &#x27;عميل نقدي&#x27;;
+
+/// اسم سجل العميل النقدي رقم [number].
+String cashCustomerName(int number) =&gt; &#x27;$kCashCustomerNamePrefix $number&#x27;;
 
 /// عميل أو مورد.
 enum PartyKind {
@@ -56992,7 +57126,7 @@ class CashEntry {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/models/ledger.dart</span>
-      <div class="meta"><span class="badge v629">متغير في ٦٫٢٩</span><span class="lines">٣٧٠ سطر · ١٢ ك.ب</span></div>
+      <div class="meta"><span class="badge v630">متغير في ٦٫٣٠</span><span class="lines">٣٧٠ سطر · ١٢ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c136">انسخ الكود</button>
   </div>
@@ -62414,7 +62548,7 @@ void main() {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">test/accounting_test.dart</span>
-      <div class="meta"><span class="lines">٥٦٥ سطر · ٢١ ك.ب</span></div>
+      <div class="meta"><span class="lines">٥٦٧ سطر · ٢٢ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c156">انسخ الكود</button>
   </div>
@@ -62756,7 +62890,9 @@ void main() {
       updatedAt: DateTime(2026),
     ));
     expect(shop.priceKind, PriceKind.wholesale);
-    expect(state.customers.single.priceKind, PriceKind.wholesale);
+    // الفاتورة اللي من غير اسم بقت على «عميل نقدي»، فبنختار سجل المحل بنفسه.
+    final Party shopRow = state.customers.firstWhere((Party row) =&gt; row.id == &#x27;pty-shop&#x27;);
+    expect(shopRow.priceKind, PriceKind.wholesale);
   });
 
   test(&#x27;سجل العمليات بيسجل مين عمل إيه وامتى&#x27;, () async {
