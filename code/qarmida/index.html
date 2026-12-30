@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٣٠</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٣١</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,6 +175,7 @@
 .badge.v628{background:#2E7A6A;color:#fff;border:1px solid #2E7A6A}
 .badge.v629{background:#0B7A5C;color:#fff;border:1px solid #0B7A5C}
 .badge.v630{background:#0B7A5C;color:#fff;border:1px solid #0B7A5C}
+.badge.v631{background:#0B7A5C;color:#fff;border:1px solid #0B7A5C}
 </style>
 </head>
 <body>
@@ -14951,35 +14952,24 @@ void main() {
 }
 </code></pre></details>
 </div>
-<h2 class="sec">جديد في ٦٫٣٠ <small>(ملف الإصدار)</small></h2>
+<h2 class="sec">جديد في ٦٫٣١ <small>(ملف الإصدار)</small></h2>
 <div class="file" id="f276">
   <div class="fhead">
     <div class="ftitle">
-      <span class="path">docs/RELEASE-v6.30.md</span>
-      <div class="meta"><span class="badge v630">جديد</span><span class="lines">٢٤ سطر · ٢ ك.ب</span></div>
+      <span class="path">docs/RELEASE-v6.31.md</span>
+      <div class="meta"><span class="badge v631">جديد</span><span class="lines">١٢ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c276">انسخ الكود</button>
   </div>
-  <p class="fdesc">ملف الإصدار: تلات إصلاحات ٦٫٣٠ — العميل النقدي المرقّم، زرار إضافة توريد، وصرف المورد في مكان واحد.</p>
-  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c276"># نسخة ٦.٣٠
+  <p class="fdesc">ملف الإصدار: تعديل أسعار البيع بقى كارت مستقل في الرئيسية بدل شاشة المخزن.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c276"># نسخة ٦.٣١
 
-## ١) العميل النقدي
-- أي فاتورة بيع بتتحفظ من غير اسم بتتسجل على سجل «عميل نقدي» مرقّم: الأولى
-  «عميل نقدي 1»، والتانية «عميل نقدي 2»، وهكذا — كل واحدة سجل مستقل.
-- الباقي على كل فاتورة بيتحسب على سجلها، وبيظهر في شاشة العملاء، وتقدر تسجّل
-  توريد على أي واحدة وتتابعها من كشف حسابها.
-- الفواتير القديمة اللي اتسجلت من غير اسم بتاخد سجلات مرقّمة زيها أول ما
-  التطبيق يفتح.
-
-## ٢) شاشة التوريد
-- رجع فيها زرار «إضافة توريد» واضح فوق القايمة (وكمان زرار + في الهيدر):
-  تختار العميل من قايمة وبعدها تكتب المبلغ وطريقة القبض.
-- «آخر التوريدات» بقيت توريدات العملاء بس — صرف الموردين ما بيظهرش فيها.
-
-## ٣) صرف المورد مكانه واحد
-- المبلغ اللي بتصرفه لمورد من شاشة المصروفات بيظهر في المصروفات وفي حساب
-  المورد بس — مش في التوريد.
-- الخزنة بتتخصم مرة واحدة، ورصيد المورد بينقص في نفس اللحظة.
+## تعديل أسعار البيع في مكانه الجديد
+- «تعديل أسعار البيع» اتشال من شاشة المخزن وبقى كارت مستقل في الرئيسية.
+- الكارت بيفتح نفس شاشة التعديل الجماعي زي ما هي: كل الأصناف، أو قسم كامل،
+  أو صنف واحد، بنسبة أو بمبلغ أو بسعر ثابت.
+- الكارت بيظهر لصاحب صلاحية تعديل الأسعار، وبيتظبط ترتيبه من إعدادات
+  المعرض زي باقي الكروت.
 </code></pre></details>
 </div>
 <div class="card cmd" id="one-command">
@@ -14988,27 +14978,25 @@ void main() {
   <p class="note" style="color:#BFE7D8;margin:10px 0 0;font-size:13px">بينزّل آخر نسخة ويفكّها فوق <b style="color:#fff">D:\FlutterProjects\qarmida</b> على طول — مفيش خطوة زيادة. بعد كده افتح المشروع في VS Code واعمل Run.</p>
 </div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/qarmida-v6.30.zip" download="qarmida-v6.30.zip">حمّل المشروع كامل (qarmida-v6.30.zip)</a>
-  <p class="dlnote" style="margin:6px 0 0"><span class="badge v630">جديد</span></p>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٣٠ ديسمبر ٢٠٢٦ · ٢:٣٥ ص — نسخة ٦٫٣٠</p>
-  <p class="dlnote">المشروع كامل: ٥٠٠ ملف في الـzip (16286193 بايت) · 15٫53 ميجا. فك الضغط وهتلاقي مجلد qarmida.</p>
-  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٣٠ (تلات ملاحظات منك):</b></p>
+  <a class="bigdl" href="assets/qarmida-v6.31.zip" download="qarmida-v6.31.zip">حمّل المشروع كامل (qarmida-v6.31.zip)</a>
+  <p class="dlnote" style="margin:6px 0 0"><span class="badge v631">جديد</span></p>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٣٠ ديسمبر ٢٠٢٦ · ٢:٤٥ ص — نسخة ٦٫٣١</p>
+  <p class="dlnote">المشروع كامل: ٥٠٢ ملف في الـzip (16287688 بايت) · 15٫53 ميجا. فك الضغط وهتلاقي مجلد qarmida.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٣١:</b></p>
   <ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>العميل النقدي:</b> أي فاتورة من غير اسم بقت بتتسجل على سجل «عميل نقدي» مرقّم (عميل نقدي 1، 2...) — باقيها بيظهر في شاشة العملاء وتقدر تحصّله، والفواتير القديمة بتاخد سجلات زيها.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>شاشة التوريد:</b> رجع فيها زرار «إضافة توريد» فوق القايمة (وزرار + في الهيدر): تختار العميل وتكتب المبلغ.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>صرف المورد مكانه واحد:</b> بيظهر في المصروفات وفي حساب المورد بس، مش في التوريد — والدرج بيتخصم مرة واحدة.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>تعديل أسعار البيع:</b> اتشال من شاشة المخزن وبقى كارت مستقل في الرئيسية، وبنفس الوظيفة زي ما هي (كل الأصناف / قسم / صنف — بنسبة أو مبلغ أو سعر ثابت).</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">الكارت بيظهر لصاحب صلاحية تعديل الأسعار، وترتيبه بيتظبط من إعدادات المعرض زي باقي الكروت.</li>
   </ul>
   <p class="dlnote" style="margin-top:14px"><b>خطوات التشغيل:</b></p>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">التحديث بأمر واحد في PowerShell (فوق في أول الصفحة): بينزّل آخر نسخة ويفكّها فوق D:\FlutterProjects\qarmida.</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">نزّل الاعتماديات: flutter pub get</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">بناء APK للتجربة: flutter build apk --release (أو flutter run للتطوير)</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت النسخة على كل أجهزة المعرض — كل الأجهزة على ٦٫٣٠.</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">مفيش تغيير في قواعد Firestore في النسخة دي.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت النسخة على كل أجهزة المعرض — كل الأجهزة على ٦٫٣١.</li>
   </ol>
-  <p class="dlnote" style="margin:10px 0 0;font-size:12.5px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="assets/qarmida-latest.zip" style="direction:ltr;display:inline-block">assets/qarmida-latest.zip</a> — دلوقتي فيه نسخة 6.30 بالظبط.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 8afc1d44add0d8b8c374930cff14a618<br>sha256: <span style="word-break:break-all">c117fb860deee31309aaeec2a17fbabaf3b6acf0eefbae0a92470039efd177fd</span></p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6.29.zip">v6.29</a> · <a href="assets/qarmida-v6.28.zip">v6.28</a> · <a href="assets/qarmida-v6.27.zip">v6.27</a> · <a href="assets/qarmida-v6.26.zip">v6.26</a> · <a href="assets/qarmida-v6.25.zip">v6.25</a> · <a href="assets/qarmida-v6.24.zip">v6.24</a></p>
+  <p class="dlnote" style="margin:10px 0 0;font-size:12.5px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="assets/qarmida-latest.zip" style="direction:ltr;display:inline-block">assets/qarmida-latest.zip</a> — دلوقتي فيه نسخة 6.31 بالظبط.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 20d588d0b9e43cb9af1c1097e21b5482<br>sha256: <span style="word-break:break-all">5553d0d6602a23328012d24dbdddfd33feb11c6188c93a0e44a61ee0ba485cee</span></p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="assets/qarmida-v6.30.zip">v6.30</a> · <a href="assets/qarmida-v6.29.zip">v6.29</a> · <a href="assets/qarmida-v6.28.zip">v6.28</a> · <a href="assets/qarmida-v6.27.zip">v6.27</a> · <a href="assets/qarmida-v6.26.zip">v6.26</a></p>
 </div>
 <!-- test-steps:start -->
 <div class="card" id="test-steps" style="border:1px solid #9FD6A8;background:#F3FCF8">
@@ -15087,7 +15075,7 @@ void main() {
 <div class="card" style="background:var(--mint-pale);border-color:var(--mint)"><b style="font-size:14px">طلبات أحمد على قرميدة:</b> كل طلب قاله على التطبيق، وحالته (تم / شغال عليه / لسه)، وتاريخه — في صفحة واحدة. <a href="/code/qarmida/requests/" style="color:var(--mint-dark);font-weight:800">افتح قايمة الطلبات</a></div>
 <div class="card note"><b>الملفات في الصفحة:</b>
 <ul class="newlist">
-<li>إجمالي <b>٢٧٦</b> ملف على الصفحة: <b>٧</b> ملف اتعدّلوا في تحديث ٦٫٣٠ (منهم <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code>، <code style="direction:ltr;display:inline-block">lib/models/ledger.dart</code>، <code style="direction:ltr;display:inline-block">lib/models/due.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/accounting/collections_screen.dart</code>)، و<b>١</b> ملف جديد (<code style="direction:ltr;display:inline-block">docs/RELEASE-v6.30.md</code> + <code style="direction:ltr;display:inline-block">test/v630_fixes_test.dart</code> جوه الزيب)، ومفيش ملفات اتشالت.</li>
+<li>إجمالي <b>٢٧٦</b> ملف على الصفحة: <b>٣</b> ملفات اتعدّلوا في تحديث ٦٫٣١ (<code style="direction:ltr;display:inline-block">lib/features/home/home_shell.dart</code>، <code style="direction:ltr;display:inline-block">lib/features/stock/stock_screen.dart</code>، <code style="direction:ltr;display:inline-block">pubspec.yaml</code>)، و<b>١</b> ملف جديد (<code style="direction:ltr;display:inline-block">docs/RELEASE-v6.31.md</code> + <code style="direction:ltr;display:inline-block">test/v631_fixes_test.dart</code> جوه الزيب)، ومفيش ملفات اتشالت.</li>
 <li>صفحة الخصوصية: <a href="/qarmida/privacy/">/qarmida/privacy/</a> — ونص السياسة كامل فيها بالعربي والإنجليزي.</li>
 <li>الحزمة فيها ملفات الاختبارات (test/) وصور الشاشات المرجعية (test/goldens/*.png — ٦٨ صورة، مش معروضة ككروت لأنها صور مش كود).</li>
 <li>وملفات تانية جوه الحزمة مش معروضة كروت لأنها مش كود: <code style="direction:ltr;display:inline-block">assets/samples/sample_invoice.pdf</code><br><code style="direction:ltr;display:inline-block">test/fonts/MaterialIcons-Regular.otf</code> · <code style="direction:ltr;display:inline-block">pubspec.lock</code> · <code style="direction:ltr;display:inline-block">android/app/build.gradle.kts</code> · <code style="direction:ltr;display:inline-block">android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java</code>. وفي ٦٫٣ اتشال كمان <code style="direction:ltr;display:inline-block">test/goldens/28-invoice-scan.png</code>.</li>
@@ -15464,7 +15452,7 @@ void main() {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">pubspec.yaml</span>
-      <div class="meta"><span class="badge v630">متغير في ٦٫٣٠</span><span class="lines">٥٣ سطر · ١ ك.ب</span></div>
+      <div class="meta"><span class="badge v631">متغير في ٦٫٣١</span><span class="lines">٥٣ سطر · ١ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c1">انسخ الكود</button>
   </div>
@@ -15472,7 +15460,7 @@ void main() {
   <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c1">name: qarmida
 description: &quot;قرميدة — إدارة معرض سيراميك وأدوات صحية (المرحلة الأولى)&quot;
 publish_to: &#x27;none&#x27;
-version: 6.30.0+30
+version: 6.31.0+31
 
 environment:
   sdk: ^3.6.0
@@ -27302,7 +27290,7 @@ class _CreateShowroomScreenState extends State&lt;CreateShowroomScreen&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/home/home_shell.dart</span>
-      <div class="meta"><span class="badge v625">متغير في ٦٫١٩</span><span class="lines">٤٢٩ سطر · ١٥ ك.ب</span></div>
+      <div class="meta"><span class="badge v631">متغير في ٦٫٣١</span><span class="lines">٤٤٥ سطر · ١٥ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c49">انسخ الكود</button>
   </div>
@@ -27336,6 +27324,7 @@ import &#x27;../sales/quotes_screen.dart&#x27;;
 import &#x27;../settings/settings_screen.dart&#x27;;
 import &#x27;../subscription/subscription_lock.dart&#x27;;
 import &#x27;../stock/shortages_screen.dart&#x27;;
+import &#x27;../stock/bulk_price_screen.dart&#x27;;
 import &#x27;../stock/stock_screen.dart&#x27;;
 import &#x27;../team/team_screen.dart&#x27;;
 import &#x27;account_sheet.dart&#x27;;
@@ -27567,6 +27556,21 @@ class _HomeShellState extends State&lt;HomeShell&gt; {
         onTap: () =&gt; Navigator.of(context).push(
           MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const StockScreen()),
         ),
+      ),
+      HomeTile(
+        label: &#x27;تعديل أسعار البيع&#x27;,
+        icon: Icons.price_change_outlined,
+        iconAsset: &#x27;brick&#x27;,
+        color: const Color(0xFF8C5A1E),
+        onTap: () {
+          if (!state.can(Permission.priceEdit)) {
+            showSnack(context, &#x27;تعديل الأسعار مش مسموح على حسابك. كلّم صاحب المعرض.&#x27;);
+            return;
+          }
+          Navigator.of(context).push(
+            MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const BulkPriceScreen()),
+          );
+        },
       ),
       HomeTile(
         label: &#x27;النواقص&#x27;,
@@ -33389,7 +33393,7 @@ class _AddExtraDialogState extends State&lt;_AddExtraDialog&gt; {
   <div class="fhead">
     <div class="ftitle">
       <span class="path">lib/features/stock/stock_screen.dart</span>
-      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">٧٣١ سطر · ٢٨ ك.ب</span></div>
+      <div class="meta"><span class="badge v56">متغير في v5.6</span><span class="lines">٧٢٥ سطر · ٢٨ ك.ب</span></div>
     </div>
     <button class="copy" data-copy="c60">انسخ الكود</button>
   </div>
@@ -33411,7 +33415,6 @@ import &#x27;../../core/widgets/empty_state.dart&#x27;;
 import &#x27;../../core/widgets/screen_header.dart&#x27;;
 import &#x27;../../core/widgets/section_card.dart&#x27;;
 import &#x27;../../core/widgets/stat_card.dart&#x27;;
-import &#x27;bulk_price_screen.dart&#x27;;
 import &#x27;shortages_screen.dart&#x27;;
 import &#x27;../../models/item.dart&#x27;;
 import &#x27;../../models/stock_move.dart&#x27;;
@@ -33499,12 +33502,7 @@ class _StockScreenState extends State&lt;StockScreen&gt; {
               onTap: () =&gt; showAccountSheet(context),
             ),
             actions: &lt;Widget&gt;[
-              HeaderSquareButton(
-                icon: Icons.price_change_outlined,
-                onTap: () =&gt; Navigator.of(context).push(
-                  MaterialPageRoute&lt;void&gt;(builder: (_) =&gt; const BulkPriceScreen()),
-                ),
-              ),
+              // «تعديل أسعار البيع» بقى كارت مستقل في الرئيسية.
               HeaderSquareButton(
                 icon: Icons.tune_rounded,
                 onTap: () =&gt; _showFilterSheet(context),
