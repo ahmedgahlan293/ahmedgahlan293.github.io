@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>بوت الفيديو — كود المشروع (نسخة v1) | تطبيقاتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#FBFAF6;--ink:#0B3B36;--ink-soft:#3F5B57;--mint:#0FA97F;--mint-dark:#0B7A5C;--mint-pale:#E8F5F0;--border:#CFE7DE;--card:#fff;--amber-bg:#FFF3D6;--amber:#8A6100}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.75;padding:18px 14px 60px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:24px;font-weight:800;margin:0 0 6px}
+.sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 14px}
+.back{font-size:13px;color:var(--mint-dark);text-decoration:none;border-bottom:1px dashed var(--border)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+h2{font-size:17px;font-weight:800;margin:0 0 10px}
+h3{font-size:14.5px;font-weight:700;margin:16px 0 6px}
+p,li{font-size:14.5px}
+.muted{color:var(--ink-soft);font-size:13.5px}
+.dlcard{background:linear-gradient(135deg,#0B7A5C,#0FA97F);border:0;text-align:center;padding:20px 16px}
+.dlcard h2{color:#fff;font-size:16px;margin:0 0 4px}
+.dlcard .meta{color:#CFF3E6;font-size:12.5px;margin:0 0 14px}
+.bigdl{display:inline-block;background:#fff;color:#0B7A5C;font-weight:800;font-size:16px;padding:12px 26px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.bigdl2{display:inline-block;background:rgba(255,255,255,.15);color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:12px;text-decoration:none;border:1px solid rgba(255,255,255,.4);margin-top:10px}
+ol.steps{padding:0 18px 0 0;margin:0}
+ol.steps li{margin:0 0 12px}
+.cmd{display:flex;align-items:stretch;gap:8px;background:var(--ink);border-radius:12px;padding:9px 11px;margin:6px 0 0}
+.cmd code{flex:1 1 auto;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#EAF7F2;direction:ltr;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.cmd button{flex:0 0 auto;background:rgba(255,255,255,.12);color:#9FE3C9;border:1px solid rgba(159,227,201,.35);border-radius:9px;padding:4px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.cmd button.done{background:var(--mint);color:#fff;border-color:var(--mint)}
+.note{background:var(--mint-pale);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0 0}
+.warn{background:var(--amber-bg);border:1px solid #F0D9A8;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#5C4300;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 0}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:right}
+th{background:var(--mint-pale);font-weight:700}
+textarea{width:100%;min-height:120px;border:1px solid var(--border);border-radius:12px;padding:10px;font-family:inherit;font-size:13.5px;background:#fff;color:var(--ink);resize:vertical}
+input.app{width:100%;border:1px solid var(--border);border-radius:12px;padding:9px 10px;font-family:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
+.sendbtn{margin-top:10px;background:var(--mint);color:#fff;border:0;border-radius:12px;padding:10px 22px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.sendbtn:disabled{opacity:.6}
+.sendmsg{margin-top:8px;font-size:13.5px}
+.sendmsg.ok{color:var(--mint-dark);font-weight:700}
+.sendmsg.err{color:#B3261E}
+.sentwrap{margin-top:10px;font-size:12.5px;color:var(--ink-soft)}
+.sentlist{list-style:none;padding:0;margin:6px 0 0}
+.sentlist li{border-top:1px dashed var(--border);padding:5px 0;display:flex;gap:10px}
+.sentlist .d{color:var(--mint-dark);flex:0 0 auto;font-family:ui-monospace,monospace;font-size:11.5px}
+.sentlist .f{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;background:var(--mint-pale);color:var(--mint-dark);border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:700;margin:0 0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p><a class="back" href="/code/">→ كل صفحات الكود</a></p>
+  <h1>بوت الفيديو <span class="tag">v1</span></h1>
+  <p class="sub">بوت تليجرام: تبعتله وصف مشهد بالعربي، يرجّعلك مقطع فيديو مولّد بالذكاء الاصطناعي (٤–١٢ ثانية، مشاهد حقيقية أو أنمي). — 2026-12-30</p>
+
+  <div class="card dlcard">
+    <h2>حمّل المشروع كامل</h2>
+    <p class="meta">video-bot-v1-2026-12-30.zip — 8 ملفات — 14 كيلوبايت</p>
+    <a class="bigdl" href="/code/video-bot/assets/video-bot-v1-2026-12-30.zip" download>⬇ تحميل الزيب (v1)</a>
+    <br>
+    <a class="bigdl2" href="/code/video-bot/assets/video-bot-latest.zip" download>أحدث نسخة دايمًا (video-bot-latest.zip)</a>
+  </div>
+
+  <div class="card">
+    <h2>إيه اللي جوه البوت</h2>
+    <ul>
+      <li>تبعتله وصف بالعربي، يترجمه للإنجليزي ويرسله لخدمة توليد الفيديو، وبعدين يبعتلك المقطع في نفس المحادثة.</li>
+      <li>لو طلبت مدة أطول من ١٢ ثانية، يعمل مقطعين ويلزقهم بمقطع واحد (لو فيه ffmpeg على الجهاز).</li>
+      <li>بيمشي على تلات خدمات بالترتيب: <b>Agnes ← CogVideoX ← BytePlus</b>. لو خدمة خلصت حصتها أو رجعت خطأ، بينقل لوحده للي بعدها، وترجع تلقائي تاني يوم.</li>
+      <li>عدّاد يومي: ٣٠ فيديو في اليوم كحد أقصى (تقدر تغيّره من <code>config.env</code>).</li>
+      <li>البوت بيتقفل على أول حساب يبدأه — يعني حسابك بس.</li>
+      <li>الأوامر: <code>/حالة</code> تشوف الخدمات والعدّاد، و<code>/مساعدة</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>خطوات التشغيل بالترتيب</h2>
+    <ol class="steps">
+      <li>
+        <b>١. اتأكد إن Node موجود على الجهاز.</b> افتح PowerShell واكتب الأمر ده:
+        <div class="cmd"><code id="c1">node -v</code><button class="copy" data-copy="c1">نسخ</button></div>
+        لو طلع رقم زي <code>v22.x</code> يبقى تمام. لو طلع خطأ أو «not recognized» نزّل النسخة LTS من
+        <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> وسطّبها (Next Next Finish) وبعدها اقفل الـ PowerShell وافتحه تاني.
+      </li>
+
+      <li>
+        <b>٢. حمّل الزيب وفك ضغطه</b> في مجلد على الديسكتوب، مثلًا <code>Desktop\video-bot</code>. خليك فاكر مكانه.
+      </li>
+
+      <li>
+        <b>٣. اعمل البوت في تليجرام من BotFather:</b> افتح تليجرام وابعت رسالة لـ <b>@BotFather</b>، اكتب <code>/newbot</code>،
+        بعدين اسم للبوت (أي اسم تحبه)، بعدين يوزر لازم ينتهي بـ <code>bot</code>.
+        هيبعتلك توكن طويل شكله كده: <code>123456789:AAH...</code> — ده اللي هنستخدمه في الخطوة اللي بعدها.
+      </li>
+
+      <li>
+        <b>٤. حط المفاتيح في ملف الإعدادات.</b> افتح ملف <code>config.env</code> بـ Notepad (بيتعمل أول تشغيل لوحده، ولو مش موجود انسخ
+        <code>config.env.example</code> وغيّر اسمه لـ <code>config.env</code>)، وحط:
+        <div class="cmd"><code id="c2">BOT_TOKEN=التوكن اللي جابه BotFather
+AGNES_API_KEY=مفتاح Agnes</code><button class="copy" data-copy="c2">نسخ</button></div>
+        الباقي سيبه زي ما هو. احفظ الملف (Ctrl+S) واقفل Notepad.
+        <div class="note">التوكن والمفتاح بيتحطوا في الملف ده بس — مش في الشات ولا في أي مكان تاني.</div>
+      </li>
+
+      <li>
+        <b>٥. شغّل البوت:</b> دوس مرتين على <code>start.bat</code> جوه المجلد.
+        لو حبيت تشغّله من PowerShell بدل كده:
+        <div class="cmd"><code id="c3">cd "$env:USERPROFILE\Desktop\video-bot"
+node bot.js</code><button class="copy" data-copy="c3">نسخ</button></div>
+        لازم تشوف رسالة: <b>بوت الفيديو شغال ✅</b> وتحتها الخدمات. سيب النافذة مفتوحة.
+      </li>
+
+      <li>
+        <b>٦. جرّبه:</b> افتح البوت في تليجرام وابعت <code>/start</code>، وبعدها ابعت وصف المشهد بالعربي.
+        مثال: «قطة برتقالية ماشية على البحر وقت الغروب، تصوير سينمائي».
+        الاستنى من دقيقة لـ ٤ دقايق على حسب الخدمة.
+      </li>
+
+      <li>
+        <b>٧. لو حصل خطأ</b> وقت التشغيل، انسخ النص اللي في نافذة البوت والصقه في الكارت اللي تحت الصفحة واضغط إرسال.
+      </li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>أمر التحديث (نفس الأمر كل مرة)</h2>
+    <p class="muted">لما أنزل نسخة جديدة، الأمر ده بينزّل أحدث نسخة ويفكها على نفس المجلد — وملف <code>config.env</code> بتاعك مش بيتمسح.</p>
+    <div class="cmd"><code id="c4">$d="$env:USERPROFILE\Desktop\video-bot"; New-Item -ItemType Directory -Force $d | Out-Null; Invoke-WebRequest "https://ahmedgahlan293.github.io/code/video-bot/assets/video-bot-latest.zip" -OutFile "$env:TEMP\vb.zip"; Expand-Archive "$env:TEMP\vb.zip" -DestinationPath $d -Force; cd $d; dir</code><button class="copy" data-copy="c4">نسخ</button></div>
+    <div class="warn">اقفل البوت الأول (Ctrl+C في نافذة التشغيل) قبل ما تشغّل أمر التحديث، وبعدها شغّله تاني من <code>start.bat</code>.</div>
+  </div>
+
+  <div class="card">
+    <h2>الخدمات والحدود</h2>
+    <table>
+      <tr><th>الخدمة</th><th>المدة</th><th>الحصة</th><th>المفتاح في config.env</th></tr>
+      <tr><td>Agnes (agnes-video-2.5-flash)</td><td>٤–١٢ ثانية، 720p</td><td>مجانية دلوقتي (طابورها بيزحم أحيانًا)</td><td>AGNES_API_KEY</td></tr>
+      <tr><td>CogVideoX-Flash</td><td>٥ ثواني</td><td>مجانية، بدون حد يومي</td><td>ZHIPU_API_KEY</td></tr>
+      <tr><td>BytePlus (Seedance lite)</td><td>٥ أو ١٠ ثواني</td><td>برصيد تجريبي</td><td>BYTEPLUS_API_KEY</td></tr>
+    </table>
+    <p class="muted">لو مفتاح خدمة مش موجود، البوت بيتخطاها ويكمّل باللي بعدها. الترتيب بيتحدد في <code>lib/providers.js</code>.</p>
+  </div>
+
+  <div class="card">
+    <h2>لو حصل خطأ</h2>
+    <p class="muted">انسخ نص الخطأ من نافذة البوت والصقه هنا، واضغط إرسال — بيوصلني على طول.</p>
+    <input class="app" id="appname" placeholder="اسم المشروع (سيبه فاضي = بوت الفيديو)">
+    <textarea id="errbox" placeholder="الصق نص الخطأ هنا…"></textarea>
+    <button class="sendbtn" id="sendbtn">إرسال</button>
+    <div class="sendmsg" id="sendmsg" hidden></div>
+    <div class="sentwrap" id="sentwrap" hidden>
+      <div>آخر اللي اتبعت:</div>
+      <ul class="sentlist" id="sentlist"></ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('.copy');
+  if (!btn) return;
+  var el = document.getElementById(btn.getAttribute('data-copy'));
+  if (!el) return;
+  var text = el.textContent;
+  function done() { var old = btn.textContent; btn.textContent = 'اتنسخ ✓'; btn.classList.add('done'); setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1600); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (err) { btn.textContent = 'انسخ يدوي'; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+});
+</script>
+
+<script>
+(function(){
+  var box=document.getElementById('errbox'), btn=document.getElementById('sendbtn'),
+      msg=document.getElementById('sendmsg'), app=document.getElementById('appname'),
+      wrap=document.getElementById('sentwrap'), list=document.getElementById('sentlist');
+  var KEY='video_bot_sent_v1';
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function render(){
+    var a=read();
+    if(!a.length){ wrap.hidden=true; list.innerHTML=''; return; }
+    wrap.hidden=false; list.innerHTML='';
+    a.slice(0,2).forEach(function(it){
+      var li=document.createElement('li');
+      var d=document.createElement('span'); d.className='d'; d.textContent=it.d;
+      var f=document.createElement('span'); f.className='f'; f.textContent=it.f;
+      li.appendChild(d); li.appendChild(f); list.appendChild(li);
+    });
+  }
+  function stamp(){
+    var d=new Date(), p=function(n){ return (n<10?'0':'')+n; };
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  btn.addEventListener('click', function(){
+    var text=box.value; msg.hidden=false;
+    if(!text.trim()){ msg.className='sendmsg err'; msg.textContent='مفيش نص — الصق الخطأ الأول.'; return; }
+    var d=stamp(), appName=app.value.trim()||'بوت الفيديو';
+    var body=new URLSearchParams();
+    body.append('_subject','تقرير خطأ — '+appName+' — '+d);
+    body.append('الوقت', d);
+    body.append('المشروع', appName);
+    body.append('النص', text);
+    body.append('message', text);
+    btn.disabled=true; msg.className='sendmsg'; msg.textContent='بيتبعت... (ممكن ياخد شوية)';
+    fetch('https://formspree.io/f/mnpvbqdv', { method:'POST', headers:{'Accept':'application/json'}, body: body })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){
+        if (j && String(j.success)==='false') throw new Error(j.message||'الخدمة رفضت الإرسال');
+        msg.className='sendmsg ok'; msg.textContent='تم — قول له بعت';
+        box.value='';
+        var first=(text.trim().split('\n')[0]||'').slice(0,90);
+        var a=read(); a.unshift({d:d, f:first});
+        try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,5))); }catch(e){}
+        render();
+      })
+      .catch(function(e){
+        msg.className='sendmsg err'; msg.textContent='ماحصلش الإرسال ('+e.message+') — جرّب تاني والنص زي ما هو.';
+      })
+      .then(function(){ btn.disabled=false; });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
