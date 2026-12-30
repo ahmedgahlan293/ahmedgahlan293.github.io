@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصحيح «أمان البيانات» — قياس | تطبيقاتي</title>
+<meta name="description" content="الإجابات الصح والخطوات بالحرف لتصحيح بند أمان البيانات في Play Console لتطبيق قياس — AdMob هو الـ SDK الوحيد اللي بيجمع بيانات.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://ahmedgahlan293.github.io/code/qiyas/data-safety/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.qwrap{max-width:900px;margin:0 auto}
+.qintro{color:var(--muted);font-size:16px;line-height:2;margin:0 0 10px}
+.qhint{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.35);border-radius:14px;
+  padding:12px 15px;color:#f6e7c1;font-size:14.5px;line-height:1.95;margin:14px 0 22px}
+.qhint b{color:#ffd479}
+.qblock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin:0 0 18px}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.qnum{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.qtitles{flex:1 1 200px;min-width:0}
+.qtitles h2{margin:0;font-size:19px;font-weight:800;color:var(--ink,#fff);line-height:1.45}
+.qnote{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.75}
+.qbtn{border:0;border-radius:12px;padding:12px 24px;font:inherit;font-weight:800;font-size:15px;
+  background:var(--g);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.qbtn.done{background:#34d399;color:#06281c}
+.qbtn.err{background:#f87171;color:#2a0a0a}
+.qtext{margin:0;padding:15px 16px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--line);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15.5px;line-height:2.15;color:var(--ink,#e9eef7)}
+.ql{white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}
+.qmeta{margin:8px 0 0;font-size:11px;color:var(--muted);opacity:.7;
+  font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left}
+.qcheck{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:6px 0 18px}
+.qcheck h2{margin:0 0 10px;font-size:21px}
+.qcheck ol{margin:0;padding-inline-start:24px}
+.qcheck li{margin:0 0 14px;font-size:15.5px;line-height:2.05;color:#dfe8f8}
+.qcheck li b{color:#7ee0ff}
+.qsteps{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:6px 0 18px}
+.qsteps h2{margin:0 0 10px;font-size:21px}
+.qsteps ol{margin:0;padding-inline-start:24px}
+.qsteps li{margin:0 0 14px;font-size:15.5px;line-height:2.05;color:#dfe8f8}
+.qsteps li b{color:#7ee0ff}
+.qsteps .lbl{display:inline-block;background:rgba(126,224,255,.12);border:1px solid rgba(126,224,255,.3);
+  border-radius:8px;padding:1px 8px;font-size:14.5px;color:#9fe8ff;margin:2px 0}
+.qsrc{font-size:13px;color:var(--muted);line-height:1.95;margin:6px 0 0}
+.qsrc a{color:#7ee0ff}
+#qtoast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;
+  background:#0f172a;border:1px solid var(--line);color:#fff;padding:11px 20px;border-radius:999px;
+  font-size:14px;font-weight:700;opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;z-index:99}
+#qtoast.on{opacity:1;transform:translateY(0)}
+@media(max-width:520px){
+  .qblock{padding:13px 12px 12px;border-radius:16px}
+  .qtitles h2{font-size:17px}
+  .qbtn{padding:11px 18px;font-size:14px;flex:1 1 auto}
+  .qhead{gap:10px}
+  .qtext{font-size:15px;line-height:2.05;padding:13px 12px}
+  .qcheck li,.qsteps li{font-size:15px;line-height:2}
+  .qmeta{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/">ت<b>طبيقاتي</b></a>
+  <nav class="nav"><a href="/">الرئيسية</a><a href="/apps/">التطبيقات</a><a href="/gallery/">المعرض</a><a href="/blog/">المدونة</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="crumbs"><a href="/">الرئيسية</a> / <a href="/code/">الكود</a></div>
+  <div class="qwrap">
+  <h1 style="margin:0 0 10px;font-size:clamp(23px,4.6vw,32px);line-height:1.35">تصحيح «أمان البيانات» — قياس</h1>
+  <p class="qintro">صفحة قياس على جوجل بلاي بتقول دلوقتي «لم يتم تجميع أي بيانات» و«لا تتم مشاركة أيّ بيانات مع جهات خارجية»، مع إن التطبيق فيه إعلانات AdMob، وAdMob بيجمع بيانات ويشاركها. ده بيخالف سياسة بيانات المستخدمين في جوجل بلاي: الإفصاح لازم يشمل أي مكتبة أو SDK تابع لجهة خارجية جوّه التطبيق. الصفحة دي فيها الإجابات الصح والخطوات بالحرف.</p>
+  <div class="qhint"><b>قبل ما تبدأ:</b> اقرأ «قبل ما تدوس إرسال» في الآخر — التعديل ده بيدخّل التطبيق مراجعة جديدة، ولازم يتعمل بعد ما موافقة تغيير الاسم تخلص.<br>
+  <b>مهم:</b> AdMob هو الـ SDK الوحيد اللي بيجمع بيانات في قياس (مفيش Firebase ولا Crashlytics)، فالأربعة اللي تحت هما كل حاجة.</div>
+<section class="qblock" id="t1">
+  <div class="qhead">
+    <div class="qnum">١</div>
+    <div class="qtitles"><h2>الموقع الجغرافي التقريبي</h2><p class="qnote">الفئة: الموقع الجغرافي</p></div>
+    <button class="qbtn" type="button" data-k="t1" data-label="نسخ">نسخ</button>
+  </div>
+  <div class="qtext"><div class="ql" dir="auto">الموقع الجغرافي ← الموقع الجغرافي التقريبي
+• هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)
+• هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا
+• لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+• لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+• هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)</div></div>
+  <p class="qnote" style="margin:8px 0 0">AdMob بياخد عنوان IP بتاع الجهاز، ومنه بيتقدّر الموقع الجغرافي العام (البلد أو المدينة). جوجل نفسها بتقول في تعريف نوع البيانات ده إن الموقع التقريبي المستنتج من عنوان IP لازم يتفصح عنه.</p>
+  <div class="qmeta" dir="ltr">1032 bytes · 564 chars · sha256 557ea53986b34ec3</div>
+</section>
+<section class="qblock" id="t2">
+  <div class="qhead">
+    <div class="qnum">٢</div>
+    <div class="qtitles"><h2>تفاعلات المستخدمين مع التطبيق</h2><p class="qnote">الفئة: النشاط على التطبيق</p></div>
+    <button class="qbtn" type="button" data-k="t2" data-label="نسخ">نسخ</button>
+  </div>
+  <div class="qtext"><div class="ql" dir="auto">النشاط على التطبيق ← تفاعلات المستخدمين مع التطبيق
+• هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)
+• هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا
+• لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+• لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+• هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)</div></div>
+  <p class="qnote" style="margin:8px 0 0">AdMob بيجمع تفاعل المستخدم مع المنتج: تشغيل التطبيق، والنقرات، ومشاهدات الفيديو.</p>
+  <div class="qmeta" dir="ltr">1046 bytes · 572 chars · sha256 09ef7d27b06b5bec</div>
+</section>
+<section class="qblock" id="t3">
+  <div class="qhead">
+    <div class="qnum">٣</div>
+    <div class="qtitles"><h2>بيانات التشخيص</h2><p class="qnote">الفئة: معلومات التطبيق وأداؤه</p></div>
+    <button class="qbtn" type="button" data-k="t3" data-label="نسخ">نسخ</button>
+  </div>
+  <div class="qtext"><div class="ql" dir="auto">معلومات التطبيق وأداؤه ← بيانات التشخيص
+• هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)
+• هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا
+• لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+• لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+• هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)</div></div>
+  <p class="qnote" style="margin:8px 0 0">AdMob بيجمع معلومات عن أداء التطبيق والـ SDK: وقت التشغيل، ومعدّل التوقف عن العمل، واستهلاك الطاقة.</p>
+  <div class="qmeta" dir="ltr">1026 bytes · 561 chars · sha256 01368fe5824c055d</div>
+</section>
+<section class="qblock" id="t4">
+  <div class="qhead">
+    <div class="qnum">٤</div>
+    <div class="qtitles"><h2>الجهاز أو أرقام التعريف الأخرى</h2><p class="qnote">الفئة: الجهاز أو أرقام التعريف الأخرى</p></div>
+    <button class="qbtn" type="button" data-k="t4" data-label="نسخ">نسخ</button>
+  </div>
+  <div class="qtext"><div class="ql" dir="auto">الجهاز أو أرقام التعريف الأخرى ← الجهاز أو أرقام التعريف الأخرى
+• هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)
+• هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا
+• لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+• لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+• هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)</div></div>
+  <p class="qnote" style="margin:8px 0 0">AdMob بيجمع معرّف الإعلانات على أندرويد ومعرّف مجموعة التطبيقات، وده اللي بيخلي الإعلانات تشتغل وتتحاسب.</p>
+  <div class="qmeta" dir="ltr">1069 bytes · 585 chars · sha256 35aad12530cdaa1b</div>
+</section>
+<section class="qblock" id="all">
+  <div class="qhead">
+    <div class="qnum">٥</div>
+    <div class="qtitles"><h2>الملخص الكامل — الأربعة في بلوك واحد</h2><p class="qnote">لو حبيت تحتفظ بيه على تليفونك أو تراجعه قبل الإرسال</p></div>
+    <button class="qbtn" type="button" data-k="all" data-label="نسخ">نسخ</button>
+  </div>
+  <div class="qtext"><div class="ql" dir="auto">الإجابات الصح لبند «أمان البيانات» في تطبيق قياس (AdMob هو الـ SDK الوحيد اللي بيجمع بيانات):
+
+١) هل يجمع تطبيقك أو يشارك بيانات المستخدمين؟ ← نعم
+٢) هل يتم تشفير جميع بيانات المستخدمين أثناء نقلها؟ ← نعم
+٣) هل توفّر طريقة للمستخدمين لطلب حذف بياناتهم؟ ← لا
+
+— الموقع الجغرافي ← الموقع الجغرافي التقريبي
+   • هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)
+   • هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا
+   • لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+   • لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+   • هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)
+
+— النشاط على التطبيق ← تفاعلات المستخدمين مع التطبيق
+   • هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)
+   • هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا
+   • لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+   • لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+   • هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)
+
+— معلومات التطبيق وأداؤه ← بيانات التشخيص
+   • هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)
+   • هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا
+   • لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+   • لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+   • هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)
+
+— الجهاز أو أرقام التعريف الأخرى ← الجهاز أو أرقام التعريف الأخرى
+   • هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)
+   • هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا
+   • لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+   • لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال
+   • هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)</div></div>
+  
+  <div class="qmeta" dir="ltr">4713 bytes · 2615 chars · sha256 4c6bf72b9c1dd587</div>
+</section>
+<section class="qblock" id="types">
+  <div class="qhead">
+    <div class="qnum">٦</div>
+    <div class="qtitles"><h2>أسماء الأنواع الأربعة بس</h2><p class="qnote">للبحث السريع في قايمة «أنواع البيانات» لو ظهرت طويلة</p></div>
+    <button class="qbtn" type="button" data-k="types" data-label="نسخ">نسخ</button>
+  </div>
+  <div class="qtext"><div class="ql" dir="auto">الموقع الجغرافي ← الموقع الجغرافي التقريبي
+النشاط على التطبيق ← تفاعلات المستخدمين مع التطبيق
+معلومات التطبيق وأداؤه ← بيانات التشخيص
+الجهاز أو أرقام التعريف الأخرى ← الجهاز أو أرقام التعريف الأخرى</div></div>
+  
+  <div class="qmeta" dir="ltr">368 bytes · 197 chars · sha256 bc4fc10f0f816bdf</div>
+</section>
+<section class="qsteps">
+  <h2>الخطوات في Play Console</h2>
+  <ol>
+    <li>افتح Play Console، واختار تطبيق <b>قياس</b> من فوق.</li>
+    <li>من القائمة الشمال: <span class="lbl">المراقبة والتحسين</span> ← <span class="lbl">السياسات والبرامج</span> ← <span class="lbl">محتوى التطبيق</span>.</li>
+    <li>في قسم <span class="lbl">أمان البيانات</span> اضغط <b>بدء</b> (ولو النموذج متكمّل قبل كده هتلاقي <b>إدارة</b>).</li>
+    <li>قسم <span class="lbl">نظرة عامة</span>: اقرأه واضغط <b>التالي</b>.</li>
+    <li>قسم <span class="lbl">جمع البيانات والأمان</span> — تلات أسئلة:
+      <br>• «هل يجمع تطبيقك أو يشارك أيًا من أنواع بيانات المستخدمين المطلوبة؟» ← <b>نعم</b>
+      <br>• «هل يتم تشفير جميع بيانات المستخدمين التي يجمعها تطبيقك أثناء نقلها؟» ← <b>نعم</b>
+      <br>• «هل توفّر طريقة للمستخدمين لطلب حذف بياناتهم؟» ← <b>لا</b> (مفيش حسابات ولا سيرفر عندك، والبيانات بتروح لـ AdMob)
+      <br>وبعدها <b>التالي</b>.</li>
+    <li>قسم <span class="lbl">أنواع البيانات</span>: علّم الأربعة اللي فوق (كل نوع تحت فئته) وبعدها <b>التالي</b>.</li>
+    <li>قسم <span class="lbl">استخدام البيانات ومعالجتها</span>: بجانب كل نوع من الأربعة اضغط <b>بدء</b> وأجب بالخمس إجابات المكتوبة في البلوك بتاعه فوق. وبعد ما تخلص الأربعة، <b>التالي</b>.</li>
+    <li>قسم <span class="lbl">معاينة بطاقة بيانات المتجر</span>: لازم تشوف أربع فئات تحت «قد يشارك هذا التطبيق أنواع البيانات هذه»، وأربع تحت «قد يجمع هذا التطبيق أنواع البيانات هذه»، وكمان سطر <b>يتم تشفير البيانات أثناء النقل</b> وسطر <b>يتعذّر حذف البيانات</b>. لو ظهرت كده، اضغط <b>إرسال</b>.</li>
+    <li>لو مش هتخلص في قعدة واحدة: <b>حفظ كمسودة</b>، وارجع تكمّل في أي وقت. متدوسش <b>تجاهل التغييرات</b> — ده بيرجّع النموذج من الأول.</li>
+  </ol>
+</section>
+<section class="qcheck">
+  <h2>قبل ما تدوس «إرسال»</h2>
+  <ol>
+    <li><b>التوقيت — الأهم:</b> صفحة المتجر لحد دلوقتي بتعرض الاسم القديم «قياس — حاسبات وتحويل وحدات»، يعني تغيير الاسم اللي عملته ٢٩ ديسمبر لسه في المراجعة. تعديل «أمان البيانات» بيدخّل التطبيق مراجعة جديدة، فلو عملته دلوقتي ممكن يأخّر ظهور الاسم الجديد. استنى لحد ما الاسم الجديد يظهر مقبول في Play Console، وبعدها اعمل البند ده في يوم لوحده.</li>
+    <li><b>المكان:</b> البند في <b>محتوى التطبيق</b>، مش في «القائمة الرئيسية للمتجر». متغيّرش حاجة في القائمة الرئيسية في نفس الوقت.</li>
+    <li><b>مفيش نسخة جديدة مطلوبة:</b> مش محتاج ترفع AAB ولا تغيّر رقم النسخة — ده بيان بيانات بس، بيتحفظ من غير أي تحديث للتطبيق.</li>
+    <li><b>متغيّرش حاجة في AdMob:</b> الإفصاح ده مجرد وصف للي AdMob بيعمله أصلًا من غير أي إعداد جديد.</li>
+    <li><b>بعد الإرسال:</b> المراجعة بتاخد لحد ٧ أيام، وبطاقة بيانات المتجر بتتحدّث على أجهزة المستخدمين في خلال ساعات لأيام.</li>
+    <li><b>لو رجعوا لك بملاحظة:</b> الغلط الغالب إن حد جاوب «لا» على أول سؤال، أو نسي نوع من الأربعة، أو علّم «يمكن للمستخدمين اختيار جمعها» بدل «جمع البيانات مطلوب».</li>
+  </ol>
+</section>
+<section class="qcheck">
+  <h2>المصادر (اتأكدت منها النهاردة)</h2>
+  <p class="qsrc">
+  • مسار صفحة «محتوى التطبيق» وقسم «أمان البيانات» وأسئلته: صفحة مساعدة Play Console بالعربي —
+  <a href="https://support.google.com/googleplay/android-developer/answer/9859455?hl=ar" target="_blank" rel="noopener">إعداد تطبيقك للمراجعة</a>،
+  وصفحة <a href="https://support.google.com/googleplay/android-developer/answer/10787469?hl=ar" target="_blank" rel="noopener">تقديم معلومات في قسم «أمان البيانات»</a> (فيها أنواع البيانات والأغراض وشرط «اختياري/مطلوب» والتعريف إن الموقع التقريبي المستنتج من IP لازم يتفصح عنه).<br>
+  • اللي AdMob بيجمعه فعلًا (IP، تفاعلات المنتج، بيانات التشخيص، معرّفات الجهاز والحساب) والتشفير TLS: صفحة Google الرسمية —
+  <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure?hl=ar" target="_blank" rel="noopener">عملية الإفصاح عن البيانات في Google Play</a>.<br>
+  • اللي على المتجر دلوقتي: <a href="https://play.google.com/store/apps/details?id=com.ahmed.qiyas" target="_blank" rel="noopener">صفحة قياس</a>.
+  </p>
+</section>
+  <p class="qmeta" dir="rtl" style="text-align:right;opacity:.55;font-family:inherit;font-size:12px">آخر تحديث: ٣٠ ديسمبر ٢٠٢٦ · القاهرة</p>
+  </div>
+</main>
+<div id="qtoast"></div>
+<script type="application/json" id="qdata">{"t1": "الموقع الجغرافي ← الموقع الجغرافي التقريبي\n• هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)\n• هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا\n• لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n• لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n• هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)", "t2": "النشاط على التطبيق ← تفاعلات المستخدمين مع التطبيق\n• هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)\n• هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا\n• لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n• لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n• هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)", "t3": "معلومات التطبيق وأداؤه ← بيانات التشخيص\n• هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)\n• هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا\n• لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n• لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n• هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)", "t4": "الجهاز أو أرقام التعريف الأخرى ← الجهاز أو أرقام التعريف الأخرى\n• هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)\n• هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا\n• لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n• لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n• هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)", "all": "الإجابات الصح لبند «أمان البيانات» في تطبيق قياس (AdMob هو الـ SDK الوحيد اللي بيجمع بيانات):\n\n١) هل يجمع تطبيقك أو يشارك بيانات المستخدمين؟ ← نعم\n٢) هل يتم تشفير جميع بيانات المستخدمين أثناء نقلها؟ ← نعم\n٣) هل توفّر طريقة للمستخدمين لطلب حذف بياناتهم؟ ← لا\n\n— الموقع الجغرافي ← الموقع الجغرافي التقريبي\n   • هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)\n   • هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا\n   • لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n   • لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n   • هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)\n\n— النشاط على التطبيق ← تفاعلات المستخدمين مع التطبيق\n   • هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)\n   • هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا\n   • لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n   • لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n   • هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)\n\n— معلومات التطبيق وأداؤه ← بيانات التشخيص\n   • هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)\n   • هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا\n   • لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n   • لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n   • هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)\n\n— الجهاز أو أرقام التعريف الأخرى ← الجهاز أو أرقام التعريف الأخرى\n   • هل يتم جمع هذه البيانات أو مشاركتها أو كليهما؟ ← يتم جمع البيانات + يتم مشاركة البيانات (الاتنين)\n   • هل تتم معالجة هذه البيانات بشكل مؤقت؟ ← لا\n   • لماذا يتم جمع بيانات المستخدمين هذه؟ ← الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n   • لماذا تتم مشاركة بيانات المستخدمين هذه؟ ← نفس التلاتة: الإعلان أو التسويق + الإحصاءات + منع الاحتراف، والأمان، والامتثال\n   • هل هذه البيانات مطلوبة لتطبيقك، أم يمكن للمستخدمين اختيار جمعها أو عدم جمعها؟ ← جمع البيانات مطلوب (لا يمكن للمستخدمين إيقاف عملية جمع البيانات)", "types": "الموقع الجغرافي ← الموقع الجغرافي التقريبي\nالنشاط على التطبيق ← تفاعلات المستخدمين مع التطبيق\nمعلومات التطبيق وأداؤه ← بيانات التشخيص\nالجهاز أو أرقام التعريف الأخرى ← الجهاز أو أرقام التعريف الأخرى"}</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('qdata').textContent);
+  var toastEl = document.getElementById('qtoast'), t;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('on');
+    clearTimeout(t); t = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900); }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+    var ok=false; try { ok = document.execCommand('copy'); } catch(e) { ok=false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function flash(btn, ok){
+    var label = btn.getAttribute('data-label') || 'نسخ';
+    if (ok){ btn.textContent = 'تم النسخ ✓'; btn.classList.add('done'); btn.classList.remove('err'); }
+    else { btn.textContent = 'حدّد وانسخ يدويًا'; btn.classList.add('err'); btn.classList.remove('done'); }
+    setTimeout(function(){ btn.textContent = label; btn.classList.remove('done'); btn.classList.remove('err'); }, 2200);
+  }
+  document.querySelectorAll('.qbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-k');
+      var text = DATA[key];
+      if (typeof text !== 'string'){ flash(btn, false); return; }
+      var settled = false;
+      function ok(){ if (settled) return; settled = true; flash(btn, true); toast('تم نسخ النص كامل ✓'); }
+      function no(){ if (settled) return; settled = true;
+        if (legacyCopy(text)) { flash(btn, true); toast('تم نسخ النص كامل ✓'); }
+        else { flash(btn, false); toast('مقدرناش ننسخ — حدّد النص وانسخه يدويًا'); } }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        try { navigator.clipboard.writeText(text).then(ok).catch(no); } catch(e){ no(); }
+        setTimeout(function(){ if (!settled) no(); }, 1200);
+      } else { no(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
