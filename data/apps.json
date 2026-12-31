@@ -1,0 +1,74 @@
+[
+  {
+    "id": "wallhub",
+    "cat": "تخصيص الهاتف",
+    "href": "/apps/wallhub.html",
+    "a1": "#ff3d9a",
+    "a2": "#8b3dff",
+    "icon": "https://play-lh.googleusercontent.com/_-jSZqm0a3FrPKVz0j7iHm1rAVW1BH3AbRx-lF1vKdM8-XHSPa9KTNAnV7yG76KWzfuQ40DSSs6MDzjEIYrlnNc=s256",
+    "title": "WallHub - خلفياتي",
+    "desc": "خلفيات 4K وفيديو حي وجدولة تلقائية",
+    "status": {"class": "ok", "text": "متاح على Google Play"},
+    "play": "https://play.google.com/store/apps/details?id=com.ahmed.wallhub"
+  },
+  {
+    "id": "halat",
+    "cat": "مراسلة واجتماعي",
+    "href": "/apps/halat-wa-risala.html",
+    "a1": "#25d366",
+    "a2": "#128c7e",
+    "icon": "/assets/icons/halat.svg",
+    "title": "حالة ورسالة",
+    "desc": "حالات ورسائل جاهزة وتصميم بطاقات",
+    "status": {"class": "ok", "text": "متاح على Google Play"},
+    "play": "https://play.google.com/store/apps/details?id=com.hala.resala.hala_resala"
+  },
+  {
+    "id": "qiyas",
+    "cat": "أدوات",
+    "href": "/apps/qiyas.html",
+    "a1": "#14b8a6",
+    "a2": "#0f766e",
+    "icon": "/assets/icons/qiyas.svg",
+    "title": "قياس - محول الوحدات",
+    "desc": "محول وحدات عربي خفيف يعمل بدون إنترنت",
+    "status": {"class": "ok", "text": "متاح على Google Play"},
+    "play": "https://play.google.com/store/apps/details?id=com.ahmed.qiyas"
+  },
+  {
+    "id": "hiwar",
+    "cat": "أدوات",
+    "href": "/apps/hiwar.html",
+    "a1": "#0f766e",
+    "a2": "#f59e0b",
+    "icon": "/assets/icons/hiwar.svg",
+    "title": "حوار - مترجم المحادثات",
+    "desc": "ترجمة فورية بين شخصين بالصوت والنص",
+    "status": {"class": "soon", "text": "في مراجعة Google Play"},
+    "play": null
+  },
+  {
+    "id": "ghars",
+    "cat": "ديني",
+    "href": "/apps/ghars.html",
+    "a1": "#16a34a",
+    "a2": "#065f46",
+    "icon": "/assets/icons/ghars.png",
+    "title": "غرس",
+    "desc": "قرآن للتحفيظ والتفسير بأصوات عدة قراء",
+    "status": {"class": "soon", "text": "اختبار مغلق"},
+    "play": null
+  },
+  {
+    "id": "namla",
+    "cat": "ألعاب",
+    "href": "/rehlet-namla/",
+    "a1": "#0e7a5e",
+    "a2": "#04140f",
+    "icon": "/code/namla/icon/store_512.png",
+    "title": "رحلة نملة",
+    "desc": "رحلة تفاعلية بين مدن مصر",
+    "status": {"class": "ok", "text": "متاح على Google Play"},
+    "play": "https://play.google.com/store/apps/details?id=com.ahmed.rehlet_namla"
+  }
+]
