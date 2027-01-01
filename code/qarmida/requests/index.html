@@ -71,14 +71,541 @@
 <body>
 <div class="wrap">
 <h1>طلبات أحمد على قرميدة</h1>
-<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>١ يناير ٢٠٢٧ · ١١:٢٥ م</b>.</p>
+<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧ · ١٢:٠٢ ص</b>.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
   <span class="pill done">تم: ١٦٠</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ١</span>
+  <span class="pill todo">لسه: ٦٧</span>
   <span class="pill canceled">اتلغى: ١</span>
+</div>
+
+<h2>مراجعة ٦٫٣٩ — التطبيق كله</h2>
+<p class="h2sub">مراجعة قراءة فقط على نسخة <b>٦٫٣٩</b>، <b>ولا سطر كود اتغيّر</b>. ٦٦ ملاحظة من تلات ملفات: الفلوس والحسابات، المخزن والمزامنة، الصلاحيات والطباعة — مرتّبة بالأخطر الأول وكلهم حالتهم «لسه».</p>
+<div class="legend">
+  <span class="sev sev-a">أ · بيفقد بيانات أو فلوس</span>
+  <span class="sev sev-b">ب · صلاحيات</span>
+  <span class="sev sev-c">ج · بيكسر شاشة</span>
+  <span class="sev sev-d">د · رسالة غلط أو تجربة مربكة</span>
+</div>
+<ul class="reqs">
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو رجّع العميل بضاعة من فاتورة عليها خصم، الخصم بيتحسب مرتين، فالمرتجع بيطلع أقل من حقيقته ويفضل على العميل فلوس مش مديونها، ومبيعات اليوم والربح يطلعوا أعلى من الحقيقي.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١ · <span dir="ltr" style="display:inline-block">return_screen.dart:107</span> · <span dir="ltr" style="display:inline-block">app_state.dart:2093</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لما تعدّل فاتورة والنت شغال، حركة المخزون بتتمسح من الموبايل التاني بدل ما تتعدّل، فالرصيد يختلف بين الموبايلين في السكوت، والغلط بيثبت في أي استعادة من السحابة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢ · <span dir="ltr" style="display:inline-block">app_state.dart:2565</span> · <span dir="ltr" style="display:inline-block">sync_engine.dart:201</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>صنف جديد بيتعمل من فاتورة شراء بياخد حركة افتتاحية زيادة أول ما تقفل التطبيق وتفتحه، فرصيده بيتضاعف: تشتري ١٠٠ م² وتبيع ٥ تلاقي الرصيد ١٩٥.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣ · <span dir="ltr" style="display:inline-block">app_state.dart:2596</span> · <span dir="ltr" style="display:inline-block">app_state.dart:3968</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>فاتورة مدفوعة بالكامل بتفتح وتقول «باقي»: لو دفع جزء كاش وجزء من رصيده، أو سدّد بعدين بتوريد، والورقة المطبوعة بتطلع رقم تالت — يعني تقف قدام العميل وتطالبه بفلوس دفعها.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤ · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:68</span> · <span dir="ltr" style="display:inline-block">invoice_pdf.dart:406</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>العميل اللي البائع بيعمله جوّه الفاتورة مابيوصلش للسيرفر، والفاتورة بتفضل مربوطة بعميل مش موجود، فمابيبانش في كشف حسابه عندك على موبايل المالك.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥ · <span dir="ltr" style="display:inline-block">app_state.dart:4138</span> · <span dir="ltr" style="display:inline-block">firestore.rules:469</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>أي تعديل على فاتورة قديمة، حتى لو غيّرت الكمية بس، بيمسح سعر الشراء اللي اتسجل وقت البيع، فربح الفاتورة يتغيّر مع أي شراء جديد وتقرير الأرباح يتحرك بأثر رجعي.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦ · <span dir="ltr" style="display:inline-block">invoice_edit_screen.dart:126</span> · <span dir="ltr" style="display:inline-block">app_state.dart:2467</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>أي بيعة من موبايل البائع بتتحفظ من غير سعر شراء خالص، فربحها بيتحسب بسعر الشراء النهاردة ويتغيّر مع أول فاتورة شراء جديدة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٧ · <span dir="ltr" style="display:inline-block">app_state.dart:826</span> · <span dir="ltr" style="display:inline-block">app_state.dart:2336</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>حساب مش مسموح له يبيع (زي عامل المخزن) بيقدر يفتح شاشة البيع، والمخزون على السيرفر بيتخصم، لكن الفاتورة نفسها السيرفر بيرفضها — مخزون ناقص من غير أي بيعة مسجلة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٨ · <span dir="ltr" style="display:inline-block">home_shell.dart:103</span> · <span dir="ltr" style="display:inline-block">firestore.rules:389</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو مسحت مورد عليه دفعات، دفعاته اللي كانت خارجة من الدرج بتتحسب داخلة، فالدرج بيزيد ضعف المبلغ مرة واحدة، وفواتيره بتختفي من أي كشف حساب.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٩ · <span dir="ltr" style="display:inline-block">ledger.dart:345</span> · <span dir="ltr" style="display:inline-block">app_state.dart:4205</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو حذفت فاتورة ليها مرتجع، المرتجع بيفضل لوحده، فالعميل يطلع ليه رصيد من غير فاتورة وراه، ومفيش تحذير قبل الحذف.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٠ · <span dir="ltr" style="display:inline-block">app_state.dart:2483</span> · <span dir="ltr" style="display:inline-block">ledger.dart:72</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو العميل دفع أكتر من قيمة الفاتورة، الزيادة مش بتتخصم من اللي عليه: شاشة العملاء والتحصيل بتطلب المبلغ كامل، وكشف الحساب بيقول أقل، فتقبض فلوس زيادة من غير ما حد ياخد باله.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١١ · <span dir="ltr" style="display:inline-block">ledger.dart:27</span> · <span dir="ltr" style="display:inline-block">collections_screen.dart:314</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو حد باع من موبايل تاني وشاشة الجرد مفتوحة عندك، الجرد بيعتبر الرقم القديم هو الصح ويكتب تسوية بترجّع البيعة، والتسوية بتطلع للسيرفر فبتعمّم الغلط على كل الأجهزة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٢ · <span dir="ltr" style="display:inline-block">count_screen.dart:48</span> · <span dir="ltr" style="display:inline-block">count_screen.dart:107</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو استعدت نسخة على جهاز مربوط بالسحابة، السحابة بتمسحها بعد شوية وترجّع بياناتها القديمة — الاستعادة بتبان ناجحة واللي رجعته بيختفي.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٣ · <span dir="ltr" style="display:inline-block">app_state.dart:5028</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>شراء صنف بيتطابق بالاسم والنوع بس من غير المقاس: لو عندك نفس الاسم بمقاسين، شراء التاني بيزوّد رصيد الأول وبيحط تكلفته عليه.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٤ · <span dir="ltr" style="display:inline-block">app_state.dart:3969</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو وحدة الشراء مختلفة عن وحدة البيع (صنف اتغيّر من قطعة لمتر)، التكلفة بتتحفظ بوحدة تانية، فالمكسب اللي بتشوفه في شاشة البيع مش هو اللي بيتحفظ ولا اللي بيطلع في تقرير الأرباح.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٥ · <span dir="ltr" style="display:inline-block">app_state.dart:515</span> · <span dir="ltr" style="display:inline-block">sale_guard.dart:131</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو كتبت خصم في شاشة البيع وغيّرته في المعاينة، المدفوع مابيتبعش التغيير: لو الخصم قلّ الفاتورة تتحفظ ويفضل على العميل باقي من غير أي تنبيه.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٦ · <span dir="ltr" style="display:inline-block">new_sale_screen.dart:362</span> · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:89</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>الترتيب بين الأجهزة بساعة الموبايل، فتعديل سعر على جهاز ممكن يترفض على جهاز تاني عمل بيعة بعده بلحظات — الجهاز ده يفضل بالسعر القديم.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٧ · <span dir="ltr" style="display:inline-block">app_state.dart:2583</span> · <span dir="ltr" style="display:inline-block">app_state.dart:1608</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>شاشة التقارير مفتوحة لأي حساب: البائع بيشوف أرباح النهاردة والشهر والسنة وأسعار الشراء، وده أخطر خرم في الصلاحيات.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٨ · <span dir="ltr" style="display:inline-block">home_shell.dart:347</span> · <span dir="ltr" style="display:inline-block">reports_screen.dart:48</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>عرض السعر بيتحوّل لفاتورة بيع من غير ما يعدّي على سقف الخصم ولا تحذير «سعر أقل من التكلفة»: موظف مسموح له ٥٪ يقدر يعمل عرض بخصم ٥٠٪ ويحوّله لفاتورة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٩ · <span dir="ltr" style="display:inline-block">app_state.dart:2727</span> · <span dir="ltr" style="display:inline-block">quotes_screen.dart:215</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>الحماية في التطبيق على الكروت بس، ومفيش أي فحص جوه الحفظ نفسه، فالحساب ينفّذ العملية والسيرفر يرفضها والبيانات المحلية تفضل موجودة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٠ · <span dir="ltr" style="display:inline-block">app_state.dart:2310</span> · <span dir="ltr" style="display:inline-block">app_state.dart:1496</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>كروت تانية بتفتح من غير فحص صلاحية: المبيعات وعروض الأسعار والمخزن والنواقص والأصناف والإعدادات.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢١ · <span dir="ltr" style="display:inline-block">home_shell.dart:151</span> · <span dir="ltr" style="display:inline-block">home_shell.dart:260</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>مكسب الفاتورة ظاهر تحت الفاتورة لأي حساب، ومنه البائع يعرف سعر الشراء (السعر ناقص المكسب) — قرارك لو ده مقصود.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٢ · <span dir="ltr" style="display:inline-block">new_sale_screen.dart:462</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>زر حذف الفاتورة بيظهر للمدير وبعدين ما بيعملش حاجة ولا بيطلع رسالة، لأن الحذف نفسه للمالك بس.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٣ · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:448</span> · <span dir="ltr" style="display:inline-block">app_state.dart:2487</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>التحصيل (توريد العميل) ممنوع على البائع مع إن الصلاحيات وقواعد السيرفر بتسمح له، وده عكس اللي اتفقنا عليه.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٤ · <span dir="ltr" style="display:inline-block">home_shell.dart:197</span> · <span dir="ltr" style="display:inline-block">collections_screen.dart:30</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>شاشة الفريق بتفتح للمدير وكل أزرارها مخفية، لأنها بتسأل «مالك ولا لأ» بدل صلاحية إدارة الفريق.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٥ · <span dir="ltr" style="display:inline-block">team_screen.dart:362</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>العامل بيشوف أسعار الشراء وفواتير الشراء، لأن صلاحية الجرد بتفتح كتالوج الأسعار معاها — محتاج قرارك لو المطلوب إنه يشوف المخزون بس.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٦ · <span dir="ltr" style="display:inline-block">access_policy.dart:243</span> · <span dir="ltr" style="display:inline-block">items_screen.dart:176</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>المطابقة اللي بتعوّض أي عملية ضاعت قبل ما تتكتب في طابور المزامنة مش بتحصل خالص على أجهزة الموظفين، والخطأ بيتلقط في السكوت.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٧ · <span dir="ltr" style="display:inline-block">sync_bootstrap.dart:208</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>خانات الجرد بتفضل مفتوحة للكتابة لحساب مش مسموح له بالجرد، بس زرار الحفظ مش موجود.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٨ · <span dir="ltr" style="display:inline-block">count_screen.dart:195</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>الفاتورة الطويلة مش بتتطبع: من حوالي ٢٠ بند وطالع زر الطباعة ما بيعملش حاجة ولا بيطلع أي رسالة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٩ · <span dir="ltr" style="display:inline-block">invoice_pdf.dart:287</span> · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:481</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>لو كود الصنف فيه حروف عربي، ملصق الباركود بيفشل والزر بيسكت — الـQR بيقبل العربي لكن الباركود لأ.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٠ · <span dir="ltr" style="display:inline-block">item_qr.dart:216</span> · <span dir="ltr" style="display:inline-block">stock_screen.dart:409</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>مفيش أي طريقة تشيل حركة خزنة أو دفعة اتسجلت بالغلط: الكود موجود بس مفيش زرار بينادي عليه في التطبيق.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣١ · <span dir="ltr" style="display:inline-block">app_state.dart:4380</span> · <span dir="ltr" style="display:inline-block">app_state.dart:4489</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>مصروف نوعه «مورد» بيتخصم مرتين من صافي الربح (مرة تكلفة بضاعة ومرة مصروف)، فنفس السداد من شاشتين بيطلع رقمين مختلفين.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٢ · <span dir="ltr" style="display:inline-block">profit_report_screen.dart:105</span> · <span dir="ltr" style="display:inline-block">app_state.dart:4720</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>النولون والتحميل والإكراميات في فاتورة الشراء بتخرج من الدرج عندك صح، لكن دفتر الخزنة على السيرفر مش شايفها، فرصيد السيرفر أعلى من الحقيقي.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٣ · <span dir="ltr" style="display:inline-block">app_state.dart:3952</span> · <span dir="ltr" style="display:inline-block">ledger.dart:236</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>«قيمة المخزن» رقمين مختلفين بنفس الاسم: شاشة المخزن بتحسبها بسعر البيع والزكاة بالتكلفة، ومفيش أي كلمة توضّح الفرق.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٤ · <span dir="ltr" style="display:inline-block">stock_screen.dart:167</span> · <span dir="ltr" style="display:inline-block">zakat_screen.dart:64</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>الدخول كضيف بيعتمد على أربع أصناف جاهزة، ولو واحد منهم مش موجود الدخول بيفشل من غير رسالة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٥ · <span dir="ltr" style="display:inline-block">demo_data.dart:155</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>أي فشل في تجهيز الفاتورة للطباعة أو المشاركة مابيطلعش أي رسالة، فبتدوس الطباعة ومافيش حاجة بتحصل.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٦ · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:739</span> · <span dir="ltr" style="display:inline-block">stock_screen.dart:412</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>الهامش الحوالي الـQR أقل من المواصفة، فالملصق ممكن ما يتقراش على طابعة بسيطة — محتاج تجربة ورق.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٧ · <span dir="ltr" style="display:inline-block">item_qr.dart:71</span> · <span dir="ltr" style="display:inline-block">item_qr.dart:151</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>لو ملف النسخة اتشال أو اتقفل بعد ما ظهر في القايمة، الاستعادة بتقف من غير أي رسالة للمستخدم.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٨ · <span dir="ltr" style="display:inline-block">settings_screen.dart:898</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>رقم العميل بيتنسخ في الفاتورة من غير الصفر ومقدمة الدولة، فلينك الواتساب بيفتح على رقم غلط والرقم بيتطبع ناقص على الفاتورة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣٩ · <span dir="ltr" style="display:inline-block">app_state.dart:4111</span> · <span dir="ltr" style="display:inline-block">share_service.dart:80</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>لو الصنف مش في فواتير الشراء، تكلفته بتتاخد من الكتالوج بالاسم بس، فصنفين بنفس الاسم بمقاسين مختلفين بياخدوا نفس سعر الشراء.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٠ · <span dir="ltr" style="display:inline-block">profit.dart:47</span> · <span dir="ltr" style="display:inline-block">profit.dart:61</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>لو غيّرت اسم صنف مصدر تكلفته الكتالوج، مكسبه يتحوّل لـ«غير محدد» بعد التغيير لأن المطابقة بالاسم.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤١ · <span dir="ltr" style="display:inline-block">profit.dart:47</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>فاتورة صافيها صفر (خصم ١٠٠٪) بتظهر «غير مدفوعة» في الكشف وعلى الورقة، مع إن مفيش حاجة عليها.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٢ · <span dir="ltr" style="display:inline-block">invoice.dart:374</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>في شاشة الزكاة الخانة بتتحسب بالأرصدة الافتتاحية والتلميح تحتها بيرجّع باقي الفواتير بس، فبيطلع رقمين لنفس الحاجة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٣ · <span dir="ltr" style="display:inline-block">zakat_screen.dart:63</span> · <span dir="ltr" style="display:inline-block">zakat_screen.dart:127</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>متوسط الفاتورة بيقسم المبيعات (بعد المرتجعات) على عدد فواتير البيع بس، فأي مرتجع بينزّل المتوسط من غير سبب.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٤ · <span dir="ltr" style="display:inline-block">reports_screen.dart:39</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>رسالة تحويل عرض السعر بتقول «بالأسعار الحالية» واللي بيحصل فعليًا إن أسعار العرض هي اللي بتتحفظ.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٥ · <span dir="ltr" style="display:inline-block">quotes_screen.dart:193</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>تعديل المدفوع على فاتورة متقسمة على أكتر من طريقة دفع بيتحفظ في مكان مش مقروء، فالتعديل بيضيع في السكوت (مش مستخدم في أي شاشة دلوقتي).</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٦ · <span dir="ltr" style="display:inline-block">app_state.dart:2438</span> · فلوس</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>البيع من رصيد صفر أو بالسالب مابيطلعش عليه أي تحذير، مع إنه أخطر حالة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٧ · <span dir="ltr" style="display:inline-block">add_line_sheet.dart:451</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>صنف كتالوج جاهز مسحته بيرجع تاني على أي جهاز جديد، لأن المسح متسجل على الجهاز بس.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٨ · <span dir="ltr" style="display:inline-block">app_state.dart:3811</span> · <span dir="ltr" style="display:inline-block">cloud_service.dart:381</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>الجرد بيتكتب بالمتر بس ومفيش إدخال بالكرتونة، فلو كتبت رقم الكراتين في خانة المتر الرصيد يتحفظ غلط.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤٩ · <span dir="ltr" style="display:inline-block">count_screen.dart:312</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>مسح خانة الكمية معناه «مفيش تغيير» مش «صفر»، فاللي بيمسحها عشان يقول الصنف خلص مابيتسجلش عنه حاجة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٠ · <span dir="ltr" style="display:inline-block">count_screen.dart:58</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>الجرد بيقبل كسور في الأصناف بالقطعة (١٢٫٥ قطعة) والكسر بيتشال بعدين في العرض.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥١ · <span dir="ltr" style="display:inline-block">count_screen.dart:315</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>مجموعة «activity» مكتوبة مرتين في قايمة الاستعادة السحابية، فبتتنزّل مرتين في كل استعادة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٢ · <span dir="ltr" style="display:inline-block">cloud_service.dart:381</span> · <span dir="ltr" style="display:inline-block">cloud_service.dart:384</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>اسم الصنف الطويل بيتقص في الفاتورة المطبوعة بالسكوت من غير نقط.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٣ · <span dir="ltr" style="display:inline-block">invoice_pdf.dart:322</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>الطباعة بتتجاهل مقاس الورق المختار، فالفاتورة بتطلع على ورق كبير مصغّر على طابعة لصق أو حرارية.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٤ · <span dir="ltr" style="display:inline-block">invoice_pdf.dart:416</span> · <span dir="ltr" style="display:inline-block">item_qr.dart:111</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>مفيش زرار لمسح صنف، فسؤال «أعمل إيه في صنف مستخدم في فاتورة» مش مطروح دلوقتي — الأصناف بتتعدّل بس ما بتتمسحش.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٥ · <span dir="ltr" style="display:inline-block">app_state.dart:1530</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>رقم كبير جدًا في خانة السعر (١٧ خانة وطالع) بيقلب لسعر سالب أو غريب، ومش عملي غير لو حد لزق رقم موبايل في الخانة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٦ · <span dir="ltr" style="display:inline-block">money.dart:236</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>فاتورة كل بنودها بلا سعر شراء ما ينفعش تاخد أي خصم، فمعرض ما بيسجّلش أسعار شراء مش هيقدر يخصم أصلًا — يستاهل يتكتب في شرح الصلاحيات.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٧ · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:159</span> · <span dir="ltr" style="display:inline-block">sale_guard.dart:73</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>عميل بدون رقم بيتسجل بالاسم بس، والمطابقة بعد كده بالاسم، فعميلين اسمهم «محمد أحمد» يتحوّلوا لحساب واحد لو ردّيت «أيوه نفس العميل».</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٨ · <span dir="ltr" style="display:inline-block">app_state.dart:2413</span> · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:199</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>لو ساعة الموبايل مظبوطة قدام، الفاتورة بتتسجل بتاريخ بكرة ومالهاش أي ظهور في «النهاردة» ولا في تقرير اليوم.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥٩ · <span dir="ltr" style="display:inline-block">app_state.dart</span> · <span dir="ltr" style="display:inline-block">todayInvoices</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>شاشة الجرد بتبني كل الأصناف مرة واحدة، فمعرض بألف صنف بتبقى الشاشة تقيلة من أول فتحة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦٠ · <span dir="ltr" style="display:inline-block">count_screen.dart:145</span> · مخزن</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>دمج الفواتير الجاية من السيرفر بطيء جدًا مع العدد الكبير: ٥٠٠٠ فاتورة معناها ملايين المقارنات مع كل تغيير من جهاز تاني.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦١ · <span dir="ltr" style="display:inline-block">app_state.dart:1619</span> · <span dir="ltr" style="display:inline-block">sync_engine.dart:811</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>الرئيسية بتحسب مستحقات كل العملاء من الأول في كل تحديث للشاشة: ٣٠٠ عميل × ٥٠٠٠ فاتورة يعني حوالي مليون ونص تكرار في كل حفظ.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦٢ · <span dir="ltr" style="display:inline-block">home_screen.dart:513</span> · <span dir="ltr" style="display:inline-block">ledger.dart:383</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>كل بيعة بتقرا كل الفواتير من جديد من الملفات وترتبها، فالبيع بيبطأ مع كتر الفواتير.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦٣ · <span dir="ltr" style="display:inline-block">invoice_repository.dart:69</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>قوايم الفواتير والمخزن واختيار الصنف بتبني كل الكروت مرة واحدة مش اللي ظاهر بس، فبتبقى تقيلة مع العدد الكبير.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦٤ · <span dir="ltr" style="display:inline-block">invoices_screen.dart:99</span> · <span dir="ltr" style="display:inline-block">stock_screen.dart:197</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>البحث بيعيد تثبيت النص لكل صنف في كل ضغطة حرف، فالبحث بيتقل في المعارض الكبيرة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦٥ · <span dir="ltr" style="display:inline-block">add_line_sheet.dart:291</span> · <span dir="ltr" style="display:inline-block">item_search.dart:45</span> · صلاحيات</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>كل بيعة بتعيد كتابة شهر الفواتير كامل على الموبايل، فشهر فيه ٣٠٠ فاتورة بيتكتب كله في كل بيعة.</p>
+      <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦٦ · <span dir="ltr" style="display:inline-block">local_database.dart:400</span> · صلاحيات</p>
+    </div>
+  </li>
+</ul>
+<div class="card">
+<p style="margin:0 0 8px;font-size:14.5px;color:var(--ink)"><b>اللي اتأكدنا إنه سليم</b> — من الأقسام اللي في التلات ملفات، الحاجات دي متراجعة ومظبوطة ومش محتاجة أي شغل:</p>
+<p style="margin:10px 0 2px;color:var(--ink)"><b>الفلوس والحسابات</b></p>
+<ul style="margin:0;padding-inline-start:18px">
+<li style="margin:0 0 2px">مفيش كسور في الفلوس: كل المبالغ قروش صحيحة والكميات أعداد صحيحة، والتقريب بيحصل مرة واحدة لكل بند.</li>
+<li style="margin:0 0 2px">الخصم مش بيتخصم مرتين في حساب الفاتورة نفسها، وباقي القروش بيتوزّع على آخر بند فالمجموع مطابق.</li>
+<li style="margin:0 0 2px">مصاريف الشراء الإضافية (نولون وتحميل وإكراميات) بتتوزّع على البنود وبتخرج من الخزنة ومش داخلة على حساب المورد.</li>
+<li style="margin:0 0 2px">المرتجع بياخد تكلفة وقت البيع، ومرتجع الشراء بياخد تكلفة الشراء الأصلية.</li>
+<li style="margin:0 0 2px">الدفعة المربوطة بمصروف بتتخصم مرة واحدة، والمصروف هو اللي بيعمل حركة الخزنة.</li>
+<li style="margin:0 0 2px">سقف الخصم (٥٪) وسقف ربح الفاتورة بيتفحصوا في شاشة البيع والمعاينة، والتحذير قبل الحفظ مش منع.</li>
+<li style="margin:0 0 2px">التحويل الداخلي والإيداع والسحب والمصروف وسداد المورد كلهم عليهم حماية من الصرف أكتر من المتاح، والتحويل لنفس الطريقة مرفوض.</li>
+<li style="margin:0 0 2px">تعديل المصروف بيتسجل بالفرق، وحذفه بيرجّع المبلغ ويشيل دفعة المورد المربوطة.</li>
+<li style="margin:0 0 2px">رصيد أول المدة بيتحفظ لكل طريقة دفع لوحدها وبيتعمل له حركة على دفتر السيرفر بالفرق.</li>
+<li style="margin:0 0 2px">الزكاة ٢٫٥٪ من الوعاء والنصاب ٨٥ جم، وبتنبّه على الأصناف اللي تكلفتها مش معروفة.</li>
+<li style="margin:0 0 2px">مفيش ضريبة في التطبيق خالص — مفيش أي حقل أو حساب ضريبة في الكود كله.</li>
+</ul>
+<p style="margin:10px 0 2px;color:var(--ink)"><b>المخزن والمزامنة</b></p>
+<ul style="margin:0;padding-inline-start:18px">
+<li style="margin:0 0 2px">كل بند في الفاتورة بيعمل حركة مخزون بمعرّف ثابت، فحفظ نفس الفاتورة مرتين مابيكررش الحركة، وحذف الفاتورة بيشيل حركاتها ويرجّع الرصيد.</li>
+<li style="margin:0 0 2px">الرصيد بالسالب مقصود وبيبان بدل ما يتخبى.</li>
+<li style="margin:0 0 2px">الأصناف اللي من غير رصيد بتتخطى في الحركات وفي إعادة الحساب.</li>
+<li style="margin:0 0 2px">تحويل المتر والكرتونة والبلاطة سليم: ضرب صحيح وقسمة واحدة والكسر بيتقرّب لتحت.</li>
+<li style="margin:0 0 2px">المزامنة: الطابور محفوظ على ملف كتابة آمنة، والرفع بترتيب، وفيه محاولة كل ٣٠ ثانية، وكل استماع بيرجع لوحده — أوفلاين ثم أونلاين شغال.</li>
+<li style="margin:0 0 2px">النسخ: التصدير بيجمع شهور الفواتير، والاستعادة بتفحص الملف بالكامل قبل أي مسح وبتاخد نسخة أمان وبترجع لو الكتابة فشلت، والمعارض التانية على نفس الجهاز بتفضل.</li>
+<li style="margin:0 0 2px">الكتالوج: الزرع مابيلمسش صنف عدّلته، والمسح مابيرجعش على نفس الجهاز، والأسعار بتتحدّث على الأجهزة التانية.</li>
+</ul>
+<p style="margin:10px 0 2px;color:var(--ink)"><b>الصلاحيات والطباعة</b></p>
+<ul style="margin:0;padding-inline-start:18px">
+<li style="margin:0 0 2px">القسمة على صفر محمية في الفلوس والمقاسات.</li>
+<li style="margin:0 0 2px">البند بيحفظ مقاسه وعدد قطعه وقت البيع، فتغيير مقاس الصنف بعد كده مابيغيّرش الفواتير القديمة.</li>
+<li style="margin:0 0 2px">مفيش تحويل نص لأرقام على مدخلات المستخدم غير في مكان واحد ومحمي.</li>
+<li style="margin:0 0 2px">العربي في الفاتورة المطبوعة متغطي في المكتبة المستخدمة (لسه محتاج تطبع ورقة واحدة بعينك).</li>
+<li style="margin:0 0 2px">اللوجو بيتزامن وبيتحفظ على كل جهاز، فالطباعة من موبايل الموظف فيها لوجو.</li>
+<li style="margin:0 0 2px">فيه اختبار للشاشات على عرض ٣٦٠.</li>
+<li style="margin:0 0 2px">قيم صفر مرفوضة عند المدخل: كمية أو سعر صفر، مصروف صفر، وصرف أكبر من رصيد الدرج.</li>
+<li style="margin:0 0 2px">فاتورة بتاريخ قديم متغطية: بتتنقل للشهر الصح وبتتشال من القديم.</li>
+<li style="margin:0 0 2px">تغيير مقاس صنف بعد بيعه سليم.</li>
+</ul>
+</div>
+<div class="card">
+<p style="margin:0 0 8px;font-size:14.5px;color:var(--ink)"><b>أول ٣ حاجات ينصح بإصلاحها</b> من كل جزء:</p>
+<p style="margin:10px 0 2px;color:var(--ink)"><b>من الفلوس والحسابات</b></p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">١)</b> الخصم المزدوج في المرتجع (ملاحظة ١) — بيضرب مبيعات اليوم والربح ورصيد العميل في نفس الوقت، وبيحصل مع أي فاتورة فيها خصم ولو بسيط.</p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">٢)</b> شاشة الفاتورة المحفوظة بتحسب الباقي بنفسها (ملاحظة ٤) — ده اللي هتقابله كل يوم وأنت واقف قدام العميل.</p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">٣)</b> تعديل الفاتورة بيمسح التكلفة (ملاحظة ٦) — أي تعديل واحد بيحرّك تقرير الأرباح بأثر رجعي.</p>
+<p style="margin:10px 0 2px;color:var(--ink)"><b>من المخزن</b></p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">١)</b> علامة الحذف على حركة المخزون بعد تعديل فاتورة (ملاحظة ٢) — بتخلي رصيد جهاز يختلف عن التاني في السكوت، والإصلاح صغير.</p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">٢)</b> الحركة الافتتاحية الزيادة لصنف جديد (ملاحظة ٣) — بتضاعف رصيد أي صنف جديد، والغلط بيظهر متأخر فمحدش بيربطه بسببه.</p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">٣)</b> الجرد بيكتب تسوية بترجّع تغييرات جهاز تاني (ملاحظة ١٢) — بيخلي الجرد نفسه مصدر غلط في الرصيد.</p>
+<p style="margin:10px 0 2px;color:var(--ink)"><b>من الصلاحيات والطباعة</b></p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">١)</b> حارس صلاحية قبل التنفيذ نفسه (ملاحظة ٨) — دلوقتي مخزون السيرفر بيتخصم من غير فاتورة.</p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">٢)</b> الفاتورة الطويلة مش بتتطبع (ملاحظة ٢٩) — أي فاتورة فوق حوالي ٢٠ بند.</p>
+<p style="margin:0 0 3px"><b style="color:var(--ink)">٣)</b> تكلفة البيع وعميل الفاتورة (ملاحظات ٥ و٧) — ربح البائع بيتغيّر بأثر رجعي، وعميله مش موجود على السيرفر.</p>
 </div>
 
 <h2>شاشة «جرد» المعرض كله — ٦٫٣٧</h2>
