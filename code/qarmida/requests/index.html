@@ -52,6 +52,20 @@
   .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:12px 15px; margin:16px 0 0; font-size:13.5px; color:var(--ink-soft); }
   .card b { color:var(--ink); }
   footer { color:var(--ink-soft); font-size:12.5px; text-align:center; margin-top:22px; }
+
+ .legend { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+ .sev { display:inline-block; font-size:11px; font-weight:800; padding:2px 9px; border-radius:99px; margin-inline-end:7px; vertical-align:middle; white-space:nowrap; }
+ .sev-a { background:#FDE7E4; color:#A3231A; }
+ .sev-b { background:#FFF0D6; color:#8A5A00; }
+ .sev-c { background:#EFE9FB; color:#5A3AA8; }
+ .sev-d { background:#EEF1F0; color:#4A5C59; }
+ .ref { margin:5px 0 0; font-size:10.5px; color:#93A5A1; direction:ltr; text-align:right;
+ letter-spacing:.1px; font-family:ui-monospace,Menlo,Consolas,monospace; }
+ li.req { border-inline-start:3px solid var(--border); }
+ li.req.sa { border-inline-start-color:#E7A9A1; }
+ li.req.sb { border-inline-start-color:#EBC98A; }
+ li.req.sc { border-inline-start-color:#C3B2EC; }
+ li.req.sd { border-inline-start-color:#CFD8D6; }
 </style>
 </head>
 <body>
@@ -63,9 +77,244 @@
 <div class="sum">
   <span class="pill done">تم: ١٢٥</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ١</span>
+  <span class="pill todo">لسه: ٣٣</span>
   <span class="pill canceled">اتلغى: ١</span>
 </div>
+
+<h2>مراجعة ٦٫٣٥ — الفريق والنسخ والاستعادة</h2>
+<p class="h2sub">مراجعة قراءة فقط على نسخة ٦٫٣٥: ٣٢ ملاحظة، ولا سطر كود اتغيّر. كلهم بحالة «لسه» — أول ما تقول «ابدأ» بيتنفذوا بالأخطر الأول.</p>
+<div class="legend">
+  <span class="sev sev-a">أ · بيفقد بيانات أو فلوس</span>
+  <span class="sev sev-b">ب · صلاحيات</span>
+  <span class="sev sev-c">ج · بيكسر شاشة</span>
+  <span class="sev sev-d">د · رسالة غلط أو تجربة مربكة</span>
+</div>
+<ul class="reqs">
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>نسخ الأمان اللي التطبيق بيعملها قبل أي استعادة مرفوضة كلها، وبتطلع رسالة «مفيش قايمة صنف» — يعني النسخة اللي المفروض تنقذك مش بتفتح.</p>
+      <p class="ref" dir="ltr">ملاحظة ١ · settings_screen.dart:896</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو على الموبايل أكتر من معرض، استعادة نسخة معرض واحد بتشيل المعارض التانية من الجهاز كلها من غير أي تحذير.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢ · local_database.dart:628-646</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو الاستعادة وقفت في النص (الذاكرة امتلت مثلًا)، اللي في الشاشة بيبقى متغيّر والملفات على الجهاز تبقى نص-نص، ومفيش رجوع لحالة ما قبل الاستعادة.</p>
+      <p class="ref" dir="ltr">ملاحظة ٣ · local_database.dart:628-646</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>حركات المخزن وعروض الأسعار مش بيتأكد منهم وقت الاستعادة، فنسخة ناقصة أو تالفة بتعدّي — وبعدها الأرصدة تطلع غلط أو التطبيق يقع.</p>
+      <p class="ref" dir="ltr">ملاحظة ٤ · backup_snapshot.dart:53-64</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>الاستعادة من السيرفر مش بتنزّل سجل الحركات ولا الأرصدة الافتتاحية، فالخزنة ممكن ترجع صفر لو رصيدها كله افتتاحي، وأصناف الكتالوج اللي حذفتها ترجع تاني.</p>
+      <p class="ref" dir="ltr">ملاحظة ٥ · app_state.dart:1788 · cloud_service.dart:445-470</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>بعد الاستعادة، عمليات قديمة كانت مستنية النت بتطلع وتكتب فوق اللي رجعته، وأرقام الفواتير ممكن تتكرر لأن الترقيم مش بيتظبط على أعلى رقم في النسخة.</p>
+      <p class="ref" dir="ltr">ملاحظة ٦ · app_state.dart:4911-4927 · local_database.dart:601-614</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>لو استعادة المعرض من السيرفر فشلت في أول خطوة، البيانات الناقصة بتفضل على الجهاز ومش بتتنضف — تبقى شايف معرض نص-نص.</p>
+      <p class="ref" dir="ltr">ملاحظة ٧ · app_state.dart:1152-1231</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>وقت ما التطبيق يعمل نسخة، الفواتير القديمة اللي متقسمة على شهور ممكن تكتب فوق بعضها، فالنسخة تطلع ناقصة فواتير.</p>
+      <p class="ref" dir="ltr">ملاحظة ٨ · local_database.dart:446-467</p>
+    </div>
+  </li>
+  <li class="req todo sa">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-a">أ</span>ملف النسخة بيشيل حاجات خاصة بالجهاز (حالة الدخول والعمليات المستنية)، والاستعادة بتمسح إعدادات الجهاز كلها وترجّع القديمة بدلها.</p>
+      <p class="ref" dir="ltr">ملاحظة ٩ · local_database.dart:446-467 · 604-634</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>طلب الانضمام اللي الموظف بعته بيفضل مستني موافقتك، لكن التطبيق بيقراه كأنه موافق عليه — فمفيش طلب بيظهر لك، ولو عدّلت بيانات العضو بيتوافق عليه بالغلط.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٠ · member.dart:136-163 · app_state.dart:2904</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>لما تعمل دخول جديد لموظف، لو مسح الدخول القديم فشل (النت قطع مثلًا) التطبيق بيقول تم، والدخول القديم بيفضل شغال على السيرفر.</p>
+      <p class="ref" dir="ltr">ملاحظة ١١ · member_service.dart:853-857</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>رفع بيانات عضو من غير ما تكون محمّلة من السيرفر ممكن يمسح ربط موبايله، فأي حد تاني يقدر يربط الحساب بدله.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٢ · app_state.dart:3035-3052</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>إنشاء عضو جديد ممكن يكتب فوق عضو موجود بالفعل، ويمسح ربط موبايل موظف داخل خلاص.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٣ · member_service.dart:342-352</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>دعوة الانضمام: مدير يقدر يعمل دعوة بصلاحيات أعلى من صلاحيته، وأي حد عنده اللينك يقدر يحرق الدعوة قبل ما الموظف يستخدمها.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٤ · firestore.rules:437 · 450-453</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>حذف الحساب بيتم على طول من غير سؤال، والموظف بيختفي من الشاشة قبل ما نتأكد إنه اتشال من السيرفر — فممكن يفضل شغال.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٥ · app_state.dart:3660-3685 · team_screen.dart:472-482</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>مفيش حماية على الجهاز نفسه: أي حد يفتح شاشة الفريق يقدر يوقف حساب صاحب المعرض أو يغيّر صلاحياته.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٦ · app_state.dart:3636-3658 · 2977-2982</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>لو الموظف اتوقف أو اتشال وهو أوفلاين، أول ما يفتح التطبيق بيتقفل حسابه بس وبيانات المعرض بتفضل على جهازه، وتغيير صلاحياته مش بيوصل لجهازه بعد كده.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٧ · app_state.dart:3564-3592</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>عدد الحسابات المسموح بيه بيتحسب غلط (بيعدّ صاحب المعرض مرتين أو بيتجاهل أعضاء موجودين على السيرفر)، والسيرفر نفسه مش بيمنع الزيادة.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٨ · firestore.rules:317 · app_state.dart:2868-2882</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>اللوجو اللي بيرجع مع الاستعادة مش بيتأكد إنه صورة ولا إن اسمه سليم قبل ما يتكتب على الجهاز، فممكن يتحفظ في مكان غلط أو يعمل مشكلة في العرض.</p>
+      <p class="ref" dir="ltr">ملاحظة ١٩ · local_database.dart:494-510</p>
+    </div>
+  </li>
+  <li class="req todo sb">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-b">ب</span>نسخة قديمة بترجّع حسابات موظفين شلتهم، بباسورداتهم وصلاحياتهم، ويقدروا يدخلوا على الجهاز أوفلاين.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٠ · local_database.dart:602-603</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>لو اللوجو المستعاد تالف أو مش صورة، شاشة الإعدادات بتقع بدل ما تعرض علامة صورة.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢١ · settings_screen.dart:1042-1044</p>
+    </div>
+  </li>
+  <li class="req todo sc">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-c">ج</span>ترحيل الحسابات للسحابة بيتحسب إنه خلص قبل ما يخلص، فلو النت قطع باقي الحسابات بتتخطى لحد ما التطبيق يتقفل ويتفتح.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٢ · app_state.dart:3463-3490</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>حوار «تغيير كلمة السر» للموظف السحابي بياخد كلمة سر ويتجاهلها ويصدر دخول جديد بدلها — الكلام اللي بيظهر حاجة واللي بيحصل حاجة تانية.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٣ · team_screen.dart:533-589</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>الشاشة بتقول إن العضو المعلّق شغال بصلاحيات بائع، والحقيقة إنه مش شايف ولا بيعمل أي حاجة لحد ما توافق.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٤ · team_screen.dart:109 · member.dart:62-63</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>شاشة الفريق وزرار «إضافة حساب جديد» ظاهرين لكل الموظفين والسيرفر بيرفضهم — زرار بيوعد بحاجة مش هتحصل.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٥ · team_screen.dart:228-235 · home_shell.dart:296-304</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>لما توقف أو تشغّل حساب والرفع للسيرفر يفشل، الشاشة بتقول تم وهي مش تم — الحساب بيتغيّر على الجهاز بس.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٦ · team_screen.dart:467-470 · app_state.dart:3656-3658</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>التطبيق مش بيعرف إن الدعوة اتستخدمت قبل كده، فبيحاول يفتحها تاني ويطلع برسالة غلط.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٧ · invite.dart:76 · member_service.dart:140</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>كود الدعوة: زرار النسخ شغال حتى بعد ما الكود ينتهي، ولو غيّرت الوظيفة الكود القديم بيفضل معروض، ولو الكود مش قادر يترسم مفيش رسالة.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٨ · invite_qr_screen.dart:155, 192, 222</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>النسخ الاحتياطية بتظهر في القايمة باسمها الإنجليزي الطويل بدل تاريخ وساعة بالعربي، فالواحد مش عارف يختار أنهي نسخة.</p>
+      <p class="ref" dir="ltr">ملاحظة ٢٩ · restore_pick_sheet.dart:136-137</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>مفيش طريقة تجيب ملف نسخة من واتساب أو درايف أو الكمبيوتر، وعلى جهاز جديد مفيش غير الاستعادة من السحابة.</p>
+      <p class="ref" dir="ltr">ملاحظة ٣٠ · login_screen.dart:290-301 · settings_screen.dart:859-881</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>فيه فروق بين اللي الشاشة فاكره مسموح واللي السيرفر بيسمح بيه، وحق المدير في الخصم مربوط بوظيفته مش بصلاحيته — فتعديل صلاحياته مش بيغيّر حقه.</p>
+      <p class="ref" dir="ltr">ملاحظة ٣١ · access_policy.dart:110-121 · firestore.rules:472-473, 516-522</p>
+    </div>
+  </li>
+  <li class="req todo sd">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t"><span class="sev sev-d">د</span>حساب قديم رجع مع نسخة ومش مربوط بالسحابة بيفضل يقول «لسه ما اترحّلش»، والضغط على «ارفع تاني» ممكن يعمل حساب مكرر أو يكتب فوق واحد موجود، و«إصدار دخول جديد» بيرجّع نجاح من غير ما يعمل حاجة لو اللي طلبه مش صاحب المعرض.</p>
+      <p class="ref" dir="ltr">ملاحظة ٣٢ · team_screen.dart:250, 302-319</p>
+    </div>
+  </li>
+</ul>
 
 <h2>المرحلة الأولى</h2>
 <p class="h2sub">معرض واحد كامل: حسابات وصلاحيات، أصناف ومخزن، بيع وفاتورة، وخزنة ومصروفات. مرتبة من الأحدث للأقدم.</p>
