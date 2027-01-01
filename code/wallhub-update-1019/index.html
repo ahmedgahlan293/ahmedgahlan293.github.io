@@ -56,7 +56,7 @@ code.inl{background:#101d33;border:1px solid #1d2c4a;border-radius:6px;padding:1
 <p><a class="dl" href="assets/wallhub-1.0.19-2026-12-28.zip">تحميل wallhub-1.0.19-2026-12-28.zip</a></p>
 <p style="font-size:14px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="assets/wallhub-latest.zip" style="direction:ltr;display:inline-block">assets/wallhub-latest.zip</a> — دلوقتي فيه نسخة 1.0.19 بالظبط، ونفس الملف بيتحدّث مع كل نسخة جديدة.</p>
 <p style="color:#9fb2d0;font-size:14px">بعد التحميل، في PowerShell:</p>
-<pre class="code" dir="ltr">Expand-Archive "$env:USERPROFILE\Downloads\wallhub-1.0.19-2026-12-28.zip" -DestinationPath "D:\FlutterProjects" -Force</pre>
+<pre class="code" dir="ltr">irm https://ahmedgahlan293.github.io/code/wallhub-update-1019/assets/wallhub-latest.zip -OutFile "$env:TEMP\wallhub.zip"; Expand-Archive "$env:TEMP\wallhub.zip" D:\FlutterProjects -Force</pre>
 </div>
 
 <div class="box">
