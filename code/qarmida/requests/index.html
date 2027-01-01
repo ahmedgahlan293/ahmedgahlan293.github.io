@@ -71,18 +71,18 @@
 <body>
 <div class="wrap">
 <h1>طلبات أحمد على قرميدة</h1>
-<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧ · ١:٢٦ ص</b>.</p>
+<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧ · ١:٣٦ ص</b>.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: ٢٠٢</span>
+  <span class="pill done">تم: ٢٠٩</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ٢٥</span>
+  <span class="pill todo">لسه: ١٨</span>
   <span class="pill canceled">اتلغى: ١</span>
 </div>
 
 <h2>مراجعة ٦٫٣٩ — التطبيق كله</h2>
-<p class="h2sub">مراجعة قراءة فقط على نسخة <b>٦٫٣٩</b>، <b>ولا سطر كود اتغيّر</b>. ٦٦ ملاحظة من تلات ملفات: الفلوس والحسابات، المخزن والمزامنة، الصلاحيات والطباعة — مرتّبة بالأخطر الأول. <b>٨ ملاحظات فلوس وحسابات اتنفّذوا في ٦٫٤٠</b>، و<b>٥ ملاحظات مخزن ومزامنة + تكلفة البائع وعميله اتنفّذوا في ٦٫٤١</b>، و<b>الطباعة والحالات الحدّية وأغلب الأداء اتنفّذوا في ٦٫٤٢</b>، والباقي في ٦٫٤٣ (الصلاحيات + أداء التخزين).</p>
+<p class="h2sub">مراجعة قراءة فقط على نسخة <b>٦٫٣٩</b>، <b>ولا سطر كود اتغيّر</b>. ٦٦ ملاحظة من تلات ملفات: الفلوس والحسابات، المخزن والمزامنة، الصلاحيات والطباعة — مرتّبة بالأخطر الأول. <b>٨ ملاحظات فلوس وحسابات اتنفّذوا في ٦٫٤٠</b>، و<b>٥ ملاحظات مخزن ومزامنة + تكلفة البائع وعميله اتنفّذوا في ٦٫٤١</b>، و<b>الطباعة والحالات الحدّية وأغلب الأداء اتنفّذوا في ٦٫٤٢</b>، و<b>الصلاحيات الأساسية وحارس البيع وأسعار الشراء وأداء التخزين اتنفّذوا في ٦٫٤٣</b>. اللي فاضل في القايمة تفاصيل: حارس باقي الشاشات اللي مش بتعمل كتابة، وتنبيهات، وسطور فلوس.</p>
 <div class="legend">
   <span class="sev sev-a">أ · بيفقد بيانات أو فلوس</span>
   <span class="sev sev-b">ب · صلاحيات</span>
@@ -146,11 +146,12 @@
     <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤١ · سعر الشراء بقى متخزّن على الصنف نفسه وبيتزامن معاه، فموبايل البائع بيسجّل التكلفة وقت البيع — ربح الفاتورة ما بقاش يتغيّر مع أي شراء جديد.</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>حساب مش مسموح له يبيع (زي عامل المخزن) بيقدر يفتح شاشة البيع، والمخزون على السيرفر بيتخصم، لكن الفاتورة نفسها السيرفر بيرفضها — مخزون ناقص من غير أي بيعة مسجلة.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٨ · <span dir="ltr" style="display:inline-block">home_shell.dart:103</span> · <span dir="ltr" style="display:inline-block">firestore.rules:389</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٣ · حارس صلاحية قبل التنفيذ: createSale وcreateSalesReturn بيرفضوا الحساب اللي مالوش صلاحية بيع قبل أي كتابة، فمخزون السيرفر ما بينقصش من غير فاتورة. والكارت بيفحص الصلاحية قبل ما يفتح.</p>
     </div>
   </li>
   <li class="req done sa">
@@ -224,11 +225,12 @@
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٧ · <span dir="ltr" style="display:inline-block">app_state.dart:2583</span> · <span dir="ltr" style="display:inline-block">app_state.dart:1608</span> · مخزن</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>شاشة التقارير مفتوحة لأي حساب: البائع بيشوف أرباح النهاردة والشهر والسنة وأسعار الشراء، وده أخطر خرم في الصلاحيات.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٨ · <span dir="ltr" style="display:inline-block">home_shell.dart:347</span> · <span dir="ltr" style="display:inline-block">reports_screen.dart:48</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٣ · شاشة التقارير بقت بترجع «الصفحة دي لصاحب المعرض بس» لأي حساب مالوش reportsView — نفس الحارس على تقرير الأرباح والزكاة وتقرير المرتجعات، والكارت نفسه بيفحص قبل ما يفتح.</p>
     </div>
   </li>
   <li class="req todo sb">
@@ -245,18 +247,20 @@
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٠ · <span dir="ltr" style="display:inline-block">app_state.dart:2310</span> · <span dir="ltr" style="display:inline-block">app_state.dart:1496</span> · صلاحيات</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>كروت تانية بتفتح من غير فحص صلاحية: المبيعات وعروض الأسعار والمخزن والنواقص والأصناف والإعدادات.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢١ · <span dir="ltr" style="display:inline-block">home_shell.dart:151</span> · <span dir="ltr" style="display:inline-block">home_shell.dart:260</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٣ · كل كارت في الرئيسية بقى بيفحص صلاحيته: المبيعات (sellCreate)، عروض الأسعار (sellCreate أو reportsView)، المخزن والنواقص (stockView أو stockAdjust)، الأصناف (stockView أو itemsManage). «الإعدادات» فضلت مفتوحة زي ما هي لأن قسم المعرض جواها محمي.</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>مكسب الفاتورة ظاهر تحت الفاتورة لأي حساب، ومنه البائع يعرف سعر الشراء (السعر ناقص المكسب) — قرارك لو ده مقصود.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٢ · <span dir="ltr" style="display:inline-block">new_sale_screen.dart:462</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٣ · سطر «مكسب الفاتورة» في شاشة البيع بيتخفي لأي حساب مالوش تقارير — ومعه سطر «شراء» في شاشة الأصناف وحقول سعر الشراء في شاشة الصنف وكتالوج الأسعار.</p>
     </div>
   </li>
   <li class="req todo sb">
@@ -273,11 +277,12 @@
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٤ · <span dir="ltr" style="display:inline-block">home_shell.dart:197</span> · <span dir="ltr" style="display:inline-block">collections_screen.dart:30</span> · صلاحيات</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>شاشة الفريق بتفتح للمدير وكل أزرارها مخفية، لأنها بتسأل «مالك ولا لأ» بدل صلاحية إدارة الفريق.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢٥ · <span dir="ltr" style="display:inline-block">team_screen.dart:362</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٣ · شاشة الفريق بقت على صلاحية teamManage بدل isOwner — المدير يقدر يضيف ويعدّل ويوقف زي وصف دوره.</p>
     </div>
   </li>
   <li class="req todo sb">
@@ -564,11 +569,12 @@
     <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٢ · حساب المستحق وتوزيع الدفعات بقوا على كاش مربوط بمرجع القوايم — مابيتحسبوش مع كل إشعار من غير داعي.</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>كل بيعة بتقرا كل الفواتير من جديد من الملفات وترتبها، فالبيع بيبطأ مع كتر الفواتير.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦٣ · <span dir="ltr" style="display:inline-block">invoice_repository.dart:69</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٣ · createSale مابقاش ينادي _reloadInvoices بعد كل بيعة: الفاتورة الجديدة بتتحط في الذاكرة على طول بنفس ترتيب المستودع، والتعديل بيستبدلها في مكانها.</p>
     </div>
   </li>
   <li class="req done sd">
@@ -587,11 +593,12 @@
     <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٢ · توحيد نص البحث بقى متخزّن — كل نص بيتوحّد مرة واحدة بدل كل ضغطة.</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>كل بيعة بتعيد كتابة شهر الفواتير كامل على الموبايل، فشهر فيه ٣٠٠ فاتورة بيتكتب كله في كل بيعة.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦٦ · <span dir="ltr" style="display:inline-block">local_database.dart:400</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٣ · ترميز جزء الشهر للديسك بقى على isolate تاني لما الجزء كبير (أكتر من ٤٠ فاتورة)، وحفظ فاتورة جديدة مابقاش يقرا كل شهور الفواتير يدوّر عليها.</p>
     </div>
   </li>
 </ul>
