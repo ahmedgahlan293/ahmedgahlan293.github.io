@@ -75,14 +75,14 @@
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: ١٢٥</span>
+  <span class="pill done">تم: ١٣٤</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ٣٣</span>
+  <span class="pill todo">لسه: ٢٤</span>
   <span class="pill canceled">اتلغى: ١</span>
 </div>
 
 <h2>مراجعة ٦٫٣٥ — الفريق والنسخ والاستعادة</h2>
-<p class="h2sub">مراجعة قراءة فقط على نسخة ٦٫٣٥: ٣٢ ملاحظة، ولا سطر كود اتغيّر. كلهم بحالة «لسه» — أول ما تقول «ابدأ» بيتنفذوا بالأخطر الأول.</p>
+<p class="h2sub">مراجعة قراءة فقط على نسخة ٦٫٣٥: ٣٢ ملاحظة. التسعة الأخطر (درجة «أ» — اللي بتفقد بيانات أو فلوس) اتصلحوا في <b>٦٫٣٦</b>، والباقي ٢٣ ملاحظة (ب/ج/د) لسه — دول مراحل ٦٫٣٧ و٦٫٣٨.</p>
 <div class="legend">
   <span class="sev sev-a">أ · بيفقد بيانات أو فلوس</span>
   <span class="sev sev-b">ب · صلاحيات</span>
@@ -90,67 +90,76 @@
   <span class="sev sev-d">د · رسالة غلط أو تجربة مربكة</span>
 </div>
 <ul class="reqs">
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>نسخ الأمان اللي التطبيق بيعملها قبل أي استعادة مرفوضة كلها، وبتطلع رسالة «مفيش قايمة صنف» — يعني النسخة اللي المفروض تنقذك مش بتفتح.</p>
       <p class="ref" dir="ltr">ملاحظة ١ · settings_screen.dart:896</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو على الموبايل أكتر من معرض، استعادة نسخة معرض واحد بتشيل المعارض التانية من الجهاز كلها من غير أي تحذير.</p>
       <p class="ref" dir="ltr">ملاحظة ٢ · local_database.dart:628-646</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو الاستعادة وقفت في النص (الذاكرة امتلت مثلًا)، اللي في الشاشة بيبقى متغيّر والملفات على الجهاز تبقى نص-نص، ومفيش رجوع لحالة ما قبل الاستعادة.</p>
       <p class="ref" dir="ltr">ملاحظة ٣ · local_database.dart:628-646</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>حركات المخزن وعروض الأسعار مش بيتأكد منهم وقت الاستعادة، فنسخة ناقصة أو تالفة بتعدّي — وبعدها الأرصدة تطلع غلط أو التطبيق يقع.</p>
       <p class="ref" dir="ltr">ملاحظة ٤ · backup_snapshot.dart:53-64</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>الاستعادة من السيرفر مش بتنزّل سجل الحركات ولا الأرصدة الافتتاحية، فالخزنة ممكن ترجع صفر لو رصيدها كله افتتاحي، وأصناف الكتالوج اللي حذفتها ترجع تاني.</p>
       <p class="ref" dir="ltr">ملاحظة ٥ · app_state.dart:1788 · cloud_service.dart:445-470</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>بعد الاستعادة، عمليات قديمة كانت مستنية النت بتطلع وتكتب فوق اللي رجعته، وأرقام الفواتير ممكن تتكرر لأن الترقيم مش بيتظبط على أعلى رقم في النسخة.</p>
       <p class="ref" dir="ltr">ملاحظة ٦ · app_state.dart:4911-4927 · local_database.dart:601-614</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو استعادة المعرض من السيرفر فشلت في أول خطوة، البيانات الناقصة بتفضل على الجهاز ومش بتتنضف — تبقى شايف معرض نص-نص.</p>
       <p class="ref" dir="ltr">ملاحظة ٧ · app_state.dart:1152-1231</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>وقت ما التطبيق يعمل نسخة، الفواتير القديمة اللي متقسمة على شهور ممكن تكتب فوق بعضها، فالنسخة تطلع ناقصة فواتير.</p>
       <p class="ref" dir="ltr">ملاحظة ٨ · local_database.dart:446-467</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>ملف النسخة بيشيل حاجات خاصة بالجهاز (حالة الدخول والعمليات المستنية)، والاستعادة بتمسح إعدادات الجهاز كلها وترجّع القديمة بدلها.</p>
       <p class="ref" dir="ltr">ملاحظة ٩ · local_database.dart:446-467 · 604-634</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
   <li class="req todo sb">
