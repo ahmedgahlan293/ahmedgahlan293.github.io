@@ -71,13 +71,13 @@
 <body>
 <div class="wrap">
 <h1>طلبات أحمد على قرميدة</h1>
-<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧</b>.</p>
+<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>١ يناير ٢٠٢٧ · ١٠:٥٥ م</b>.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: ١٤٦</span>
+  <span class="pill done">تم: ١٥٨</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ١٣</span>
+  <span class="pill todo">لسه: ٣</span>
   <span class="pill canceled">اتلغى: ١</span>
 </div>
 
@@ -93,8 +93,29 @@
   </li>
 </ul>
 
+<h2>حاجتين لقيتهم وأنا شغال على ٦٫٣٨</h2>
+<p class="h2sub">اختبارين في المشروع بيفشلوا من ٦٫٣٥ — اتأكدت إنهم بيفشلوا قبل أي تعديل في <b>٦٫٣٨</b>، ومحتاجين قرار وإصلاح.</p>
+<ul class="reqs">
+  <li class="req todo">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t">مرتجع بعد رفع سعر الشراء بيرجّع ربح ٠ بدل الصح</p>
+      <p class="d">١ يناير ٢٠٢٧ · ١٠:٥٥ م</p>
+      <p class="n">اختبار <span style="direction:ltr;display:inline-block">cost_at_sale_test</span> — «مرتجع بعد رفع سعر الشراء بيرجّع الربح لقيمته قبل البيع»: متوقع ١٠٠٠٠٠ قرش، طالع ٠. الاختبار فاشل في زيب ٦٫٣٧ قبل أي تعديل في ٦٫٣٨.</p>
+    </div>
+  </li>
+  <li class="req todo">
+    <span class="st todo">لسه</span>
+    <div class="rb">
+      <p class="t">صياغة الكمية: بيكتب (بلاطتين) بدل (2 بلاطة)</p>
+      <p class="d">١ يناير ٢٠٢٧ · ١٠:٥٥ م</p>
+      <p class="n">اختبار <span style="direction:ltr;display:inline-block">measurement_test</span> — «الصياغة العربية للتفصيل»: متوقع «67 كرتونة و2 بلاطة»، طالع «67 كرتونة وبلاطتين». الاختبار فاشل في زيب ٦٫٣٧ قبل أي تعديل في ٦٫٣٨.</p>
+    </div>
+  </li>
+</ul>
+
 <h2>مراجعة ٦٫٣٥ — الفريق والنسخ والاستعادة</h2>
-<p class="h2sub">مراجعة قراءة فقط على نسخة ٦٫٣٥: ٣٢ ملاحظة. التسعة الأخطر (درجة «أ» — اللي بتفقد بيانات أو فلوس) اتصلحوا في <b>٦٫٣٦</b>، والأحداشر بتوع الصلاحيات والدخول (درجة «ب») اتصلحوا في <b>٦٫٣٧</b>، والباقي ١٢ ملاحظة (ج/د) لسه — دول مرحلة ٦٫٣٨.</p>
+<p class="h2sub">مراجعة قراءة فقط على نسخة ٦٫٣٥: ٣٢ ملاحظة. التسعة الأخطر (درجة «أ» — اللي بتفقد بيانات أو فلوس) اتصلحوا في <b>٦٫٣٦</b>، والأحداشر بتوع الصلاحيات والدخول (درجة «ب») اتصلحوا في <b>٦٫٣٧</b>، والباقي ١٢ ملاحظة (ج/د) اتصلحوا في <b>٦٫٣٨</b> — كده الـ٣٢ ملاحظة كلهم «تم».</p>
 <div class="legend">
   <span class="sev sev-a">أ · بيفقد بيانات أو فلوس</span>
   <span class="sev sev-b">ب · صلاحيات</span>
@@ -262,88 +283,100 @@
       <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sc">
-    <span class="st todo">لسه</span>
+  <li class="req done sc">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-c">ج</span>لو اللوجو المستعاد تالف أو مش صورة، شاشة الإعدادات بتقع بدل ما تعرض علامة صورة.</p>
       <p class="ref" dir="ltr">ملاحظة ٢١ · settings_screen.dart:1042-1044</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sc">
-    <span class="st todo">لسه</span>
+  <li class="req done sc">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-c">ج</span>ترحيل الحسابات للسحابة بيتحسب إنه خلص قبل ما يخلص، فلو النت قطع باقي الحسابات بتتخطى لحد ما التطبيق يتقفل ويتفتح.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٢ · app_state.dart:3463-3490</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>حوار «تغيير كلمة السر» للموظف السحابي بياخد كلمة سر ويتجاهلها ويصدر دخول جديد بدلها — الكلام اللي بيظهر حاجة واللي بيحصل حاجة تانية.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٣ · team_screen.dart:533-589</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>الشاشة بتقول إن العضو المعلّق شغال بصلاحيات بائع، والحقيقة إنه مش شايف ولا بيعمل أي حاجة لحد ما توافق.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٤ · team_screen.dart:109 · member.dart:62-63</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>شاشة الفريق وزرار «إضافة حساب جديد» ظاهرين لكل الموظفين والسيرفر بيرفضهم — زرار بيوعد بحاجة مش هتحصل.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٥ · team_screen.dart:228-235 · home_shell.dart:296-304</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>لما توقف أو تشغّل حساب والرفع للسيرفر يفشل، الشاشة بتقول تم وهي مش تم — الحساب بيتغيّر على الجهاز بس.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٦ · team_screen.dart:467-470 · app_state.dart:3656-3658</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>التطبيق مش بيعرف إن الدعوة اتستخدمت قبل كده، فبيحاول يفتحها تاني ويطلع برسالة غلط.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٧ · invite.dart:76 · member_service.dart:140</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>كود الدعوة: زرار النسخ شغال حتى بعد ما الكود ينتهي، ولو غيّرت الوظيفة الكود القديم بيفضل معروض، ولو الكود مش قادر يترسم مفيش رسالة.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٨ · invite_qr_screen.dart:155, 192, 222</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>النسخ الاحتياطية بتظهر في القايمة باسمها الإنجليزي الطويل بدل تاريخ وساعة بالعربي، فالواحد مش عارف يختار أنهي نسخة.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٩ · restore_pick_sheet.dart:136-137</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>مفيش طريقة تجيب ملف نسخة من واتساب أو درايف أو الكمبيوتر، وعلى جهاز جديد مفيش غير الاستعادة من السحابة.</p>
       <p class="ref" dir="ltr">ملاحظة ٣٠ · login_screen.dart:290-301 · settings_screen.dart:859-881</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>فيه فروق بين اللي الشاشة فاكره مسموح واللي السيرفر بيسمح بيه، وحق المدير في الخصم مربوط بوظيفته مش بصلاحيته — فتعديل صلاحياته مش بيغيّر حقه.</p>
       <p class="ref" dir="ltr">ملاحظة ٣١ · access_policy.dart:110-121 · firestore.rules:472-473, 516-522</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
-  <li class="req todo sd">
-    <span class="st todo">لسه</span>
+  <li class="req done sd">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-d">د</span>حساب قديم رجع مع نسخة ومش مربوط بالسحابة بيفضل يقول «لسه ما اترحّلش»، والضغط على «ارفع تاني» ممكن يعمل حساب مكرر أو يكتب فوق واحد موجود، و«إصدار دخول جديد» بيرجّع نجاح من غير ما يعمل حاجة لو اللي طلبه مش صاحب المعرض.</p>
       <p class="ref" dir="ltr">ملاحظة ٣٢ · team_screen.dart:250, 302-319</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٨</p>
     </div>
   </li>
 </ul>
