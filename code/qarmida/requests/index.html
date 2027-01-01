@@ -71,18 +71,18 @@
 <body>
 <div class="wrap">
 <h1>طلبات أحمد على قرميدة</h1>
-<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧ · ١٢:٠٢ ص</b>.</p>
+<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧ · ١٢:٤٧ ص</b>.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: ١٦٠</span>
+  <span class="pill done">تم: ١٦٨</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ٦٧</span>
+  <span class="pill todo">لسه: ٥٩</span>
   <span class="pill canceled">اتلغى: ١</span>
 </div>
 
 <h2>مراجعة ٦٫٣٩ — التطبيق كله</h2>
-<p class="h2sub">مراجعة قراءة فقط على نسخة <b>٦٫٣٩</b>، <b>ولا سطر كود اتغيّر</b>. ٦٦ ملاحظة من تلات ملفات: الفلوس والحسابات، المخزن والمزامنة، الصلاحيات والطباعة — مرتّبة بالأخطر الأول وكلهم حالتهم «لسه».</p>
+<p class="h2sub">مراجعة قراءة فقط على نسخة <b>٦٫٣٩</b>، <b>ولا سطر كود اتغيّر</b>. ٦٦ ملاحظة من تلات ملفات: الفلوس والحسابات، المخزن والمزامنة، الصلاحيات والطباعة — مرتّبة بالأخطر الأول. <b>٨ ملاحظات فلوس وحسابات اتنفّذوا في ٦٫٤٠</b>، والباقي متقسّم على ٦٫٤١ (المخزن والمزامنة) و٦٫٤٢ (الطباعة والحالات الحدّية) و٦٫٤٣ (الصلاحيات).</p>
 <div class="legend">
   <span class="sev sev-a">أ · بيفقد بيانات أو فلوس</span>
   <span class="sev sev-b">ب · صلاحيات</span>
@@ -90,11 +90,12 @@
   <span class="sev sev-d">د · رسالة غلط أو تجربة مربكة</span>
 </div>
 <ul class="reqs">
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو رجّع العميل بضاعة من فاتورة عليها خصم، الخصم بيتحسب مرتين، فالمرتجع بيطلع أقل من حقيقته ويفضل على العميل فلوس مش مديونها، ومبيعات اليوم والربح يطلعوا أعلى من الحقيقي.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١ · <span dir="ltr" style="display:inline-block">return_screen.dart:107</span> · <span dir="ltr" style="display:inline-block">app_state.dart:2093</span> · فلوس</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · الخصم بقى بيتحسب مرة واحدة: بنود المرتجع بسعر الفاتورة قبل الخصم وخصمه نصيبه من خصم الأصل. المرتجع الكامل بيرجّع صافي الفاتورة بالحرف، والمرتجعات القديمة بتتصلّح لوحدها (علامة returnAtList).</p>
     </div>
   </li>
   <li class="req todo sa">
@@ -111,11 +112,12 @@
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣ · <span dir="ltr" style="display:inline-block">app_state.dart:2596</span> · <span dir="ltr" style="display:inline-block">app_state.dart:3968</span> · مخزن</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>فاتورة مدفوعة بالكامل بتفتح وتقول «باقي»: لو دفع جزء كاش وجزء من رصيده، أو سدّد بعدين بتوريد، والورقة المطبوعة بتطلع رقم تالت — يعني تقف قدام العميل وتطالبه بفلوس دفعها.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٤ · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:68</span> · <span dir="ltr" style="display:inline-block">invoice_pdf.dart:406</span> · فلوس</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · شاشة الفاتورة والورقة المطبوعة بقوا بياخدوا الباقي بعد توزيع التوريدات والمرتجعات (remainingOf)، والمدفوع من رصيد العميل داخل في الحساب.</p>
     </div>
   </li>
   <li class="req todo sa">
@@ -125,11 +127,12 @@
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥ · <span dir="ltr" style="display:inline-block">app_state.dart:4138</span> · <span dir="ltr" style="display:inline-block">firestore.rules:469</span> · صلاحيات</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>أي تعديل على فاتورة قديمة، حتى لو غيّرت الكمية بس، بيمسح سعر الشراء اللي اتسجل وقت البيع، فربح الفاتورة يتغيّر مع أي شراء جديد وتقرير الأرباح يتحرك بأثر رجعي.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٦ · <span dir="ltr" style="display:inline-block">invoice_edit_screen.dart:126</span> · <span dir="ltr" style="display:inline-block">app_state.dart:2467</span> · فلوس</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · شاشة التعديل بتحمل تكلفة كل بند، وapplyInvoiceEdit بيختم تكلفة أي بند من غير تكلفة — ربح الفاتورة القديمة بقى ثابت.</p>
     </div>
   </li>
   <li class="req todo sa">
@@ -146,25 +149,28 @@
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٨ · <span dir="ltr" style="display:inline-block">home_shell.dart:103</span> · <span dir="ltr" style="display:inline-block">firestore.rules:389</span> · صلاحيات</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو مسحت مورد عليه دفعات، دفعاته اللي كانت خارجة من الدرج بتتحسب داخلة، فالدرج بيزيد ضعف المبلغ مرة واحدة، وفواتيره بتختفي من أي كشف حساب.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٩ · <span dir="ltr" style="display:inline-block">ledger.dart:345</span> · <span dir="ltr" style="display:inline-block">app_state.dart:4205</span> · فلوس</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · مسح طرف ليه فواتير أو دفعات مرفوض برسالة بتقول السبب، واتجاه الدفعة بيتقرا من نوعها (customerPayment / supplierPayment) لو الطرف مش موجود.</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو حذفت فاتورة ليها مرتجع، المرتجع بيفضل لوحده، فالعميل يطلع ليه رصيد من غير فاتورة وراه، ومفيش تحذير قبل الحذف.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٠ · <span dir="ltr" style="display:inline-block">app_state.dart:2483</span> · <span dir="ltr" style="display:inline-block">ledger.dart:72</span> · فلوس</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · حذف فاتورة عليها مرتجع بيسأل الأول ويقول عدد المرتجعات، وبعد التأكيد بيتشالوا معاها والمخزون والفلوس والرصيد يرجعوا.</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو العميل دفع أكتر من قيمة الفاتورة، الزيادة مش بتتخصم من اللي عليه: شاشة العملاء والتحصيل بتطلب المبلغ كامل، وكشف الحساب بيقول أقل، فتقبض فلوس زيادة من غير ما حد ياخد باله.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١١ · <span dir="ltr" style="display:inline-block">ledger.dart:27</span> · <span dir="ltr" style="display:inline-block">collections_screen.dart:314</span> · فلوس</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · رصيد الزيادة (دفع أكتر من الصافي) بقى داخل في رصيد العميل وفي توزيعه على فواتيره — شاشة العملاء والتحصيل وكشف الحساب بنفس الرقم، والتحصيل بيوضّح «رصيد له كذا».</p>
     </div>
   </li>
   <li class="req todo sa">
@@ -188,18 +194,20 @@
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٤ · <span dir="ltr" style="display:inline-block">app_state.dart:3969</span> · مخزن</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو وحدة الشراء مختلفة عن وحدة البيع (صنف اتغيّر من قطعة لمتر)، التكلفة بتتحفظ بوحدة تانية، فالمكسب اللي بتشوفه في شاشة البيع مش هو اللي بيتحفظ ولا اللي بيطلع في تقرير الأرباح.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٥ · <span dir="ltr" style="display:inline-block">app_state.dart:515</span> · <span dir="ltr" style="display:inline-block">sale_guard.dart:131</span> · فلوس</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · التكلفة بتتحوّل لوحدة البند بنفس دالة شاشة البيع (costInLineUnit) قبل ما تتخزن، ودالة التحويل بقت في profit.dart مرة واحدة.</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو كتبت خصم في شاشة البيع وغيّرته في المعاينة، المدفوع مابيتبعش التغيير: لو الخصم قلّ الفاتورة تتحفظ ويفضل على العميل باقي من غير أي تنبيه.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٦ · <span dir="ltr" style="display:inline-block">new_sale_screen.dart:362</span> · <span dir="ltr" style="display:inline-block">invoice_preview_screen.dart:89</span> · فلوس</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · المسودة بتيجي بمدفوع = الإجمالي قبل الخصم، والشرط في المعاينة بيقبل الصافي كمان، والمدفوع بيتظبط على الصافي من أول لحظة.</p>
     </div>
   </li>
   <li class="req todo sa">
