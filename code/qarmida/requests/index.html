@@ -71,18 +71,18 @@
 <body>
 <div class="wrap">
 <h1>طلبات أحمد على قرميدة</h1>
-<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧ · ١٢:٤٧ ص</b>.</p>
+<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧ · ١:١٢ ص</b>.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: ١٦٨</span>
+  <span class="pill done">تم: ١٧٥</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ٥٩</span>
+  <span class="pill todo">لسه: ٥٢</span>
   <span class="pill canceled">اتلغى: ١</span>
 </div>
 
 <h2>مراجعة ٦٫٣٩ — التطبيق كله</h2>
-<p class="h2sub">مراجعة قراءة فقط على نسخة <b>٦٫٣٩</b>، <b>ولا سطر كود اتغيّر</b>. ٦٦ ملاحظة من تلات ملفات: الفلوس والحسابات، المخزن والمزامنة، الصلاحيات والطباعة — مرتّبة بالأخطر الأول. <b>٨ ملاحظات فلوس وحسابات اتنفّذوا في ٦٫٤٠</b>، والباقي متقسّم على ٦٫٤١ (المخزن والمزامنة) و٦٫٤٢ (الطباعة والحالات الحدّية) و٦٫٤٣ (الصلاحيات).</p>
+<p class="h2sub">مراجعة قراءة فقط على نسخة <b>٦٫٣٩</b>، <b>ولا سطر كود اتغيّر</b>. ٦٦ ملاحظة من تلات ملفات: الفلوس والحسابات، المخزن والمزامنة، الصلاحيات والطباعة — مرتّبة بالأخطر الأول. <b>٨ ملاحظات فلوس وحسابات اتنفّذوا في ٦٫٤٠</b>، و<b>٥ ملاحظات مخزن ومزامنة + تكلفة البائع وعميله اتنفّذوا في ٦٫٤١</b>، والباقي متقسّم على ٦٫٤٢ (الطباعة والحالات الحدّية) و٦٫٤٣ (الصلاحيات).</p>
 <div class="legend">
   <span class="sev sev-a">أ · بيفقد بيانات أو فلوس</span>
   <span class="sev sev-b">ب · صلاحيات</span>
@@ -98,18 +98,20 @@
     <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · الخصم بقى بيتحسب مرة واحدة: بنود المرتجع بسعر الفاتورة قبل الخصم وخصمه نصيبه من خصم الأصل. المرتجع الكامل بيرجّع صافي الفاتورة بالحرف، والمرتجعات القديمة بتتصلّح لوحدها (علامة returnAtList).</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لما تعدّل فاتورة والنت شغال، حركة المخزون بتتمسح من الموبايل التاني بدل ما تتعدّل، فالرصيد يختلف بين الموبايلين في السكوت، والغلط بيثبت في أي استعادة من السحابة.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٢ · <span dir="ltr" style="display:inline-block">app_state.dart:2565</span> · <span dir="ltr" style="display:inline-block">sync_engine.dart:201</span> · مخزن</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤١ · الحركة المتعدّلة بقت تتكتب من غير علامة حذف، والجهاز التاني بيقبل تحديث حركة موجودة بدل ما يتخطاها — الرصيد بقى زي بعضه على كل الموبايلات.</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>صنف جديد بيتعمل من فاتورة شراء بياخد حركة افتتاحية زيادة أول ما تقفل التطبيق وتفتحه، فرصيده بيتضاعف: تشتري ١٠٠ م² وتبيع ٥ تلاقي الرصيد ١٩٥.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٣ · <span dir="ltr" style="display:inline-block">app_state.dart:2596</span> · <span dir="ltr" style="display:inline-block">app_state.dart:3968</span> · مخزن</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤١ · الحركة الافتتاحية بقت للأصناف اللي مالهاش أي حركة — الصنف اللي بيتعمل من فاتورة شراء ما بقاش ياخد افتتاحية زيادة، والرصيد ما بيتضاعفش.</p>
     </div>
   </li>
   <li class="req done sa">
@@ -120,11 +122,12 @@
     <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · شاشة الفاتورة والورقة المطبوعة بقوا بياخدوا الباقي بعد توزيع التوريدات والمرتجعات (remainingOf)، والمدفوع من رصيد العميل داخل في الحساب.</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>العميل اللي البائع بيعمله جوّه الفاتورة مابيوصلش للسيرفر، والفاتورة بتفضل مربوطة بعميل مش موجود، فمابيبانش في كشف حسابه عندك على موبايل المالك.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٥ · <span dir="ltr" style="display:inline-block">app_state.dart:4138</span> · <span dir="ltr" style="display:inline-block">firestore.rules:469</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤١ · البائع بقى مسموح له ينشئ عميل على السيرفر (canSell)، وسياسة الجهاز مابقتش تشيل العملاء من موبايله — فاتورته بتتربط بالعميل الحقيقي. التعديل بيفضل لصاحب التقارير.</p>
     </div>
   </li>
   <li class="req done sa">
@@ -135,11 +138,12 @@
     <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · شاشة التعديل بتحمل تكلفة كل بند، وapplyInvoiceEdit بيختم تكلفة أي بند من غير تكلفة — ربح الفاتورة القديمة بقى ثابت.</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>أي بيعة من موبايل البائع بتتحفظ من غير سعر شراء خالص، فربحها بيتحسب بسعر الشراء النهاردة ويتغيّر مع أول فاتورة شراء جديدة.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ٧ · <span dir="ltr" style="display:inline-block">app_state.dart:826</span> · <span dir="ltr" style="display:inline-block">app_state.dart:2336</span> · صلاحيات</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤١ · سعر الشراء بقى متخزّن على الصنف نفسه وبيتزامن معاه، فموبايل البائع بيسجّل التكلفة وقت البيع — ربح الفاتورة ما بقاش يتغيّر مع أي شراء جديد.</p>
     </div>
   </li>
   <li class="req todo sa">
@@ -173,25 +177,28 @@
     <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤٠ · رصيد الزيادة (دفع أكتر من الصافي) بقى داخل في رصيد العميل وفي توزيعه على فواتيره — شاشة العملاء والتحصيل وكشف الحساب بنفس الرقم، والتحصيل بيوضّح «رصيد له كذا».</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو حد باع من موبايل تاني وشاشة الجرد مفتوحة عندك، الجرد بيعتبر الرقم القديم هو الصح ويكتب تسوية بترجّع البيعة، والتسوية بتطلع للسيرفر فبتعمّم الغلط على كل الأجهزة.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٢ · <span dir="ltr" style="display:inline-block">count_screen.dart:48</span> · <span dir="ltr" style="display:inline-block">count_screen.dart:107</span> · مخزن</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤١ · الجرد بيقرا الكمية الدفترية مرة واحدة وقت فتح الشاشة، والفرق بيتحسب عليها، والصنف اللي اتغيّر من جهاز تاني بيتعلّم «اتغيّر من جهاز تاني».</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>لو استعدت نسخة على جهاز مربوط بالسحابة، السحابة بتمسحها بعد شوية وترجّع بياناتها القديمة — الاستعادة بتبان ناجحة واللي رجعته بيختفي.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٣ · <span dir="ltr" style="display:inline-block">app_state.dart:5028</span> · مخزن</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤١ · بعد الاستعادة على جهاز مربوط، اللي اترجع بيتحط في طابور الرفع بتاريخ جديد وبيطلع للسحابة — مش السحابة اللي بترجّع فوقه.</p>
     </div>
   </li>
-  <li class="req todo sa">
-    <span class="st todo">لسه</span>
+  <li class="req done sa">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-a">أ</span>شراء صنف بيتطابق بالاسم والنوع بس من غير المقاس: لو عندك نفس الاسم بمقاسين، شراء التاني بيزوّد رصيد الأول وبيحط تكلفته عليه.</p>
       <p class="ref" dir="rtl" style="overflow-wrap:anywhere">ملاحظة ١٤ · <span dir="ltr" style="display:inline-block">app_state.dart:3969</span> · مخزن</p>
+    <p class="ref" dir="rtl" style="overflow-wrap:anywhere;color:#0B7A5C;font-weight:800">اتصلح في ٦٫٤١ · مطابقة صنف الشراء بقت بالكود، وبعدها الاسم + النوع + المقاس + عدد القطع — صنفين بنفس الاسم بمقاسين ما بيتلخبطوش.</p>
     </div>
   </li>
   <li class="req done sa">
