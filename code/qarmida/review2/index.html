@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>قرميدة — برومبت المراجعة التانية (نسخة ٦٫٣٩)</title>
+<meta name="description" content="برومبت جاهز لمراجعة كود قرميدة ٦٫٣٩ من أول وجديد في انتجرافيتي — عربي وإنجليزي، مع خريطة التطبيق والـ٣٢ ملاحظة اللي اتصلحوا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#FBFAF6; --ink:#0B3B36; --ink-soft:#3F5B57; --mint:#0FA97F;
+    --mint-dark:#0B7A5C; --mint-pale:#E8F5F0; --border:#CFE7DE; --card:#FFFFFF;
+    --amber:#8A6100; --amber-bg:#FFF3D6; --green:#0B7A5C; --green-bg:#DFF7EC;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height:1.7; padding:18px 14px 60px; }
+  .wrap { max-width:920px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:800; margin:0 0 6px; }
+  .sub { color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:14px 16px; margin-bottom:14px; }
+  .cmd { background:var(--ink); color:#EAF7F2; border:0; }
+  .cmd h2 { font-size:14px; margin:0 0 10px; color:#9FE3C9; font-weight:700; }
+  .sline { display:flex; align-items:center; gap:8px; padding:3px 0; }
+  .sline code { flex:1 1 auto; min-width:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13.5px; color:#EAF7F2; direction:ltr; unicode-bidi:plaintext; text-align:left; overflow-wrap:anywhere; }
+  .sline .copy { padding:3px 10px; font-size:11.5px; border-radius:9px; background:rgba(255,255,255,.12); color:#9FE3C9; border:1px solid rgba(159,227,201,.35); }
+  .sline .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  .note { font-size:13.5px; color:var(--ink-soft); }
+  .note b { color:var(--ink); }
+  .stats { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; }
+  .stat { flex:1 1 130px; background:var(--mint-pale); border:1px solid var(--border); border-radius:14px; padding:8px 12px; }
+  .stat b { display:block; font-size:17px; font-weight:800; color:var(--mint-dark); direction:ltr; text-align:right; }
+  .stat span { font-size:12px; color:var(--ink-soft); }
+  table.tbl { width:100%; border-collapse:collapse; font-size:13px; }
+  table.tbl th { text-align:right; font-size:12px; color:var(--mint-dark); border-bottom:2px solid var(--border); padding:6px 8px; }
+  table.tbl td { border-bottom:1px solid #EDF5F1; padding:7px 8px; vertical-align:top; }
+  table.tbl tr:last-child td { border-bottom:0; }
+  table.tbl td.fl { direction:ltr; text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:var(--ink-soft); unicode-bidi:plaintext; }
+  table.tbl td.st { white-space:nowrap; font-size:12px; font-weight:700; text-align:center; }
+  table.tbl td.st.no { color:#B3261E; }
+  table.tbl td.st.part { color:var(--amber); }
+  table.tbl td.st.yes { color:var(--green); }
+  .file { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:12px 14px; margin-bottom:14px; }
+  .fhead { display:flex; gap:10px; align-items:flex-start; }
+  .num { flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--mint); color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .ftitle { flex:1 1 auto; min-width:0; }
+  .path { display:block; direction:ltr; text-align:left; font-size:12px; color:var(--mint-dark); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; font-weight:700; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:11.5px; }
+  .tag { padding:2px 9px; border-radius:99px; font-weight:700; }
+  .tag.new { background:var(--green-bg); color:var(--green); }
+  .tag.upd { background:#E6EFFC; color:#1B4F9C; }
+  .lines { color:var(--ink-soft); align-self:center; }
+  .copy { flex:0 0 auto; background:var(--mint-pale); color:var(--mint-dark); border:1px solid var(--border); border-radius:12px; padding:7px 14px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; }
+  .copy:active { transform:scale(.97); }
+  .copy.done { background:var(--mint); color:#fff; border-color:var(--mint); }
+  .fdesc { font-size:13px; color:var(--ink-soft); margin:8px 0 0; }
+  details.codebox { margin-top:10px; }
+  details.codebox summary { cursor:pointer; font-size:12.5px; color:var(--mint-dark); font-weight:700; list-style:none; }
+  details.codebox summary::-webkit-details-marker { display:none; }
+  details.codebox summary::before { content:"▾ "; }
+  pre { margin:10px 0 0; padding:12px; background:#0F2B27; border-radius:14px; overflow:auto; max-height:70vh; }
+  pre code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.75; color:#DCEFE7; white-space:pre-wrap; overflow-wrap:anywhere; unicode-bidi:plaintext; }
+  pre.ar { direction:rtl; text-align:right; }
+  pre.en { direction:ltr; text-align:left; }
+  .sec { font-size:18px; font-weight:800; margin:26px 0 10px; color:var(--ink); }
+  .sec small { font-weight:600; font-size:12.5px; color:var(--ink-soft); }
+  .idx ol { margin:0; padding:0; list-style:none; font-size:13.5px; }
+  .idx li { margin:0 0 6px; }
+  .idx a { color:var(--mint-dark); text-decoration:none; border-bottom:1px dashed var(--border); font-weight:700; }
+  .idx .ip { display:block; font-size:12.5px; color:var(--ink-soft); }
+  .crosslink { font-size:12.5px; color:var(--ink-soft); margin:-6px 0 12px; }
+  .crosslink a { color:var(--mint-dark); text-decoration:none; border-bottom:1px dashed var(--border); }
+  .foot { font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:24px; }
+  .kv { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .kv span { font-size:12px; background:var(--mint-pale); border:1px solid var(--border); border-radius:99px; padding:3px 10px; color:var(--mint-dark); font-weight:700; }
+  @media (max-width:560px){ h1{font-size:20px} .fhead{flex-wrap:wrap} table.tbl td.fl{font-size:11px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>قرميدة — برومبت المراجعة التانية (نسخة ٦٫٣٩)</h1>
+<p class="sub">برومبت واحد جاهز تنسخه وتلزقه في انتجرافيتي: مراجعة التطبيق كله من أول وجديد على <b>٦٫٣٩</b>، مع خريطة المشروع والـ32 ملاحظة اللي اتصلحوا في ٦٫٣٦–٦٫٣٩ عشان ما يضيّعش وقته في إعادة مراجعتهم. الصفحة فيها نسخة عربي ونسخة إنجليزي، وزر «انسخ» على كل بلوك.</p>
+
+<p class="crosslink">الكود الكامل والنسخ: <a href="/code/qarmida/">/code/qarmida/</a> · طلباتك على قرميدة: <a href="/code/qarmida/requests/">/code/qarmida/requests/</a></p>
+<div class="card idx">
+  <ol>
+    <li><a href="#cmd">١) أمر واحد يفتح مجلد المشروع</a><span class="ip">PowerShell على اللابتوب — بيفتح D:\FlutterProjects\qarmida</span></li>
+    <li><a href="#map">٢) خريطة التطبيق في ٦٫٣٩</a><span class="ip">٢٦ منطقة: الشاشات والملفات الأساسية، وإيه اللي اتراجع قبل كده</span></li>
+    <li><a href="#first">٣) المراجعة الأولى: ٣٢ ملاحظة وكلهم اتصلحوا</a><span class="ip">أين اتصلحوا وفي أنهي نسخة</span></li>
+    <li><a href="#ar">٤) البرومبت — النسخة العربية</a><span class="ip">انسخه كله والزقه في انتجرافيتي</span></li>
+    <li><a href="#en">٥) البرومبت — English version</a><span class="ip">Same brief, in English</span></li>
+  </ol>
+</div>
+
+<h2 class="sec" id="cmd">١) أمر واحد يفتح مجلد المشروع</h2>
+<div class="card cmd">
+  <h2>PowerShell · على اللابتوب</h2>
+  <div class="sline">
+    <code id="c-cmd">explorer "D:\FlutterProjects\qarmida"</code>
+    <button class="copy" data-copy="c-cmd">انسخ</button>
+  </div>
+  <p class="note" style="color:#BFE9D9;margin:10px 0 0">بيفتح المجلد في ويندوز إكسبلورر. من انتجرافيتي بعدها: <b>File → Open Folder</b> على نفس المسار، أو اسحب المجلد على نافذة البرنامج. اتأكد إن اللي مفتوح هو <b>6.39.0+39</b> (سطر <code style="direction:ltr;display:inline-block;color:#9FE3C9">version:</code> في <code style="direction:ltr;display:inline-block;color:#9FE3C9">pubspec.yaml</code>) قبل ما تبدأ المراجعة.</p>
+</div>
+
+<h2 class="sec" id="map">٢) خريطة التطبيق في ٦٫٣٩</h2>
+<div class="card">
+  <div class="stats">
+    <div class="stat"><b>159</b><span>ملف Dart في lib</span></div>
+    <div class="stat"><b>46,777</b><span>سطر كود</span></div>
+    <div class="stat"><b>41</b><span>شاشة</span></div>
+    <div class="stat"><b>101</b><span>ملف اختبار</span></div>
+    <div class="stat"><b>76</b><span>صورة golden</span></div>
+    <div class="stat"><b>6.39.0+39</b><span>رقم النسخة</span></div>
+  </div>
+  <p class="note" style="margin:12px 0 0">العمود الأخير معناه: اتراجع في المراجعة الأولى (الفريق + النسخ الاحتياطي والاستعادة) ولا لأ. اللي مكتوب عليه «لسه» هو شغل المراجعة التانية — وده معظم التطبيق.</p>
+</div>
+<div class="card" style="padding:10px 12px">
+  <table class="tbl">
+    <thead><tr><th style="width:24%">المنطقة</th><th>الشاشات والملفات الأساسية (بعدد الأسطر)</th><th style="width:16%">المراجعة ١</th></tr></thead>
+    <tbody>
+<tr><td class="ar"><b>الدخول والحساب</b></td><td class="fl">login_screen.dart (551) · create_showroom_screen.dart (307) · employee_login_screen.dart (188) · scan_join_screen.dart (212)</td><td class="st part">جزئيًا</td></tr>
+<tr><td class="ar"><b>الرئيسية</b></td><td class="fl">home_shell.dart (467) · home_screen.dart (566) · account_sheet.dart (233)</td><td class="st part">جزئيًا</td></tr>
+<tr><td class="ar"><b>المبيعات</b></td><td class="fl">new_sale_screen.dart (896) · add_line_sheet.dart (1,498) · invoice_preview_screen.dart (1,403) · invoices_screen.dart (217) · invoice_edit_screen.dart (473)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>عروض الأسعار</b></td><td class="fl">quotes_screen.dart (349) · models/quote.dart (119)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>المشتريات</b></td><td class="fl">purchases_screen.dart (324) · purchase_screen.dart (1,127) · invoice_review_screen.dart (479)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>كتالوج الأسعار</b></td><td class="fl">catalog_screen.dart (337) · price_item_form.dart (414) · price_item_sheet.dart (210) · price_catalog_seed.dart (176)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>المرتجعات</b></td><td class="fl">return_screen.dart (686) · core/utils/return_search.dart · return_units.dart</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>الأصناف</b></td><td class="fl">items_screen.dart (263) · add_item_screen.dart (691) · scan_screen.dart (121) · spoken_item_sheet.dart (197)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>المخزن</b></td><td class="fl">stock_screen.dart (725) · bulk_price_screen.dart (367) · shortages_screen.dart (411)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>الجرد</b></td><td class="fl">count_screen.dart (447) — دخل في ٦٫٣٧</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>الخزنة وطرق الدفع</b></td><td class="fl">cash_box_screen.dart (524) · payment_split_sheet.dart (459) · cash_movements_screen.dart (215) · models/payment_method.dart</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>المصروفات</b></td><td class="fl">expenses_screen.dart (1,402) · models/expense.dart (178)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>التوريد</b></td><td class="fl">collections_screen.dart (335)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>العملاء والموردين</b></td><td class="fl">party_list_screen.dart (243) · party_detail_screen.dart (483) · party_statement_screen.dart (329) · party_form.dart (267) · models/ledger.dart (424)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>التقارير</b></td><td class="fl">reports_screen.dart (560) · profit_report_screen.dart (379) · zakat_screen.dart (395) · activity_screen.dart (250) · returns_report_screen.dart (162)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>الإعدادات</b></td><td class="fl">settings_screen.dart (1,310) · restore_pick_sheet.dart (164) · restore_confirm_dialog.dart (126)</td><td class="st part">جزئيًا</td></tr>
+<tr><td class="ar"><b>النسخ الاحتياطي والاستعادة</b></td><td class="fl">local_database.dart (798) · backup_snapshot.dart (285) · auto_backup.dart (168) · restore_points.dart (99) · backup_import.dart (82)</td><td class="st yes">اتّراجع في ١</td></tr>
+<tr><td class="ar"><b>الفريق والصلاحيات (الشاشة)</b></td><td class="fl">team_screen.dart (688) · add_account_screen.dart (308) · invite_qr_screen.dart (275) · member_service.dart (950) · member.dart (215) · invite.dart (135)</td><td class="st yes">اتّراجع في ١</td></tr>
+<tr><td class="ar"><b>الاشتراك</b></td><td class="fl">subscription_screen.dart (585) · subscription_lock.dart (339) · models/subscription.dart (163)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>المزامنة</b></td><td class="fl">sync_engine.dart (1,024) · sync_bootstrap.dart (315) · money_ledger.dart (137) · writer_stamp.dart (27) · local_sync_queue_store.dart (124)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>السحابة</b></td><td class="fl">cloud_service.dart (762) · cloud_models.dart (179) · serial_service.dart (87) · cloud_account_screen.dart (591) · cloud_restore_screen.dart (230)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>الطباعة و PDF</b></td><td class="fl">invoice_pdf.dart (427) · share_service.dart (140) · logo_service.dart (120)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>الباركود و QR</b></td><td class="fl">invoice_barcode.dart (74) · item_qr.dart (242)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>الأمان والصلاحيات (السياسة)</b></td><td class="fl">access_policy.dart (329) · permission.dart (49) · role.dart (77) · account.dart (131) · security.dart (24) · firestore.rules</td><td class="st part">جزئيًا</td></tr>
+<tr><td class="ar"><b>الفلوس والمنطق</b></td><td class="fl">money.dart (238) · profit.dart (347) · invoice.dart (535) · statement.dart (227) · due.dart (179) · sale_guard.dart (154) · invoice_edit.dart (129) · cash_guard.dart (40) · zakat.dart (69) · bulk_price.dart (70) · customer_credit.dart (55)</td><td class="st no">لسه</td></tr>
+<tr><td class="ar"><b>الحالة كلها</b></td><td class="fl">app_state.dart (5,065 سطر) — كل العمليات والتحقق والتزامن</td><td class="st part">جزئيًا</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <p class="note" style="margin:0"><b>الملفات اللي شايلة المنطق كله:</b> <code style="direction:ltr;display:inline-block">lib/state/app_state.dart</code> لوحده 5,065 سطر وفيه كل العمليات (بيع، شراء، مرتجع، خزنة، مصروفات، دفعات، فريق، مزامنة). أي مراجعة فلوس لازم تعدّي عليه. و<b>firestore.rules</b> هو الحارس الحقيقي على السيرفر، والباقي واجهة.</p>
+</div>
+
+<h2 class="sec" id="first">٣) المراجعة الأولى — ٣٢ ملاحظة، كلهم اتصلحوا</h2>
+<div class="card">
+  <p class="note" style="margin:0 0 10px">المراجعة الأولى كانت على <b>٦٫٣٥</b> وغطّت <b>الفريق والحسابات والدخول</b> + <b>النسخ الاحتياطي والاستعادة</b> بس. طلّعت ٣٢ ملاحظة، واتصلحوا على ٤ نسخ:</p>
+  <table class="tbl">
+    <thead><tr><th style="width:22%">الدرجة</th><th style="width:16%">العدد</th><th>اتصلحت في</th></tr></thead>
+    <tbody>
+      <tr><td class="ar"><b>أ — فقد بيانات أو فلوس</b></td><td class="ar">٩</td><td class="fl">6.36</td></tr>
+      <tr><td class="ar"><b>ب — صلاحيات أو دخول</b></td><td class="ar">١١</td><td class="fl">6.37</td></tr>
+      <tr><td class="ar"><b>ج — بيكسر شاشة</b></td><td class="ar">٢</td><td class="fl">6.38</td></tr>
+      <tr><td class="ar"><b>د — رسالة أو تجربة</b></td><td class="ar">١٠</td><td class="fl">6.38</td></tr>
+      <tr><td class="ar"><b>المجموع</b></td><td class="ar"><b>٣٢</b></td><td class="fl">6.36 · 6.37 · 6.38 (+ 6.39 للاختبارات)</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin:10px 0 0">البرومبت تحت فيه قايمة الـ٣٢ بند كلهم بسطر واحد لكل بند، عشان انتجرافيتي يتأكد إنهم موجودين في الكود في ١٥ دقيقة وخلاص — وما يعيدش مراجعتهم من الأول.</p>
+</div>
+
+<h2 class="sec" id="ar">٤) البرومبت — النسخة العربية</h2>
+<div class="file">
+  <div class="fhead">
+    <div class="num">ع</div>
+    <div class="ftitle">
+      <span class="path">review2-prompt-ar.txt</span>
+      <div class="meta"><span class="tag new">جاهز للنسخ</span><span class="lines" dir="rtl">206 سطر · 17,135 حرف</span></div>
+    </div>
+    <button class="copy" data-copy="c-ar">انسخ البرومبت</button>
+  </div>
+  <p class="fdesc">١١ قسم: القواعد الصارمة · تأكيد إصلاحات المراجعة الأولى · الفلوس والحسابات · المخزون والجرد · المزامنة والصراعات · الصلاحيات في كل شاشة · الطباعة و PDF والباركود · الأداء مع بيانات كبيرة · الحالات الحدّية · المعروف والمفتوح · شكل التقرير.</p>
+  <details class="codebox" open><summary>اعرض البرومبت</summary><pre class="ar"><code id="c-ar">مراجعة كود قرميدة — المراجعة التانية (نسخة ٦٫٣٩)
+قراءة فقط · تقرير نصي بس · ممنوع تعديل أي ملف
+
+
+════════ ٠) المطلوب منك بالظبط ════════
+إنت بتراجع مشروع Flutter على جهازي:
+- المجلد: D:\FlutterProjects\qarmida
+- التطبيق: قرميدة — إدارة معارض السيراميك والأدوات الصحية (Flutter لأندرويد، المعرّف com.ahmed.qarmida).
+- النسخة اللي بتراجعها: pubspec.yaml ← version: 6.39.0+39.
+- الحجم: 159 ملف Dart جوه lib بإجمالي 46,777 سطر، و41 شاشة، و101 ملف اختبار، و76 صورة golden.
+
+دي المراجعة التانية على التطبيق. المراجعة الأولى كانت على ٦٫٣٥ وغطّت حاجتين بس: (١) الفريق والحسابات والدخول، (٢) النسخ الاحتياطي والاستعادة. طلّعت 32 ملاحظة — 9 درجة «أ»، 11 «ب»، 2 «ج»، 10 «د» — وكلهم اتصلحوا في ٦٫٣٦ و٦٫٣٧ و٦٫٣٨ و٦٫٣٩.
+
+المطلوب دلوقتي: **التطبيق كله من أول وجديد**. متضيّعش وقتك في إعادة مراجعة الفريق والنسخ الاحتياطي؛ اتأكد بسرعة إن الإصلاحات موجودة فعلًا في الكود (القسم ٢)، وبعدها المراجعة الحقيقية من القسم ٣ لآخر.
+
+
+════════ ١) قواعد صارمة — لو واحدة اتكسرت، التقرير كله ملغي ════════
+- ممنوع تعدّل أي ملف. ممنوع تكتب أو تحذف أو تعمل rename أو تصلّح. لو عندك أداة تعديل تلقائي أو وكيل بيطبّق patches، اقفلها قبل ما تبدأ.
+- ممنوع تشغّل أي أمر بيغيّر المشروع أو بينزّل حزم: flutter pub get / pub upgrade / build / clean / format / fix / create / upgrade / dart fix. مخرجاتك الوحيدة تقرير نصي في الآخر. مفيش patch ومفيش «apply».
+- كل ملاحظة لازم تكون مربوطة بمسار ملف + رقم سطر حقيقي من ٦٫٣٩، ومعاها مقتطف قصير (5–15 سطر) من الكود نفسه. الملاحظة اللي ملهاش سطر ومقتطف = مش موجودة، ومش هتتحسب.
+- ممنوع التخمين. لو مش متأكد اكتب «مش متأكد» وفسّر إيه اللي ناقصك: ملف معيّن، تشغيل على جهاز، فايربيز، طابعة.
+- الاقتراحات كلها قابلة للتنفيذ في Flutter/Dart من غير باكدجات جديدة، وبتسيب المشروع يبني و`flutter analyze` يطلع «No issues found». أي اقتراح بيحتاج باكدج جديد أو تغيير في pubspec — ارفضه واكتب بديل.
+- متكتبش كود إصلاح نهائي. وصف الإصلاح بالكلام (فين، إيه، وليه).
+- لو حاجة شكلية بحتة (نص، لون، مسافة) متحسبهاش ملاحظة إلا لو بتوصل معلومة غلط للمستخدم.
+
+
+════════ ٢) اتأكد بسرعة إن إصلاحات المراجعة الأولى موجودة (١٥ دقيقة كحد أقصى) ════════
+الأرقام تحت من نسخة ٦٫٣٥، فالأماكن اتحركت — دوّر بأسماء الدوال مش بالسطر. المطلوب سطر واحد لكل بند: موجود / مش موجود / ناقص. لو بند مش موجود، دي أول ملاحظة «أ» في تقريرك.
+
+درجة أ — اتعملت في ٦٫٣٦:
+1. settings_screen.dart · _confirmRestore → الفحص قبل الاستعادة بيمشي على LocalDatabase.inspect (مش BackupSnapshot.parse على النص الخام)، فنسخ الأمان بمفاتيح items@shop-… بتتقبل.
+2. local_database.dart · restoreJson → مفاتيح المعارض التانية (@otherScope) بتتحفظ وترجع مكانها بعد الاستعادة.
+3. local_database.dart · restoreJson → تراجع كامل في الذاكرة + إعادة كتابة الحالة القديمة على الديسك لو _flush فشل.
+4. backup_snapshot.dart · _listKeys و _parseAll → stockMoves و quotes داخلين النسخة والتحقق.
+5. الاستعادة السحابية → activity في CloudSnapshot، و kind == 'opening' بيتطبق كرصيد افتتاحي (setOpeningCash)، و catalogRemovedSeeds.
+6. app_state.dart · restoreBackup → SyncEngine.clearQueue + bumpSerialsToLatest().
+7. app_state.dart · restoreShowroom → التراجع بينادي deleteLocalShowroom(showroomId: …) بمعرّف صريح.
+8. local_database.dart · exportJson → المفتاح المجمّع (invoices#YYYY-MM) مش بيتكتب فوقه بمفتاح مفرد.
+9. exportJson مابيصدرش session و syncQueue، والاستعادة بتدمج prefs بدل ما تستبدلها.
+
+درجة ب — اتعملت في ٦٫٣٧:
+10. member.dart · Member.fromJson → بيقرا approval و joinCode و joinToken.
+11. member_service.dart · reissueMemberLogin → نتيجة deleteMember بتتفحص.
+12. member_service.dart · saveMember(createOnly) → معاملة بتتأكد !snap.exists قبل الكتابة.
+13. app_state.dart · _pushMember → بيرفض لو memberOf(account) == null.
+14. firestore.rules · invites → create بـownerOf، و update بـusedBy == myEmail() و expiresAt.
+15. removeAccount → تأكيد أول، والسيرفر قبل المحلي.
+16. updateAccount → بيرفض إيقاف/تغيير دور حساب المالك، وبيرفض من غير صلاحية.
+17. refreshMembership → نفس مسار applyMemberWatch (مسح محلي + خروج + إعادة توصيل المزامنة).
+18. teamCount → المالك مرة واحدة، و addAccount بيستخدم teamCount مش _accounts.length.
+19. _restoreLogo → امتداد من قائمة بيضاء + فحص بايتات الصورة.
+20. _reconcileAccountsAfterRestore → حساب سحابي مش موجود على السيرفر بيتعطّل بعد الاستعادة.
+
+درجة ج — اتعملت في ٦٫٣٨:
+21. كارت اللوجو في settings_screen → Image.file مع errorBuilder.
+22. migrateMembersToCloud → _migratedCloud بيتقفل بعد نجاح الترحيل بس.
+
+درجة د — اتعملت في ٦٫٣٨:
+23. team_screen → حوار «تجديد دخول» للموظف السحابي من غير حقل كلمة سر.
+24. نص العضو المعلّق: «مستنيين موافقتك — مش هيشوفوا بيانات المعرض غير لما توافق».
+25. home_shell → كارت الفريق بـteamManage، وزرار «إضافة حساب جديد» للمالك بس.
+26. setActive → Future&lt;String?&gt; والشاشة بتعرض الخطأ.
+27. invite.dart → parseStamp بتفهم Timestamp و {seconds,nanoseconds} و ISO و DateTime ورقم.
+28. invite_qr_screen → النسخ مقفول للكود المنتهي، تغيير الوظيفة بيسقط الكود، errorStateBuilder.
+29. restore_pick_sheet → تسمية النسخ بالعربي (تلقائية/يدوية بالتاريخ والساعة).
+30. استيراد ملف نسخة من برّه: settings + login + services/backup_import.dart + MainActivity.kt (ACTION_OPEN_DOCUMENT).
+31. access_policy.dart → readKinds/writeKinds/canReadKind/canWriteKind + test/rules/permission_matrix.json مطابق.
+32. «ارفع تاني» بيدوّر على العضو على السيرفر بالموبايل الأول، و reissueMemberLogin بترجّع رسالة صريحة.
+
+و٦٫٣٩ (مش ملاحظات، سياق): units_fmt بقى يكتب «2 بلاطة»، وتواريخ test/cost_at_sale_test.dart اتظبطت.
+
+
+════════ ٣) مراجعة الفلوس والحسابات — أهم قسم ════════
+اقرا الأول: core/money.dart · core/paid_follow.dart · models/invoice.dart · models/profit.dart · models/ledger.dart · models/statement.dart · models/due.dart · models/sale_guard.dart · models/invoice_edit.dart · models/cash_guard.dart · models/bulk_price.dart · models/customer_credit.dart · models/zakat.dart · models/payment_method.dart
+
+بعدها في lib/state/app_state.dart (5,065 سطر): createSale · createPurchase · createSalesReturn · createPurchaseReturn · applyInvoiceEdit · updatePaid · updateInvoicePayments · deleteInvoice · addPartyPayment · deletePayment · addCashEntry · addCashTransfer · deleteCashEntry · addExpense · updateExpense · deleteExpense · setOpeningCash · convertQuoteToSale · stampCosts · inheritReturnCosts · adjustStock.
+
+وبعدها الشاشات: sales/invoice_preview_screen.dart (1,403) · sales/new_sale_screen.dart (896) · sales/invoice_edit_screen.dart (473) · sales/add_line_sheet.dart (1,498) · sales/quotes_screen.dart (349) · purchases/purchase_screen.dart (1,127) · purchases/invoice_review_screen.dart (479) · returns/return_screen.dart (686) · accounting/cash_box_screen.dart (524) · accounting/payment_split_sheet.dart (459) · accounting/collections_screen.dart (335) · accounting/party_detail_screen.dart (483) · expenses/expenses_screen.dart (1,402).
+
+الأسئلة اللي عايز إجابة عليها من الكود:
+1. الخزنة: هل رصيد الدرج = رصيد أول المدة + مجموع الحركات في كل الحالات؟ وإيه اللي بيحصل لو اتحذفت دفعة أو فاتورة أو مصروف اتسجلوا على أكتر من طريقة دفع؟ وإيه اللي بيحصل لرصيد الطريقة (فيزا/فودافون/إنستاباي…)؟
+2. الربح: هل التكلفة دايمًا تكلفة وقت البيع (unitCost) مش سعر الشراء الحالي؟ في كل المسارات: مرتجع جزئي، تعديل فاتورة بعد مرتجع، تحويل عرض سعر لفاتورة، بند بدون رصيد، صنف اتشرى بالمتر واتبيع بالقطعة (والعكس).
+3. الخصم: هل ممكن يعدّي الربح من أي مسار (شاشة البيع، تعديل فاتورة، تحويل عرض، مزامنة، استعادة)؟ هل بيتحسب مرة واحدة؟ هل الهامش = الربح ÷ المبيعات قبل الخصم زي ما هو مكتوب؟
+4. المدفوع والباقي: هل أي مسار بيخلي المدفوع أكبر من الصافي، أو الباقي بالسالب؟ (دفعة مقسمة، تعديل فاتورة، مرتجع، رصيد عميل creditUsed، دفعة على فاتورة آجلة).
+5. التقريب: money.dart بيقرّب النص لبره (المعرض). هل فيه مكان بيحسب بـdouble ويحوّل لـMoney بعدين، أو بيقرّب لصالح الموظف؟ خصوصًا percentOf والخصم النسبي وتحويل الوحدات وضريبة/زكاة.
+6. المرتجع: هل ممكن يترجع أكتر من المباع (كمية أو فلوس) لو الفاتورة اتعدلت أو اترجعت مرتين أو اترجع من فاتورة مش أصلية؟ والفرق بين المرتجع كاش والمرتجع رصيد.
+7. الدفعات: هل دفعة ممكن تتحسب مرتين (تطبيق سحابي + إعادة حساب محلي)؟ وهل دفعة على فاتورة محذوفة بتفضل في الخزنة؟ وهل حذف دفعة بيرجّع الفلوس للمكان الصح؟
+8. مصاريف فاتورة الشراء (ExtraCost): هل بتتوزّع صح على البنود، وبتدخل تكلفة البضاعة، وما بتتحسبش على حساب المورد مرتين؟
+9. الأرصدة الافتتاحية: رصيد أول المدة لكل طريقة دفع + رصيد أول المدة للعميل/المورد — هل بيتحسبوا مرة واحدة بس؟ وإيه اللي بيحصل بعد استعادة أو مزامنة؟
+10. التقارير: ربح اليوم/الشهر/السنة/الفترة، والمرتجعات، والمصروفات، وحدود اليوم والتوقيت. هل ممكن رقم في تقرير يخالف نفس الرقم في الفاتورة؟ وهل الفواتير اللي بره الفترة بتتسلل جوه؟
+11. أرقام كبيرة وصفرية: خصم 100%، كمية 0.000001، مليون متر، سعر صفر، صنف بدون تكلفة — فين أول مكان المنطق بيكسر فيه؟
+
+
+════════ ٤) المخزون والجرد ════════
+اقرا: models/item.dart · models/measurement.dart · models/stock_move.dart · features/stock/stock_screen.dart (725) · stock/count_screen.dart (447) · stock/shortages_screen.dart (411) · stock/bulk_price_screen.dart (367) · وفي app_state: _applyStock · _removeStock · _recomputeStock · _ensureOpeningMoves · adjustStock · saveItem · applyBulkPriceChange · deleteItem · applyRemoteStockMoves.
+
+الأسئلة:
+1. هل رصيد الصنف = مجموع حركاته دايمًا، بعد: بيع، مرتجع، شراء، حذف فاتورة، تعديل فاتورة، جرد، استلام كميات، حذف صنف، استعادة نسخة؟
+2. بند بدون رصيد (noStock): مش بيخصم مخزون، وربحه «غير محدد». هل ده متسق في المرتجع وتعديل الفاتورة والتقارير؟
+3. البيع بأكتر من المتاح: مسموح ولا ممنوع؟ لو مسموح، الرصيد بينزل سالب؟ وإيه اللي بيحصل في الجرد والنواقص؟
+4. الجرد (count_screen): الفرق بيتحسب من الرصيد الدفتري وقت فتح الشاشة ولا وقت الحفظ؟ لو حد باع في النص على جهاز تاني؟ الصنف اللي بيتقاس بالمتر والكرتونة بيتجرد إزاي؟
+5. النواقص: الحد الأدنى بيتحسب صح للصنف بالقطعة وللصنف بالمتر؟
+6. تعديل الأسعار الجماعي: بيلمس التكلفة؟ بيلمس الفواتير القديمة؟ بيلمس الكتالوج؟
+7. الحذف: صنف له حركات وفواتير — بيتشال ولا بيتأرشف؟ ولو اتشال، الفواتير القديمة بتفتح؟
+8. الوحدات: التحويل بين المتر والكرتونة والبلاطة في كل شاشة بيستخدم نفس الدالة؟ فيه مكان بيحسب لوحده؟
+
+
+════════ ٥) المزامنة والصراعات ════════
+اقرا: sync/sync_engine.dart (1,024) · sync/sync_bootstrap.dart (315) · sync/money_ledger.dart · sync/writer_stamp.dart · sync/local_sync_queue_store.dart · cloud/cloud_service.dart (762) · cloud/serial_service.dart · وفي app_state: applyRemoteItems · applyRemoteInvoices · applyRemotePayments · applyRemoteExpenses · applyRemoteParties · applyRemoteActivity · applyRemoteQuotes · applyRemoteCash · applyRemoteCatalog · applyRemoteStockMoves · _pushSync · persistSyncQueue · flushSync · _recordMoney · _recordInvoiceMoney · _recordMoneyReversal · ensureSerialBlock · resolveDuplicateSerials · bumpSerialsToLatest.
+
+الأسئلة:
+1. التعارض: لو جهازين عدّلوا نفس المستند، مين بيكسب؟ فيه دمج حقيقي ولا آخر كتابة بتكسب؟ وإيه اللي بيضيع في الحالة دي؟
+2. حذف ضد تعديل: مستند اتحذف على جهاز واتعدّل على التاني — بيرجع ولا بيفضل محذوف؟
+3. الفلوس: هل نفس الحركة ممكن تتطبق مرتين (retry + applyMoney + إعادة حساب محلي)؟ فيه إيديمبوتنسي بالمعرّف؟
+4. الطابور: لو النت قاطع أسبوع، الطابور بيكبر لحد فين؟ فيه ترتيب أو حد أقصى أو تكرار محاولات لا نهائي؟
+5. أرقام الفواتير: البلوك (serialBlockEnd) بين جهازين — هل ممكن يتكرر رقم؟ resolveDuplicateSerials بيغطي أنهي حالات ومش بيغطي إيه؟
+6. أول مزامنة على جهاز جديد فيه بيانات قديمة: إيه اللي بيغلب؟
+7. الصلاحيات في السحب: لو عضو مش مسموح له بمجموعة، الاستعلام بيرجع فاضي ولا بيرمي؟ وإيه اللي بيحصل لباقي المجموعات؟
+8. الـwatch: لما يقطع ويرجع، بيعمل تكرار للمستندات ولا بينضّف؟
+9. مفيش نت خالص: البيع والشراء والخزنة شغالين؟ وإيه اللي بيظهر للمستخدم؟
+10. الخروج/الإيقاف أثناء المزامنة: الطابور بيتفضّى؟ بيانات المعرض بتتشال من الجهاز كاملة؟
+
+
+════════ ٦) الصلاحيات في كل شاشة (مش الفريق بس) ════════
+اقرا models/access_policy.dart · models/permission.dart · models/role.dart · models/account.dart · core/utils/security.dart · firestore.rules، وبعدها كل شاشة من دول وشوف: هل الزرار مخفي؟ هل الشاشة نفسها بترفض الدخول؟ ولا الفحص في الواجهة بس والسيرفر مفتوح؟
+
+- home/home_shell.dart + home/home_screen.dart: كروت الرئيسية لكل دور.
+- sales/new_sale_screen.dart + add_line_sheet.dart: sellCreate · discountLimited (5٪) · priceEdit · سعر أقل من التكلفة · صنف بدون رصيد.
+- sales/invoice_preview_screen.dart: خصم أكبر من الربح · تعديل · حذف · طباعة · PDF · واتساب · تحديث المدفوع.
+- purchases/*: البائع مايشوفش أسعار الشراء ولا يعدّل فاتورة شراء (دي اتقفلت في ٦٫٢٠ — اتأكد إنها لسه مقفولة في الكود وفي firestore.rules).
+- stock/* و count_screen: stockView مقابل stockAdjust.
+- items/* و stock/bulk_price_screen: itemsManage و priceEdit.
+- accounting/collections_screen + party_detail_screen + cash_box_screen: canCollect، أرصدة العملاء، السحب من الدرج.
+- expenses/expenses_screen: مين يسجّل مصروف ومين يشوفه.
+- reports/*: reportsView (الأرباح، الزكاة، السجل).
+- settings/settings_screen: مين يفتح الإعدادات؟ مين يغيّر كود المعرض والنسخ الاحتياطي واللوجو؟
+- subscription/*: القفل بعد التجربة — هل بيمنع الكتابة من كل المسارات ولا من الشاشات بس؟
+- team/*: (اتعمدناها في المراجعة الأولى — تأكد سريع بس).
+
+وسؤال عام مهم: firestore.rules مطابقة فعلًا لجدول kCollectionRules؟ أي فرق = ملاحظة «ب».
+
+
+════════ ٧) الطباعة و PDF والباركود ════════
+اقرا: services/invoice_pdf.dart (427) · services/share_service.dart · services/invoice_barcode.dart · services/item_qr.dart · services/logo_service.dart · والشاشات اللي بتطبع.
+
+الأسئلة:
+1. الـPDF: خط عربي مضمّن؟ الاتجاه RTL؟ الأرقام والفواصل؟ الجداول بتتقطع صح؟ فاتورة طويلة على أكتر من صفحة؟ اللوجو المفقود أو التالف؟ نص الفوتر؟
+2. هل كل نوع بيتطبع صح: بيع، شراء، مرتجع مبيعات، مرتجع مشتريات، عرض سعر؟ والفاتورة المعلقة؟
+3. نص الواتساب: مطابق للشاشة في الأرقام والخصم والمدفوع؟ الفلوس بصيغة مفهومة؟
+4. الباركود: من رقم الفاتورة، وبيتقري على طابعة عادية؟ ورقم طويل أو فيه حروف؟
+5. ملصق الصنف (QR): المقاس، الاسم الطويل، السعر، الطباعة من غير نت.
+6. هل فيه أي مكان بيوعد بربط طابعة حرارية أو طباعة مباشرة (وده مؤجل بقرار صاحبه)؟
+
+
+════════ ٨) الأداء مع بيانات كبيرة ════════
+التطبيق بيحمّل كل حاجة في الذاكرة وملف JSON واحد على الجهاز. عايز أعرف أول حاجة بتقع:
+1. 5,000 صنف · 20,000 فاتورة · 100,000 حركة مخزن: إيه اللي بيحصل عند فتح التطبيق، فتح قائمة الفواتير، فتح التقارير، البحث، حفظ فاتورة؟
+2. البحث لحظي مع كل حرف (core/utils/item_search.dart وكل الشاشات) — فيه debounce؟ بيمشي على كل الأصناف؟
+3. _recomputeStock و _ensureOpeningMoves بيتنادوا كل تعديل؟ بيمشوا على كل الحركات؟
+4. notifyListeners كتير + rebuild لكل الشجرة؟
+5. exportJson / snapshotBytes / النسخة التلقائية: بيتمسحوا على الملف كله كل 12 ساعة؟
+6. أول مزامنة: fetch لكل المجموعات مرة واحدة؟
+7. اقرا test/perf_bench_test.dart وشوف بيغطي إيه ومش بيغطي إيه، وقول الأرقام اللي بيقيسها.
+8. لو الأرقام الكبيرة دي مش مشكلة، قول كده بصراحة وسيب البند.
+
+
+════════ ٩) الحالات الحدّية والانهيارات ════════
+دوّر على أي حاجة بتوقّع التطبيق أو بتخلي الشاشة تفضل معلّقة:
+- صفر: كمية صفر، سعر صفر، خصم 100%، قطع/كرتونة = 0 (قسمة على صفر في measurement)، مقاس مش مكتوب، صنف بدون أي سعر.
+- أرقام كبيرة وسالبة، ومدخلات فيها مسافات أو حروف في خانات الأرقام.
+- تواريخ: تغيير ساعة الجهاز، منتصف الليل، آخر الشهر، رأس السنة، فاتورة بتاريخ مستقبلي، عرض سعر منتهي، فاتورة آجلة متأخرة.
+- نصوص: اسم طويل جدًا، إيموجي، عربي + إنجليزي في نفس الخانة، أرقام هندية في الإدخال، بحث بعلامات.
+- ملفات: لوجو تالف، نسخة احتياطية قديمة أو ناقصة، JSON بمفتاح غريب، مجلد التطبيق مش موجود، مساحة الجهاز قربت تخلص.
+- دورة حياة: setState بعد dispose، Future بيرجع على شاشة اتقفلت، ضغط الزرار مرتين بسرعة، رجوع بضغطة/ضغطتين، إغلاق التطبيق في نص الحفظ، استعادة أثناء مزامنة.
+- إعدادات: معرضين على نفس الجهاز، تغيير التخصص بعد ما فيه بيانات، تغيير كود المعرض، وضع الزائر.
+
+
+════════ ١٠) معروف ومفتوح — ما تعيدهوش كملاحظة جديدة ════════
+دول قرارات وبنود مفتوحة معروفة، اكتبهم في تقريرك بس لو شايف إن حد فيهم أخطر بكتير مما هو مكتوب:
+- قواعد invites اللي اتكتبت في ٦٫٣٧ لسه ما اتنشرتش على Firebase (مستنية موافقة صاحب المشروع).
+- فرض حد الحسابات على السيرفر محتاج Cloud Function — القرار الحالي: الفرض في التطبيق.
+- الحساب السحابي اللي اتشال من السيرفر بيفضل مفعّل محليًا على جهاز أوفلاين لحد أول اتصال.
+- توريد العميل اللي بيسجّله البائع مش بينزل لوحده بعد إعادة التثبيت (السحب بالمجموعة كلها).
+- الطباعة الحرارية/ربط الطابعة مؤجل بقرار صاحبه.
+- وضع الزائر شغال عن قصد لحد أول نسخة إنتاجية.
+
+خيوط أولية — تحقق منها، دي مش ملاحظات جاهزة:
+- assets/tessdata (5.3 ميجا) لسه في pubspec.yaml بعد ما قراءة فواتير الشراء بالكاميرا اتشالت في ٦٫٢٣ — فيه كود بيستخدمها؟
+- FILES.md فيه ملفات مش موجودة في المشروع أصلًا (مثال: lib/features/purchases/invoice_scan_screen.dart) — الوصف مش مطابق للكود.
+- test/review2_fixes_test.dart اسمه مضلّل: دي جولة إصلاحات قديمة عن البيانات على أكتر من جهاز، مش المراجعة دي.
+
+
+════════ ١١) شكل التقرير (آخر خطوة) ════════
+1. ملخص الفهم بتاعك للتطبيق في 10–15 سطر (مين بيعمل إيه، وإيه اللي بيمسك الفلوس والمخزون في إيد مين).
+2. جدول المشاكل مرتب بالأخطر، بأربع درجات:
+   أ — بيفقد بيانات أو فلوس
+   ب — بيخترق صلاحيات أو بيسمح بدخول/تعديل مش مسموح
+   ج — بيكسر شاشة أو بيوقّع التطبيق
+   د — رسالة غلط أو تجربة مربكة أو بيانات مش مطابقة
+   كل صف: الرقم | الخطورة | الملف:السطر | المشكلة | إيه اللي بيحصل فعلًا | الإصلاح المقترح (وصف، مش كود).
+3. حاجات اتأكدت إنها سليمة (3–5) — عشان أعرف إيه اللي مش محتاج لمس.
+4. حاجات مش قادر تحكم عليها من غير تشغيل على جهاز أو فايربيز — وقول إيه بالظبط اللي محتاج تشغيله.
+5. أول 3 حاجات تنفّذها لو قلتلك «ابدأ» — بالترتيب، وسبب كل واحدة في سطر.
+6. نتيجة القسم ٢ (الـ32 بند): موجود / ناقص، في 32 سطر قصير.
+
+افتكر: ممنوع تعديل أي ملف. ممنوع أي أمر بيغيّر المشروع. التقرير بس.</code></pre></details>
+</div>
+
+<h2 class="sec" id="en">٥) البرومبت — English version</h2>
+<div class="file">
+  <div class="fhead">
+    <div class="num">EN</div>
+    <div class="ftitle">
+      <span class="path">review2-prompt-en.txt</span>
+      <div class="meta"><span class="tag upd">ready to copy</span><span class="lines" dir="ltr">206 lines · 19,945 chars</span></div>
+    </div>
+    <button class="copy" data-copy="c-en">Copy prompt</button>
+  </div>
+  <p class="fdesc">The same brief in English, section for section, with the same rules and the same 32-item checklist.</p>
+  <details class="codebox"><summary>Show the prompt</summary><pre class="en"><code id="c-en">Qarmida code review — Review #2 (version 6.39)
+Read-only · Text report only · Do not modify any file
+
+
+════════ 0) What you are doing ════════
+You are reviewing a Flutter project on my machine:
+- Folder: D:\FlutterProjects\qarmida
+- App: Qarmida (قرميدة) — accounting/POS for ceramic and sanitary-ware showrooms (Flutter, Android, id com.ahmed.qarmida).
+- Version you are reviewing: pubspec.yaml → version: 6.39.0+39.
+- Size: 159 Dart files under lib, 46,777 lines, 41 screens, 101 test files, 76 golden images.
+
+This is the second review. The first review ran on 6.35 and covered only two areas: (1) team / accounts / sign-in, (2) backup and restore. It produced 32 findings — 9 severity A, 11 B, 2 C, 10 D — and all of them were fixed in 6.36, 6.37, 6.38 and 6.39.
+
+What I need now: the whole app, from scratch. Do not spend time re-reviewing team and backup/restore; confirm quickly that the fixes are really in the code (section 2), then do the real review from section 3 onward.
+
+
+════════ 1) Hard rules — break one and the whole report is void ════════
+- Do not modify any file. No writes, deletes, renames or fixes. If you have an auto-edit tool or an agent that applies patches, turn it off before you start.
+- Do not run any command that changes the project or downloads packages: flutter pub get / pub upgrade / build / clean / format / fix / create / upgrade / dart fix. Your only output is a text report. No patch, no "apply".
+- Every finding must be tied to a real file path + line number from 6.39, with a short excerpt (5–15 lines) from that code. A finding with no line and no excerpt does not exist and will not count.
+- No guessing. If you are not sure, write "not sure" and say what you are missing: a specific file, a run on a device, Firebase, a printer.
+- Every suggestion must be implementable in Flutter/Dart with no new packages, and must leave the project building with flutter analyze reporting "No issues found". Any suggestion that needs a new package or a pubspec change: reject it and write the alternative.
+- Do not write final fix code. Describe the fix in words (where, what, why).
+- Purely cosmetic things (wording, colour, spacing) are not findings unless they tell the user something wrong.
+
+
+════════ 2) Confirm the first review's fixes are in place (15 minutes maximum) ════════
+The line numbers below are from 6.35, so things moved — search by function name, not by line. One line per item: present / missing / partial. If an item is missing, that is the first severity-A finding in your report.
+
+Severity A — fixed in 6.36:
+1. settings_screen.dart · _confirmRestore → the pre-restore check runs through LocalDatabase.inspect (not BackupSnapshot.parse on raw text), so safety copies with items@shop-… keys are accepted.
+2. local_database.dart · restoreJson → keys belonging to other showrooms (@otherScope) are preserved and put back after the restore.
+3. local_database.dart · restoreJson → full in-memory rollback plus rewriting the old state to disk if _flush fails.
+4. backup_snapshot.dart · _listKeys and _parseAll → stockMoves and quotes are included in the copy and validated.
+5. Cloud restore → activity in CloudSnapshot, kind == 'opening' applied as real opening cash (setOpeningCash), and catalogRemovedSeeds.
+6. app_state.dart · restoreBackup → SyncEngine.clearQueue + bumpSerialsToLatest().
+7. app_state.dart · restoreShowroom → the rollback calls deleteLocalShowroom(showroomId: …) with an explicit id.
+8. local_database.dart · exportJson → a key merged from shards (invoices#YYYY-MM) is never overwritten afterwards by a single key.
+9. exportJson does not export session or syncQueue, and restore merges prefs instead of replacing them.
+
+Severity B — fixed in 6.37:
+10. member.dart · Member.fromJson → reads approval, joinCode and joinToken.
+11. member_service.dart · reissueMemberLogin → the result of deleteMember is checked.
+12. member_service.dart · saveMember(createOnly) → runs in a transaction that asserts !snap.exists before writing.
+13. app_state.dart · _pushMember → refuses when memberOf(account) == null.
+14. firestore.rules · invites → create with ownerOf, update requires usedBy == myEmail() and expiresAt.
+15. removeAccount → confirmation first, server before local.
+16. updateAccount → refuses deactivating or changing the role of the owner account, and refuses without permission.
+17. refreshMembership → same path as applyMemberWatch (local wipe + logout + reconnect sync).
+18. teamCount → the owner counted once, and addAccount uses teamCount, not _accounts.length.
+19. _restoreLogo → extension from a whitelist + real image-byte check.
+20. _reconcileAccountsAfterRestore → a cloud account missing on the server is deactivated after a restore.
+
+Severity C — fixed in 6.38:
+21. The logo card in settings_screen → Image.file with an errorBuilder.
+22. migrateMembersToCloud → _migratedCloud is set only after the migration succeeds.
+
+Severity D — fixed in 6.38:
+23. team_screen → a "renew sign-in" dialog for cloud staff, with no password field.
+24. Pending-member text: "waiting for your approval — they see no showroom data until you approve".
+25. home_shell → the team card requires teamManage, and "add account" is owner-only.
+26. setActive → Future&lt;String?&gt; and the screen shows the error.
+27. invite.dart → parseStamp understands Timestamp, {seconds,nanoseconds}, ISO, DateTime and a number.
+28. invite_qr_screen → copy is disabled for an expired code, changing the role drops the shown code, errorStateBuilder.
+29. restore_pick_sheet → Arabic labels for copies (automatic/manual with date and time).
+30. Importing a backup file from outside: settings + login + services/backup_import.dart + MainActivity.kt (ACTION_OPEN_DOCUMENT).
+31. access_policy.dart → readKinds/writeKinds/canReadKind/canWriteKind + test/rules/permission_matrix.json matching.
+32. "Upload again" looks up the member on the server by phone first, and reissueMemberLogin returns an explicit message.
+
+6.39 (context, not findings): units_fmt now writes "2 بلاطة", and the dates in test/cost_at_sale_test.dart were fixed.
+
+
+════════ 3) Money and accounting — the most important section ════════
+Read first: core/money.dart · core/paid_follow.dart · models/invoice.dart · models/profit.dart · models/ledger.dart · models/statement.dart · models/due.dart · models/sale_guard.dart · models/invoice_edit.dart · models/cash_guard.dart · models/bulk_price.dart · models/customer_credit.dart · models/zakat.dart · models/payment_method.dart
+
+Then in lib/state/app_state.dart (5,065 lines): createSale · createPurchase · createSalesReturn · createPurchaseReturn · applyInvoiceEdit · updatePaid · updateInvoicePayments · deleteInvoice · addPartyPayment · deletePayment · addCashEntry · addCashTransfer · deleteCashEntry · addExpense · updateExpense · deleteExpense · setOpeningCash · convertQuoteToSale · stampCosts · inheritReturnCosts · adjustStock.
+
+Then the screens: sales/invoice_preview_screen.dart (1,403) · sales/new_sale_screen.dart (896) · sales/invoice_edit_screen.dart (473) · sales/add_line_sheet.dart (1,498) · sales/quotes_screen.dart (349) · purchases/purchase_screen.dart (1,127) · purchases/invoice_review_screen.dart (479) · returns/return_screen.dart (686) · accounting/cash_box_screen.dart (524) · accounting/payment_split_sheet.dart (459) · accounting/collections_screen.dart (335) · accounting/party_detail_screen.dart (483) · expenses/expenses_screen.dart (1,402).
+
+Questions I want answered from the code:
+1. Cash: does the drawer balance always equal opening balance plus the sum of movements? What happens when a payment, invoice or expense recorded across several payment methods is deleted? And what happens to the per-method balances (Visa / Vodafone Cash / InstaPay / bank / cheque)?
+2. Profit: is cost always the cost at sale time (unitCost) and never the current purchase price? In every path: partial return, invoice edited after a return, quote converted to a sale, a line with no stock, an item bought by the metre and sold by the piece (and the reverse).
+3. Discount: can it exceed the profit through any path (sale screen, invoice edit, quote conversion, sync, restore)? Is it applied once? Is the margin profit ÷ sales before discount, as documented?
+4. Paid and remaining: can any path leave paid greater than the net total, or a negative remaining? (split payment, invoice edit, return, customer credit creditUsed, payment on a credit invoice).
+5. Rounding: money.dart rounds halves up (in the showroom's favour). Is there anywhere that computes in double and converts to Money afterwards, or rounds in the employee's favour? Especially percentOf, percentage discounts, unit conversion and zakat.
+6. Returns: can a return exceed what was sold (quantity or money) if the invoice was edited, returned twice, or returned from a non-original invoice? And the difference between a cash return and a credit return.
+7. Payments: can one payment be counted twice (cloud apply + local recompute)? Does a payment on a deleted invoice stay in the drawer? Does deleting a payment put the money back in the right place?
+8. Purchase invoice extra costs (ExtraCost): are they distributed correctly across the lines, included in cost of goods, and not charged to the supplier's account twice?
+9. Opening balances: opening cash per payment method + opening balance per customer/supplier — are they counted exactly once? What happens after a restore or a sync?
+10. Reports: profit for today/month/year/period, returns, expenses, day boundaries and timezone. Can a number in a report disagree with the same number on the invoice? Do invoices outside the period leak in?
+11. Large and zero values: 100% discount, quantity 0.000001, a million square metres, zero price, an item with no cost — where does the logic break first?
+
+
+════════ 4) Stock and stock count ════════
+Read: models/item.dart · models/measurement.dart · models/stock_move.dart · features/stock/stock_screen.dart (725) · stock/count_screen.dart (447) · stock/shortages_screen.dart (411) · stock/bulk_price_screen.dart (367) · and in app_state: _applyStock · _removeStock · _recomputeStock · _ensureOpeningMoves · adjustStock · saveItem · applyBulkPriceChange · deleteItem · applyRemoteStockMoves.
+
+Questions:
+1. Does an item's quantity always equal the sum of its stock moves, after: sale, return, purchase, invoice delete, invoice edit, stock count, receiving quantities, item delete, backup restore?
+2. A line with no stock (noStock): no stock deducted, profit "unknown". Is that consistent in returns, invoice edit and reports?
+3. Selling more than available: allowed or blocked? If allowed, does the quantity go negative? What does the count screen and the shortages page do then?
+4. Stock count (count_screen): is the difference computed from the book quantity when the screen opens or when it is saved? What if someone sells on another device in between? How is an item measured in metres and cartons counted?
+5. Shortages: is the minimum threshold computed correctly for piece items and for metre items?
+6. Bulk price edit: does it touch cost? Does it touch old invoices? Does it touch the catalogue?
+7. Deletion: an item with moves and invoices — deleted or archived? If deleted, do old invoices still open?
+8. Units: does every screen use the same conversion between metres, cartons and tiles? Is there anywhere that computes it by hand?
+
+
+════════ 5) Sync and conflicts ════════
+Read: sync/sync_engine.dart (1,024) · sync/sync_bootstrap.dart (315) · sync/money_ledger.dart · sync/writer_stamp.dart · sync/local_sync_queue_store.dart · cloud/cloud_service.dart (762) · cloud/serial_service.dart · and in app_state: applyRemoteItems · applyRemoteInvoices · applyRemotePayments · applyRemoteExpenses · applyRemoteParties · applyRemoteActivity · applyRemoteQuotes · applyRemoteCash · applyRemoteCatalog · applyRemoteStockMoves · _pushSync · persistSyncQueue · flushSync · _recordMoney · _recordInvoiceMoney · _recordMoneyReversal · ensureSerialBlock · resolveDuplicateSerials · bumpSerialsToLatest.
+
+Questions:
+1. Conflicts: if two devices edit the same document, who wins? Is there a real merge or last-write-wins? What is lost in that case?
+2. Delete versus edit: a document deleted on one device and edited on the other — does it come back or stay deleted?
+3. Money: can the same movement be applied twice (retry + applyMoney + local recompute)? Is there idempotency by id?
+4. Queue: if the network is down for a week, how far does the queue grow? Any ordering, cap, or unbounded retries?
+5. Invoice numbers: the serial block (serialBlockEnd) across two devices — can a number repeat? Which cases does resolveDuplicateSerials cover, and which does it not?
+6. First sync on a new device that already has data: which side wins?
+7. Permissions on pull: if a member may not read a collection, does the query return empty or throw? What happens to the other collections?
+8. Watch: when it drops and reconnects, does it duplicate documents or clean up?
+9. Fully offline: do sales, purchases and the cash box work? What does the user see?
+10. Logout or deactivation during a sync: is the queue cleared? Is the showroom data fully removed from the device?
+
+
+════════ 6) Permissions in every screen (not just the team screen) ════════
+Read models/access_policy.dart · models/permission.dart · models/role.dart · models/account.dart · core/utils/security.dart · firestore.rules, then for each screen below check: is the button hidden? Does the screen itself refuse? Or is the check only in the UI while the server stays open?
+
+- home/home_shell.dart + home/home_screen.dart: home cards per role.
+- sales/new_sale_screen.dart + add_line_sheet.dart: sellCreate · discountLimited (5%) · priceEdit · below-cost price · line with no stock.
+- sales/invoice_preview_screen.dart: discount larger than profit · edit · delete · print · PDF · WhatsApp · updating the paid amount.
+- purchases/*: salespeople must not see purchase prices or edit a purchase invoice (closed in 6.20 — confirm it is still closed in code and in firestore.rules).
+- stock/* and count_screen: stockView versus stockAdjust.
+- items/* and stock/bulk_price_screen: itemsManage and priceEdit.
+- accounting/collections_screen + party_detail_screen + cash_box_screen: canCollect, customer balances, withdrawing from the drawer.
+- expenses/expenses_screen: who records an expense and who sees it.
+- reports/*: reportsView (profit, zakat, activity log).
+- settings/settings_screen: who opens settings? Who changes the showroom code, backups and logo?
+- subscription/*: the lock after the trial — does it block writes from every path or only from the screens?
+- team/*: (covered in the first review — quick confirmation only).
+
+And one general question: does firestore.rules actually match the kCollectionRules table? Any difference is a severity-B finding.
+
+
+════════ 7) Printing, PDF and barcodes ════════
+Read: services/invoice_pdf.dart (427) · services/share_service.dart · services/invoice_barcode.dart · services/item_qr.dart · services/logo_service.dart · and the screens that print.
+
+Questions:
+1. The PDF: Arabic font embedded? RTL direction? Numbers and separators? Do tables split correctly? A long invoice over several pages? Missing or corrupt logo? Footer text?
+2. Does every type print correctly: sale, purchase, sales return, purchase return, quote? And a saved draft quote?
+3. WhatsApp text: identical to the screen in amounts, discount and paid? Money in a readable form?
+4. Barcode: generated from the invoice number, scannable on an ordinary printer? A long or alphanumeric number?
+5. Item label (QR): size, long name, price, printing with no network.
+6. Is there anywhere that promises a thermal printer or direct printing (deliberately deferred by the owner)?
+
+
+════════ 8) Performance with large data ════════
+The app loads everything into memory and keeps one JSON file on the device. I want to know what breaks first:
+1. 5,000 items · 20,000 invoices · 100,000 stock moves: what happens on app start, opening the invoice list, opening reports, searching, saving an invoice?
+2. Live search on every keystroke (core/utils/item_search.dart and every screen) — any debounce? Does it scan all items?
+3. Are _recomputeStock and _ensureOpeningMoves called on every edit? Do they walk every move?
+4. Lots of notifyListeners plus rebuilding the whole tree?
+5. exportJson / snapshotBytes / the automatic backup: does it rewrite the whole file every 12 hours?
+6. First sync: one fetch per collection?
+7. Read test/perf_bench_test.dart, say what it covers, what it does not, and what numbers it measures.
+8. If large data is not a problem, say so plainly and drop this section.
+
+
+════════ 9) Edge cases and crashes ════════
+Look for anything that crashes the app or leaves a screen stuck:
+- Zero: zero quantity, zero price, 100% discount, pieces/carton = 0 (division by zero in measurement), missing size, an item with no price at all.
+- Large and negative numbers, and inputs with spaces or letters in numeric fields.
+- Dates: changing the device clock, midnight, end of month, new year, an invoice dated in the future, an expired quote, an overdue credit invoice.
+- Text: a very long name, emoji, Arabic + English in one field, Arabic-Indic digits in input, search with symbols.
+- Files: corrupt logo, old or incomplete backup, JSON with an unexpected key, missing app folder, device nearly out of space.
+- Lifecycle: setState after dispose, a Future returning to a closed screen, double-tapping a button, back once/twice, killing the app mid-save, restoring during a sync.
+- Settings: two showrooms on one device, changing the specialty after data exists, changing the showroom code, guest mode.
+
+
+════════ 10) Known and open — do not re-report as new ════════
+These are known decisions and open items. Mention them in your report only if you think one is far more serious than described:
+- The invites rules written in 6.37 have not been published to Firebase yet (waiting for the owner's approval).
+- Enforcing the account limit on the server needs a Cloud Function — current decision: enforce in the app.
+- A cloud account removed from the server stays active locally on an offline device until the first connection.
+- A customer collection recorded by a salesperson does not come back on its own after a reinstall (pull is per collection).
+- Thermal printing / printer connection is deferred by the owner's decision.
+- Guest mode is on on purpose until the first production release.
+
+Initial leads — verify them, they are not ready-made findings:
+- assets/tessdata (5.3 MB) is still in pubspec.yaml after camera reading of purchase invoices was removed in 6.23 — does any code use it?
+- FILES.md lists files that are not in the project at all (example: lib/features/purchases/invoice_scan_screen.dart) — the description does not match the code.
+- test/review2_fixes_test.dart is misleadingly named: it is an older fix round about data across multiple devices, not this review.
+
+
+════════ 11) Report shape (last step) ════════
+1. Your understanding of the app in 10–15 lines (who does what, and who holds the money and the stock).
+2. Findings table, worst first, four severities:
+   A — loses data or money
+   B — breaks permissions, or allows sign-in/edit that is not allowed
+   C — breaks a screen or crashes the app
+   D — wrong message, confusing experience, or data that does not match
+   Each row: number | severity | file:line | problem | what actually happens | proposed fix (description, not code).
+3. Things you confirmed are sound (3–5) — so I know what needs no touch.
+4. Things you cannot judge without running on a device or Firebase — and exactly what would need to be run.
+5. The first 3 things you would do if I say "start" — in order, one line of reason each.
+6. The result of section 2 (the 32 items): present / missing, in 32 short lines.
+
+Remember: do not modify any file. No command that changes the project. The report only.</code></pre></details>
+</div>
+
+<p class="foot">قرميدة · مراجعة تانية · نسخة ٦٫٣٩ · <span style="direction:ltr;display:inline-block">48e9beeb</span><br>المراجعة قراءة فقط — مفيش أي ملف بيتعدّل.</p>
+</div>
+<script>
+  function flash(btn, text) {
+    var old = btn.getAttribute('data-old') || btn.textContent;
+    btn.setAttribute('data-old', old);
+    btn.textContent = text;
+    btn.classList.add('done');
+    setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.copy');
+    if (!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    if (!el) return;
+    var text = el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn, 'اتنسخ ✓'); }, function () { fallback(text, btn); });
+    } else {
+      fallback(text, btn);
+    }
+  });
+  function fallback(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash(btn, 'اتنسخ ✓'); } catch (err) { flash(btn, 'انسخ يدوي'); }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
