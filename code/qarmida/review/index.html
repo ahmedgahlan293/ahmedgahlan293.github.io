@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>قرميدة — برومبت مراجعة الكود (٦٫٣٥) — الفريق والاستعادة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FBFAF6;--ink:#0B3B36;--ink-soft:#3F5B57;--mint:#0FA97F;--mint-dark:#0B7A5C;
+        --mint-pale:#E8F5F0;--border:#CFE7DE;--card:#FFFFFF;--amber:#8A6100;--amber-bg:#FFF3D6;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+       line-height:1.8;padding:18px 14px 60px}
+  .wrap{max-width:920px;margin:0 auto}
+  h1{font-size:24px;font-weight:800;margin:0 0 6px}
+  .sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px;margin-bottom:14px}
+  .cmd{background:var(--ink);color:#EAF7F2;border:0}
+  .cmd h2{font-size:14px;margin:0 0 10px;color:#9FE3C9;font-weight:700}
+  .sline{display:flex;align-items:center;gap:8px;padding:3px 0}
+  .sline code{flex:1 1 auto;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+              font-size:13px;color:#EAF7F2;direction:ltr;unicode-bidi:plaintext;text-align:left;overflow-wrap:anywhere}
+  .sline .copy{padding:3px 10px;font-size:11.5px;border-radius:9px;background:rgba(255,255,255,.12);
+               color:#9FE3C9;border:1px solid rgba(159,227,201,.35)}
+  .sline .copy.done{background:var(--mint);color:#fff;border-color:var(--mint)}
+  .buildnote{font-size:12.5px;color:#BFE9D9;margin:10px 0 0}
+  h2.t{font-size:16px;font-weight:800;margin:0 0 8px;color:var(--mint-dark)}
+  p.n{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+  p.n b{color:var(--ink)}
+  .steps{margin:0;padding:0 18px 0 0;font-size:13.5px}
+  .steps li{margin:0 0 8px}
+  .steps code{direction:ltr;display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+              font-size:12px;background:var(--mint-pale);border:1px solid var(--border);border-radius:7px;padding:1px 6px}
+  .grp{font-size:13px;font-weight:800;color:var(--ink);margin:14px 0 6px}
+  .frow{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-top:1px solid var(--border)}
+  .frow:first-of-type{border-top:0}
+  .fp{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:12px;color:var(--mint-dark);font-weight:700;overflow-wrap:anywhere}
+  .fn{font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+  .phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+  .phead h2{font-size:16px;font-weight:800;margin:0;color:var(--ink);flex:1 1 auto}
+  .copy{background:var(--mint-pale);color:var(--mint-dark);border:1px solid var(--border);border-radius:12px;
+        padding:7px 14px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .copy:active{transform:scale(.97)}
+  .copy.done{background:var(--mint);color:#fff;border-color:var(--mint)}
+  pre{margin:10px 0 0;padding:12px;background:#0F2B27;border-radius:14px;overflow:auto;max-height:64vh}
+  pre.rtl{direction:rtl;text-align:right}
+  pre.ltr{direction:ltr;text-align:left}
+  pre code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.75;
+           color:#DCEFE7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:11.5px}
+  .tag{padding:2px 9px;border-radius:99px;font-weight:700;background:var(--mint-pale);color:var(--mint-dark)}
+  .tag.warn{background:var(--amber-bg);color:var(--amber)}
+  .foot{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:24px}
+  @media (max-width:560px){h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>قرميدة — برومبت مراجعة الكود (نسخة ٦٫٣٥)</h1>
+<p class="sub">برومبت جاهز للصق في <b>انتجرافيتي</b>، مراجعة <b>شاشة الفريق</b> و<b>النسخ الاحتياطي والاستعادة</b> — بأسماء الملفات الحقيقية من المشروع. البرومبت <b>قراءة فقط</b>: انتجرافيتي يقرا ويطلع تقرير، ومش بيعدّل ولا سطر.</p>
+
+<div class="card cmd">
+  <h2>أمر واحد يفتح المجلد الصح</h2>
+  <div class="sline">
+    <code id="cmd1">explorer &quot;D:\FlutterProjects\qarmida&quot;</code>
+    <button class="copy" data-copy="cmd1">انسخ</button>
+  </div>
+  <p class="buildnote">شغّله في PowerShell — بيفتح مجلد المشروع. بعدها في انتجرافيتي: File ← Open Folder ← اختار نفس المجلد (D:\FlutterProjects\qarmida).</p>
+</div>
+
+<div class="card">
+  <h2 class="t">إيه اللي البرومبت بيراجعه</h2>
+  <p class="n"><b>٣٢ نقطة مراجعة</b> — ١٦ على شاشة الفريق و١٦ على النسخ الاحتياطي والاستعادة. مش أسئلة عامة: كل نقطة مربوطة بدالة أو ملف بعينه في المشروع.</p>
+  <div class="meta">
+    <span class="tag">الفريق: ١٦ نقطة</span>
+    <span class="tag">الاستعادة: ١٦ نقطة</span>
+    <span class="tag warn">قراءة فقط — بدون تعديل كود</span>
+    <span class="tag">تقرير مرتب بالأخطر</span>
+    <span class="tag">ملف:سطر لكل مشكلة</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="t">إزاي تستخدمه</h2>
+  <ol class="steps">
+    <li>افتح المشروع في انتجرافيتي على المجلد <code>D:\FlutterProjects\qarmida</code> (لو لسه محمّلش نسخة ٦٫٣٥، فك الزيب الأول في نفس المجلد).</li>
+    <li>انسخ البرومبت العربي من تحت — أو الإنجليزي لو الموديل بيرد أحسن بالإنجليزي.</li>
+    <li>الصقه في الشات بتاع انتجرافيتي، وابعته لوحده من غير أي إضافة.</li>
+    <li>سيبه يقرا. أول حاجة هيكتبها «ملخص الفهم» — راجعه، ولو فهم غلط قوله صحّح، وبعدها يكمّل التقرير.</li>
+    <li>اقرا التقرير، وابعتلي اللي فيه (أو خليه في الشات) — وأنا أنفذ اللي توافق عليه في نسخة جديدة.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2 class="t">الملفات اللي البرومبت بيمسّمها</h2>
+  <p class="n">دي الملفات الحقيقية اللي لقيتها في زيب ٦٫٣٥ (٤٤٤ ملف، ١٥٧ ملف Dart جوه lib). البرومبت بيسلّم انتجرافيتي المسارات دي بالحرف، مش أسماء عامة.</p>
+
+  <div class="grp">شاشة الفريق (١٤ ملف)</div>
+  <div class="frow"><code class="fp">lib/features/team/team_screen.dart</code><span class="fn">شاشة الفريق والصلاحيات: القايمة، شيت الحساب، الإيقاف/الحذف، طلبات الانضمام</span></div>
+<div class="frow"><code class="fp">lib/features/team/add_account_screen.dart</code><span class="fn">شاشة «حساب جديد» / تعديل حساب: الدور والصلاحيات</span></div>
+<div class="frow"><code class="fp">lib/features/team/invite_qr_screen.dart</code><span class="fn">دعوة موظف بكود QR</span></div>
+<div class="frow"><code class="fp">lib/features/auth/employee_login_screen.dart</code><span class="fn">دخول الموظف من موبايله</span></div>
+<div class="frow"><code class="fp">lib/features/auth/scan_join_screen.dart</code><span class="fn">مسح كود الدعوة</span></div>
+<div class="frow"><code class="fp">lib/cloud/member_service.dart</code><span class="fn">كل عمليات الفريق على السيرفر + الدعوات والمعاملة الواحدة</span></div>
+<div class="frow"><code class="fp">lib/models/member.dart</code><span class="fn">مستند العضو: الدور، الصلاحيات، الحالة، الإصدار</span></div>
+<div class="frow"><code class="fp">lib/models/permission.dart</code><span class="fn">الصلاحيات الثمانية</span></div>
+<div class="frow"><code class="fp">lib/models/role.dart</code><span class="fn">الوظائف وصلاحياتها الافتراضية</span></div>
+<div class="frow"><code class="fp">lib/models/access_policy.dart</code><span class="fn">جدول المجموعات: مين يقرا ومين يكتب</span></div>
+<div class="frow"><code class="fp">lib/models/invite.dart</code><span class="fn">توكن الدعوة وعمرها</span></div>
+<div class="frow"><code class="fp">lib/models/account.dart</code><span class="fn">الحساب المحلي</span></div>
+<div class="frow"><code class="fp">lib/state/app_state.dart</code><span class="fn">الدوال: addAccount ~3594 · updateAccount ~3636 · setPassword ~3647 · setActive ~3656 · removeAccount ~3660 · _inviteMember ~2971 · pushAccountToCloud ~3001 · _pushMember ~3026 · reissueMemberLogin ~3431 · decideJoinRequest ~2908 · loadTeam ~3227 · migrateMembersToCloud ~3463 · teamCount ~2873</span></div>
+<div class="frow"><code class="fp">firestore.rules</code><span class="fn">الجزء match /members/{email} — حوالي سطر ٢٥٠–٣٤١</span></div>
+
+  <div class="grp">النسخ الاحتياطي والاستعادة (١٣ ملف)</div>
+  <div class="frow"><code class="fp">lib/data/local/local_database.dart</code><span class="fn">exportJson ~441 · snapshotBytes ~33 · _logoEmbedded ~476 · _restoreLogo ~494 · _scopedView ~525 · restoreJson ~577 · _flush ~652</span></div>
+<div class="frow"><code class="fp">lib/data/local/backup_snapshot.dart</code><span class="fn">قراءة ملف النسخة والتحقق منه بالكامل</span></div>
+<div class="frow"><code class="fp">lib/data/repositories/backup_repository.dart</code><span class="fn">واجهة التصدير والاستيراد</span></div>
+<div class="frow"><code class="fp">lib/services/auto_backup.dart</code><span class="fn">النسخة التلقائية كل ١٢ ساعة والاحتفاظ ٣ أيام</span></div>
+<div class="frow"><code class="fp">lib/services/restore_points.dart</code><span class="fn">نسخة الأمان قبل أي استعادة (آخر ٥)</span></div>
+<div class="frow"><code class="fp">lib/features/settings/settings_screen.dart</code><span class="fn">_backup ~313 · _restoreFromSaved ~859 · _restoreSample ~884 · _confirmRestore ~891</span></div>
+<div class="frow"><code class="fp">lib/features/settings/restore_pick_sheet.dart</code><span class="fn">اختيار النسخة</span></div>
+<div class="frow"><code class="fp">lib/features/settings/restore_confirm_dialog.dart</code><span class="fn">تأكيد الاستعادة + تحذير النسخة القديمة</span></div>
+<div class="frow"><code class="fp">lib/features/cloud/cloud_restore_screen.dart</code><span class="fn">استعادة المعرض من السيرفر على جهاز جديد</span></div>
+<div class="frow"><code class="fp">lib/state/app_state.dart</code><span class="fn">restoreBackup ~4911 · restoreShowroom ~1036 · exportBackup ~4900</span></div>
+<div class="frow"><code class="fp">lib/cloud/cloud_service.dart</code><span class="fn">fetchShowroom و CloudSnapshot</span></div>
+<div class="frow"><code class="fp">lib/sync/sync_engine.dart</code><span class="fn">تطبيق الصفوف الجاية من السيرفر</span></div>
+<div class="frow"><code class="fp">lib/models/showroom.dart</code><span class="fn">الكود واللوجو ونص الفاتورة</span></div>
+</div>
+
+<div class="card">
+  <div class="phead">
+    <h2>البرومبت — عربي</h2>
+    <button class="copy" data-copy="p-ar">انسخ البرومبت</button>
+  </div>
+  <p class="n">الصقه زي ما هو. مكتوب فيه صريح إنه ممنوع يعدّل أي ملف، وإن أي إصلاح لازم يبني من غير أخطاء.</p>
+  <pre class="rtl"><code id="p-ar">مراجعة كود قرميدة ٦٫٣٥ — الفريق + النسخ الاحتياطي والاستعادة (قراءة فقط)
+
+المشروع: قرميدة — Flutter / Dart لأندرويد. المجلد: D:\FlutterProjects\qarmida
+
+════════ ٠) قواعد صارمة قبل أي حاجة ════════
+- ممنوع تعدّل أي ملف. ممنوع تكتب أو تحذف أو تعمل rename، وممنوع تشغّل flutter pub get أو flutter build أو flutter clean أو أي أمر بيغيّر المشروع. لو عندك أداة تعديل تلقائي، اقفلها.
+- مخرجاتك الوحيدة: تقرير نصي في الآخر. مفيش patch ومفيش &quot;apply&quot;.
+- كل مشكلة تكتبها لازم تكون مربوطة بمسار ملف + رقم سطر حقيقي من المشروع، ومقتطف قصير (٥–١٥ سطر) من الكود نفسه.
+- لو مش متأكد، اكتب «مش متأكد» وفسّر ليه. ممنوع تخمين.
+- الاقتراحات كلها قابلة للتنفيذ في Flutter/Dart من غير باكدجات جديدة، ومن غير ما تكسر البناء.
+- المشروع لازم يفضل يبني بـ flutter analyze و flutter build apk --debug من غير أخطاء. أي اقتراح يخالف ده، ارفضه واكتب بديل.
+
+════════ ١) افهم الأول، وبعدين احكم ════════
+اقرأ الملفات دي بالكامل (مش جزء منها):
+
+شاشة الفريق:
+- lib/features/team/team_screen.dart
+- lib/features/team/add_account_screen.dart
+- lib/features/team/invite_qr_screen.dart
+- lib/features/auth/employee_login_screen.dart
+- lib/features/auth/scan_join_screen.dart
+- lib/cloud/member_service.dart
+- lib/models/member.dart
+- lib/models/permission.dart
+- lib/models/role.dart
+- lib/models/access_policy.dart
+- lib/models/invite.dart
+- lib/models/account.dart
+- lib/state/app_state.dart — دوّر على الدوال دي واقراها كلها: addAccount (~3594)، updateAccount (~3636)، setPassword (~3647)، setActive (~3656)، removeAccount (~3660)، _inviteMember (~2971)، pushAccountToCloud (~3001)، _pushMember (~3026)، reissueMemberLogin (~3431)، decideJoinRequest (~2908)، loadTeam (~3227)، migrateMembersToCloud (~3463)، teamCount (~2873)
+- firestore.rules — الجزء match /members/{email} (حوالي سطر ٢٥٠–٣٤١)
+
+النسخ الاحتياطي والاستعادة:
+- lib/data/local/local_database.dart — exportJson (~441)، snapshotBytes (~33)، _logoEmbedded (~476)، _restoreLogo (~494)، _scopedView (~525)، restoreJson (~577)، _flush (~652)
+- lib/data/local/backup_snapshot.dart
+- lib/data/repositories/backup_repository.dart
+- lib/services/auto_backup.dart
+- lib/services/restore_points.dart
+- lib/features/settings/settings_screen.dart — _backup (~313)، _restoreFromSaved (~859)، _restoreSample (~884)، _confirmRestore (~891)
+- lib/features/settings/restore_pick_sheet.dart
+- lib/features/settings/restore_confirm_dialog.dart
+- lib/features/cloud/cloud_restore_screen.dart
+- lib/state/app_state.dart — restoreBackup (~4911)، restoreShowroom (~1036)، exportBackup (~4900)
+- lib/cloud/cloud_service.dart — fetchShowroom و CloudSnapshot
+- lib/sync/sync_engine.dart — الجزء اللي بيطبق صفوف جاية من السيرفر
+- lib/models/showroom.dart
+
+وبعد القراءة، اكتب ملخص فهمك في ١٥ سطر قبل أي نقد:
+- مين بيقدر يعمل إيه في الفريق (محلي مقابل السيرفر)، ومين الحارس الحقيقي
+- دورة حياة العضو: إنشاء ← دخول ← إيقاف ← حذف
+- إيه بالظبط اللي بيتحفظ في ملف النسخة، وإيه اللي بيتشال وقت الاستعادة
+- الفرق بين «استعادة من نسخة على الجهاز» و«استعادة المعرض من السيرفر»
+
+════════ ٢) راجع شاشة الفريق — ١٦ نقطة ════════
+لكل نقطة: هل فيه مشكلة؟ لو آه: الملف:السطر + إيه اللي بيحصل فعلًا + إيه اللي المفروض يحصل.
+
+١. الصلاحيات: هل كل شاشة بتسأل الصلاحية (AccessPolicy.can) ولا فيه مكان بيستخدم الدور (role) بدل الصلاحية؟ و Member.can بيقول role == owner || permissions — هل ده متسق مع AccessPolicy.can؟
+٢. زرار «إضافة حساب جديد» ظاهر لكل حد عنده teamManage، لكن state.addAccount ← _inviteMember بترفض غير المالك، وقواعد السيرفر بتسمح للمالك بس (allow create: if ownerOf). هل الشاشة بتوعد بحاجة السيرفر بيرفضها؟
+٣. حذف حساب: removeAccount بتتنفذ من الشيت من غير أي تأكيد، وبتشيل محليًا الأول وبعدين السيرفر. إيه اللي يحصل لو السيرفر رفض أو النت قطع؟ والعضو يقدر يدخل بعدها؟
+٤. إيقاف حساب: setActive ← updateAccount بيحفظ محليًا وبعدين بيرفع. لو الرفع فشل، الشاشة بتقول «متوقف» والعضو شغال. إزاي نمنع التناقض ده؟
+٥. المالك: هل فيه أي مسار (شيت الحساب، تعديل، استعادة، مزامنة) يقدر يوقف أو يحذف أو يغيّر دور حساب المالك؟
+٦. حد الحسابات: accountLimit و teamCount — هل بيتحسب صح مع الأعضاء المعلّقين (isPending) والحسابات اللي على السيرفر بس؟ وهل الحد مفروض على السيرفر كمان ولا في الشاشة بس؟
+٧. الانضمام بكود المعرض: العضو المعلّق بيشتغل بصلاحيات بائع قبل موافقة المالك (validSelfJoin). هل ده مقصود وآمن؟ وإيه اللي بيحصل عند الرفض — المستند بيتشال فعلًا؟
+٨. دعوة QR: توكن ٣٢ بايت + عمر ١٠ دقايق + usedAt + معاملة واحدة. هل فيه أي مسار يسمح باستخدام نفس التوكن مرتين، أو انضمام بصلاحيات أعلى من اللي في الدعوة؟
+٩. reissueMemberLogin: بيصدر إيميل دخول جديد وبعدها بيحذف القديم. لو الحذف فشل، الحساب القديم يفضل شغال — إزاي نتأكد؟
+١٠. تغيير كلمة سر عضو سحابي: الشاشة بتعمل reissueMemberLogin، و setPassword للحسابات المحلية بس. هل فيه مسار بيوعد بتغيير كلمة سر Firebase من غير ما يغيّرها؟
+١١. هل تغيير الصلاحيات بيوصل لجهاز الموظف فورًا (watchMember / refresh / joinAsEmployee)؟ وإيه اللي يحصل لو جهازه كان أوفلاين وقت التغيير؟
+١٢. تعارض محلي/سحابي: updateAccount بيحفظ محلي وبعدين يرفع، و _pushMember بيبني Member جديد. هل فيه حالة بيكتب فوق تغيير أحدث على السيرفر (uid / issue / approval)؟
+١٣. _inviteMember و _pushMember و migrateMembersToCloud: هل الترحيل ممكن يعمل مستندات مكررة أو يفشل نص-نص؟ وهل _migratedCloud ممكن يخلي الترحيل يتخطى حسابات؟
+١٤. memberOf(account) بيطابق بالإيميل السحابي. إيه اللي يحصل لحساب مالوش cloudEmail بعد استعادة نسخة قديمة — يفضل يظهر «لسه ما اترحّلش» للأبد؟
+١٥. شاشة invite_qr_screen: هل بتتعامل مع انتهاء الدعوة، وفشل توليد QR، ومشاركة اللينك؟ وهل بتتأكد إن المعرض مربوط قبل ما تعرض كود؟
+١٦. القواعد في firestore.rules (match /members/{email}): هل فيه ثغرة تسمح لعضو يرفع صلاحياته، أو يقرا مستند عضو تاني، أو يعمل عضوية لمعرض مش بتاعه؟ وهل القواعد مطابقة لجدول kCollectionRules في access_policy.dart؟
+
+════════ ٣) راجع النسخ الاحتياطي والاستعادة — ١٦ نقطة ════════
+١٧. تغطية الملف: قارن exportJson بـ restoreJson وبـ BackupSnapshot._listKeys. إيه بالظبط اللي بيتصدّر (أصناف، فواتير، عملاء، دفعات، خزنة، كتالوج، مصروفات، سجل حركات، حسابات، حركات مخزن، أرقام المسلسل، الأرصدة الافتتاحية، اللوجو، بيانات المعرض، prefs) وإيه اللي بيضيع أو مش بيتحقق منه؟
+١٨. stockMoves مش في _listKeys ولا في التحقق. هل ممكن نسخة ناقصة حركات مخزن تعدّي وتستعيد رصيد غلط؟
+١٩. التكرار: بعد الاستعادة، هل ممكن صفوف تتكرر (أصناف/فواتير/دفعات) لأن _data بيتبدل بالكامل بس المزامنة شايلة نسخة قديمة؟
+٢٠. الطابور والمزامنة: restoreJson بيسيب session و syncQueue زي ما هما. هل ده معناه إن عمليات قديمة في الطابور هتترفع بعد الاستعادة وتكتب فوق البيانات المستعادة؟ وإيه اللي يحصل للمعارض التانية على نفس الملف؟
+٢١. نسخة الأمان: RestorePoints.saveBytes(snapshotBytes()) قبل الاستبدال. هل بتتحفظ دايمًا؟ إيه اللي يحصل لو الحفظ فشل؟ و keep = 5 — هل ممكن تمسح نسخة مهمة؟ وهل الاستعادة بترفض تكمل لو الحفظ فشل؟
+٢٢. الاستعادة على قاعدة فاضية: جهاز جديد مفيش معرض — هل الوصول للاستعادة ممكن أصلًا؟ وإيه اللي بيتبني؟
+٢٣. الاستعادة على قاعدة فيها بيانات: هل كل مفاتيح المعرض القديم بتتشال (مفيش بقايا معرض سابق)؟ وإيه اللي يحصل للمفاتيح اللي على الجهاز ومش في الملف (إعدادات جديدة مثلًا)؟
+٢٤. اللوجو: base64 جوه الملف، و _restoreLogo بيكتب ملف ويوجّه logoPath. لو الملف مش صورة، أو الاسم بدون امتداد، أو اللوجو مش موجود في النسخة — الشاشة والفاتورة بيظهروا إزاي؟
+٢٥. الإعدادات: نص الفاتورة، ترتيب كروت الرئيسية، إعدادات المعرض — هل كلها جوه showroom / prefs وبتترجع فعلًا؟ وإيه اللي بيتحفظ في prefs أصلًا؟
+٢٦. الفريق بعد الاستعادة: accounts بترجع مع النسخة. إيه اللي يحصل لو عضو اتشال من السيرفر ورجعت نسخة قديمة — بيرجع يشتغل؟
+٢٧. أرقام الفواتير: nextInvoiceSerial و nextPurchaseSerial بترجع مع النسخة. هل ممكن رقم يتكرر بعد الاستعادة (bumpSerialsToLatest)؟ وهل الترقيم لكل جهاز؟
+٢٨. الاستعادة من السيرفر (restoreShowroom): بتاخد snapshot.members و cash و payments و expenses و parties و quotes. إيه اللي ناقص عن النسخة المحلية (مثلًا activityLog، catalogRemovedSeeds، الأرصدة الافتتاحية)؟ وهل الخزنة ممكن ترجع صفر؟
+٢٩. التراجع: لو الاستعادة السحابية فشلت في النص، deleteLocalShowroom بيتنفذ. هل ده آمن لو الجهاز كان فيه بيانات؟ وهل ممكن يمسح حاجة مش بتاعة المعرض؟
+٣٠. الاستعادة المحلية فشلت في النص: مفيش rollback في restoreJson بعد _data..clear()..addAll(restored). إيه اللي يحصل لو _flush فشل؟
+٣١. مصدر الملف: _restoreFromSaved بتقرا من مجلد التطبيق بس، ومفيش استيراد ملف JSON جاي من برة (واتساب/درايف/الكمبيوتر). هل ده نقص حقيقي؟ وإيه أرخص طريقة آمنة تضيفه؟
+٣٢. النسخ التلقائي: كل ١٢ ساعة، محفوظ ٣ أيام، وبيتنفّذ عند فتح التطبيق بس. هل ده كافي؟ وإيه اللي يحصل لو التطبيق مقفول أسبوع؟
+
+════════ ٤) شكل التقرير (آخر خطوة — ممنوع أي كود نهائي) ════════
+١. ملخص الفهم اللي كتبته في المرحلة ١.
+٢. جدول المشاكل مرتب بالأخطر، بأربع درجات:
+   أ — يفقد بيانات أو فلوس
+   ب — يخترق صلاحيات أو يسمح بدخول مش مسموح
+   ج — بيكسر شاشة أو يخلي البناء/التطبيق يقع
+   د — رسالة غلط أو تجربة مربكة
+   كل صف: الرقم | الخطورة | الملف:السطر | المشكلة | إيه اللي بيحصل فعلًا | الإصلاح المقترح (وصف، مش كود)
+٣. حاجات اتأكدت إنها سليمة (٣–٥ حاجات) — عشان أعرف إيه اللي مش محتاج لمس.
+٤. حاجات مش قادر تحكم عليها من غير تشغيل على جهاز أو فايربيس.
+٥. أول ٣ حاجات تنفّذها لو قلتلك «ابدأ» — بالترتيب وبسبب كل واحدة.
+
+افتكر: ممنوع تعديل أي ملف. التقرير بس.</code></pre>
+</div>
+
+<div class="card">
+  <div class="phead">
+    <h2>البرومبت — English</h2>
+    <button class="copy" data-copy="p-en">Copy prompt</button>
+  </div>
+  <p class="n">Same review, same file paths — for models that answer better in English.</p>
+  <pre class="ltr"><code id="p-en">Qarmida 6.35 code review — Team screen + Backup &amp; Restore (read only)
+
+Project: Qarmida — Flutter / Dart, Android. Folder: D:\FlutterProjects\qarmida
+
+════════ 0) Hard rules before anything else ════════
+- Do not modify any file. No writes, deletes or renames. Do not run flutter pub get, flutter build, flutter clean, or any command that changes the project. If your tool has auto-edit, turn it off.
+- Your only output is a text report at the end. No patch, no &quot;apply&quot;.
+- Every issue you report must be tied to a real file path + line number in the project, with a short excerpt (5–15 lines) of the actual code.
+- If you are not sure, write &quot;not sure&quot; and explain why. Never guess.
+- All suggestions must be implementable in Flutter/Dart with no new packages, and must not break the build.
+- The project must keep building with flutter analyze and flutter build apk --debug with no errors. Reject any suggestion that breaks that and give a workable alternative.
+
+════════ 1) Understand first, judge after ════════
+Read these files in full (not fragments):
+
+Team screen:
+- lib/features/team/team_screen.dart
+- lib/features/team/add_account_screen.dart
+- lib/features/team/invite_qr_screen.dart
+- lib/features/auth/employee_login_screen.dart
+- lib/features/auth/scan_join_screen.dart
+- lib/cloud/member_service.dart
+- lib/models/member.dart
+- lib/models/permission.dart
+- lib/models/role.dart
+- lib/models/access_policy.dart
+- lib/models/invite.dart
+- lib/models/account.dart
+- lib/state/app_state.dart — find and read all of these: addAccount (~3594), updateAccount (~3636), setPassword (~3647), setActive (~3656), removeAccount (~3660), _inviteMember (~2971), pushAccountToCloud (~3001), _pushMember (~3026), reissueMemberLogin (~3431), decideJoinRequest (~2908), loadTeam (~3227), migrateMembersToCloud (~3463), teamCount (~2873)
+- firestore.rules — the match /members/{email} block (roughly lines 250–341)
+
+Backup and restore:
+- lib/data/local/local_database.dart — exportJson (~441), snapshotBytes (~33), _logoEmbedded (~476), _restoreLogo (~494), _scopedView (~525), restoreJson (~577), _flush (~652)
+- lib/data/local/backup_snapshot.dart
+- lib/data/repositories/backup_repository.dart
+- lib/services/auto_backup.dart
+- lib/services/restore_points.dart
+- lib/features/settings/settings_screen.dart — _backup (~313), _restoreFromSaved (~859), _restoreSample (~884), _confirmRestore (~891)
+- lib/features/settings/restore_pick_sheet.dart
+- lib/features/settings/restore_confirm_dialog.dart
+- lib/features/cloud/cloud_restore_screen.dart
+- lib/state/app_state.dart — restoreBackup (~4911), restoreShowroom (~1036), exportBackup (~4900)
+- lib/cloud/cloud_service.dart — fetchShowroom and CloudSnapshot
+- lib/sync/sync_engine.dart — the part that applies rows coming from the server
+- lib/models/showroom.dart
+
+Then write your understanding in about 15 lines before any criticism:
+- who can do what in the team (local vs server), and who the real guard is
+- the member lifecycle: create → join → suspend → delete
+- exactly what goes into a backup file, and what is dropped during a restore
+- the difference between &quot;restore from a file on the device&quot; and &quot;restore the showroom from the server&quot;
+
+════════ 2) Review the team screen — 16 points ════════
+For each point: is there a problem? If yes: file:line + what actually happens + what should happen.
+
+1. Permissions: does every screen check the permission (AccessPolicy.can), or is there a place using the role instead? Member.can says role == owner || permissions — is that consistent with AccessPolicy.can?
+2. The &quot;add new account&quot; button shows for anyone with teamManage, but state.addAccount → _inviteMember rejects non-owners and the server rules allow only the owner (allow create: if ownerOf). Does the UI promise something the server refuses?
+3. Deleting an account: removeAccount runs from the sheet with no confirmation, removes locally first, then the server. What happens if the server refuses or the network drops? Can the member still sign in afterwards?
+4. Suspending: setActive → updateAccount saves locally then pushes. If the push fails, the screen says &quot;suspended&quot; while the member is still working. How do we prevent that mismatch?
+5. Owner: is there any path (account sheet, edit, restore, sync) that can suspend, delete or change the role of the owner account?
+6. Account limit: accountLimit and teamCount — is it counted correctly with pending members (isPending) and with server-only accounts? Is the limit enforced on the server too, or only in the UI?
+7. Joining with the showroom code: a pending member works with salesperson permissions before the owner approves (validSelfJoin). Is that intended and safe? What happens on reject — is the document actually removed?
+8. QR invite: 32-byte token + 10-minute lifetime + usedAt + a single transaction. Is there any path that lets the same token be used twice, or lets someone join with higher permissions than the invite carries?
+9. reissueMemberLogin: creates a new login email and then deletes the old one. If the delete fails, the old account keeps working — how do we make sure?
+10. Changing a cloud member&#x27;s password: the screen calls reissueMemberLogin, while setPassword is for local accounts only. Is there a path that promises a Firebase password change without actually changing it?
+11. Do permission changes reach the member&#x27;s device immediately (watchMember / refresh / joinAsEmployee)? And what if their device was offline when the change happened?
+12. Local/server conflict: updateAccount saves locally then pushes, and _pushMember builds a fresh Member. Is there a case where it overwrites a newer server change (uid / issue / approval)?
+13. _inviteMember, _pushMember and migrateMembersToCloud: can the migration create duplicate documents or fail half-way? Can _migratedCloud make it skip accounts?
+14. memberOf(account) matches on the cloud email. What happens to an account with no cloudEmail after restoring an old backup — does it show &quot;not migrated yet&quot; forever?
+15. The invite_qr_screen: does it handle an expired invite, QR generation failure, and sharing the link? Does it check the showroom is linked before showing a code?
+16. The rules in firestore.rules (match /members/{email}): any hole that lets a member raise their own permissions, read another member&#x27;s document, or create a membership in a showroom that isn&#x27;t theirs? Do the rules match the kCollectionRules table in access_policy.dart?
+
+════════ 3) Review backup and restore — 16 points ════════
+17. File coverage: compare exportJson with restoreJson and BackupSnapshot._listKeys. Exactly what is exported (items, invoices, parties, payments, cash entries, catalog, expenses, activity log, accounts, stock moves, serial counters, opening balances, logo, showroom data, prefs) and what gets lost or is never validated?
+18. stockMoves is in neither _listKeys nor the validation. Can a backup with missing stock moves pass and restore a wrong balance?
+19. Duplicates: after a restore, can rows duplicate (items/invoices/payments) because _data is replaced wholesale while sync still holds an old copy?
+20. Queue and sync: restoreJson keeps session and syncQueue untouched. Does that mean old queued operations get pushed after the restore and overwrite the restored data? And what happens to other showrooms on the same data file?
+21. Safety copy: RestorePoints.saveBytes(snapshotBytes()) runs before the swap. Is it always saved? What if saving fails? With keep = 5, can a useful copy be deleted? Does the restore refuse to continue if the safety copy fails?
+22. Restore onto an empty database: a new device with no showroom — is the restore reachable at all? What gets built?
+23. Restore onto a database with data: are all old showroom keys removed (no leftovers)? What happens to keys present on the device but absent from the file (e.g. newer settings)?
+24. Logo: base64 inside the file, _restoreLogo writes a file and points logoPath at it. If the data is not an image, the name has no extension, or the backup has no logo — how do the header and invoice look?
+25. Settings: invoice footer, home card order, showroom settings — are they all inside showroom / prefs and actually restored? What is stored in prefs anyway?
+26. Team after restore: accounts come back with the backup. What happens if a member was removed on the server and an old backup is restored — do they work again?
+27. Invoice numbers: nextInvoiceSerial and nextPurchaseSerial come back with the backup. Can a number repeat after a restore (bumpSerialsToLatest)? Is numbering per device?
+28. Restore from the server (restoreShowroom): it takes snapshot.members, cash, payments, expenses, parties, quotes. What is missing compared with the local backup (e.g. activityLog, catalogRemovedSeeds, opening balances)? Can the drawer come back at zero?
+29. Rollback: if the cloud restore fails half-way, deleteLocalShowroom runs. Is that safe when the device had data? Can it delete anything that isn&#x27;t part of the showroom?
+30. Local restore failing half-way: restoreJson has no rollback after _data..clear()..addAll(restored). What happens if _flush fails?
+31. File source: _restoreFromSaved reads only from the app folder; there is no import of a JSON file from outside (WhatsApp/Drive/PC). Is that a real gap? What is the cheapest safe way to add it?
+32. Auto backup: every 12 hours, kept 3 days, and only runs when the app opens. Is that enough? What happens if the app stays closed for a week?
+
+════════ 4) Report format (last step — no final code) ════════
+1. The understanding summary you wrote in step 1.
+2. A table of issues sorted by severity, four levels:
+   A — loses data or money
+   B — permission hole, or allows a login that should not be allowed
+   C — breaks a screen, the build, or crashes the app
+   D — wrong message or confusing experience
+   Each row: number | severity | file:line | issue | what actually happens | suggested fix (description, not code)
+3. Things you verified as sound (3–5) — so I know what not to touch.
+4. Things you cannot judge without running on a device or against Firebase.
+5. The first 3 things you would implement if I say &quot;start&quot; — in order, with the reason for each.
+
+Remember: do not modify any file. Report only.</code></pre>
+</div>
+
+<p class="foot">قرميدة · نسخة ٦٫٣٥ · برومبت مراجعة الفريق والاستعادة — صفحة واحدة، مفيش أي تعديل على المشروع.</p>
+
+</div>
+<script>
+  function flash(btn, text){
+    var old = btn.getAttribute('data-old') || btn.textContent;
+    btn.setAttribute('data-old', old);
+    btn.textContent = text;
+    btn.classList.add('done');
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  }
+  function fallback(text, btn){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); flash(btn,'اتنسخ ✓'); }catch(err){ flash(btn,'انسخ يدوي'); }
+    document.body.removeChild(ta);
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.copy');
+    if(!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    if(!el) return;
+    var text = el.textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ flash(btn,'اتنسخ ✓'); }, function(){ fallback(text, btn); });
+    } else { fallback(text, btn); }
+  });
+</script>
+</body>
+</html>
