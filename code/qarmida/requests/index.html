@@ -71,18 +71,30 @@
 <body>
 <div class="wrap">
 <h1>طلبات أحمد على قرميدة</h1>
-<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>١ يناير ٢٠٢٧</b>.</p>
+<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>٢ يناير ٢٠٢٧</b>.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: ١٣٤</span>
+  <span class="pill done">تم: ١٤٦</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ٢٤</span>
+  <span class="pill todo">لسه: ١٣</span>
   <span class="pill canceled">اتلغى: ١</span>
 </div>
 
+<h2>شاشة «جرد» المعرض كله — ٦٫٣٧</h2>
+<p class="h2sub">طلب من أحمد ١ يناير ٢٠٢٧ (٩:٢٧ م)، وافق على الشكل «ب» والأيقونة واللون النبيتي في ٩:٣٣ م، واتنفّذ في <b>٦٫٣٧</b>.</p>
+<ul class="reqs">
+  <li class="req done">
+    <span class="st done">تم</span>
+    <div class="rb">
+      <p class="t">كارت «جرد» في الرئيسية بعد «المخزن» (لون نبيتي وأيقونة 3D خاصة) + شاشة جرد المعرض كله: بحث بالاسم/الكود/المقاس، فلترين «كل الأصناف» و«اللي اتغيّر بس» بعدّاد، كارت لكل صنف بكميته الدفترية الكاملة وخانة عدّ (− رقم +)، وشريط سفلي بسبب الفرق (فرق جرد/تالف/كسر) وزرار «حفظ الجرد · كام صنف اتغيّر». الحفظ بيسجّل حركة مخزن بنفس منطق جرد الصنف الواحد وبصلاحية الجرد.</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتعمل في ٦٫٣٧ · count_screen.dart · home_shell.dart · assets/icons3d/count.png</p>
+    </div>
+  </li>
+</ul>
+
 <h2>مراجعة ٦٫٣٥ — الفريق والنسخ والاستعادة</h2>
-<p class="h2sub">مراجعة قراءة فقط على نسخة ٦٫٣٥: ٣٢ ملاحظة. التسعة الأخطر (درجة «أ» — اللي بتفقد بيانات أو فلوس) اتصلحوا في <b>٦٫٣٦</b>، والباقي ٢٣ ملاحظة (ب/ج/د) لسه — دول مراحل ٦٫٣٧ و٦٫٣٨.</p>
+<p class="h2sub">مراجعة قراءة فقط على نسخة ٦٫٣٥: ٣٢ ملاحظة. التسعة الأخطر (درجة «أ» — اللي بتفقد بيانات أو فلوس) اتصلحوا في <b>٦٫٣٦</b>، والأحداشر بتوع الصلاحيات والدخول (درجة «ب») اتصلحوا في <b>٦٫٣٧</b>، والباقي ١٢ ملاحظة (ج/د) لسه — دول مرحلة ٦٫٣٨.</p>
 <div class="legend">
   <span class="sev sev-a">أ · بيفقد بيانات أو فلوس</span>
   <span class="sev sev-b">ب · صلاحيات</span>
@@ -162,81 +174,92 @@
       <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٦</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>طلب الانضمام اللي الموظف بعته بيفضل مستني موافقتك، لكن التطبيق بيقراه كأنه موافق عليه — فمفيش طلب بيظهر لك، ولو عدّلت بيانات العضو بيتوافق عليه بالغلط.</p>
       <p class="ref" dir="ltr">ملاحظة ١٠ · member.dart:136-163 · app_state.dart:2904</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>لما تعمل دخول جديد لموظف، لو مسح الدخول القديم فشل (النت قطع مثلًا) التطبيق بيقول تم، والدخول القديم بيفضل شغال على السيرفر.</p>
       <p class="ref" dir="ltr">ملاحظة ١١ · member_service.dart:853-857</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>رفع بيانات عضو من غير ما تكون محمّلة من السيرفر ممكن يمسح ربط موبايله، فأي حد تاني يقدر يربط الحساب بدله.</p>
       <p class="ref" dir="ltr">ملاحظة ١٢ · app_state.dart:3035-3052</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>إنشاء عضو جديد ممكن يكتب فوق عضو موجود بالفعل، ويمسح ربط موبايل موظف داخل خلاص.</p>
       <p class="ref" dir="ltr">ملاحظة ١٣ · member_service.dart:342-352</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>دعوة الانضمام: مدير يقدر يعمل دعوة بصلاحيات أعلى من صلاحيته، وأي حد عنده اللينك يقدر يحرق الدعوة قبل ما الموظف يستخدمها.</p>
       <p class="ref" dir="ltr">ملاحظة ١٤ · firestore.rules:437 · 450-453</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>حذف الحساب بيتم على طول من غير سؤال، والموظف بيختفي من الشاشة قبل ما نتأكد إنه اتشال من السيرفر — فممكن يفضل شغال.</p>
       <p class="ref" dir="ltr">ملاحظة ١٥ · app_state.dart:3660-3685 · team_screen.dart:472-482</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>مفيش حماية على الجهاز نفسه: أي حد يفتح شاشة الفريق يقدر يوقف حساب صاحب المعرض أو يغيّر صلاحياته.</p>
       <p class="ref" dir="ltr">ملاحظة ١٦ · app_state.dart:3636-3658 · 2977-2982</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>لو الموظف اتوقف أو اتشال وهو أوفلاين، أول ما يفتح التطبيق بيتقفل حسابه بس وبيانات المعرض بتفضل على جهازه، وتغيير صلاحياته مش بيوصل لجهازه بعد كده.</p>
       <p class="ref" dir="ltr">ملاحظة ١٧ · app_state.dart:3564-3592</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>عدد الحسابات المسموح بيه بيتحسب غلط (بيعدّ صاحب المعرض مرتين أو بيتجاهل أعضاء موجودين على السيرفر)، والسيرفر نفسه مش بيمنع الزيادة.</p>
       <p class="ref" dir="ltr">ملاحظة ١٨ · firestore.rules:317 · app_state.dart:2868-2882</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧ — الفرض على السيرفر مؤجل (محتاج Cloud Function والخطة المدفوعة)</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>اللوجو اللي بيرجع مع الاستعادة مش بيتأكد إنه صورة ولا إن اسمه سليم قبل ما يتكتب على الجهاز، فممكن يتحفظ في مكان غلط أو يعمل مشكلة في العرض.</p>
       <p class="ref" dir="ltr">ملاحظة ١٩ · local_database.dart:494-510</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
-  <li class="req todo sb">
-    <span class="st todo">لسه</span>
+  <li class="req done sb">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t"><span class="sev sev-b">ب</span>نسخة قديمة بترجّع حسابات موظفين شلتهم، بباسورداتهم وصلاحياتهم، ويقدروا يدخلوا على الجهاز أوفلاين.</p>
       <p class="ref" dir="ltr">ملاحظة ٢٠ · local_database.dart:602-603</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٧</p>
     </div>
   </li>
   <li class="req todo sc">
