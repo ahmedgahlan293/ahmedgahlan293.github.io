@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٣٨</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٣٩</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,6 +180,8 @@
 .badge.v637{background:#6E1B3A;color:#fff;border:1px solid #6E1B3A}
 .badge.v638{background:#1B4F9C;color:#fff;border:1px solid #1B4F9C}
 .badge.v638m{background:#8A6100;color:#fff;border:1px solid #8A6100}
+.badge.v639{background:#1B4F9C;color:#fff;border:1px solid #1B4F9C}
+.badge.v639m{background:#8A6100;color:#fff;border:1px solid #8A6100}
 </style>
 </head>
 <body>
@@ -191,6 +193,684 @@
   <div style="font-size:16px;color:#3F5B57;margin-top:6px;line-height:1.8">خطوات من الأول للآخر: تنزيل LM Studio 0.4.32، الموديل المناسب لـ ٢٤ جيجا رام من غير كارت شاشة، الإعدادات المهمة، وبرومبت جاهز لمراجعة ملف كود واحد من قرميدة.</div>
   <div style="margin-top:12px"><span style="display:inline-block;background:#0FA97F;color:#fff;font-weight:800;font-size:16px;padding:10px 20px;border-radius:14px">افتح صفحة الخطوات</span></div>
 </a>
+<h2 class="sec">جديد في ٦٫٣٩ <small>(٦ ملفات)</small></h2>
+<div class="file" id="f9700">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">docs/RELEASE-v6.39.md</span>
+      <div class="meta"><span class="badge v639">جديد في ٦٫٣٩</span><span class="lines">٧٢ سطر · ٥ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c9700">انسخ الكود</button>
+  </div>
+  <p class="fdesc">ملف الإصدار: البندين، والدليل إن كود التطبيق كان سليم وإن الغلط كان في الاختبار، والملفات اللي اتغيّرت.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9700"># قرميدة ٦٫٣٩ · ربح المرتجع بعد رفع سعر الشراء + صياغة الكمية
+
+الأساس: ٦٫٣٨. النسخة دي بتقفل الفشلين اللي كانوا قدامها في الاختبارات، ومفيش أي
+حاجة تانية اتغيّرت.
+
+## ١) ربح المرتجع بعد رفع سعر الشراء · **التطبيق كان سليم، والغلط كان في الاختبار**
+
+الاختبار `test/cost_at_sale_test.dart` (اختبار «مرتجع بعد رفع سعر الشراء بيرجّع
+الربح لقيمته قبل البيع») كان بيقيس ربح فترة **١ ديسمبر ٢٠٢٦ إلى ٣١ ديسمبر ٢٠٢٦**،
+والفواتير جواه بتتسجل بتاريخ الحفظ الحقيقي. أول ما عدّينا ٣١ ديسمبر، البيع
+والمرتجع بقوا الاتنين برّه الفترة، فربح الفترة رجع صفر. الرقم صفر مالوش أي علاقة
+بتكلفة المرتجع.
+
+**الدليل إن كود التطبيق سليم** (اتقاس على ٦٫٣٨ زي ما هي، من غير أي تعديل في الكود):
+
+- بند فاتورة البيع بيتخزن عليه `unitCost` = ١٠٠ ج.م، وهي تكلفة وقت البيع
+  (`stampCosts` في `AppState`).
+- المرتجع بيورّث نفس التكلفة من الفاتورة الأصلية، مش سعر الشراء الحالي
+  (`inheritReturnCosts`، وشاشة المرتجع نفسها بتنقل `unitCost` من البند الأصلي).
+- ربح المرتجع طلع ١٠٠٠ ج.م، وربح الفترة رجع صفر بعد ما سعر الشراء اترفع لـ١٥٠،
+  بالحرف اللي الاختبار عايزه.
+- لما اتحطّت تواريخ صريحة للفواتير جوه ديسمبر على الكود الأصلي، الاختبار عدّى كله
+  من غير أي تغيير في التطبيق.
+
+**الإصلاح:** أربع سطور في ملف الاختبار بس، `at:` على الشراء الأول (١ ديسمبر) والبيع
+(٥ ديسمبر) والشراء التاني (١٠ ديسمبر) والمرتجع (١٢ ديسمبر). الاستنتاجات (expect)
+زي ما هي بالحرف، والاختبار بقى نتيجته واحدة مهما كان تاريخ تشغيله.
+
+**مفيش أي سطر اتغيّر في كود التطبيق في البند ده.**
+
+## ٢) صياغة الكمية · «2 بلاطة» بدل «بلاطتين»
+
+`lib/core/format/units_fmt.dart`: الرقم ٢ بقى بيتكتب بالعدد زي باقي الأرقام:
+
+| العدد | قبل | بعد |
+| --- | --- | --- |
+| ١ | كرتونة واحدة | كرتونة واحدة |
+| ٢ | بلاطتين | 2 بلاطة |
+| ٥ | 5 بلاطات | 5 بلاطات |
+| ٦٧ | 67 كرتونة | 67 كرتونة |
+
+ودي نفس الدالة اللي بتستخدمها كل الشاشات، فالتصحيح ظهر في كل مكان مرة واحدة:
+الفاتورة ومعاينتها، الـPDF، نص المشاركة وواتساب، ورقة إضافة بند في البيع، المخزن،
+النواقص، الجرد، وتقرير المرتجعات.
+
+**صور الشاشات (golden):** ست صور اتغيّرت، والفرق فيها هو نفس النص بس:
+`07-invoice`، `10-invoice-draft`، `11-invoice-draft-bottom`، `15-purchase-draft`،
+`57-purchase-extras`، `61-invoice-draft-single-save`. الفروق اتراجعت بعينها على
+صور المقارنة: «بلاطتين» بقت «2 بلاطة» ومفيش أي فرق تاني في التخطيط. باقي ٧٠ صورة
+زي ما هي بالبكسل (اتأكدت بمقارنة الصور صورة صورة).
+
+## ٣) flutter analyze
+
+كان فيه ٣ تحذيرات قديمة من ٦٫٣٨ (imports مش مستخدمة في `test/v638_fixes_test.dart`)،
+اتشالوا عشان `flutter analyze` يبقى «No issues found!». مفيش أي تغيير سلوك.
+
+## رقم النسخة
+
+`pubspec.yaml` ← `6.39.0+39`.
+
+## ملفات اتغيّرت
+
+- `lib/core/format/units_fmt.dart` · صياغة الرقم ٢.
+- `test/cost_at_sale_test.dart` · تواريخ `at:` بس، والاستنتاجات زي ما هي.
+- `test/v638_fixes_test.dart` · شيل ٣ imports مش مستخدمة (تحذيرات analyze).
+- `test/goldens/` · ست صور اتحدّثت بعد تغيير النص.
+- `pubspec.yaml` · ٦٫٣٩٫٠+٣٩.
+- `docs/RELEASE-v6.39.md` و `docs/TESTS-v6.39.md` · جداد.
+
+## اللي ما اتغيّرش
+
+الشاشات والتصميم، `firestore.rules`، المزامنة، ومنطق الفلوس والمخزون والتكلفة.
+</code></pre></details>
+</div>
+<div class="file" id="f9701">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">docs/TESTS-v6.39.md</span>
+      <div class="meta"><span class="badge v639">جديد في ٦٫٣٩</span><span class="lines">٢٩ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c9701">انسخ الكود</button>
+  </div>
+  <p class="fdesc">جدول اختبارات ٦٫٣٩: analyze صفر ملاحظات، ٦٣٠ اختبار ناجح، والست صور اللي اتغيّرت.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9701"># جدول اختبارات ٦٫٣٩
+
+كل الاختبارات دي اشتغلت على المشروع نفسه (Flutter 3.50.4 / Dart 3.14.4).
+
+| # | الاختبار | النتيجة |
+|---|---|---|
+| ١ | `flutter analyze` · المشروع كله | ✅ No issues found |
+| ٢ | `flutter test` · كل المشروع (٦٣٠ اختبار) | ✅ ٦٣٠ ناجح، صفر فشل |
+| ٣ | `test/cost_at_sale_test.dart` · الأربعة (منهم «مرتجع بعد رفع سعر الشراء بيرجّع الربح لقيمته قبل البيع») | ✅ ناجح |
+| ٤ | `test/measurement_test.dart` · «الصياغة العربية للتفصيل»: «67 كرتونة و2 بلاطة» | ✅ ناجح |
+| ٥ | باقي `test/measurement_test.dart` (٢٣ اختبار: متر/كرتونة/بلاطة، الفلوس بالقروش، الفواتير) | ✅ ناجح |
+| ٦ | صور الشاشات: ٦ صور اتغيّرت بسبب النص (`07-invoice`, `10-invoice-draft`, `11-invoice-draft-bottom`, `15-purchase-draft`, `57-purchase-extras`, `61-invoice-draft-single-save`) | ✅ اتحدّثت واتراجعت بعينها: الفرق «بلاطتين» ← «2 بلاطة» بس |
+| ٧ | باقي ٧٠ صورة golden | ✅ زي ما هي بالبكسل |
+| ٨ | `test/v638_fixes_test.dart` بعد شيل الـimports | ✅ ناجح، وصفر تحذيرات |
+| ٩ | بناء APK وتجربة على الموبايل | ⏳ على جهازك (مفيش Android SDK في بيئة الشغل) |
+
+## ملاحظة على عدد الاختبارات
+
+المشروع فيه **٦٣٠ اختبار** معلن (`test(...)` و`testWidgets(...)`)، والعدد ده نفسه
+طلع من التشغيل الكامل: ١٤٨ + ١٥٣ + ٢٠١ + ١٢٨ = ٦٣٠. الرقم «٤٠٨» اللي في جدول
+٦٫٣٨ مش مطابق لعدد الاختبارات اللي في المشروع.
+
+## الفشلين اللي كانوا قدام ٦٫٣٨
+
+- `test/cost_at_sale_test.dart` · «مرتجع بعد رفع سعر الشراء بيرجّع الربح لقيمته قبل
+  البيع»: السبب كان نافذة تاريخ ثابتة (١–٣١ ديسمبر ٢٠٢٦) والفواتير بتتسجل بتاريخ
+  النهاردة. اتصلح بتواريخ `at:` في الاختبار. **كود التطبيق ما اتغيّرش.**
+- `test/measurement_test.dart` · «الصياغة العربية للتفصيل»: `UnitsFmt` بقى يكتب
+  «2 بلاطة» بدل «بلاطتين».
+</code></pre></details>
+</div>
+<div class="file" id="f9702">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/core/format/units_fmt.dart</span>
+      <div class="meta"><span class="badge v639m">معدّل في ٦٫٣٩</span><span class="lines">٣٩ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c9702">انسخ الكود</button>
+  </div>
+  <p class="fdesc">صياغة الكميات: «2 بلاطة» بدل «بلاطتين». واحد «كرتونة واحدة»، اتنين بالعدد، ٣–١٠ جمع، وأكبر من ١٠ مفرد.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9702">import &#x27;../../core/money.dart&#x27;;
+import &#x27;../../models/measurement.dart&#x27;;
+import &#x27;num_fmt.dart&#x27;;
+
+/// صياغة الكميات بالعربي: 1 كرتونة واحدة، 2 كرتونة، 5 كراتين، 67 كرتونة.
+///
+/// الرقم ٢ بيتكتب بالعدد زي باقي الأرقام («2 بلاطة») مش بصيغة المثنى
+/// («بلاطتين») — الشكل ده هو اللي المعرض بيقراه على الفاتورة والملصق.
+class UnitsFmt {
+  const UnitsFmt._();
+
+  static String _count(int value, String one, String few, String many) {
+    if (value == 0) return &#x27;&#x27;;
+    if (value == 1) return &#x27;$one واحدة&#x27;;
+    if (value &gt; 2 &amp;&amp; value &lt;= 10) return &#x27;${NumFmt.integer(value)} $few&#x27;;
+    return &#x27;${NumFmt.integer(value)} $many&#x27;;
+  }
+
+  static String cartons(int value) =&gt; _count(value, &#x27;كرتونة&#x27;, &#x27;كراتين&#x27;, &#x27;كرتونة&#x27;);
+
+  static String tiles(int value) =&gt; _count(value, &#x27;بلاطة&#x27;, &#x27;بلاطات&#x27;, &#x27;بلاطة&#x27;);
+
+  static String pieces(int value) =&gt; _count(value, &#x27;قطعة&#x27;, &#x27;قطع&#x27;, &#x27;قطعة&#x27;);
+
+  /// «67 كرتونة و2 بلاطة» أو «20 كرتونة» أو «أقل من بلاطة».
+  static String breakdown(TileBreakdown value) {
+    final List&lt;String&gt; parts = &lt;String&gt;[];
+    if (value.cartons &gt; 0) parts.add(cartons(value.cartons));
+    if (value.pieces &gt; 0) parts.add(tiles(value.pieces));
+    if (parts.isEmpty) {
+      return value.metres.isPositive ? &#x27;أقل من بلاطة&#x27; : &#x27;صفر&#x27;;
+    }
+    return parts.join(&#x27; و&#x27;);
+  }
+
+  /// «5 كراتين» مختصر لسطر المخزن.
+  static String cartonsShort(Qty cartonsCount) =&gt;
+      cartons(cartonsCount.micro ~/ Qty.microPerUnit);
+}
+</code></pre></details>
+</div>
+<div class="file" id="f9703">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/cost_at_sale_test.dart</span>
+      <div class="meta"><span class="badge v639m">معدّل في ٦٫٣٩</span><span class="lines">٢٥١ سطر · ٨ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c9703">انسخ الكود</button>
+  </div>
+  <p class="fdesc">تواريخ at: على الشراء والبيع والشراء التاني والمرتجع جوه ديسمبر ٢٠٢٦ — الاستنتاجات زي ما هي بالحرف.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9703">import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/core/money.dart&#x27;;
+import &#x27;package:qarmida/models/invoice.dart&#x27;;
+import &#x27;package:qarmida/models/item.dart&#x27;;
+import &#x27;package:qarmida/models/profit.dart&#x27;;
+import &#x27;package:qarmida/models/sale_guard.dart&#x27;;
+import &#x27;package:qarmida/state/app_state.dart&#x27;;
+
+import &#x27;fake_repos.dart&#x27;;
+
+/// تكلفة وقت البيع: البند بياخد تكلفته وقت الحفظ، وربح الفاتورة ما يتغيّرش
+/// بعد كده لو الصنف اتشرى بسعر جديد.
+
+Future&lt;AppState&gt; _state(FakeStore store) async {
+  final AppState state = buildState(store);
+  await state.bootstrap();
+  await state.createShowroom(
+    showroomName: &#x27;معرض التكلفة&#x27;,
+    tagline: &#x27;سيراميك&#x27;,
+    ownerName: &#x27;أحمد&#x27;,
+    phone: &#x27;01000000002&#x27;,
+    password: &#x27;1234&#x27;,
+  );
+  await state.saveItem(
+    Item(
+      id: &#x27;itm-c1&#x27;,
+      name: &#x27;سيراميك 60×60&#x27;,
+      code: &#x27;C1&#x27;,
+      category: &#x27;أرضيات&#x27;,
+      kind: ItemKind.area,
+      pricePerUnit: Money.egp(200),
+      lowStockThreshold: Qty.from(1),
+      stock: Qty.from(1000),
+      createdAt: DateTime(2026),
+      updatedAt: DateTime(2026),
+      widthCm: 60,
+      lengthCm: 60,
+      piecesPerCarton: 4,
+    ),
+  );
+  return state;
+}
+
+void main() {
+  test(&#x27;ربح الفاتورة بيفضل زي ما هو بعد شراء بسعر جديد&#x27;, () async {
+    final FakeStore store = FakeStore();
+    final AppState state = await _state(store);
+
+    // شراء أول: ١٠٠ جنيه للمتر.
+    await state.createPurchase(
+      lines: &lt;InvoiceLine&gt;[
+        InvoiceLine(
+          itemId: &#x27;itm-c1&#x27;,
+          name: &#x27;سيراميك 60×60&#x27;,
+          code: &#x27;C1&#x27;,
+          kind: ItemKind.area,
+          quantity: Qty.from(100),
+          unitPrice: Money.egp(100),
+          category: &#x27;أرضيات&#x27;,
+          widthCm: 60,
+          lengthCm: 60,
+          piecesPerCarton: 4,
+        ),
+      ],
+    );
+
+    // بيع ١٠ متر بـ٢٠٠ → التكلفة ١٠٠ × ١٠ = ١٠٠٠، الربح ١٠٠٠.
+    final Invoice sale = await state.createSale(
+      lines: &lt;InvoiceLine&gt;[
+        InvoiceLine(
+          itemId: &#x27;itm-c1&#x27;,
+          name: &#x27;سيراميك 60×60&#x27;,
+          code: &#x27;C1&#x27;,
+          kind: ItemKind.area,
+          quantity: Qty.from(10),
+          unitPrice: Money.egp(200),
+          category: &#x27;أرضيات&#x27;,
+          widthCm: 60,
+          lengthCm: 60,
+          piecesPerCarton: 4,
+        ),
+      ],
+      discount: Money.zero,
+      paid: Money.egp(2000),
+    );
+
+    expect(sale.lines.single.unitCost, isNotNull, reason: &#x27;التكلفة لازم تتخزن على البند&#x27;);
+    expect(sale.lines.single.unitCost!.pias, Money.egp(100).pias);
+    expect(state.profitOf(sale).profit, Money.egp(1000));
+
+    // شراء تاني بسعر أعلى بكتير: ١٨٠ للمتر.
+    await state.createPurchase(
+      lines: &lt;InvoiceLine&gt;[
+        InvoiceLine(
+          itemId: &#x27;itm-c1&#x27;,
+          name: &#x27;سيراميك 60×60&#x27;,
+          code: &#x27;C1&#x27;,
+          kind: ItemKind.area,
+          quantity: Qty.from(100),
+          unitPrice: Money.egp(180),
+          category: &#x27;أرضيات&#x27;,
+          widthCm: 60,
+          lengthCm: 60,
+          piecesPerCarton: 4,
+        ),
+      ],
+    );
+
+    // الفاتورة القديمة لسه بتقول ١٠٠٠ — مش ٢٠٠.
+    final Invoice reloaded = state.invoices.firstWhere((Invoice i) =&gt; i.id == sale.id);
+    expect(state.profitOf(reloaded).profit, Money.egp(1000),
+        reason: &#x27;الربح القديم ما يتغيّرش بالشراء الجديد&#x27;);
+    expect(state.profitOf(reloaded).unknownLines, 0);
+  });
+
+  test(&#x27;فاتورة قديمة من غير تكلفة مخزّنة بترجع لقاعدة التكلفة الحالية&#x27;, () async {
+    final FakeStore store = FakeStore();
+    final AppState state = await _state(store);
+
+    await state.createPurchase(
+      lines: &lt;InvoiceLine&gt;[
+        InvoiceLine(
+          itemId: &#x27;itm-c1&#x27;,
+          name: &#x27;سيراميك 60×60&#x27;,
+          code: &#x27;C1&#x27;,
+          kind: ItemKind.area,
+          quantity: Qty.from(100),
+          unitPrice: Money.egp(100),
+          category: &#x27;أرضيات&#x27;,
+          widthCm: 60,
+          lengthCm: 60,
+          piecesPerCarton: 4,
+        ),
+      ],
+    );
+
+    // فاتورة «قديمة»: بند من غير unitCost.
+    final Invoice old = Invoice(
+      id: &#x27;inv-old-1&#x27;,
+      serial: 5000,
+      createdAt: DateTime(2026, 12, 1),
+      cashierId: &#x27;acc-1&#x27;,
+      cashierName: &#x27;أحمد&#x27;,
+      lines: &lt;InvoiceLine&gt;[
+        InvoiceLine(
+          itemId: &#x27;itm-c1&#x27;,
+          name: &#x27;سيراميك 60×60&#x27;,
+          code: &#x27;C1&#x27;,
+          kind: ItemKind.area,
+          quantity: Qty.from(10),
+          unitPrice: Money.egp(200),
+          category: &#x27;أرضيات&#x27;,
+          widthCm: 60,
+          lengthCm: 60,
+          piecesPerCarton: 4,
+        ),
+      ],
+      discount: Money.zero,
+      paid: Money.egp(2000),
+    );
+
+    final InvoiceProfit profit = invoiceProfit(old, state.costSource);
+    expect(profit.unknownLines, 0);
+    expect(profit.profit, Money.egp(1000), reason: &#x27;الرجوع لتكلفة آخر شراء&#x27;);
+  });
+
+  test(&#x27;مرتجع بعد رفع سعر الشراء بيرجّع الربح لقيمته قبل البيع&#x27;, () async {
+    final FakeStore store = FakeStore();
+    final AppState state = await _state(store);
+
+    InvoiceLine buyLine(int qty, int price) =&gt; InvoiceLine(
+          itemId: &#x27;itm-c1&#x27;,
+          name: &#x27;سيراميك 60×60&#x27;,
+          code: &#x27;C1&#x27;,
+          kind: ItemKind.area,
+          quantity: Qty.from(qty),
+          unitPrice: Money.egp(price),
+          category: &#x27;أرضيات&#x27;,
+          widthCm: 60,
+          lengthCm: 60,
+          piecesPerCarton: 4,
+        );
+
+    // شراء بـ١٠٠ للمتر — بتاريخ ثابت جوه الفترة اللي بنقيسها (الاختبار
+    // بيعتمد على تواريخ الفواتير، مش على تاريخ النهاردة).
+    await state.createPurchase(
+      lines: &lt;InvoiceLine&gt;[buyLine(100, 100)],
+      paid: Money.egp(10000),
+      at: DateTime(2026, 12, 1),
+    );
+    final DateTime start = DateTime(2026, 12, 1);
+    final DateTime end = DateTime(2026, 12, 31);
+    expect(state.profitBetween(start, end).profit, Money.zero, reason: &#x27;قبل البيع مفيش ربح&#x27;);
+
+    // بيع ١٠ متر بـ٢٠٠ → ربح ١٠٠٠.
+    final Invoice sale = await state.createSale(
+      lines: &lt;InvoiceLine&gt;[buyLine(10, 200)],
+      discount: Money.zero,
+      paid: Money.egp(2000),
+      at: DateTime(2026, 12, 5),
+    );
+    expect(state.profitBetween(start, end).profit, Money.egp(1000));
+
+    // شراء جديد رفع التكلفة لـ١٥٠.
+    await state.createPurchase(
+      lines: &lt;InvoiceLine&gt;[buyLine(100, 150)],
+      paid: Money.egp(15000),
+      at: DateTime(2026, 12, 10),
+    );
+
+    // مرتجع للفاتورة الأولى: الربح لازم يرجع صفر — مش ٥٠٠.
+    await state.createSalesReturn(
+      source: sale,
+      lines: &lt;InvoiceLine&gt;[buyLine(10, 200)],
+      reason: &#x27;مرتجع تجربة&#x27;,
+      at: DateTime(2026, 12, 12),
+    );
+    expect(state.profitBetween(start, end).profit, Money.zero,
+        reason: &#x27;المرتجع بيتشال بتكلفة وقت البيع (١٠٠) مش التكلفة الحالية (١٥٠)&#x27;);
+  });
+
+  test(&#x27;بند تكلفته مش معروفة مالوش خصم (مش تكلفة صفر)&#x27;, () {
+    final InvoiceLine unknown = InvoiceLine(
+      itemId: &#x27;itm-x&#x27;,
+      name: &#x27;صنف من غير شراء&#x27;,
+      code: &#x27;X&#x27;,
+      kind: ItemKind.piece,
+      quantity: Qty.from(2),
+      unitPrice: Money.egp(500),
+    );
+    final SaleGuard guard = SaleGuard(
+      lines: &lt;SaleLineCheck&gt;[
+        SaleLineCheck(line: unknown, unitCost: null, converted: false),
+      ],
+      profit: Money.zero,
+      unknownLines: 1,
+      belowCostLines: 0,
+    );
+    expect(guard.maxDiscount, Money.zero, reason: &#x27;مفيش ربح معروف يسمح بخصم&#x27;);
+
+    final SaleGuard known = SaleGuard(
+      lines: &lt;SaleLineCheck&gt;[
+        SaleLineCheck(line: unknown, unitCost: Money.egp(300), converted: false),
+      ],
+      profit: Money.egp(400),
+      unknownLines: 0,
+      belowCostLines: 0,
+    );
+    expect(known.maxDiscount, Money.egp(400));
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f9704">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/v638_fixes_test.dart</span>
+      <div class="meta"><span class="badge v639m">معدّل في ٦٫٣٩</span><span class="lines">١٦٦ سطر · ٦ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c9704">انسخ الكود</button>
+  </div>
+  <p class="fdesc">شيل تلات imports مش مستخدمة عشان flutter analyze يبقى صفر ملاحظات. مفيش تغيير سلوك.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9704">import &#x27;dart:io&#x27;;
+
+import &#x27;package:flutter/services.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/features/settings/restore_pick_sheet.dart&#x27;;
+import &#x27;package:qarmida/models/account.dart&#x27;;
+import &#x27;package:qarmida/models/invite.dart&#x27;;
+import &#x27;package:qarmida/models/role.dart&#x27;;
+import &#x27;package:qarmida/services/backup_import.dart&#x27;;
+import &#x27;package:qarmida/state/app_state.dart&#x27;;
+
+import &#x27;fake_repos.dart&#x27;;
+
+/// اختبارات ٦٫٣٨ — ملاحظات المراجعة درجة «ج» و«د».
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  Map&lt;String, dynamic&gt; inviteJson({Object? usedAt}) =&gt; &lt;String, dynamic&gt;{
+        &#x27;token&#x27;: &#x27;tok-1&#x27;,
+        &#x27;showroomId&#x27;: &#x27;shop-1&#x27;,
+        &#x27;role&#x27;: &#x27;salesperson&#x27;,
+        &#x27;permissions&#x27;: &lt;String, bool&gt;{&#x27;sellCreate&#x27;: true},
+        &#x27;expiresAt&#x27;:
+            DateTime.now().add(const Duration(minutes: 5)).toIso8601String(),
+        if (usedAt != null) &#x27;usedAt&#x27;: usedAt,
+      };
+
+  test(&#x27;بند ٢٧: الدعوة بتقرا usedAt سواء Timestamp أو خريطة أو نص&#x27;, () {
+    // الشكل اللي بيرجع من فايربيس في المعاملة: Timestamp = {seconds, nanos}
+    final MemberInvite stamp = MemberInvite.fromJson(
+      inviteJson(usedAt: &lt;String, dynamic&gt;{&#x27;seconds&#x27;: 1767225600, &#x27;nanoseconds&#x27;: 0}),
+      token: &#x27;tok-1&#x27;,
+    )!;
+    expect(stamp.usedAt, isNotNull);
+    expect(stamp.isUsed, isTrue);
+    expect(stamp.isUsable, isFalse);
+
+    final MemberInvite iso = MemberInvite.fromJson(
+      inviteJson(usedAt: &#x27;2027-01-01T10:00:00Z&#x27;),
+      token: &#x27;tok-1&#x27;,
+    )!;
+    expect(iso.isUsed, isTrue);
+
+    final MemberInvite fresh = MemberInvite.fromJson(inviteJson(), token: &#x27;tok-1&#x27;)!;
+    expect(fresh.usedAt, isNull);
+    expect(fresh.isUsable, isTrue);
+  });
+
+  test(&#x27;بند ٢٧: parseStamp بيتعامل مع الأنواع المختلفة&#x27;, () {
+    expect(parseStamp(null), isNull);
+    expect(parseStamp(&#x27;مش وقت&#x27;), isNull);
+    expect(parseStamp(&#x27;2027-01-01T10:00:00Z&#x27;)?.year, 2027);
+    expect(parseStamp(1767225600)?.year, 2026);
+    expect(parseStamp(DateTime(2027, 1, 2)), DateTime(2027, 1, 2));
+    expect(
+      parseStamp(&lt;String, dynamic&gt;{&#x27;seconds&#x27;: 1767225600})?.millisecondsSinceEpoch,
+      1767225600000,
+    );
+  });
+
+  test(&#x27;بند ٢٩: النسخ التلقائية واليدوية بتتعرض بالعربي&#x27;, () {
+    expect(
+      RestorePickSheet.labelOf(File(&#x27;/x/qarmida-backup-2026-12-19-1830.json&#x27;)),
+      startsWith(&#x27;نسخة تلقائية&#x27;),
+    );
+    expect(
+      RestorePickSheet.labelOf(File(&#x27;/x/qarmida-manual-2026-12-19-183045.json&#x27;)),
+      startsWith(&#x27;نسخة يدوية&#x27;),
+    );
+    // الشكل القديم بالتاريخ بس لسه بيتقري.
+    expect(
+      RestorePickSheet.labelOf(File(&#x27;/x/qarmida-backup-2026-12-19.json&#x27;)),
+      startsWith(&#x27;نسخة تلقائية&#x27;),
+    );
+    // ملف مش من نسخ التطبيق بيرجع باسمه زي ما هو.
+    expect(
+      RestorePickSheet.labelOf(File(&#x27;/x/random.json&#x27;)),
+      &#x27;random.json&#x27;,
+    );
+    // الاسم الإنجليزي الخام مش بيظهر في النسخ اللي التطبيق بيكتبها.
+    expect(
+      RestorePickSheet.labelOf(File(&#x27;/x/qarmida-backup-2026-12-19-1830.json&#x27;)),
+      isNot(contains(&#x27;qarmida-&#x27;)),
+    );
+  });
+
+  group(&#x27;بند ٣٠: استيراد ملف نسخة من برّه التطبيق&#x27;, () {
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(BackupImport.channel, null);
+    });
+
+    testWidgets(&#x27;الملف اللي المستخدم اختاره بيترجع بالمحتوى والاسم&#x27;,
+        (WidgetTester tester) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(BackupImport.channel, (MethodCall call) async {
+        expect(call.method, &#x27;pickBackup&#x27;);
+        return &lt;String, Object?&gt;{
+          &#x27;name&#x27;: &#x27;qarmida-backup-2026-12-19-1830.json&#x27;,
+          &#x27;content&#x27;: &#x27;{&quot;items&quot;: []}&#x27;,
+        };
+      });
+      final ImportedBackup? picked = await BackupImport.pick();
+      expect(picked, isNotNull);
+      expect(picked!.name, &#x27;qarmida-backup-2026-12-19-1830.json&#x27;);
+      expect(picked.text, &#x27;{&quot;items&quot;: []}&#x27;);
+    });
+
+    testWidgets(&#x27;قفل المنتقي من غير اختيار = مفيش خطأ&#x27;, (WidgetTester tester) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(BackupImport.channel, (MethodCall call) async =&gt; null);
+      expect(await BackupImport.pick(), isNull);
+    });
+
+    testWidgets(&#x27;ملف كبير أو تالف بيرجع رسالة عربية مفهومة&#x27;, (WidgetTester tester) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(BackupImport.channel, (MethodCall call) async {
+        throw PlatformException(code: &#x27;too_big&#x27;, message: &#x27;big&#x27;);
+      });
+      await expectLater(
+        BackupImport.pick(),
+        throwsA(isA&lt;BackupImportException&gt;().having(
+          (BackupImportException error) =&gt; error.message,
+          &#x27;message&#x27;,
+          contains(&#x27;٤٠ ميجا&#x27;),
+        )),
+      );
+
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(BackupImport.channel, (MethodCall call) async {
+        throw PlatformException(code: &#x27;read_failed&#x27;);
+      });
+      await expectLater(
+        BackupImport.pick(),
+        throwsA(isA&lt;BackupImportException&gt;()),
+      );
+    });
+  });
+
+  test(&#x27;بند ٢٦: setActive بيرجّع نتيجة الرفع بدل ما يبلعها&#x27;, () async {
+    final AppState state = buildState(FakeStore());
+    await state.bootstrap();
+    await state.createShowroom(
+      showroomName: &#x27;معرض النور&#x27;,
+      tagline: &#x27;سيراميك&#x27;,
+      ownerName: &#x27;أحمد عبدالوهاب&#x27;,
+      phone: &#x27;01000000001&#x27;,
+      password: &#x27;1234&#x27;,
+    );
+    final String? error = await state.addAccount(
+      name: &#x27;محمود&#x27;,
+      phone: &#x27;01000000002&#x27;,
+      role: Role.salesperson,
+      permissions: Role.salesperson.defaultPermissions,
+    );
+    expect(error, isNull);
+    final Account account = state.accounts.firstWhere((Account row) =&gt; !row.isOwner);
+    // معرض مش مربوط بالسيرفر: الإيقاف محلي، والنتيجة null (مفيش فشل رفع).
+    final String? result = await state.setActive(account, false);
+    expect(result, isNull);
+    expect(
+      state.accounts.firstWhere((Account row) =&gt; row.id == account.id).active,
+      isFalse,
+    );
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f9705">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">pubspec.yaml</span>
+      <div class="meta"><span class="badge v639m">معدّل في ٦٫٣٩</span><span class="lines">٥٤ سطر · ١ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c9705">انسخ الكود</button>
+  </div>
+  <p class="fdesc">الحزم والخطوط والأيقونة — النسخة ٦٫٣٩٫٠+٣٩.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c9705">name: qarmida
+description: &quot;قرميدة — إدارة معرض سيراميك وأدوات صحية (المرحلة الأولى)&quot;
+publish_to: &#x27;none&#x27;
+version: 6.39.0+39
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.1.2
+  path_provider: ^2.1.5
+  crypto: ^3.0.6
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  url_launcher: ^6.3.1
+  share_plus: ^10.1.4
+  package_info_plus: ^8.1.2
+  image_picker: ^1.1.2
+  barcode: ^2.2.9
+  mobile_scanner: ^5.2.3
+  speech_to_text: ^7.0.0
+  image: ^4.2.0
+  firebase_core: ^5.3.0
+  firebase_auth: ^7.2.0
+  cloud_firestore: ^7.3.0
+  qr_flutter: ^4.1.0
+  in_app_purchase: ^3.3.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/
+    - assets/samples/
+    - assets/icons3d/
+    - assets/logos/
+    - assets/tessdata_config.json
+    - assets/tessdata/
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Almarai-ExtraBold.ttf
+          weight: 800
+</code></pre></details>
+</div>
 <h2 class="sec">جديد في ٦٫٣٨ <small>(٢٠ ملف)</small></h2>
 <div class="file" id="f9500">
   <div class="fhead">
@@ -79776,21 +80456,21 @@ void main() {
   <p class="note" style="color:#BFE7D8;margin:10px 0 0;font-size:13px">بينزّل آخر نسخة ويفكّها فوق <b style="color:#fff">D:\FlutterProjects\qarmida</b> على طول — مفيش خطوة زيادة. بعد كده افتح المشروع في VS Code واعمل Run.</p>
 </div>
 <div class="card dlcard" id="dl">
-  <a class="bigdl" href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.38.zip" download="qarmida-v6.38.zip">حمّل المشروع كامل (qarmida-v6.38.zip)</a>
+  <a class="bigdl" href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.39.zip" download="qarmida-v6.39.zip">حمّل المشروع كامل (qarmida-v6.39.zip)</a>
   <p class="dlnote" style="margin:6px 0 0"><span class="badge v631">جديد</span></p>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ١ يناير ٢٠٢٧ · ١٠:٥٥ م — نسخة ٦٫٣٨</p>
-  <p class="dlnote">المشروع كامل: ٤٥٥ ملف في الـzip (٢٠٣٩٩٢١٣ بايت) · ١٩٫٤٦ ميجا. فك الضغط وهتلاقي مجلد qarmida — وفيه android/ كامل زي كل نسخة.</p>
-  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٣٨:</b><ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0"><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>استيراد ملف نسخة من برّه التطبيق:</b> زرار في الإعدادات وزرار في شاشة الدخول على جهاز جديد: بتختار ملف النسخة من واتساب أو درايف أو الكمبيوتر، والتطبيق بيفحصه ويرجّع المعرض كامل. مفيش أي صلاحية أندرويد جديدة.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>الفريق أوضح:</b> حوار الموظف السحابي بقى «تجديد دخول» من غير حقل كلمة سر، ونص العضو المعلّق بقى الحقيقة (مش شايف حاجة لحد ما توافق)، وإضافة الحسابات لصاحب المعرض بس.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>الإيقاف بيقول الحقيقة:</b> لو رفع التعديل للسيرفر فشل، رسالة الخطأ بتظهر بدل ما الشاشة تقول «متوقف» والموظف شغال.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>دعوة الـQR:</b> الكود المنتهي ما بيتنسخش، وتغيير الوظيفة بيلغي الكود القديم.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>النسخ الاحتياطي:</b> أسماء النسخ بقت بالعربي (تلقائية/يدوية بالتاريخ والساعة) بدل الاسم الإنجليزي.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>استقرار:</b> اللوجو التالف ما بقى يوقّع شاشة الإعدادات، والترحيل للسيرفر ما بقى يتقفل قبل ما ينجح.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>الصلاحيات:</b> جدول الصلاحيات في التطبيق بقى مطابق لقواعد السيرفر (توريد العميل).</li></ul></p>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ١ يناير ٢٠٢٧ · ١١:٢٥ م — نسخة ٦٫٣٩</p>
+  <p class="dlnote">المشروع كامل: ٤٥٧ ملف في الـzip (٢٠٥٠٦٣٤٣ بايت) · ١٩٫٥٦ ميجا. فك الضغط وهتلاقي مجلد qarmida — وفيه android/ كامل زي كل نسخة.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٣٩:</b><ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0"><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>صياغة الكمية اتصلحت:</b> التطبيق بقى يكتب «2 بلاطة» بدل «بلاطتين» في الفاتورة والـPDF وشاشات البيع والمخزن والنواقص والجرد وتقرير المرتجعات، وست صور شاشات اتحدّثت بعد التغيير.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>ربح المرتجع بعد رفع سعر الشراء:</b> اتأكد بالقياس إن التطبيق سليم، والغلط كان في الاختبار (نافذة تاريخ ثابتة في ديسمبر ٢٠٢٦ انتهت). مفيش كود تطبيق اتغيّر، والتعديل كان في الاختبار بس.</li></ul></p>
   <p class="dlnote" style="margin-top:14px"><b>خطوات التشغيل:</b></p>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">التحديث بأمر واحد في PowerShell (فوق في أول الصفحة): بينزّل آخر نسخة ويفكّها فوق D:\FlutterProjects\qarmida.</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">نزّل الاعتماديات: flutter pub get</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">بناء APK للتجربة: flutter build apk --release (أو flutter run للتطوير)</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت النسخة على كل أجهزة المعرض — كل الأجهزة على ٦٫٣٨.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت النسخة على كل أجهزة المعرض — كل الأجهزة على ٦٫٣٩.</li>
   </ol>
-  <p class="dlnote" style="margin:10px 0 0;font-size:12.5px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-latest/qarmida-latest.zip" style="direction:ltr;display:inline-block">https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-latest/qarmida-latest.zip</a> — دلوقتي فيه نسخة 6.38 بالظبط.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 5c296d5a4efa6558efa7f99b86fa1ac3<br>sha1: 268e548289aa240b905415695567cc91034bf678<br>sha256: <span style="word-break:break-all">e369542dcf1713e6c0bd823eb5a0efe4208e2de7701e65f0fe8adfda121b82e8</span></p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.37.zip">v6.37</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.36.zip">v6.36</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.34.zip">v6.34</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.30.zip">v6.30</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.29.zip">v6.29</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.28.zip">v6.28</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.27.zip">v6.27</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.26.zip">v6.26</a></p>
+  <p class="dlnote" style="margin:10px 0 0;font-size:12.5px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-latest/qarmida-latest.zip" style="direction:ltr;display:inline-block">https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-latest/qarmida-latest.zip</a> — دلوقتي فيه نسخة 6.39 بالظبط.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 123b3b9c19c052af830e5098c7096bc3<br>sha1: b91543c829c0e69dc1df5868b5ee4fa8c9371970<br>sha256: <span style="word-break:break-all">bf99399c2ada71a39c96001c5ce9edf2b773429e41e9ab713eaebe255be626b5</span></p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.38.zip">v6.38</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.37.zip">v6.37</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.36.zip">v6.36</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.34.zip">v6.34</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.30.zip">v6.30</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.29.zip">v6.29</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.28.zip">v6.28</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.27.zip">v6.27</a></p>
 </div>
 <!-- test-steps:start -->
 <div class="card" id="test-steps" style="border:1px solid #9FD6A8;background:#F3FCF8">

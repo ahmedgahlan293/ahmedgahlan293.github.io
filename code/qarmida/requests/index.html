@@ -71,13 +71,13 @@
 <body>
 <div class="wrap">
 <h1>طلبات أحمد على قرميدة</h1>
-<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>١ يناير ٢٠٢٧ · ١٠:٥٥ م</b>.</p>
+<p class="sub">كل طلب قاله <b>أحمد</b> على تطبيق <b>قرميدة</b>، بحالته وتاريخه — مرجع ثابت بدل ما الكلام يضيع في الشات. آخر تحديث: <b>١ يناير ٢٠٢٧ · ١١:٢٥ م</b>.</p>
 <p style="margin:0 0 14px"><a class="back" href="/code/qarmida/">→ صفحة كود قرميدة والنسخة الكاملة</a></p>
 
 <div class="sum">
-  <span class="pill done">تم: ١٥٨</span>
+  <span class="pill done">تم: ١٦٠</span>
   <span class="pill doing">شغال عليه: ٦</span>
-  <span class="pill todo">لسه: ٣</span>
+  <span class="pill todo">لسه: ١</span>
   <span class="pill canceled">اتلغى: ١</span>
 </div>
 
@@ -94,22 +94,24 @@
 </ul>
 
 <h2>حاجتين لقيتهم وأنا شغال على ٦٫٣٨</h2>
-<p class="h2sub">اختبارين في المشروع بيفشلوا من ٦٫٣٥ — اتأكدت إنهم بيفشلوا قبل أي تعديل في <b>٦٫٣٨</b>، ومحتاجين قرار وإصلاح.</p>
+<p class="h2sub">اختبارين كانوا بيفشلوا من <b>٦٫٣٥</b>. الاتنين اتقفلوا في <b>٦٫٣٩</b>: واحد فيهم التطبيق كان سليم والغلط كان في الاختبار، والتاني كان خطأ صياغة في التطبيق واتصلح.</p>
 <ul class="reqs">
-  <li class="req todo">
-    <span class="st todo">لسه</span>
+  <li class="req done">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t">مرتجع بعد رفع سعر الشراء بيرجّع ربح ٠ بدل الصح</p>
       <p class="d">١ يناير ٢٠٢٧ · ١٠:٥٥ م</p>
-      <p class="n">اختبار <span style="direction:ltr;display:inline-block">cost_at_sale_test</span> — «مرتجع بعد رفع سعر الشراء بيرجّع الربح لقيمته قبل البيع»: متوقع ١٠٠٠٠٠ قرش، طالع ٠. الاختبار فاشل في زيب ٦٫٣٧ قبل أي تعديل في ٦٫٣٨.</p>
+      <p class="n"><b>اتأكد إن التطبيق سليم:</b> بند فاتورة البيع بيتخزن عليه تكلفة وقت البيع، والمرتجع بيورّث نفس التكلفة من الفاتورة الأصلية، وربح المرتجع طلع ١٠٠٠ ج.م وربح الفترة رجع صفر بعد رفع سعر الشراء لـ١٥٠. الغلط كان في الاختبار: كان بيقيس فترة ثابتة ١–٣١ ديسمبر ٢٠٢٦، والفواتير بتتسجل بتاريخ النهاردة، فالبيع والمرتجع بقوا الاتنين برّه الفترة والربح ٠. <b>مفيش كود تطبيق اتغيّر</b> — الإصلاح كان في الاختبار بس (تواريخ <span style="direction:ltr;display:inline-block">at:</span> للشراء والبيع والمرتجع).</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٩ · test/cost_at_sale_test.dart</p>
     </div>
   </li>
-  <li class="req todo">
-    <span class="st todo">لسه</span>
+  <li class="req done">
+    <span class="st done">تم</span>
     <div class="rb">
       <p class="t">صياغة الكمية: بيكتب (بلاطتين) بدل (2 بلاطة)</p>
       <p class="d">١ يناير ٢٠٢٧ · ١٠:٥٥ م</p>
-      <p class="n">اختبار <span style="direction:ltr;display:inline-block">measurement_test</span> — «الصياغة العربية للتفصيل»: متوقع «67 كرتونة و2 بلاطة»، طالع «67 كرتونة وبلاطتين». الاختبار فاشل في زيب ٦٫٣٧ قبل أي تعديل في ٦٫٣٨.</p>
+      <p class="n">الرقم ٢ بقى بيتكتب بالعدد زي باقي الأرقام: «2 بلاطة» و«2 كرتونة» و«2 قطعة» بدل صيغة المثنى، في كل مكان بيستخدم <span style="direction:ltr;display:inline-block">UnitsFmt</span>: الفاتورة ومعاينتها، الـPDF، نص المشاركة وواتساب، شاشة البيع، المخزن، النواقص، الجرد، وتقرير المرتجعات. ست صور شاشات اتحدّثت بعد تغيير النص.</p>
+      <p class="ref" dir="rtl" style="color:var(--mint-dark);font-weight:800">اتصلح في ٦٫٣٩ · lib/core/format/units_fmt.dart</p>
     </div>
   </li>
 </ul>
