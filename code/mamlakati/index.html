@@ -56,7 +56,7 @@ ul.plain code{display:inline;direction:ltr}
   </ul>
 </div>
 <div class="card dlcard">
-  <a class="bigdl" href="assets/mamlakati-v3.0.zip" download="mamlakati-v3.0.zip">حمّل المشروع كامل (mamlakati-v3.0.zip)</a>
+  <a class="bigdl" href="assets/mamlakati-latest.zip" download="mamlakati-latest.zip">حمّل المشروع كامل (mamlakati-latest.zip — آخر نسخة)</a>
   <p class="dlnote" style="margin:8px 0 0"><span style="display:inline-block;background:#fff;color:#0B7A5C;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px">جديد</span></p>
   <p class="dlver">آخر تحديث: ٢ يناير ٢٠٢٧ — نسخة ٣٫٠</p>
   <p class="dlnote">الملفات اللي اتغيّرت في ٣٫٠: ٢٩ ملف في الـzip (173031 بايت) · 0٫17 ميجا، جواه فولدر mamlakati فيه lib و test و pubspec والخطوط. <b>الكود المعروض تحت لسه بتاع ٢٫١</b> — النسخة الجديدة كلها في الزيب.</p>
@@ -83,8 +83,8 @@ ul.plain code{display:inline;direction:ltr}
 <div class="card" id="update-cmd">
   <h2 style="font-size:15px;margin:0 0 8px;color:var(--mint-dark)">أمر التحديث (انسخه والصقه في PowerShell)</h2>
   <div style="display:flex;justify-content:flex-end;margin:0 0 6px"><button class="copy" id="copy-cmd" onclick="var t=document.getElementById('cmd-ta');t.focus();t.select();var b=this,o=b.textContent;function done(ok){b.textContent=ok?'اتنسخ ✓':'حدّد وانسخ';setTimeout(function(){b.textContent=o},1400)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){done(true)},function(){done(false)})}else{var ok=false;try{ok=document.execCommand('copy')}catch(e){};done(ok)}return false">انسخ الأمر</button></div>
-  <textarea id="cmd-ta" readonly dir="ltr" spellcheck="false" rows="6" style="width:100%;box-sizing:border-box;background:#0B2B27;color:#E8F5F0;border:0;border-radius:12px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;direction:ltr;text-align:left;unicode-bidi:isolate;resize:vertical">$z = Get-ChildItem &quot;$env:USERPROFILE\Desktop&quot;,&quot;$env:USERPROFILE\Downloads&quot; -Filter &quot;mamlakati-v*.zip&quot; -Recurse -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1; Expand-Archive $z.FullName &quot;D:\FlutterProjects&quot; -Force; Set-Location &quot;D:\FlutterProjects\mamlakati&quot;; flutter pub get</textarea>
-  <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)">الأمر شغال على أي نسخة جاية، بياخد الأحدث لوحده.</p>
+  <textarea id="cmd-ta" readonly dir="ltr" spellcheck="false" rows="6" style="width:100%;box-sizing:border-box;background:#0B2B27;color:#E8F5F0;border:0;border-radius:12px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;direction:ltr;text-align:left;unicode-bidi:isolate;resize:vertical">irm https://ahmedgahlan293.github.io/code/mamlakati/assets/mamlakati-latest.zip -OutFile &quot;$env:TEMP\mamlakati.zip&quot;; Expand-Archive &quot;$env:TEMP\mamlakati.zip&quot; D:\FlutterProjects -Force</textarea>
+  <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)">الأمر ثابت ومش بيتغيّر: اللينك هو هو في كل نسخة، وبينزّل آخر نسخة لوحده.</p>
 </div>
 <h2 class="sec">ملفات المشروع (٣٤ ملف)</h2>
 <div class="file" id="f1">
