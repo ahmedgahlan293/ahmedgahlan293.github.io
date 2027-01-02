@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٤٤</title>
+<title>قرميدة — كود المشروع (المرحلة ١) — نسخة ٦٫٤٥</title>
 <meta name="description" content="قرميدة — تطبيق معرض سيراميك وأدوات صحية: كود المرحلة الأولى كامل، ملف ملف، مع المشروع كامل (zip).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,6 +192,8 @@
 .badge.v643m{background:#8A6100;color:#fff;border:1px solid #8A6100}
 .badge.v644{background:#1F5FA8;color:#fff;border:1px solid #7A2E8E}
 .badge.v644m{background:#8A6100;color:#fff;border:1px solid #8A6100}
+.badge.v645{background:#0B6E4F;color:#fff;border:1px solid #0B6E4F}
+.badge.v645m{background:#8A6100;color:#fff;border:1px solid #8A6100}
 </style>
 </head>
 <body>
@@ -203,6 +205,1329 @@
   <div style="font-size:16px;color:#3F5B57;margin-top:6px;line-height:1.8">خطوات من الأول للآخر: تنزيل LM Studio 0.4.32، الموديل المناسب لـ ٢٤ جيجا رام من غير كارت شاشة، الإعدادات المهمة، وبرومبت جاهز لمراجعة ملف كود واحد من قرميدة.</div>
   <div style="margin-top:12px"><span style="display:inline-block;background:#0FA97F;color:#fff;font-weight:800;font-size:16px;padding:10px 20px;border-radius:14px">افتح صفحة الخطوات</span></div>
 </a>
+<h2 class="sec">جديد في ٦٫٤٥ <small>(٥ ملفات)</small></h2>
+<div class="file" id="f10020">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">docs/RELEASE-v6.45.md</span>
+      <div class="meta"><span class="badge v645">جديد في ٦٫٤٥</span><span class="lines">٣٢ سطر · ٢ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c10020">انسخ الكود</button>
+  </div>
+  <p class="fdesc">ملف الإصدار: الترتيب بين الأجهزة بوقت السيرفر — آخر بند في مراجعة ٦٫٣٩.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10020"># قرميدة ٦٫٤٥ · الترتيب بين الأجهزة (آخر بند في مراجعة ٦٫٣٩)
+
+الأساس: ٦٫٤٤. النسخة دي بتقفل **ملاحظة ١٧**: الترتيب بين الأجهزة كان بساعة
+الموبايل، فتعديل سعر على جهاز ممكن يترفض على جهاز تاني عمل بيعة بعده بلحظات.
+
+## المشكلة
+كل كتابة على السيرفر كانت بتحط حقلين: `updatedAt` (وقت السيرفر) و
+`updatedAtClient` (ساعة الموبايل). وقت القراءة، `normalizeRow` كان **بيستبدل**
+وقت السيرفر بساعة الموبايل، وكل المقارنات بعد كده (`merge` و`reconcile` و
+`applyRemote*`) بتحكم بساعة الجهاز.
+
+النتيجة: جهاز ساعته مقدّمة ٥ دقايق بيكسب في كل تعارض حتى لو تعديله أقدم،
+والجهاز التاني يفضل بالسعر القديم — من غير أي رسالة.
+
+## الحل
+1. **وقت السيرفر هو الحَكَم:** `normalizeRow` بيحوّل `updatedAt` (Timestamp من
+   فايربيس) لنص UTC ويستخدمه في المقارنة، وما بيستبدلوش بوقت العميل إلا لو
+   السيرفر مابعتش وقت (صفوف قديمة أو تعديل أوفلاين لسه ما اترفعش).
+2. **كسر التعادل:** لو وقت السيرفر متساوي، المقارنة بـ`rev` (عدّاد الكتابة
+   اللي بيتحط مع كل رفع)، وبعده بهوية الكاتب (`writerMemberId`) — ترتيب حاسم
+   بيوصل لنفس النتيجة على كل الأجهزة، فمفيش جهازين يفضلوا بنسختين.
+3. **الحماية القديمة زي ما هي:** التعديل المحلي اللي لسه ما اترفعش مابيتلغيش
+   أبدًا (`pendingDocIds` و`mergeFor`)، و`reconcile` بيفضل يعيد رفع اللي أحدث.
+
+## اللي مالمسناهوش
+- تواريخ الفواتير المعروضة ولا المطبوعة — دي بتاعة المستخدم مش المزامنة.
+- شكل أي شاشة.
+- مفيش أي ترحيل بيانات: المستندات القديمة اللي مالهاش وقت سيرفر بتكمل بالمنطق
+  القديم.
+
+## بكده
+الـ٦٦ ملاحظة بتاعة مراجعة ٦٫٣٩ كلها اتقفلت (٦٫٤٠ → ٦٫٤٥).
+</code></pre></details>
+</div>
+<div class="file" id="f10021">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">docs/TESTS-v6.45.md</span>
+      <div class="meta"><span class="badge v645">جديد في ٦٫٤٥</span><span class="lines">٢٠ سطر · ١ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c10021">انسخ الكود</button>
+  </div>
+  <p class="fdesc">جدول اختبارات ٦٫٤٥: analyze صفر ملاحظات، ٦٨٤ اختبار ناجح، و٦ اختبارات جديدة.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10021"># جدول اختبارات ٦٫٤٥
+
+| # | الاختبار | النتيجة |
+|---|---|---|
+| ١ | `flutter analyze` · المشروع كله | ✅ No issues found |
+| ٢ | `flutter test` · كل المشروع (٦٨٤ اختبار) | ✅ ٦٨٤ ناجح، صفر فشل |
+| ٣ | `test/v645_clock_order_test.dart` · ٦ اختبارات على الترتيب بين الأجهزة | ✅ ناجح |
+| ٤ | صور الشاشات (٧٦ صورة) | ✅ زي ما هي بالبكسل (مفيش تغيير في أي شاشة) |
+| ٥ | تجربة جهازين بساعتين مختلفتين | ⏳ محتاج تجربة عندك على موبايلين حقيقيين |
+
+## اللي اتقاس
+
+| الحالة | النتيجة |
+|---|---|
+| التطبيع | `updatedAt` (Timestamp) بيتحوّل لـ`2026-01-02T10:00:00.000Z` وما بيتبدّلش بساعة العميل |
+| جهاز ساعته +٣٠ دقيقة كتب أقدم | بيخسر قدام تعديل أحدث بوقت السيرفر (وده اللي كان بيفشل قبل ٦٫٤٥) |
+| نفس وقت السيرفر | `rev` الأعلى بيكسب |
+| نفس الوقت ونفس rev | هوية الكاتب بتحسم، والنتيجة واحدة على الجهازين (مفيش تعادل مفتوح) |
+| صف قديم بوقت عميل بس | بيتسجل بالمنطق القديم وبيترتب بوقت العميل |
+| الدمج | بياخد النسخة الأحدث بوقت السيرفر حتى لو ساعة الجهاز التاني مقدّمة |
+</code></pre></details>
+</div>
+<div class="file" id="f10022">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">test/v645_clock_order_test.dart</span>
+      <div class="meta"><span class="badge v645">جديد في ٦٫٤٥</span><span class="lines">٩٤ سطر · ٤ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c10022">انسخ الكود</button>
+  </div>
+  <p class="fdesc">اختبارات الترتيب: جهاز ساعته مقدّمة بيخسر قدام تعديل أحدث بوقت السيرفر، والتعادل بـrev وبعده هوية الكاتب، والصفوف القديمة بتكمل بالمنطق القديم.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10022">import &#x27;package:cloud_firestore/cloud_firestore.dart&#x27;;
+import &#x27;package:flutter_test/flutter_test.dart&#x27;;
+import &#x27;package:qarmida/sync/sync_engine.dart&#x27;;
+
+/// ٦٫٤٥ — الترتيب بين الأجهزة: وقت السيرفر هو الحَكَم، وبعده rev، وبعده
+/// هوية الكاتب. ساعة الموبايل مابقتش تحكم في التعارض.
+
+Map&lt;String, dynamic&gt; _row({
+  required String id,
+  DateTime? server,
+  DateTime? client,
+  int? rev,
+  String member = &#x27;m1&#x27;,
+  String name = &#x27;صنف&#x27;,
+}) =&gt;
+    &lt;String, dynamic&gt;{
+      &#x27;id&#x27;: id,
+      &#x27;name&#x27;: name,
+      if (server != null) &#x27;updatedAt&#x27;: Timestamp.fromDate(server),
+      if (client != null) &#x27;updatedAtClient&#x27;: client.toIso8601String(),
+      if (rev != null) &#x27;rev&#x27;: rev,
+      &#x27;writerMemberId&#x27;: member,
+    };
+
+void main() {
+  test(&#x27;وقت السيرفر بيفضل هو وقت المقارنة بعد التطبيع&#x27;, () {
+    final Map&lt;String, dynamic&gt; out = SyncEngine.normalizeRow(_row(
+      id: &#x27;a&#x27;,
+      server: DateTime.utc(2026, 1, 2, 10, 0, 0),
+      client: DateTime.utc(2026, 1, 2, 10, 30, 0),
+    ));
+    expect(out[&#x27;updatedAt&#x27;], &#x27;2026-01-02T10:00:00.000Z&#x27;);
+  });
+
+  test(&#x27;جهاز ساعته مقدّمة ما بيكسبش تعديل أقدم&#x27;, () {
+    // A ساعته +٣٠ دقيقة لكن السيرفر سجّل تعديله الساعة ١٠:٠٠.
+    final Map&lt;String, dynamic&gt; fastClock = _row(
+      id: &#x27;x&#x27;,
+      server: DateTime.utc(2026, 1, 2, 10, 0, 0),
+      client: DateTime.utc(2026, 1, 2, 10, 30, 0),
+      name: &#x27;سعر قديم&#x27;,
+    );
+    // B ساعته متأخرة لكن السيرفر سجّل تعديله ١٠:٠٥.
+    final Map&lt;String, dynamic&gt; slowClock = _row(
+      id: &#x27;x&#x27;,
+      server: DateTime.utc(2026, 1, 2, 10, 5, 0),
+      client: DateTime.utc(2026, 1, 2, 9, 45, 0),
+      name: &#x27;سعر جديد&#x27;,
+    );
+    expect(SyncEngine.isNewer(slowClock, fastClock), isTrue);
+    expect(SyncEngine.isNewer(fastClock, slowClock), isFalse);
+  });
+
+  test(&#x27;نفس وقت السيرفر: rev بيحسم&#x27;, () {
+    final DateTime at = DateTime.utc(2026, 1, 2, 10, 0, 0);
+    final Map&lt;String, dynamic&gt; first = _row(id: &#x27;x&#x27;, server: at, rev: 100);
+    final Map&lt;String, dynamic&gt; second = _row(id: &#x27;x&#x27;, server: at, rev: 200);
+    expect(SyncEngine.isNewer(second, first), isTrue);
+    expect(SyncEngine.isNewer(first, second), isFalse);
+  });
+
+  test(&#x27;نفس الوقت ونفس rev: هوية الكاتب بتحسم بنفس النتيجة على الجهازين&#x27;, () {
+    final DateTime at = DateTime.utc(2026, 1, 2, 10, 0, 0);
+    final Map&lt;String, dynamic&gt; a = _row(id: &#x27;x&#x27;, server: at, rev: 1, member: &#x27;m-a&#x27;);
+    final Map&lt;String, dynamic&gt; b = _row(id: &#x27;x&#x27;, server: at, rev: 1, member: &#x27;m-b&#x27;);
+    expect(SyncEngine.isNewer(a, b), isNot(SyncEngine.isNewer(b, a)));
+  });
+
+  test(&#x27;الصفوف القديمة اللي مالهاش وقت سيرفر بتترتب بوقت العميل&#x27;, () {
+    final Map&lt;String, dynamic&gt; older = _row(id: &#x27;x&#x27;, client: DateTime.utc(2026, 1, 2, 9));
+    final Map&lt;String, dynamic&gt; newer = _row(id: &#x27;x&#x27;, client: DateTime.utc(2026, 1, 2, 11));
+    expect(SyncEngine.isNewer(newer, older), isTrue);
+  });
+
+  test(&#x27;الدمج بياخد الأحدث بوقت السيرفر مش بساعة الموبايل&#x27;, () {
+    final Map&lt;String, dynamic&gt; local = _row(
+      id: &#x27;x&#x27;,
+      server: DateTime.utc(2026, 1, 2, 10, 0, 0),
+      client: DateTime.utc(2026, 1, 2, 12, 0, 0),
+      name: &#x27;محلي&#x27;,
+    );
+    final Map&lt;String, dynamic&gt; remote = _row(
+      id: &#x27;x&#x27;,
+      server: DateTime.utc(2026, 1, 2, 10, 1, 0),
+      client: DateTime.utc(2026, 1, 2, 8, 0, 0),
+      name: &#x27;من السيرفر&#x27;,
+    );
+    final List&lt;Map&lt;String, dynamic&gt;&gt; merged = SyncEngine.merge(
+      &lt;Map&lt;String, dynamic&gt;&gt;[local],
+      &lt;Map&lt;String, dynamic&gt;&gt;[remote],
+    );
+    expect(merged.single[&#x27;name&#x27;], &#x27;من السيرفر&#x27;);
+  });
+}
+</code></pre></details>
+</div>
+<div class="file" id="f10023">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">lib/sync/sync_engine.dart</span>
+      <div class="meta"><span class="badge v645m">معدّل في ٦٫٤٥</span><span class="lines">١٠٦٧ سطر · ٤١ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c10023">انسخ الكود</button>
+  </div>
+  <p class="fdesc">وقت السيرفر بقى هو الحَكَم في المقارنة، وrev وهوية الكاتب بيكسروا التعادل — وساعة الموبايل مابقتش تحكم.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10023">import &#x27;dart:async&#x27;;
+import &#x27;dart:convert&#x27;;
+import &#x27;dart:io&#x27;;
+
+import &#x27;package:cloud_firestore/cloud_firestore.dart&#x27;;
+
+import &#x27;../cloud/firebase_ready.dart&#x27;;
+import &#x27;../models/payment_method.dart&#x27;;
+import &#x27;money_ledger.dart&#x27;;
+import &#x27;writer_stamp.dart&#x27;;
+import &#x27;package:path_provider/path_provider.dart&#x27;;
+
+/// أقصى وقت تسمح فيه الواجهة إن الحفظ يستنى الرفع على السيرفر.
+///
+/// الحفظ المحلي بيخلص قبل كده وبيتحفظ في الطابور، فالرفع مش شرط لنجاح
+/// الحفظ: لو الشبكة بطيئة أو واقفة، العملية بتفضل في الطابور والواجهة
+/// بترجع للمستخدم على طول بدل ما الزرار يعلّق على «بيحفظ...».
+const Duration kPushTimeout = Duration(seconds: 3);
+
+/// أقصى وقت لطلب واحد على الشبكة جوه الرفع (بيتكرر في المحاولة الجاية).
+const Duration kRemoteTimeout = Duration(seconds: 20);
+
+/// عملية كتابة مستنية تطلع للسيرفر.
+class SyncOp {
+  const SyncOp({
+    required this.collection,
+    required this.docId,
+    required this.data,
+    required this.at,
+    this.attempts = 0,
+    this.seq = 0,
+    this.money,
+  });
+
+  final String collection;
+  final String docId;
+  final Map&lt;String, dynamic&gt; data;
+
+  /// وقت التغيير عند العميل — بيحسم التعارض (الأحدث بيكسب).
+  final DateTime at;
+  final int attempts;
+
+  /// رقم تسلسلي للنسخة دي جوه تشغيل واحد. الإقرار (ack) بيتم بالرقم ده،
+  /// عشان إقرار نسخة قديمة ما يمسحش نسخة أحدث اتحطت وهي طالعة.
+  final int seq;
+
+  /// لو العملية دي حركة فلوس: بتتطبق على السيرفر بمعاملة ذرّية على الرصيد
+  /// بدل كتابة مستند عادي.
+  final MoneyMovement? money;
+
+  bool get isMoney =&gt; money != null;
+
+  /// مفتاح الإقرار: النسخة + المستند.
+  String get ackKey =&gt; &#x27;$seq|$collection|$docId&#x27;;
+
+  SyncOp nextAttempt() =&gt; SyncOp(
+        collection: collection,
+        docId: docId,
+        data: data,
+        at: at,
+        attempts: attempts + 1,
+        seq: seq,
+        money: money,
+      );
+
+  SyncOp withMoney(MoneyMovement movement) =&gt; SyncOp(
+        collection: collection,
+        docId: docId,
+        data: movement.toJson(),
+        at: at,
+        attempts: attempts,
+        seq: seq,
+        money: movement,
+      );
+
+  Map&lt;String, dynamic&gt; toJson() =&gt; &lt;String, dynamic&gt;{
+        &#x27;collection&#x27;: collection,
+        &#x27;docId&#x27;: docId,
+        &#x27;data&#x27;: data,
+        &#x27;at&#x27;: at.toIso8601String(),
+        &#x27;attempts&#x27;: attempts,
+        &#x27;seq&#x27;: seq,
+        if (money != null) &#x27;money&#x27;: money!.toJson(),
+      };
+
+  static SyncOp fromJson(Map&lt;String, dynamic&gt; json) =&gt; SyncOp(
+        collection: json[&#x27;collection&#x27;] as String? ?? &#x27;&#x27;,
+        docId: json[&#x27;docId&#x27;] as String? ?? &#x27;&#x27;,
+        data: Map&lt;String, dynamic&gt;.from(json[&#x27;data&#x27;] as Map? ?? &lt;String, dynamic&gt;{}),
+        at: DateTime.tryParse(json[&#x27;at&#x27;] as String? ?? &#x27;&#x27;) ?? DateTime.now(),
+        attempts: (json[&#x27;attempts&#x27;] as num?)?.toInt() ?? 0,
+        seq: (json[&#x27;seq&#x27;] as num?)?.toInt() ?? 0,
+        money: json[&#x27;money&#x27;] is Map
+            ? MoneyMovement.fromJson(Map&lt;String, dynamic&gt;.from(json[&#x27;money&#x27;] as Map))
+            : null,
+      );
+}
+
+/// السيرفر رفض العملية (صلاحية أو معرض تاني). إعادة المحاولة مش هتغيّر
+/// حاجة، فالمحرّك بيشيلها من الطابور ويعدّها بدل ما يفضل يحاول للأبد.
+class SyncRefusedException implements Exception {
+  const SyncRefusedException(this.message);
+
+  final String message;
+
+  @override
+  String toString() =&gt; message;
+}
+
+/// حالة المزامنة اللي بتتعرض للمستخدم.
+enum SyncStatus {
+  synced(&#x27;متزامن&#x27;),
+  pending(&#x27;مستني نت&#x27;),
+  off(&#x27;السحابة مقفولة&#x27;);
+
+  const SyncStatus(this.label);
+
+  final String label;
+}
+
+/// واجهة السيرفر — تنفيذها الحقيقي Firestore، والاختبارات بتحطّ نسخة مزيفة.
+abstract class SyncRemote {
+  /// بيكتب مستند واحد. بيرمي استثناء لو النت قاطع أو مرفوض.
+  Future&lt;void&gt; put(String collection, String docId, Map&lt;String, dynamic&gt; data);
+
+  /// بيقرا مستندات مجموعة مرة واحدة (وبنفس تضييق الاستعلام لو اتبعت).
+  Future&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt; fetch(
+    String collection, {
+    String? whereField,
+    List&lt;Object?&gt;? whereIn,
+  });
+
+  /// بيفضل سامع للمجموعة — أي تغيير من موبايل تاني بيوصل هنا.
+  /// [whereField]/[whereValue] بيضيّقوا الاستعلام (مثلاً مدفوعات العملاء بس)،
+  /// و[whereIn] بيضيّقه لقيمة من قايمة (مثلاً أنواع فواتير البيع بس).
+  Stream&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt; watch(
+    String collection, {
+    String? whereField,
+    Object? whereValue,
+    List&lt;Object?&gt;? whereIn,
+  });
+
+  /// بتسجّل حركة فلوس في معاملة ذرّية على رصيد كل طريقة اتأثرت:
+  /// بتقرا الرصيد، بتتحقق، وبتكتب الحركة والرصيد مع بعض. لو جهازين
+  /// كتبوا في نفس اللحظة، Firestore بيعيد محاولة واحد منهم فيشوف
+  /// الرصيد الجديد — فالرصيد النهائي صح على الجهازين.
+  ///
+  /// لو الرصيد مش مكفي بترجّع [MoneyApplyResult.overdrawn] بعد ما تسجّل
+  /// الحركة معلّمة «زيادة على المتاح» — الفلوس خرجت فعلاً فمابنضيّعهاش.
+  Future&lt;MoneyApplyResult&gt; applyMoney(MoneyMovement movement);
+
+  /// بتتأكد إن رصيد كل طريقة موجود على السيرفر، وبتبدأه من الرصيد
+  /// المحسوب محليًا (الافتتاحي + الحركات) أول مرة بس.
+  Future&lt;void&gt; ensureBalances(Map&lt;PayMethod, int&gt; opening);
+}
+
+/// مستند المعرض نفسه (مش مجموعة جواه): الاسم والأرقام والتذييل واللوجو.
+///
+/// واجهة لوحدها عشان أي تنفيذ للسيرفر مش بيعرفها (زي النسخ اللي في
+/// الاختبارات) يفضل شغال زي ما هو — والشغل عليها بيتخطى بهدوء.
+abstract class ShowroomHeadRemote {
+  /// كتابة بيانات المعرض في مستند المعرض — المكان الوحيد اللي أي عضو في
+  /// المعرض بيقدر يقراه من غير قواعد جديدة.
+  Future&lt;void&gt; putHead(Map&lt;String, dynamic&gt; data);
+
+  /// سماع مستند المعرض: أي تعديل من جهاز تاني بيوصل هنا.
+  Stream&lt;Map&lt;String, dynamic&gt;?&gt; watchHead();
+}
+
+/// تنفيذ Firestore: كل الكتابة جوه معرض واحد بس.
+class FirestoreRemote implements SyncRemote, ShowroomHeadRemote {
+  FirestoreRemote(this.showroomId, {this.writer});
+
+  final String showroomId;
+
+  /// هوية الكاتب لحظة الكتابة. بتتنادي مع كل كتابة (مش مرة واحدة عند
+  /// التوصيل) عشان لو الجهاز اتبدّل اللي داخل، الختم يطلع باسم اللي بيكتب
+  /// فعلًا.
+  final WriterStamp Function()? writer;
+
+  /// الختم اللي بيتحط على كل مستند بيتكتب. فاضي لو مفيش هوية معروفة.
+  Map&lt;String, dynamic&gt; stamp() {
+    final WriterStamp? value = writer?.call();
+    if (value == null || value.isEmpty) return const &lt;String, dynamic&gt;{};
+    return value.toMap();
+  }
+
+  Map&lt;String, dynamic&gt; _stamp() =&gt; stamp();
+
+  /// أي لمسة للسيرفر بتعدي على [FirebaseReady] — قبل التهيئة بترمي
+  /// `StateError(&#x27;firebase-not-ready&#x27;)` بدل ما التطبيق يقع.
+  CollectionReference&lt;Map&lt;String, dynamic&gt;&gt; _col(String name) =&gt; FirebaseReady
+      .firestore
+      .collection(&#x27;showrooms&#x27;)
+      .doc(showroomId)
+      .collection(name);
+
+  @override
+  Future&lt;void&gt; put(String collection, String docId, Map&lt;String, dynamic&gt; data) async {
+    try {
+      await _col(collection).doc(docId).set(
+            &lt;String, dynamic&gt;{
+              ...data,
+              ..._stamp(),
+              &#x27;updatedAt&#x27;: FieldValue.serverTimestamp(),
+              &#x27;updatedAtClient&#x27;: DateTime.now().toIso8601String(),
+              // عدّاد الكتابة: بيفصل بين كتابتين وقت السيرفر بتاعهم واحد
+              // (نادر جدًا، بس التعادل لازم يتحسم بنفس النتيجة على كل جهاز).
+              &#x27;rev&#x27;: DateTime.now().microsecondsSinceEpoch,
+            },
+            SetOptions(merge: true),
+          );
+    } on FirebaseException catch (error) {
+      // القواعد رفضت الكتابة — ده مش انقطاع نت، فمفيش فايدة من المحاولة تاني.
+      if (error.code == &#x27;permission-denied&#x27;) {
+        throw const SyncRefusedException(
+          &#x27;السيرفر رفض حفظ التعديل ده — صلاحية الحساب مش بتسمح بيه.&#x27;,
+        );
+      }
+      rethrow;
+    }
+  }
+
+  /// الرصيد الحالي لكل طريقة على السيرفر (المستند الوحيد اللي بيتعدّل في
+  /// الفلوس). المعاملة دي هي اللي بتمنع جهازين ياخدوا نفس الرصيد.
+  @override
+  Future&lt;MoneyApplyResult&gt; applyMoney(MoneyMovement movement) async {
+    final FirebaseFirestore db = FirebaseReady.firestore;
+    final DocumentReference&lt;Map&lt;String, dynamic&gt;&gt; showroom =
+        db.collection(&#x27;showrooms&#x27;).doc(showroomId);
+    try {
+      return await db.runTransaction&lt;MoneyApplyResult&gt;((Transaction tx) async {
+        // نفس الحركة اتبعتت قبل كده (إعادة إرسال، أو جهازين فتحوا الرصيد
+        // مع بعض)؟ مابنعملهاش تاني — ده اللي بيمنع الخصم المزدوج.
+        final DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; existing =
+            await tx.get(showroom.collection(&#x27;cash&#x27;).doc(movement.id));
+        if (existing.exists) return MoneyApplyResult.duplicate;
+
+        final Map&lt;String, int&gt; next = &lt;String, int&gt;{};
+        for (final MapEntry&lt;String, int&gt; delta in movement.deltas.entries) {
+          final DocumentReference&lt;Map&lt;String, dynamic&gt;&gt; ref =
+              showroom.collection(&#x27;balances&#x27;).doc(delta.key);
+          final DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; snap = await tx.get(ref);
+          final int current = (snap.data()?[&#x27;availablePias&#x27;] as num?)?.toInt() ?? 0;
+          next[delta.key] = current + delta.value;
+        }
+        final bool over = next.values.any((int value) =&gt; value &lt; 0);
+        final MoneyMovement record = over
+            ? movement.copyWith(
+                status: &#x27;overdrawn&#x27;,
+                note: movement.note.isEmpty ? &#x27;الرصيد كان أقل من المبلغ&#x27; : movement.note,
+              )
+            : movement;
+        tx.set(showroom.collection(&#x27;cash&#x27;).doc(record.id), &lt;String, dynamic&gt;{
+          ...record.toJson(),
+          ..._stamp(),
+          &#x27;updatedAt&#x27;: FieldValue.serverTimestamp(),
+        });
+        for (final MapEntry&lt;String, int&gt; entry in next.entries) {
+          tx.set(
+            showroom.collection(&#x27;balances&#x27;).doc(entry.key),
+            &lt;String, dynamic&gt;{
+              &#x27;method&#x27;: entry.key,
+              &#x27;availablePias&#x27;: entry.value,
+              &#x27;entryId&#x27;: record.id,
+              &#x27;status&#x27;: record.status,
+              &#x27;updatedAt&#x27;: FieldValue.serverTimestamp(),
+            },
+          );
+        }
+        return over ? MoneyApplyResult.overdrawn : MoneyApplyResult.applied;
+      });
+    } on FirebaseException catch (error) {
+      if (error.code == &#x27;permission-denied&#x27;) {
+        throw const SyncRefusedException(
+          &#x27;السيرفر رفض حركة الفلوس دي — صلاحية الحساب مش بتسمح بيها.&#x27;,
+        );
+      }
+      rethrow;
+    }
+  }
+
+  @override
+  Future&lt;void&gt; putHead(Map&lt;String, dynamic&gt; data) async {
+    try {
+      await FirebaseReady.firestore
+          .collection(&#x27;showrooms&#x27;)
+          .doc(showroomId)
+          .set(
+            &lt;String, dynamic&gt;{
+              ...data,
+              ..._stamp(),
+              &#x27;updatedAt&#x27;: FieldValue.serverTimestamp(),
+            },
+            SetOptions(merge: true),
+          );
+    } on FirebaseException catch (error) {
+      if (error.code == &#x27;permission-denied&#x27;) {
+        throw const SyncRefusedException(
+          &#x27;السيرفر رفض تعديل بيانات المعرض — التعديل ده لصاحب المعرض.&#x27;,
+        );
+      }
+      rethrow;
+    }
+  }
+
+  @override
+  Stream&lt;Map&lt;String, dynamic&gt;?&gt; watchHead() =&gt; FirebaseReady.firestore
+      .collection(&#x27;showrooms&#x27;)
+      .doc(showroomId)
+      .snapshots()
+      .map((DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; doc) =&gt; doc.data());
+
+  @override
+  Future&lt;void&gt; ensureBalances(Map&lt;PayMethod, int&gt; opening) async {
+    final FirebaseFirestore db = FirebaseReady.firestore;
+    final DocumentReference&lt;Map&lt;String, dynamic&gt;&gt; showroom =
+        db.collection(&#x27;showrooms&#x27;).doc(showroomId);
+    for (final MapEntry&lt;PayMethod, int&gt; entry in opening.entries) {
+      if (entry.value == 0) continue;
+      final DocumentReference&lt;Map&lt;String, dynamic&gt;&gt; ref =
+          showroom.collection(&#x27;balances&#x27;).doc(entry.key.name);
+      final DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; snap = await ref.get();
+      if (snap.exists) continue;
+      // أول مرة: بنفتح الرصيد بحركة افتتاحية، عشان القواعد تشوف الحركة
+      // والرصيد مع بعض في نفس الدفعة.
+      await applyMoney(MoneyMovement(
+        id: &#x27;open-${entry.key.name}&#x27;,
+        kind: &#x27;opening&#x27;,
+        method: entry.key,
+        amountPias: entry.value &lt; 0 ? -entry.value : entry.value,
+        at: DateTime.now(),
+        deltas: &lt;String, int&gt;{entry.key.name: entry.value},
+        status: &#x27;ok&#x27;,
+        title: &#x27;رصيد افتتاحي&#x27;,
+      ));
+    }
+  }
+
+  @override
+  Stream&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt; watch(
+    String collection, {
+    String? whereField,
+    Object? whereValue,
+    List&lt;Object?&gt;? whereIn,
+  }) {
+    final Query&lt;Map&lt;String, dynamic&gt;&gt; query = whereField == null
+        ? _col(collection)
+        : (whereIn != null
+            ? _col(collection).where(whereField, whereIn: whereIn)
+            : _col(collection).where(whereField, isEqualTo: whereValue));
+    return query.snapshots().map((QuerySnapshot&lt;Map&lt;String, dynamic&gt;&gt; snapshot) =&gt;
+        &lt;Map&lt;String, dynamic&gt;&gt;[
+          for (final QueryDocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; doc in snapshot.docs)
+            &lt;String, dynamic&gt;{...doc.data(), &#x27;id&#x27;: doc.id},
+        ]);
+  }
+
+  @override
+  Future&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt; fetch(
+    String collection, {
+    String? whereField,
+    List&lt;Object?&gt;? whereIn,
+  }) async {
+    final Query&lt;Map&lt;String, dynamic&gt;&gt; query = whereField == null
+        ? _col(collection)
+        : _col(collection).where(whereField, whereIn: whereIn);
+    final QuerySnapshot&lt;Map&lt;String, dynamic&gt;&gt; snapshot = await query.get();
+    return &lt;Map&lt;String, dynamic&gt;&gt;[
+      for (final QueryDocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; doc in snapshot.docs)
+        &lt;String, dynamic&gt;{...doc.data(), &#x27;id&#x27;: doc.id},
+    ];
+  }
+}
+
+/// محرّك المزامنة: طابور كتابات على الجهاز، بيتفضّى لما النت يبقى موجود.
+///
+/// - كل عملية بيع/شراء/صنف بتتحفظ محليًا الأول (زي ما هي دلوقتي)، وبعدها
+///   بتتحط في الطابور وتطلع للسيرفر.
+/// - لو النت قاطع، العملية بتفضل في الطابور والعداد بيفضل شايلها.
+/// - إعادة المحاولة بترجع تلقائي لما النت يرجع، وبعدد محاولات محفوظ.
+/// - التعارض: الأحدث بوقت التغيير بيكسب (last write wins) — والقرار متسجل هنا.
+class SyncEngine {
+  SyncEngine({
+    required this.remote,
+    required this.showroomId,
+    SyncQueueStore? store,
+  }) : _store = store ?? FileSyncQueueStore();
+
+  final SyncRemote remote;
+  final String showroomId;
+  final SyncQueueStore _store;
+
+  List&lt;SyncOp&gt; _queue = &lt;SyncOp&gt;[];
+  bool _online = true;
+  int _pushed = 0;
+  int _seq = 0;
+  int _refused = 0;
+  int _overdrawn = 0;
+  String _lastRefusal = &#x27;&#x27;;
+
+  /// الطابور في الذاكرة اتغيّر وما اتكتبش على التخزين (فشل كتابة).
+  bool _unpersisted = false;
+
+  /// كل تعديل على الطابور بيمشي لوحده — عشان كتابتين في نفس اللحظة ما
+  /// يدوسوش على بعض. نداءات الشبكة بتحصل برّه القفل.
+  Future&lt;void&gt; _lock = Future&lt;void&gt;.value();
+
+  Future&lt;T&gt; _serial&lt;T&gt;(Future&lt;T&gt; Function() action) {
+    final Future&lt;T&gt; run = _lock.then((_) =&gt; action());
+    _lock = run.then((_) {}, onError: (Object _) {});
+    return run;
+  }
+
+  List&lt;SyncOp&gt; get queue =&gt; List&lt;SyncOp&gt;.unmodifiable(_queue);
+
+  int get pendingCount =&gt; _queue.length;
+
+  int get pushedCount =&gt; _pushed;
+
+  /// عدد العمليات اللي السيرفر رفضها (صلاحيات) — اتشالت من الطابور.
+  int get refusedCount =&gt; _refused;
+
+  /// عدد حركات الفلوس اللي اتسجلت وهي «زيادة على المتاح».
+  int get overdrawnCount =&gt; _overdrawn;
+
+  /// آخر سبب رفض، للعرض في الواجهة.
+  String get lastRefusal =&gt; _lastRefusal;
+
+  bool get isOnline =&gt; _online;
+
+  /// الطابور اللي في الذاكرة لسه ما اتكتبش على التخزين.
+  bool get hasUnpersisted =&gt; _unpersisted;
+
+  SyncStatus get status {
+    if (_queue.isEmpty) return SyncStatus.synced;
+    return SyncStatus.pending;
+  }
+
+  /// بيفضّي الطابور بالكامل — بيتنادى بعد استعادة نسخة: العمليات اللي قبله
+  /// بتشاور على بيانات اتغيّرت، ولو طلعت للسيرفر بتكتب فوق المستعاد.
+  Future&lt;void&gt; clearQueue() async {
+    await _serial(() async {
+      _queue = &lt;SyncOp&gt;[];
+      _unpersisted = false;
+      try {
+        await _store.save(showroomId, &lt;SyncOp&gt;[]);
+      } catch (_) {
+        _unpersisted = true;
+      }
+    });
+  }
+
+  Future&lt;void&gt; load() async {
+    await _serial(() async {
+      _queue = await _store.load(showroomId);
+      for (final SyncOp op in _queue) {
+        if (op.seq &gt; _seq) _seq = op.seq;
+      }
+    });
+  }
+
+  /// بيعيد قراءة الطابور من التخزين — بعد ما معاملة محلية ترجع لحالها،
+  /// عشان العمليات اللي اتسجلت جواها ما تفضلش في الذاكرة لوحدها.
+  Future&lt;void&gt; reload() async {
+    await load();
+  }
+
+  /// بتحط العملية في الطابور من غير ما تحاول تطلعها.
+  ///
+  /// بترمي لو التخزين مش قادر يكتب — اللي بينادي بيقرر: جوه معاملة محلية
+  /// (atomicLocal) الفشل معناه إن الحفظ كله يرجع، وبرّاها العملية بتفضل في
+  /// الذاكرة وبتحاول تتكتب تاني بعدين.
+  Future&lt;void&gt; record(String collection, String docId, Map&lt;String, dynamic&gt; data,
+      {DateTime? at}) {
+    return _serial(() async {
+      _upsert(collection, docId, data, at);
+      try {
+        await _store.save(showroomId, _queue);
+        _unpersisted = false;
+      } catch (error) {
+        _unpersisted = true;
+        rethrow;
+      }
+    });
+  }
+
+  /// دفعة واحدة — بتتنادى جوه المعاملة المحلية قبل ما تقفل.
+  Future&lt;void&gt; recordAll(List&lt;SyncOp&gt; ops) {
+    return _serial(() async {
+      for (final SyncOp op in ops) {
+        _upsert(op.collection, op.docId, op.data, op.at);
+      }
+      try {
+        await _store.save(showroomId, _queue);
+        _unpersisted = false;
+      } catch (error) {
+        _unpersisted = true;
+        rethrow;
+      }
+    });
+  }
+
+  /// بتحاول تكتب الطابور اللي في الذاكرة على التخزين تاني.
+  Future&lt;void&gt; persistQueue() {
+    return _serial(() async {
+      try {
+        await _store.save(showroomId, _queue);
+        _unpersisted = false;
+      } catch (_) {
+        _unpersisted = true;
+      }
+    });
+  }
+
+  void _upsert(String collection, String docId, Map&lt;String, dynamic&gt; data, DateTime? at) {
+    _seq += 1;
+    _queue = &lt;SyncOp&gt;[
+      ..._queue.where((SyncOp op) =&gt; !(op.collection == collection &amp;&amp; op.docId == docId)),
+      SyncOp(
+        collection: collection,
+        docId: docId,
+        data: data,
+        at: at ?? DateTime.now(),
+        seq: _seq,
+      ),
+    ];
+  }
+
+  /// بتحط حركة فلوس في الطابور، وبتحاول تطلعها فورًا لو النت موجود.
+  /// الحركة بتتطبق على السيرفر بمعاملة على الرصيد — مش كتابة مستند عادي.
+  /// [flush] = false بيسجّل الحركة في الطابور وخلاص من غير ما يستنى رفع.
+  /// مسار الحفظ بيستخدم ده: الفاتورة ما تستناش الشبكة عشان تخلص.
+  Future&lt;void&gt; enqueueMoney(
+    MoneyMovement movement, {
+    DateTime? at,
+    bool flush = true,
+  }) async {
+    await _serial(() async {
+      _upsert(&#x27;cash&#x27;, movement.id, movement.toJson(), at ?? movement.at);
+      final int index = _queue.indexWhere(
+          (SyncOp op) =&gt; op.collection == &#x27;cash&#x27; &amp;&amp; op.docId == movement.id);
+      if (index &gt;= 0) _queue[index] = _queue[index].withMoney(movement);
+      try {
+        await _store.save(showroomId, _queue);
+        _unpersisted = false;
+      } catch (error) {
+        _unpersisted = true;
+        rethrow;
+      }
+    });
+    if (flush) await _flushBounded();
+  }
+
+  /// بتحط عملية في الطابور، وبتجرّب تطلعها على طول لو النت موجود.
+  Future&lt;void&gt; enqueue(String collection, String docId, Map&lt;String, dynamic&gt; data,
+      {DateTime? at}) async {
+    await record(collection, docId, data, at: at);
+    await _flushBounded();
+  }
+
+  /// رفع محدود بالوقت: العملية محفوظة في الطابور خلاص، فلو الرفع اتأخر
+  /// بنسيب المحاولة تكمل في الخلفية والواجهة ترجع.
+  Future&lt;void&gt; _flushBounded() async {
+    try {
+      await flush().timeout(kPushTimeout);
+    } on TimeoutException {
+      // الطابور محفوظ — المحاولة الجاية هتكمّل.
+    }
+  }
+
+  void setOnline(bool value) {
+    _online = value;
+  }
+
+  /// بيجرّب يفضّي الطابور. بيرجّع عدد العمليات اللي طلعت.
+  ///
+  /// الإقرار برقم النسخة: لو مستند اتعدّل تاني وهو طالع، النسخة الأحدث بتفضل
+  /// في الطابور — إقرار النسخة القديمة ما بيمسحهاش.
+  ///
+  /// حارس التشغيل الواحد: نداءين في نفس اللحظة (مثلاً حفظ وراه حفظ) كانوا
+  /// بياخدوا نفس الدفعة ويبعتوها مرتين. دلوقتي اللي بييجي وهو شغال بيستنى
+  /// نفس النتيجة بدل ما يفتح رحلة تانية.
+  Future&lt;int&gt;? _flushing;
+
+  Future&lt;int&gt; flush() {
+    final Future&lt;int&gt;? running = _flushing;
+    if (running != null) return running;
+    final Future&lt;int&gt; run = _flushOnce();
+    _flushing = run;
+    return run.whenComplete(() {
+      if (identical(_flushing, run)) _flushing = null;
+    });
+  }
+
+  Future&lt;int&gt; _flushOnce() async {
+    if (!_online) return 0;
+    final List&lt;SyncOp&gt; batch = await _serial(() async =&gt; List&lt;SyncOp&gt;.of(_queue));
+    if (batch.isEmpty) return 0;
+    int sent = 0;
+    final Set&lt;String&gt; acked = &lt;String&gt;{};
+    final Set&lt;String&gt; refused = &lt;String&gt;{};
+    for (final SyncOp op in batch) {
+      try {
+        if (op.money != null) {
+          // حركة فلوس: بتتطبق بمعاملة على الرصيد. لو الرصيد مش مكفي
+          // بتتسجل معلّمة «زيادة على المتاح» — مش بتتشال ومش بتضيع.
+          final MoneyApplyResult result =
+              await remote.applyMoney(op.money!).timeout(kRemoteTimeout);
+          if (result == MoneyApplyResult.overdrawn) _overdrawn += 1;
+        } else {
+          await remote.put(op.collection, op.docId, op.data).timeout(kRemoteTimeout);
+        }
+        acked.add(op.ackKey);
+        sent += 1;
+        _pushed += 1;
+      } on SyncRefusedException catch (error) {
+        // مرفوضة من السيرفر: بنشيلها من الطابور عشان ما تفضلش تحاول للأبد.
+        _refused += 1;
+        _lastRefusal = error.message;
+        refused.add(op.ackKey);
+        await _serial(() async {
+          _queue = &lt;SyncOp&gt;[
+            for (final SyncOp row in _queue)
+              if (row.ackKey != op.ackKey) row,
+          ];
+          try {
+            await _store.save(showroomId, _queue);
+            _unpersisted = false;
+          } catch (_) {
+            _unpersisted = true;
+          }
+        });
+      } catch (_) {
+        await _serial(() async {
+          final int index = _queue.indexWhere((SyncOp row) =&gt; row.ackKey == op.ackKey);
+          if (index &gt;= 0) {
+            _queue[index] = _queue[index].nextAttempt();
+            await _store.save(showroomId, _queue);
+          }
+        });
+      }
+    }
+    if (acked.isNotEmpty) {
+      await _serial(() async {
+        _queue = &lt;SyncOp&gt;[
+          for (final SyncOp op in _queue)
+            if (!acked.contains(op.ackKey)) op,
+        ];
+        try {
+          await _store.save(showroomId, _queue);
+          _unpersisted = false;
+        } catch (_) {
+          _unpersisted = true;
+        }
+      });
+    }
+    return sent;
+  }
+
+  /// مطابقة عند التشغيل: أي مستند محلي أحدث من نسخته اللي على السيرفر — أو
+  /// مش موجود هناك خالص — بيتحط في الطابور من تاني.
+  ///
+  /// ده اللي بيعوّض العملية اللي ممكن تكون ضاعت قبل ما تتكتب في الطابور:
+  /// السجل المحلي نفسه هو المصدر، ووقت تعديله بيتقارن بوقت آخر رفعة له.
+  Future&lt;int&gt; reconcile(
+    String collection,
+    List&lt;Map&lt;String, dynamic&gt;&gt; Function() local, {
+    String? whereField,
+    List&lt;Object?&gt;? whereIn,
+  }) async {
+    if (!_online) return 0;
+    List&lt;Map&lt;String, dynamic&gt;&gt; remoteRows;
+    try {
+      remoteRows = await remote.fetch(collection, whereField: whereField, whereIn: whereIn);
+    } catch (_) {
+      // مفيش نت — المطابقة هتحصل في التشغيل الجاي.
+      return 0;
+    }
+    final Map&lt;String, Map&lt;String, dynamic&gt;&gt; remoteById = &lt;String, Map&lt;String, dynamic&gt;&gt;{};
+    for (final Map&lt;String, dynamic&gt; row in remoteRows) {
+      final String id = row[&#x27;id&#x27;] as String? ?? &#x27;&#x27;;
+      if (id.isEmpty) continue;
+      remoteById[id] = row;
+    }
+    final List&lt;SyncOp&gt; ops = &lt;SyncOp&gt;[];
+    for (final Map&lt;String, dynamic&gt; row in local()) {
+      final String id = row[&#x27;id&#x27;] as String? ?? &#x27;&#x27;;
+      if (id.isEmpty) continue;
+      final Map&lt;String, dynamic&gt;? remote = remoteById[id];
+      if (remote == null || isNewer(row, remote)) {
+        ops.add(SyncOp(
+          collection: collection,
+          docId: id,
+          data: row,
+          at: _timeOf(row),
+        ));
+      }
+    }
+    if (ops.isEmpty) return 0;
+    await recordAll(ops);
+    return ops.length;
+  }
+
+  /// مستندات لسه مستنية تطلع — أي نسخة جاية من السيرفر عنها بتتجاهل،
+  /// عشان تعديل محلي لسه ما طلعش ما يتمسحش.
+  Set&lt;String&gt; pendingDocIds(String collection) =&gt; &lt;String&gt;{
+        for (final SyncOp op in _queue)
+          if (op.collection == collection) op.docId,
+      };
+
+  /// دمج اللي جاي من السيرفر مع اللي عندنا، مع حماية التعديلات المستنية.
+  List&lt;Map&lt;String, dynamic&gt;&gt; mergeFor(
+    String collection,
+    List&lt;Map&lt;String, dynamic&gt;&gt; local,
+    List&lt;Map&lt;String, dynamic&gt;&gt; remote,
+  ) {
+    final Set&lt;String&gt; pending = pendingDocIds(collection);
+    final List&lt;Map&lt;String, dynamic&gt;&gt; filtered = remote
+        .where((Map&lt;String, dynamic&gt; row) =&gt; !pending.contains(row[&#x27;id&#x27;] as String? ?? &#x27;&#x27;))
+        .toList();
+    return SyncEngine.merge(local, filtered);
+  }
+
+  /// بيسمع لتغييرات مجموعة، وبيرجّع يوصّل تاني لو الاستماع وقع.
+  ///
+  /// قبل كده كان بيسمع مرة واحدة بس: أي خطأ في الستريم (شبكة اتقطعت، أو
+  /// permission-denied وقت تغيير القواعد) كان بيقتل الاستماع للأبد، والجهاز
+  /// يفضل نايم في السكوت لحد ما المستخدم يعمل خروج ودخول. دلوقتي كل انقطاع
+  /// بيتسجل بسببه، وبيرجع يوصل لوحده بمهلة متزايدة (٢، ٤، ٨… لحد ٦٠ ثانية).
+  void listen(
+    String collection, {
+    required List&lt;Map&lt;String, dynamic&gt;&gt; Function() local,
+    required Future&lt;void&gt; Function(List&lt;Map&lt;String, dynamic&gt;&gt; merged) apply,
+    void Function(Object error)? onError,
+    String? whereField,
+    Object? whereValue,
+    List&lt;Object?&gt;? whereIn,
+  }) {
+    _watchers[collection] = _Watcher(
+      collection: collection,
+      local: local,
+      apply: apply,
+      onError: onError,
+      whereField: whereField,
+      whereValue: whereValue,
+      whereIn: whereIn,
+    );
+    _subscribe(collection);
+  }
+
+  final Map&lt;String, _Watcher&gt; _watchers = &lt;String, _Watcher&gt;{};
+  final Map&lt;String, StreamSubscription&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt;&gt; _subs =
+      &lt;String, StreamSubscription&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt;&gt;{};
+
+  /// استماع مستند المعرض نفسه (بيانات المعرض واللوجو).
+  StreamSubscription&lt;Map&lt;String, dynamic&gt;?&gt;? _headSub;
+
+  /// سماع مستند المعرض: أي تعديل في الاسم/الأرقام/التذييل/اللوجو من جهاز
+  /// تاني بيوصل هنا. بيتقفل مع المحرّك زي أي استماع تاني.
+  void listenHead(Future&lt;void&gt; Function(Map&lt;String, dynamic&gt; head) apply) {
+    _headSub?.cancel();
+    final Object source = remote;
+    if (source is! ShowroomHeadRemote) return;
+    _headSub = source.watchHead().listen(
+      (Map&lt;String, dynamic&gt;? head) {
+        if (head == null || head.isEmpty) return;
+        apply(head).catchError((Object _) {});
+      },
+      onError: (Object _) {},
+    );
+  }
+  final Map&lt;String, Timer&gt; _retryTimers = &lt;String, Timer&gt;{};
+  final Map&lt;String, int&gt; _retryAttempts = &lt;String, int&gt;{};
+  final Set&lt;String&gt; _down = &lt;String&gt;{};
+  String _listenerIssue = &#x27;&#x27;;
+  int _reconnects = 0;
+
+  /// مهلة إعادة التوصيل الأولى (بتتضاعف لحد ٦٠ ثانية). الاختبارات بتقصّرها.
+  Duration retryBase = const Duration(seconds: 2);
+
+  /// استماع واحد على الأقل واقف دلوقتي.
+  bool get listeningDown =&gt; _down.isNotEmpty;
+
+  /// آخر سبب لوقوع الاستماع — بيتعرض للمستخدم وبيتسجل.
+  String get listenerIssue =&gt; _listenerIssue;
+
+  /// كام مرة رجّعنا التوصيل من غير ما المستخدم يعمل حاجة.
+  int get reconnects =&gt; _reconnects;
+
+  /// بيتنادى لما حالة الاستماع تتغيّر — عشان الواجهة توري «المزامنة واقفة».
+  void Function()? onListenerStateChanged;
+
+  void _notifyListenerState() {
+    final void Function()? callback = onListenerStateChanged;
+    if (callback != null) callback();
+  }
+
+  void _subscribe(String collection) {
+    final _Watcher? watcher = _watchers[collection];
+    if (watcher == null) return;
+    _retryTimers.remove(collection)?.cancel();
+    _subs.remove(collection)?.cancel();
+    try {
+      final StreamSubscription&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt; sub = remote
+          .watch(
+            collection,
+            whereField: watcher.whereField,
+            whereValue: watcher.whereValue,
+            whereIn: watcher.whereIn,
+          )
+          .listen(
+        (List&lt;Map&lt;String, dynamic&gt;&gt; rows) async {
+          if (_down.remove(collection)) _notifyListenerState();
+          _retryAttempts[collection] = 0;
+          await watcher.apply(mergeFor(collection, watcher.local(), rows));
+        },
+        onError: (Object error) =&gt; _onWatcherError(collection, error),
+        onDone: () =&gt; _onWatcherError(
+          collection,
+          StateError(&#x27;الاستماع على «$collection» اتقفل.&#x27;),
+        ),
+        cancelOnError: true,
+      );
+      _subs[collection] = sub;
+    } catch (error) {
+      _onWatcherError(collection, error);
+    }
+  }
+
+  void _onWatcherError(String collection, Object error) {
+    final _Watcher? watcher = _watchers[collection];
+    if (watcher == null) return;
+    _down.add(collection);
+    _listenerIssue = describeSyncError(error);
+    _retryAttempts[collection] = (_retryAttempts[collection] ?? 0) + 1;
+    _subs.remove(collection)?.cancel();
+    // مهلة متزايدة: ٢، ٤، ٨… بحد أقصى ٦٠ ثانية.
+    final int attempt = _retryAttempts[collection] ?? 1;
+    final int delayMs =
+        (retryBase.inMilliseconds * (1 &lt;&lt; (attempt - 1))).clamp(1, 60000);
+    _retryTimers[collection]?.cancel();
+    _retryTimers[collection] = Timer(Duration(milliseconds: delayMs), () {
+      _reconnects += 1;
+      _subscribe(collection);
+    });
+    final void Function(Object error)? onError = watcher.onError;
+    if (onError != null) onError(error);
+    _notifyListenerState();
+  }
+
+  /// بيفصل كل الاستماع والمهام المؤجلة (وقت الخروج أو تبديل الحساب).
+  void dispose() {
+    _headSub?.cancel();
+    _headSub = null;
+    for (final Timer timer in _retryTimers.values) {
+      timer.cancel();
+    }
+    _retryTimers.clear();
+    for (final StreamSubscription&lt;List&lt;Map&lt;String, dynamic&gt;&gt;&gt; sub in _subs.values) {
+      sub.cancel();
+    }
+    _subs.clear();
+    _watchers.clear();
+    _down.clear();
+  }
+
+  /// صف جاي من السيرفر بشكل الموديلات المحلية.
+  ///
+  /// فايربيس بيرجّع `updatedAt` كـ Timestamp، والموديلات بتقراه نص — فبنحط
+  /// وقت العميل (`updatedAtClient`) مكانه، وبنشيله لو الاتنين مش موجودين.
+  static Map&lt;String, dynamic&gt; normalizeRow(Map&lt;String, dynamic&gt; row) {
+    final Map&lt;String, dynamic&gt; out = Map&lt;String, dynamic&gt;.from(row);
+    final Object? server = out[&#x27;updatedAt&#x27;];
+    if (server is Timestamp) {
+      // وقت السيرفر هو الحَكَم — قبل كده كان بيتبدّل بساعة الموبايل، فجهاز
+      // ساعته مقدّمة كان بيكسب في كل تعارض (مراجعة ٦٫٣٩ · ملاحظة ١٧).
+      out[&#x27;updatedAt&#x27;] = server.toDate().toUtc().toIso8601String();
+    } else if (server is! String) {
+      // صفوف قديمة أو أوفلاين لسه ما اترفعتش: بنكمل بوقت العميل.
+      final String client = out[&#x27;updatedAtClient&#x27;] as String? ?? &#x27;&#x27;;
+      if (client.isNotEmpty) {
+        out[&#x27;updatedAt&#x27;] = client;
+      } else {
+        out.remove(&#x27;updatedAt&#x27;);
+      }
+    }
+    return out;
+  }
+
+  /// وقت المقارنة لمستند: وقت السيرفر، وإلا وقت العميل (صفوف قديمة).
+  static DateTime _timeOf(Map&lt;String, dynamic&gt; row) {
+    final Object? server = row[&#x27;updatedAt&#x27;];
+    if (server is Timestamp) return server.toDate().toUtc();
+    if (server is String) {
+      final DateTime? parsed = DateTime.tryParse(server);
+      if (parsed != null) return parsed.toUtc();
+    }
+    final DateTime? client = DateTime.tryParse(row[&#x27;updatedAtClient&#x27;] as String? ?? &#x27;&#x27;);
+    return (client ?? DateTime(1970)).toUtc();
+  }
+
+  static int _revOf(Map&lt;String, dynamic&gt; row) {
+    final Object? rev = row[&#x27;rev&#x27;];
+    if (rev is int) return rev;
+    if (rev is num) return rev.toInt();
+    return 0;
+  }
+
+  static String _writerOf(Map&lt;String, dynamic&gt; row) {
+    final String member = (row[&#x27;writerMemberId&#x27;] as String? ?? &#x27;&#x27;).trim();
+    if (member.isNotEmpty) return member;
+    return (row[&#x27;writerUid&#x27;] as String? ?? &#x27;&#x27;).trim();
+  }
+
+  /// هل [a] أحدث من [b]؟
+  ///
+  /// الترتيب: وقت السيرفر → `rev` → هوية الكاتب. الترتيب ده حاسم (نفس
+  /// النتيجة على كل الأجهزة) فمفيش جهازين يفضلوا بنسختين مختلفتين.
+  static bool isNewer(Map&lt;String, dynamic&gt; a, Map&lt;String, dynamic&gt; b) {
+    final DateTime ta = _timeOf(a);
+    final DateTime tb = _timeOf(b);
+    if (ta != tb) return ta.isAfter(tb);
+    final int ra = _revOf(a);
+    final int rb = _revOf(b);
+    if (ra != rb) return ra &gt; rb;
+    return _writerOf(a).compareTo(_writerOf(b)) &gt; 0;
+  }
+
+  /// دمج اللي جاي من السيرفر مع اللي عندنا — الأحدث بوقت التغيير بيكسب.
+  static List&lt;Map&lt;String, dynamic&gt;&gt; merge(
+    List&lt;Map&lt;String, dynamic&gt;&gt; local,
+    List&lt;Map&lt;String, dynamic&gt;&gt; remote,
+  ) {
+    final Map&lt;String, Map&lt;String, dynamic&gt;&gt; byId = &lt;String, Map&lt;String, dynamic&gt;&gt;{};
+    for (final Map&lt;String, dynamic&gt; row in local) {
+      final String id = row[&#x27;id&#x27;] as String? ?? &#x27;&#x27;;
+      if (id.isNotEmpty) byId[id] = row;
+    }
+    for (final Map&lt;String, dynamic&gt; row in remote) {
+      final String id = row[&#x27;id&#x27;] as String? ?? &#x27;&#x27;;
+      if (id.isEmpty) continue;
+      final Map&lt;String, dynamic&gt;? existing = byId[id];
+      if (existing == null || isNewer(row, existing)) {
+        byId[id] = row;
+      }
+    }
+    return byId.values.toList();
+  }
+}
+
+/// مكان حفظ الطابور (ملف على الجهاز).
+abstract class SyncQueueStore {
+  Future&lt;List&lt;SyncOp&gt;&gt; load(String showroomId);
+
+  Future&lt;void&gt; save(String showroomId, List&lt;SyncOp&gt; ops);
+}
+
+class FileSyncQueueStore implements SyncQueueStore {
+  File? _file;
+  final Map&lt;String, List&lt;SyncOp&gt;&gt; _memory = &lt;String, List&lt;SyncOp&gt;&gt;{};
+
+  Future&lt;File?&gt; _resolve() async {
+    if (_file != null) return _file;
+    try {
+      final Directory dir = await getApplicationSupportDirectory();
+      _file = File(&#x27;${dir.path}/sync_queue.json&#x27;);
+    } catch (_) {
+      _file = null;
+    }
+    return _file;
+  }
+
+  @override
+  Future&lt;List&lt;SyncOp&gt;&gt; load(String showroomId) async {
+    try {
+      final File? file = await _resolve();
+      if (file == null || !await file.exists()) return &lt;SyncOp&gt;[];
+      final Map&lt;String, dynamic&gt; all =
+          jsonDecode(await file.readAsString()) as Map&lt;String, dynamic&gt;;
+      final List&lt;dynamic&gt; rows = all[showroomId] as List&lt;dynamic&gt;? ?? &lt;dynamic&gt;[];
+      return rows
+          .whereType&lt;Map&lt;String, dynamic&gt;&gt;()
+          .map(SyncOp.fromJson)
+          .toList();
+    } catch (_) {
+      return &lt;SyncOp&gt;[];
+    }
+  }
+
+  @override
+  Future&lt;void&gt; save(String showroomId, List&lt;SyncOp&gt; ops) async {
+    _memory[showroomId] = ops;
+    try {
+      final File? file = await _resolve();
+      if (file == null) return;
+      Map&lt;String, dynamic&gt; all = &lt;String, dynamic&gt;{};
+      if (await file.exists()) {
+        all = Map&lt;String, dynamic&gt;.from(
+          jsonDecode(await file.readAsString()) as Map&lt;String, dynamic&gt;,
+        );
+      }
+      all[showroomId] = &lt;Map&lt;String, dynamic&gt;&gt;[for (final SyncOp op in ops) op.toJson()];
+      // ملف مؤقت وبعدين rename — نفس طريقة ملف البيانات: انقطاع في النص
+      // ما بيسيبش ملف طابور تالف يضيع كل العمليات المستنية.
+      final File temporary = File(&#x27;${file.path}.tmp&#x27;);
+      await temporary.writeAsString(jsonEncode(all), flush: true);
+      await temporary.rename(file.path);
+    } catch (_) {
+      // لو الملف مش متاح، الطابور بيفضل في الذاكرة — مفيش بيانات بتضيع من التطبيق.
+    }
+  }
+}
+
+/// طابور في الذاكرة — للاختبارات.
+class MemorySyncQueueStore implements SyncQueueStore {
+  final Map&lt;String, List&lt;SyncOp&gt;&gt; _data = &lt;String, List&lt;SyncOp&gt;&gt;{};
+
+  @override
+  Future&lt;List&lt;SyncOp&gt;&gt; load(String showroomId) async =&gt;
+      List&lt;SyncOp&gt;.of(_data[showroomId] ?? &lt;SyncOp&gt;[]);
+
+  @override
+  Future&lt;void&gt; save(String showroomId, List&lt;SyncOp&gt; ops) async {
+    _data[showroomId] = List&lt;SyncOp&gt;.of(ops);
+  }
+}
+
+
+/// وصف مقروء لخطأ مزامنة — عشان السبب يبان للمستخدم ويتسجل بدل «حصل خطأ».
+String describeSyncError(Object error) {
+  final String raw = error.toString();
+  if (raw.contains(&#x27;permission-denied&#x27;) || raw.contains(&#x27;PERMISSION_DENIED&#x27;)) {
+    return &#x27;السيرفر رفض قراءة البيانات (صلاحيات الحساب).&#x27;;
+  }
+  if (raw.contains(&#x27;unavailable&#x27;) || raw.contains(&#x27;UNAVAILABLE&#x27;)) {
+    return &#x27;السيرفر مش متاح دلوقتي (شبكة).&#x27;;
+  }
+  if (raw.contains(&#x27;deadline-exceeded&#x27;)) {
+    return &#x27;السيرفر اتأخر في الرد.&#x27;;
+  }
+  if (raw.contains(&#x27;unauthenticated&#x27;) || raw.contains(&#x27;UNAUTHENTICATED&#x27;)) {
+    return &#x27;الجلسة السحابية انتهت.&#x27;;
+  }
+  return raw;
+}
+
+/// استماع محفوظ لمجموعة واحدة — بيتستخدم في إعادة التوصيل.
+class _Watcher {
+  const _Watcher({
+    required this.collection,
+    required this.local,
+    required this.apply,
+    this.onError,
+    this.whereField,
+    this.whereValue,
+    this.whereIn,
+  });
+
+  final String collection;
+  final List&lt;Map&lt;String, dynamic&gt;&gt; Function() local;
+  final Future&lt;void&gt; Function(List&lt;Map&lt;String, dynamic&gt;&gt; merged) apply;
+  final void Function(Object error)? onError;
+  final String? whereField;
+  final Object? whereValue;
+  final List&lt;Object?&gt;? whereIn;
+}
+</code></pre></details>
+</div>
+<div class="file" id="f10024">
+  <div class="fhead">
+    <div class="ftitle">
+      <span class="path">pubspec.yaml</span>
+      <div class="meta"><span class="badge v645m">معدّل في ٦٫٤٥</span><span class="lines">٥٤ سطر · ١ ك.ب</span></div>
+    </div>
+    <button class="copy" data-copy="c10024">انسخ الكود</button>
+  </div>
+  <p class="fdesc">الحزم والخطوط والأيقونة — النسخة ٦٫٤٥٫٠+٤٥.</p>
+  <details class="codebox"><summary>اعرض الكود</summary><pre><code id="c10024">name: qarmida
+description: &quot;قرميدة — إدارة معرض سيراميك وأدوات صحية (المرحلة الأولى)&quot;
+publish_to: &#x27;none&#x27;
+version: 6.45.0+45
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.1.2
+  path_provider: ^2.1.5
+  crypto: ^3.0.6
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  url_launcher: ^6.3.1
+  share_plus: ^10.1.4
+  package_info_plus: ^8.1.2
+  image_picker: ^1.1.2
+  barcode: ^2.2.9
+  mobile_scanner: ^5.2.3
+  speech_to_text: ^7.0.0
+  image: ^4.2.0
+  firebase_core: ^5.3.0
+  firebase_auth: ^7.2.0
+  cloud_firestore: ^7.3.0
+  qr_flutter: ^4.1.0
+  in_app_purchase: ^3.3.2
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/
+    - assets/samples/
+    - assets/icons3d/
+    - assets/logos/
+    - assets/tessdata_config.json
+    - assets/tessdata/
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Almarai-ExtraBold.ttf
+          weight: 800
+</code></pre></details>
+</div>
 <h2 class="sec">جديد في ٦٫٤٤ <small>(١٩ ملف)</small></h2>
 <div class="file" id="f9990">
   <div class="fhead">
@@ -134958,21 +136283,21 @@ void main() {
   <p class="note" style="color:#BFE7D8;margin:10px 0 0;font-size:13px">بينزّل آخر نسخة ويفكّها فوق <b style="color:#fff">D:\FlutterProjects\qarmida</b> على طول — مفيش خطوة زيادة. بعد كده افتح المشروع في VS Code واعمل Run.</p>
 </div>
 <div class="card dlcard" id="dl">
-  <a class="bigdl" href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.44.zip" download="qarmida-v6.44.zip">حمّل المشروع كامل (qarmida-v6.44.zip)</a>
+  <a class="bigdl" href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.45.zip" download="qarmida-v6.45.zip">حمّل المشروع كامل (qarmida-v6.45.zip)</a>
   <p class="dlnote" style="margin:6px 0 0"><span class="badge v631">جديد</span></p>
-  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢ يناير ٢٠٢٧ · ١:٤٨ ص — نسخة ٦٫٤٤</p>
-  <p class="dlnote">المشروع كامل: ٥٤٨ ملف في الـzip (٢٠٥٧٧٣٥٩ بايت) · ١٩٫٦٢ ميجا (مجلد design/ لوحده في ملف تاني عشان حجم الرفع). فك الضغط وهتلاقي مجلد qarmida — وفيه android/ كامل زي كل نسخة.</p>
-  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٤٤:</b><ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0"><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>عامل المخزن بيشوف المخزون بس:</b> مابقاش يشوف فواتير الشراء ولا أسعارها، ومابيعملش فاتورة شراء — بيستلم بالجرد. المشتريات وكتالوج الأسعار لصاحب التقارير أو اللي بيعدّل الأسعار.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>تقدر تمسح غلطة:</b> دفعة توريد أو حركة خزنة (إيداع/سحب/تحويل) اتسجلت بالغلط بقى ليها زرار مسح بتأكيد ورسالة بتقول إيه اللي هيرجع — الرصيد والخزنة بيرجعوا، وحركة عكسية بتتسجل في السجل.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>أسماء أوضح:</b> «قيمة المخزن بسعر البيع» في شاشة المخزن، و«قيمة المخزون بسعر الشراء» في الزكاة — مابقاش رقمين بنفس الاسم.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>الربح مابقاش بيتحسب مرتين:</b> المصروف اللي بيتدفع لمورد (سداد) مابقاش يتخصم تاني من صافي الربح، ومصاريف الشراء (نولون/تحميل) بقت باينة في دفتر الخزنة على السيرفر زي المحلي.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>تغيير اسم صنف مابقاش يضيّع تكلفته:</b> المطابقة بقت بمعرّف الصنف مش بالاسم.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>الصلاحيات جوه الحفظ نفسه:</b> إضافة صنف أو عميل أو عرض سعر أو فاتورة شراء بقت بتتفحص قبل أي كتابة، مش على الكروت بس. والتحصيل بقى متاح للبائع زي ما الصلاحيات بتسمح.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>تنبيهات أوضح:</b> تحويل عرض السعر لفاتورة بينبّه لو الخصم أكبر من سقف الحساب أو البيع بأقل من التكلفة (وبيكمّل — مش منع)، وفاتورة بتاريخ في المستقبل بتحذّر على الرئيسية إنها مش داخلة في «النهاردة»، ولو ملف النسخة اتقفل الاستعادة بتقول السبب.</li></ul></p>
+  <p class="dlver">المرحلة ١ · ٢٠ ديسمبر ٢٠٢٦ · ٤:٥٦ م — آخر تحديث: ٢ يناير ٢٠٢٧ · ١٠:٠٨ ص — نسخة ٦٫٤٥</p>
+  <p class="dlnote">المشروع كامل: ٥٥١ ملف في الـzip (٢٠٥٨١٥٨٦ بايت) · ١٩٫٦٣ ميجا (مجلد design/ زي ٦٫٤٤، مفيش تغيير فيه). فك الضغط وهتلاقي مجلد qarmida — وفيه android/ كامل زي كل نسخة.</p>
+  <p class="dlnote" style="margin-top:8px"><b>الجديد في ٦٫٤٥:</b><ul style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0"><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>التعديلات مابقتش تضيع بين الموبايلات:</b> الترتيب بين الأجهزة كان بساعة الموبايل — جهاز ساعته مقدّمة كان بيكسب في كل تعارض حتى لو تعديله أقدم، والتاني يفضل بالسعر القديم. دلوقتي وقت السيرفر هو اللي بيحكم.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>تعادل مفتوح مفيش:</b> لو الوقتين واحد، المقارنة بعدّاد الكتابة وبعده بهوية الكاتب — كل الأجهزة بتوصل لنفس النتيجة، فمفيش موبايلين يفضلوا بنسختين مختلفتين.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>الشغل الأوفلاين محفوظ:</b> أي تعديل لسه ما اترفعش مابيتلغيش أبدًا، وبيرجع يطلع للسيرفر أول ما النت يرجع. والتواريخ المعروضة والمطبوعة زي ما هي، ومفيش أي ترحيل بيانات.</li><li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8"><b>وكده الـ٦٦ ملاحظة بتاعة مراجعة ٦٫٣٩ خلصت كلها</b> على ٦ نسخ (٦٫٤٠ → ٦٫٤٥).</li></ul></p>
   <p class="dlnote" style="margin-top:14px"><b>خطوات التشغيل:</b></p>
   <ol style="list-style-type:arabic-indic;padding-inline-start:24px;margin:6px 0 0">
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">التحديث بأمر واحد في PowerShell (فوق في أول الصفحة): بينزّل آخر نسخة ويفكّها فوق D:\FlutterProjects\qarmida.</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">نزّل الاعتماديات: flutter pub get</li>
     <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">بناء APK للتجربة: flutter build apk --release (أو flutter run للتطوير)</li>
-    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت النسخة على كل أجهزة المعرض — كل الأجهزة على ٦٫٤٤.</li>
+    <li style="margin:0 0 6px;font-size:14px;color:#F2FBF8;line-height:1.8">ثبّت النسخة على كل أجهزة المعرض — كل الأجهزة على ٦٫٤٥.</li>
   </ol>
-  <p class="dlnote" style="margin:10px 0 0;font-size:12.5px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-latest/qarmida-latest.zip" style="direction:ltr;display:inline-block">https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-latest/qarmida-latest.zip</a> — دلوقتي فيه نسخة 6.44 بالظبط.</p>
-  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: f7d6078c5352bdf39130be7329271acb<br>sha1: bf7b2dfe7c9bb04b45dd0e66b12eba6d50f77762<br>sha256: <span style="word-break:break-all">7e024ec647cd55b74debd1062ad5014ab5a764ec032a9ca73b128b5b57ed0f88</span></p>
-  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.43.zip">v6.43</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.42.zip">v6.42</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.41.zip">v6.41</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.40.zip">v6.40</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.39.zip">v6.39</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.38.zip">v6.38</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.37.zip">v6.37</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.36.zip">v6.36</a></p>
+  <p class="dlnote" style="margin:10px 0 0;font-size:12.5px">لينك ثابت للنسخة الأحدث (ما بيتغيرش أبدًا): <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-latest/qarmida-latest.zip" style="direction:ltr;display:inline-block">https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-latest/qarmida-latest.zip</a> — دلوقتي فيه نسخة 6.45 بالظبط.</p>
+  <p class="dlnote" style="font-size:11.5px;direction:ltr;text-align:center;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">md5: 5f021f83cc89c16b44e0702fa0775c02<br>sha1: 7b3e8686762570dba1121150ac5d901ef44428a8<br>sha256: <span style="word-break:break-all">1d3c2ee37bd2d685be98626d94113616be517c4fd0faaf560b1fdb3d3df28526</span></p>
+  <p class="dlnote" style="margin-top:8px;font-size:12px;color:var(--ink-soft)">الأرشيف القديم لسه موجود: <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.44.zip">v6.44</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.43.zip">v6.43</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.42.zip">v6.42</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.41.zip">v6.41</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.40.zip">v6.40</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.39.zip">v6.39</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.38.zip">v6.38</a> · <a href="https://github.com/ahmedgahlan293/ahmedgahlan293.github.io/releases/download/qarmida-archive/qarmida-v6.37.zip">v6.37</a></p>
 </div>
 <!-- test-steps:start -->
 <div class="card" id="test-steps" style="border:1px solid #9FD6A8;background:#F3FCF8">
